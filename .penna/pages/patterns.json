@@ -1,0 +1,4120 @@
+{
+ "version": 2,
+ "name": "Patterns",
+ "children": [
+  {
+   "id": "HJrc8",
+   "type": "frame",
+   "name": "Page shell",
+   "style": {
+    "width": 1440,
+    "background": "var(--bg)",
+    "color": "var(--fg)",
+    "fontFamily": "var(--font-sans)",
+    "padding": "72px 96px",
+    "display": "flex",
+    "flexDirection": "column",
+    "gap": 40
+   },
+   "children": [
+    {
+     "id": "i9r4r",
+     "type": "frame",
+     "class": "grid",
+     "style": {
+      "gridTemplateColumns": "1fr 520px",
+      "gap": 64
+     },
+     "children": [
+      {
+       "id": "5ynQD",
+       "type": "frame",
+       "class": "flex flex-col gap-3",
+       "children": [
+        {
+         "id": "5qT7L",
+         "type": "text",
+         "text": "Pattern 1 · Layout",
+         "style": {
+          "fontSize": 14,
+          "fontWeight": 600,
+          "color": "var(--accent-text)"
+         },
+         "name": "Pattern 1 · Layout"
+        },
+        {
+         "id": "UQJXA",
+         "type": "ref",
+         "ref": "Qqx4q",
+         "text": "Page shell",
+         "name": "Type/H1"
+        },
+        {
+         "id": "uLfCD",
+         "type": "ref",
+         "ref": "UV4nZ",
+         "text": "Every screen sits in the same frame: a fixed sidebar and one content column. Study text never runs wider than the reading measure.",
+         "name": "Type/Reading"
+        }
+       ],
+       "name": "Frame"
+      },
+      {
+       "id": "b7JQY",
+       "type": "frame",
+       "class": "flex flex-col gap-2",
+       "style": {
+        "paddingTop": 8
+       },
+       "children": [
+        {
+         "id": "A92Kj",
+         "type": "ref",
+         "ref": "ysJQQ",
+         "text": "Rules",
+         "name": "Type/Overline"
+        },
+        {
+         "id": "3Syth",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "imzxU",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "ucZ7U",
+           "type": "text",
+           "text": "Sidebar 248px, bg-subtle, groups headed by Overline.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Sidebar 248px, bg-subtl…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "7GGr9",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "fTTcS",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "2YxFd",
+           "type": "text",
+           "text": "Content column max 720px, centred in the free space.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Content column max 720p…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "c7VLf",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "X9Jiy",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "8MtvB",
+           "type": "text",
+           "text": "Breadcrumb above the H1: subject, then section.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Breadcrumb above the H1…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "pmRtF",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "Cawx8",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "gxSjf",
+           "type": "text",
+           "text": "One primary pill per screen, top right of the content or at the end of the flow.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "One primary pill per sc…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "72FBH",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "cyG5g",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "NN2Mp",
+           "type": "text",
+           "text": "Below 900px the sidebar becomes a drawer.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Below 900px the sidebar…"
+          }
+         ],
+         "name": "Frame"
+        }
+       ],
+       "name": "Frame"
+      }
+     ],
+     "name": "Frame"
+    },
+    {
+     "id": "Fwi5M",
+     "type": "frame",
+     "name": "Example",
+     "style": {
+      "borderRadius": "var(--r-xl)",
+      "background": "var(--bg-subtle)",
+      "boxShadow": "var(--shadow-ring)",
+      "padding": 40
+     },
+     "children": [
+      {
+       "id": "QuCcf",
+       "type": "frame",
+       "class": "flex",
+       "style": {
+        "height": 640,
+        "borderRadius": "var(--r-lg)",
+        "background": "var(--bg)",
+        "boxShadow": "var(--shadow-ring), var(--shadow-2)",
+        "overflow": "hidden"
+       },
+       "children": [
+        {
+         "id": "xiY5R",
+         "type": "frame",
+         "name": "Sidebar",
+         "class": "flex flex-col gap-6",
+         "style": {
+          "width": 248,
+          "flexShrink": 0,
+          "padding": "16px 8px",
+          "background": "var(--bg-subtle)",
+          "borderRight": "1px solid var(--border)"
+         },
+         "children": [
+          {
+           "id": "XERpQ",
+           "type": "frame",
+           "class": "flex items-center gap-2",
+           "style": {
+            "padding": "4px 8px"
+           },
+           "children": [
+            {
+             "id": "emYk4",
+             "type": "frame",
+             "class": "flex items-center justify-center",
+             "style": {
+              "width": 24,
+              "height": 24,
+              "borderRadius": "var(--r-sm)",
+              "background": "var(--primary)",
+              "color": "var(--primary-fg)"
+             },
+             "children": [
+              {
+               "id": "49Cuw",
+               "type": "icon",
+               "icon": "graduation-cap",
+               "style": {
+                "width": 15,
+                "height": 15,
+                "flexShrink": 0
+               },
+               "name": "graduation-cap"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "YKuHE",
+             "type": "text",
+             "text": "Maturità 2027",
+             "style": {
+              "fontSize": 15,
+              "fontWeight": 600
+             },
+             "name": "Maturità 2027"
+            }
+           ],
+           "name": "Frame"
+          },
+          {
+           "id": "VaKfr",
+           "type": "frame",
+           "class": "flex flex-col gap-0.5",
+           "children": [
+            {
+             "id": "xVr7u",
+             "type": "ref",
+             "ref": "iAfpz",
+             "style": {
+              "width": "100%"
+             },
+             "overrides": {
+              "Icon": {
+               "icon": "sun"
+              },
+              "Label": {
+               "text": "Oggi"
+              },
+              "Count": {
+               "text": "38"
+              }
+             },
+             "name": "NavItem"
+            },
+            {
+             "id": "k5Q5f",
+             "type": "ref",
+             "ref": "iAfpz",
+             "style": {
+              "width": "100%"
+             },
+             "overrides": {
+              "Icon": {
+               "icon": "calendar"
+              },
+              "Label": {
+               "text": "Piano"
+              },
+              "Count": {
+               "text": ""
+              }
+             },
+             "name": "NavItem"
+            },
+            {
+             "id": "nkMaz",
+             "type": "ref",
+             "ref": "iAfpz",
+             "style": {
+              "width": "100%"
+             },
+             "overrides": {
+              "Icon": {
+               "icon": "chart-line"
+              },
+              "Label": {
+               "text": "Progressi"
+              },
+              "Count": {
+               "text": ""
+              }
+             },
+             "name": "NavItem"
+            }
+           ],
+           "name": "Frame"
+          },
+          {
+           "id": "GKhWv",
+           "type": "frame",
+           "class": "flex flex-col gap-0.5",
+           "children": [
+            {
+             "id": "zrhpX",
+             "type": "text",
+             "text": "MATERIE",
+             "style": {
+              "padding": "0 8px 4px",
+              "fontSize": 12,
+              "fontWeight": 600,
+              "letterSpacing": "0.04em",
+              "color": "var(--fg-muted)"
+             },
+             "name": "MATERIE"
+            },
+            {
+             "id": "ywJ4J",
+             "type": "ref",
+             "ref": "iAfpz",
+             "style": {
+              "width": "100%"
+             },
+             "overrides": {
+              "Icon": {
+               "icon": "book-open"
+              },
+              "Label": {
+               "text": "Italiano"
+              },
+              "Count": {
+               "text": "8"
+              }
+             },
+             "name": "NavItem"
+            },
+            {
+             "id": "YKuED",
+             "type": "ref",
+             "ref": "iAfpz",
+             "state": "active",
+             "style": {
+              "width": "100%"
+             },
+             "overrides": {
+              "Icon": {
+               "icon": "landmark"
+              },
+              "Label": {
+               "text": "Storia"
+              },
+              "Count": {
+               "text": "12"
+              }
+             },
+             "name": "NavItem"
+            },
+            {
+             "id": "rLCu8",
+             "type": "ref",
+             "ref": "iAfpz",
+             "style": {
+              "width": "100%"
+             },
+             "overrides": {
+              "Icon": {
+               "icon": "languages"
+              },
+              "Label": {
+               "text": "Inglese"
+              },
+              "Count": {
+               "text": "4"
+              }
+             },
+             "name": "NavItem"
+            },
+            {
+             "id": "SpBBj",
+             "type": "ref",
+             "ref": "iAfpz",
+             "style": {
+              "width": "100%"
+             },
+             "overrides": {
+              "Icon": {
+               "icon": "sigma"
+              },
+              "Label": {
+               "text": "Matematica"
+              },
+              "Count": {
+               "text": "21"
+              }
+             },
+             "name": "NavItem"
+            },
+            {
+             "id": "ZWQLQ",
+             "type": "ref",
+             "ref": "iAfpz",
+             "style": {
+              "width": "100%"
+             },
+             "overrides": {
+              "Icon": {
+               "icon": "database"
+              },
+              "Label": {
+               "text": "Informatica"
+              },
+              "Count": {
+               "text": "6"
+              }
+             },
+             "name": "NavItem"
+            },
+            {
+             "id": "Fk4WR",
+             "type": "ref",
+             "ref": "iAfpz",
+             "style": {
+              "width": "100%"
+             },
+             "overrides": {
+              "Icon": {
+               "icon": "network"
+              },
+              "Label": {
+               "text": "Sistemi e reti"
+              },
+              "Count": {
+               "text": "15"
+              }
+             },
+             "name": "NavItem"
+            }
+           ],
+           "name": "Frame"
+          }
+         ]
+        },
+        {
+         "id": "zr8a9",
+         "type": "frame",
+         "class": "flex-1 flex justify-center",
+         "style": {
+          "padding": "48px 48px"
+         },
+         "children": [
+          {
+           "id": "WBZ7U",
+           "type": "frame",
+           "class": "flex flex-col gap-5",
+           "style": {
+            "width": 720
+           },
+           "children": [
+            {
+             "id": "3Bjmx",
+             "type": "frame",
+             "class": "flex items-center gap-1",
+             "style": {
+              "fontSize": 14,
+              "color": "var(--fg-muted)"
+             },
+             "children": [
+              {
+               "id": "NiGWj",
+               "type": "icon",
+               "icon": "landmark",
+               "style": {
+                "width": 15,
+                "height": 15,
+                "flexShrink": 0
+               },
+               "name": "landmark"
+              },
+              {
+               "id": "BgzUb",
+               "type": "text",
+               "text": "Storia",
+               "name": "Storia"
+              },
+              {
+               "id": "znjRh",
+               "type": "icon",
+               "icon": "chevron-right",
+               "style": {
+                "width": 14,
+                "height": 14,
+                "flexShrink": 0
+               },
+               "name": "chevron-right"
+              },
+              {
+               "id": "azEYN",
+               "type": "text",
+               "text": "Il Novecento",
+               "name": "Il Novecento"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "GA7A2",
+             "type": "frame",
+             "class": "flex items-start justify-between gap-6",
+             "children": [
+              {
+               "id": "K96in",
+               "type": "ref",
+               "ref": "Qqx4q",
+               "text": "La Prima guerra mondiale",
+               "name": "Type/H1"
+              },
+              {
+               "id": "FbPiL",
+               "type": "ref",
+               "ref": "NEd7X",
+               "overrides": {
+                "Label": {
+                 "text": "Inizia lezione"
+                }
+               },
+               "name": "Button/Primary"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "z2rLV",
+             "type": "frame",
+             "class": "flex gap-2",
+             "children": [
+              {
+               "id": "9WxnM",
+               "type": "ref",
+               "ref": "FzvNp",
+               "overrides": {
+                "Label": {
+                 "text": "Orale"
+                }
+               },
+               "name": "Tag"
+              },
+              {
+               "id": "iMMy6",
+               "type": "ref",
+               "ref": "FzvNp",
+               "overrides": {
+                "Label": {
+                 "text": "6 argomenti"
+                }
+               },
+               "name": "Tag"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "qVrQ8",
+             "type": "ref",
+             "ref": "UV4nZ",
+             "text": "Dall'attentato di Sarajevo ai trattati di pace: cause, fronti, l'intervento italiano e le conseguenze. Prerequisito per la Rivoluzione russa e per il fascismo.",
+             "name": "Type/Reading"
+            },
+            {
+             "id": "DNxPQ",
+             "type": "frame",
+             "style": {
+              "height": 1,
+              "background": "var(--border)"
+             },
+             "name": "Frame"
+            },
+            {
+             "id": "J4ZHU",
+             "type": "ref",
+             "ref": "W7YBG",
+             "style": {
+              "width": "100%"
+             },
+             "overrides": {
+              "Title": {
+               "text": "Le cause del conflitto"
+              },
+              "Meta": {
+               "text": "5 carte · padronanza 80%"
+              },
+              "Due": {
+               "text": "tra 6 g"
+              }
+             },
+             "name": "TopicRow"
+            },
+            {
+             "id": "4RXKS",
+             "type": "ref",
+             "ref": "W7YBG",
+             "style": {
+              "width": "100%"
+             },
+             "overrides": {
+              "Title": {
+               "text": "L'Italia dalla neutralità al Patto di Londra"
+              },
+              "Meta": {
+               "text": "7 carte · padronanza 45%"
+              },
+              "Due": {
+               "text": "oggi"
+              }
+             },
+             "name": "TopicRow"
+            }
+           ],
+           "name": "Frame"
+          }
+         ],
+         "name": "Frame"
+        }
+       ],
+       "name": "Frame"
+      }
+     ]
+    }
+   ],
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "rqx3R",
+   "type": "frame",
+   "name": "Review loop",
+   "style": {
+    "width": 1440,
+    "background": "var(--bg)",
+    "color": "var(--fg)",
+    "fontFamily": "var(--font-sans)",
+    "padding": "72px 96px",
+    "display": "flex",
+    "flexDirection": "column",
+    "gap": 40
+   },
+   "children": [
+    {
+     "id": "Hqvbq",
+     "type": "frame",
+     "class": "grid",
+     "style": {
+      "gridTemplateColumns": "1fr 520px",
+      "gap": 64
+     },
+     "children": [
+      {
+       "id": "JEd7T",
+       "type": "frame",
+       "class": "flex flex-col gap-3",
+       "children": [
+        {
+         "id": "3JxjL",
+         "type": "text",
+         "text": "Pattern 2 · Flow",
+         "style": {
+          "fontSize": 14,
+          "fontWeight": 600,
+          "color": "var(--accent-text)"
+         },
+         "name": "Pattern 2 · Flow"
+        },
+        {
+         "id": "UbbaC",
+         "type": "ref",
+         "ref": "Qqx4q",
+         "text": "Review loop",
+         "name": "Type/H1"
+        },
+        {
+         "id": "9ARRy",
+         "type": "ref",
+         "ref": "UV4nZ",
+         "text": "One card at a time. The student answers first; the result appears only after. No grade is ever chosen.",
+         "name": "Type/Reading"
+        }
+       ],
+       "name": "Frame"
+      },
+      {
+       "id": "aCqub",
+       "type": "frame",
+       "class": "flex flex-col gap-2",
+       "style": {
+        "paddingTop": 8
+       },
+       "children": [
+        {
+         "id": "kD3J6",
+         "type": "ref",
+         "ref": "ysJQQ",
+         "text": "Rules",
+         "name": "Type/Overline"
+        },
+        {
+         "id": "zn5Kt",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "6Sh3W",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "QuFFi",
+           "type": "text",
+           "text": "Front: the prompt, a field, and two actions. Conferma is primary, Non lo so is secondary.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Front shows only the pr…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "R55JB",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "xp4XW",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "aE7zi",
+           "type": "text",
+           "text": "Result: a tick or a cross, the correct answer, and Continua.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Back keeps the prompt v…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "SPMAp",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "ytNCM",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "YYt33",
+           "type": "text",
+           "text": "A right answer counts as good; a wrong answer or Non lo so counts as again.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Grades appear only afte…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "XVarh",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "zcPWx",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "NwyW7",
+           "type": "text",
+           "text": "A verdict can be contested with Non sono d'accordo.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Each grade shows its ne…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "ye4SX",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "5KzsA",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "V739P",
+           "type": "text",
+           "text": "Session progress sits above the card; X exits and saves.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Session progress sits a…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "sXWiv",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "dCFDG",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "AdN2v",
+           "type": "text",
+           "text": "The done state gives totals and exactly two choices.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "The done state gives to…"
+          }
+         ],
+         "name": "Frame"
+        }
+       ],
+       "name": "Frame"
+      }
+     ],
+     "name": "Frame"
+    },
+    {
+     "id": "6tamx",
+     "type": "frame",
+     "name": "Example",
+     "style": {
+      "borderRadius": "var(--r-xl)",
+      "background": "var(--bg-subtle)",
+      "boxShadow": "var(--shadow-ring)",
+      "padding": 40
+     },
+     "children": [
+      {
+       "id": "7P2Rs",
+       "type": "frame",
+       "class": "flex flex-col gap-12",
+       "children": [
+        {
+         "id": "KPL2S",
+         "type": "frame",
+         "class": "flex gap-10 items-start",
+         "children": [
+          {
+           "id": "t7dSQ",
+           "type": "frame",
+           "class": "flex flex-col gap-4",
+           "children": [
+            {
+             "id": "aVQ24",
+             "type": "ref",
+             "ref": "ysJQQ",
+             "text": "1 · Front",
+             "name": "Type/Overline"
+            },
+            {
+             "id": "CY5FB",
+             "type": "frame",
+             "class": "flex items-center gap-4",
+             "style": {
+              "width": 560
+             },
+             "children": [
+              {
+               "id": "fBYCc",
+               "type": "ref",
+               "ref": "XcCHP",
+               "overrides": {
+                "Icon": {
+                 "icon": "x"
+                }
+               },
+               "name": "IconButton"
+              },
+              {
+               "id": "PVQdu",
+               "type": "frame",
+               "style": {
+                "flex": 1,
+                "height": 6,
+                "borderRadius": "var(--r-full)",
+                "background": "var(--bg-active)",
+                "overflow": "hidden"
+               },
+               "children": [
+                {
+                 "id": "p9yej",
+                 "type": "frame",
+                 "style": {
+                  "width": "25%",
+                  "height": "100%",
+                  "background": "var(--accent)",
+                  "borderRadius": "var(--r-full)"
+                 },
+                 "name": "Frame"
+                }
+               ],
+               "name": "Frame"
+              },
+              {
+               "id": "9Qs5p",
+               "type": "text",
+               "text": "3 / 12",
+               "style": {
+                "fontSize": 13,
+                "fontWeight": 600,
+                "color": "var(--fg-muted)"
+               },
+               "name": "3 / 12"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "Mu9ss",
+             "type": "ref",
+             "ref": "e3TQK",
+             "overrides": {
+              "Value": {
+               "text": "1915, Patto di Londra",
+               "style": {
+                "color": "var(--fg)"
+               }
+              }
+             },
+             "name": "Flashcard"
+            }
+           ],
+           "name": "Frame"
+          },
+          {
+           "id": "fckkN",
+           "type": "frame",
+           "class": "flex flex-col gap-4",
+           "children": [
+            {
+             "id": "nUqLr",
+             "type": "ref",
+             "ref": "ysJQQ",
+             "text": "2 · Result",
+             "name": "Type/Overline"
+            },
+            {
+             "id": "ZvQmt",
+             "type": "frame",
+             "class": "flex items-center gap-4",
+             "style": {
+              "width": 560
+             },
+             "children": [
+              {
+               "id": "YJ7bz",
+               "type": "ref",
+               "ref": "XcCHP",
+               "overrides": {
+                "Icon": {
+                 "icon": "x"
+                }
+               },
+               "name": "IconButton"
+              },
+              {
+               "id": "XPKxU",
+               "type": "frame",
+               "style": {
+                "flex": 1,
+                "height": 6,
+                "borderRadius": "var(--r-full)",
+                "background": "var(--bg-active)",
+                "overflow": "hidden"
+               },
+               "children": [
+                {
+                 "id": "4eQAG",
+                 "type": "frame",
+                 "style": {
+                  "width": "25%",
+                  "height": "100%",
+                  "background": "var(--accent)",
+                  "borderRadius": "var(--r-full)"
+                 },
+                 "name": "Frame"
+                }
+               ],
+               "name": "Frame"
+              },
+              {
+               "id": "zW6v2",
+               "type": "text",
+               "text": "3 / 12",
+               "style": {
+                "fontSize": 13,
+                "fontWeight": 600,
+                "color": "var(--fg-muted)"
+               },
+               "name": "3 / 12"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "BRwBm",
+             "type": "ref",
+             "ref": "u68X8",
+             "name": "FlashcardResult"
+            }
+           ],
+           "name": "Frame"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "nsMfJ",
+         "type": "frame",
+         "class": "flex flex-col gap-4",
+         "children": [
+          {
+           "id": "KNYFA",
+           "type": "ref",
+           "ref": "ysJQQ",
+           "text": "3 · Done",
+           "name": "Type/Overline"
+          },
+          {
+           "id": "ZR8tB",
+           "type": "frame",
+           "class": "flex flex-col items-center gap-5",
+           "style": {
+            "width": 560,
+            "padding": "40px 32px",
+            "borderRadius": "var(--r-xl)",
+            "background": "var(--bg)",
+            "boxShadow": "var(--shadow-ring), var(--shadow-3)"
+           },
+           "children": [
+            {
+             "id": "nYdnZ",
+             "type": "frame",
+             "class": "flex items-center justify-center",
+             "style": {
+              "width": 56,
+              "height": 56,
+              "borderRadius": "var(--r-full)",
+              "background": "var(--success-subtle)",
+              "color": "var(--success)"
+             },
+             "children": [
+              {
+               "id": "P5uCS",
+               "type": "icon",
+               "icon": "check",
+               "style": {
+                "width": 28,
+                "height": 28,
+                "flexShrink": 0
+               },
+               "name": "check"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "fJkEH",
+             "type": "ref",
+             "ref": "MqwzG",
+             "text": "Ripasso finito",
+             "name": "Type/H2"
+            },
+            {
+             "id": "FZXGR",
+             "type": "frame",
+             "class": "flex gap-8",
+             "children": [
+              {
+               "id": "PNX8m",
+               "type": "frame",
+               "class": "flex flex-col items-center",
+               "children": [
+                {
+                 "id": "3adq4",
+                 "type": "text",
+                 "text": "12",
+                 "style": {
+                  "fontSize": 22,
+                  "lineHeight": "30px",
+                  "fontWeight": 600
+                 },
+                 "name": "12"
+                },
+                {
+                 "id": "dJK77",
+                 "type": "text",
+                 "text": "carte",
+                 "style": {
+                  "fontSize": 13,
+                  "color": "var(--fg-muted)"
+                 },
+                 "name": "carte"
+                }
+               ],
+               "name": "Frame"
+              },
+              {
+               "id": "wAkJK",
+               "type": "frame",
+               "class": "flex flex-col items-center",
+               "children": [
+                {
+                 "id": "TS6xU",
+                 "type": "text",
+                 "text": "9",
+                 "style": {
+                  "fontSize": 22,
+                  "lineHeight": "30px",
+                  "fontWeight": 600
+                 },
+                 "name": "9"
+                },
+                {
+                 "id": "ZP4yd",
+                 "type": "text",
+                 "text": "giuste",
+                 "style": {
+                  "fontSize": 13,
+                  "color": "var(--fg-muted)"
+                 },
+                 "name": "Bene o Facile"
+                }
+               ],
+               "name": "Frame"
+              },
+              {
+               "id": "73xVn",
+               "type": "frame",
+               "class": "flex flex-col items-center",
+               "children": [
+                {
+                 "id": "5t8ec",
+                 "type": "text",
+                 "text": "3",
+                 "style": {
+                  "fontSize": 22,
+                  "lineHeight": "30px",
+                  "fontWeight": 600
+                 },
+                 "name": "3"
+                },
+                {
+                 "id": "uvCmL",
+                 "type": "text",
+                 "text": "da rivedere",
+                 "style": {
+                  "fontSize": 13,
+                  "color": "var(--fg-muted)"
+                 },
+                 "name": "da rivedere"
+                }
+               ],
+               "name": "Frame"
+              },
+              {
+               "id": "gM7fP",
+               "type": "frame",
+               "class": "flex flex-col items-center",
+               "children": [
+                {
+                 "id": "WaWdh",
+                 "type": "text",
+                 "text": "14 min",
+                 "style": {
+                  "fontSize": 22,
+                  "lineHeight": "30px",
+                  "fontWeight": 600
+                 },
+                 "name": "14 min"
+                },
+                {
+                 "id": "6gfRf",
+                 "type": "text",
+                 "text": "tempo",
+                 "style": {
+                  "fontSize": 13,
+                  "color": "var(--fg-muted)"
+                 },
+                 "name": "tempo"
+                }
+               ],
+               "name": "Frame"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "BzL7V",
+             "type": "frame",
+             "class": "flex gap-3",
+             "children": [
+              {
+               "id": "rMdRy",
+               "type": "ref",
+               "ref": "AnHyD",
+               "overrides": {
+                "Label": {
+                 "text": "Torna a Oggi"
+                }
+               },
+               "name": "Button/Secondary"
+              },
+              {
+               "id": "sYn28",
+               "type": "ref",
+               "ref": "NEd7X",
+               "overrides": {
+                "Label": {
+                 "text": "Studia un argomento nuovo"
+                }
+               },
+               "name": "Button/Primary"
+              }
+             ],
+             "name": "Frame"
+            }
+           ],
+           "name": "Frame"
+          }
+         ],
+         "name": "Frame"
+        }
+       ],
+       "name": "Frame"
+      }
+     ]
+    }
+   ],
+   "x": 1560,
+   "y": 0
+  },
+  {
+   "id": "JgwHh",
+   "type": "frame",
+   "name": "Lesson block",
+   "style": {
+    "width": 1440,
+    "background": "var(--bg)",
+    "color": "var(--fg)",
+    "fontFamily": "var(--font-sans)",
+    "padding": "72px 96px",
+    "display": "flex",
+    "flexDirection": "column",
+    "gap": 40
+   },
+   "children": [
+    {
+     "id": "GepAa",
+     "type": "frame",
+     "class": "grid",
+     "style": {
+      "gridTemplateColumns": "1fr 520px",
+      "gap": 64
+     },
+     "children": [
+      {
+       "id": "33MST",
+       "type": "frame",
+       "class": "flex flex-col gap-3",
+       "children": [
+        {
+         "id": "UHNcs",
+         "type": "text",
+         "text": "Pattern 3 · Content",
+         "style": {
+          "fontSize": 14,
+          "fontWeight": 600,
+          "color": "var(--accent-text)"
+         },
+         "name": "Pattern 3 · Content"
+        },
+        {
+         "id": "s8aiu",
+         "type": "ref",
+         "ref": "Qqx4q",
+         "text": "Lesson block",
+         "name": "Type/H1"
+        },
+        {
+         "id": "CHKFd",
+         "type": "ref",
+         "ref": "UV4nZ",
+         "text": "New material arrives in short blocks: a few paragraphs, one key idea, one check question. The check turns reading into recall straight away.",
+         "name": "Type/Reading"
+        }
+       ],
+       "name": "Frame"
+      },
+      {
+       "id": "ywPmm",
+       "type": "frame",
+       "class": "flex flex-col gap-2",
+       "style": {
+        "paddingTop": 8
+       },
+       "children": [
+        {
+         "id": "QfSzZ",
+         "type": "ref",
+         "ref": "ysJQQ",
+         "text": "Rules",
+         "name": "Type/Overline"
+        },
+        {
+         "id": "ztYRD",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "7Z2Q8",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "X7kAA",
+           "type": "text",
+           "text": "A block is at most ~150 words of Reading text before a check.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "A block is at most ~150…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "kFdmr",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "Qpj82",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "a5SBQ",
+           "type": "text",
+           "text": "Key terms in bold, once, where they are defined. No italics for emphasis.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Key terms in bold, once…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "MCWqp",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "xQunp",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "Hfj4k",
+           "type": "text",
+           "text": "One callout per block at most: the idea to remember or a common trap.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "One callout per block a…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "xybfp",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "hbgET",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "2mghB",
+           "type": "text",
+           "text": "Dates and names that matter become flashcards automatically (marked with a dotted underline).",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Dates and names that ma…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "EfZre",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "Y3UQD",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "ZYGjn",
+           "type": "text",
+           "text": "The check is answered before the solution is shown, with Conferma or Non lo so.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "The check question is a…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "bzCDU",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "3d6uB",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "GaaVQ",
+           "type": "text",
+           "text": "Continua is disabled until the check is attempted.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Continua is disabled un…"
+          }
+         ],
+         "name": "Frame"
+        }
+       ],
+       "name": "Frame"
+      }
+     ],
+     "name": "Frame"
+    },
+    {
+     "id": "g7iWj",
+     "type": "frame",
+     "name": "Example",
+     "style": {
+      "borderRadius": "var(--r-xl)",
+      "background": "var(--bg-subtle)",
+      "boxShadow": "var(--shadow-ring)",
+      "padding": 40
+     },
+     "children": [
+      {
+       "id": "2adHi",
+       "type": "frame",
+       "class": "flex justify-center",
+       "children": [
+        {
+         "id": "5GBgg",
+         "type": "frame",
+         "class": "flex flex-col gap-6",
+         "style": {
+          "width": 760,
+          "padding": "40px 48px",
+          "borderRadius": "var(--r-lg)",
+          "background": "var(--bg)",
+          "boxShadow": "var(--shadow-ring), var(--shadow-1)"
+         },
+         "children": [
+          {
+           "id": "n2XLm",
+           "type": "frame",
+           "class": "flex items-center justify-between",
+           "children": [
+            {
+             "id": "nZ69E",
+             "type": "ref",
+             "ref": "FzvNp",
+             "overrides": {
+              "Label": {
+               "text": "Blocco 2 di 5"
+              }
+             },
+             "name": "Tag"
+            },
+            {
+             "id": "RhSg2",
+             "type": "text",
+             "text": "≈ 4 min",
+             "style": {
+              "fontSize": 13,
+              "color": "var(--fg-muted)"
+             },
+             "name": "≈ 4 min"
+            }
+           ],
+           "name": "Frame"
+          },
+          {
+           "id": "hExMQ",
+           "type": "ref",
+           "ref": "MqwzG",
+           "text": "L'Italia dalla neutralità all'intervento",
+           "name": "Type/H2"
+          },
+          {
+           "id": "fEUYS",
+           "type": "text",
+           "spans": [
+            {
+             "text": "Nel 1914 l'Italia era legata ad Austria e Germania dalla "
+            },
+            {
+             "text": "Triplice Alleanza",
+             "style": {
+              "fontWeight": 600
+             }
+            },
+            {
+             "text": ", ma il patto era difensivo. Il governo dichiarò la neutralità. Nei mesi seguenti il Paese si divise tra "
+            },
+            {
+             "text": "neutralisti",
+             "style": {
+              "fontWeight": 600
+             }
+            },
+            {
+             "text": " (giolittiani, socialisti, cattolici) e "
+            },
+            {
+             "text": "interventisti",
+             "style": {
+              "fontWeight": 600
+             }
+            },
+            {
+             "text": " (nazionalisti, irredentisti, Mussolini). Il "
+            },
+            {
+             "text": "26 aprile 1915",
+             "style": {
+              "textDecoration": "underline dotted",
+              "textUnderlineOffset": 4
+             }
+            },
+            {
+             "text": " il governo firmò in segreto il Patto di Londra."
+            }
+           ],
+           "style": {
+            "fontSize": 18,
+            "lineHeight": "30px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Nel 1914 l'Italia era l…"
+          },
+          {
+           "id": "vyRkQ",
+           "type": "ref",
+           "ref": "jhxQh",
+           "style": {
+            "width": "100%"
+           },
+           "overrides": {
+            "Text": {
+             "text": "All'orale: neutralità e intervento si spiegano con il Patto di Londra, non con un \"cambio di alleanza\" improvviso."
+            }
+           },
+           "name": "Callout"
+          },
+          {
+           "id": "pnvdq",
+           "type": "frame",
+           "class": "flex flex-col gap-4",
+           "style": {
+            "paddingTop": 24,
+            "borderTop": "1px solid var(--border)"
+           },
+           "children": [
+            {
+             "id": "rpwUZ",
+             "type": "frame",
+             "class": "flex items-center gap-2",
+             "children": [
+              {
+               "id": "9z3EP",
+               "type": "icon",
+               "icon": "circle-help",
+               "style": {
+                "width": 20,
+                "height": 20,
+                "flexShrink": 0,
+                "color": "var(--accent-text)"
+               },
+               "name": "circle-help"
+              },
+              {
+               "id": "DvDJV",
+               "type": "text",
+               "text": "Verifica",
+               "style": {
+                "fontSize": 15,
+                "fontWeight": 600,
+                "color": "var(--accent-text)"
+               },
+               "name": "Verifica"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "6WLyj",
+             "type": "text",
+             "text": "Perché la Triplice Alleanza non obbligava l'Italia a entrare in guerra nel 1914?",
+             "style": {
+              "fontSize": 18,
+              "lineHeight": "28px",
+              "fontWeight": 600
+             },
+             "name": "Perché la Triplice Alle…"
+            },
+            {
+             "id": "RbczR",
+             "type": "ref",
+             "ref": "aa82u",
+             "style": {
+              "width": "100%"
+             },
+             "overrides": {
+              "Label": {
+               "hidden": true
+              },
+              "Help": {
+               "hidden": true
+              }
+             },
+             "name": "Input"
+            },
+            {
+             "id": "CSPWJ",
+             "type": "frame",
+             "class": "flex justify-between items-center",
+             "children": [
+              {
+               "id": "4vWYi",
+               "type": "ref",
+               "ref": "iX7yE",
+               "overrides": {
+                "Icon": {
+                 "hidden": true
+                },
+                "Label": {
+                 "text": "Non lo so"
+                }
+               },
+               "name": "Button/Ghost"
+              },
+              {
+               "id": "Pe5S9",
+               "type": "ref",
+               "ref": "NEd7X",
+               "overrides": {
+                "Label": {
+                 "text": "Conferma"
+                }
+               },
+               "name": "Button/Primary"
+              }
+             ],
+             "name": "Frame"
+            }
+           ],
+           "name": "Frame"
+          }
+         ],
+         "name": "Frame"
+        }
+       ],
+       "name": "Frame"
+      }
+     ]
+    }
+   ],
+   "x": 3120,
+   "y": 0
+  },
+  {
+   "id": "nPMKR",
+   "type": "frame",
+   "name": "Answer feedback",
+   "style": {
+    "width": 1440,
+    "background": "var(--bg)",
+    "color": "var(--fg)",
+    "fontFamily": "var(--font-sans)",
+    "padding": "72px 96px",
+    "display": "flex",
+    "flexDirection": "column",
+    "gap": 40
+   },
+   "children": [
+    {
+     "id": "FSM6L",
+     "type": "frame",
+     "class": "grid",
+     "style": {
+      "gridTemplateColumns": "1fr 520px",
+      "gap": 64
+     },
+     "children": [
+      {
+       "id": "PPvwW",
+       "type": "frame",
+       "class": "flex flex-col gap-3",
+       "children": [
+        {
+         "id": "ucjRD",
+         "type": "text",
+         "text": "Pattern 4 · States",
+         "style": {
+          "fontSize": 14,
+          "fontWeight": 600,
+          "color": "var(--accent-text)"
+         },
+         "name": "Pattern 4 · States"
+        },
+        {
+         "id": "T9EPk",
+         "type": "ref",
+         "ref": "Qqx4q",
+         "text": "Answer feedback",
+         "name": "Type/H1"
+        },
+        {
+         "id": "ZxXWf",
+         "type": "ref",
+         "ref": "UV4nZ",
+         "text": "After a typed answer the student sees how close it was, what was missing, and the model answer. Colour and icon together carry the result, never colour alone.",
+         "name": "Type/Reading"
+        }
+       ],
+       "name": "Frame"
+      },
+      {
+       "id": "7LB4N",
+       "type": "frame",
+       "class": "flex flex-col gap-2",
+       "style": {
+        "paddingTop": 8
+       },
+       "children": [
+        {
+         "id": "RxzaQ",
+         "type": "ref",
+         "ref": "ysJQQ",
+         "text": "Rules",
+         "name": "Type/Overline"
+        },
+        {
+         "id": "VsTna",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "GENeh",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "3sv49",
+           "type": "text",
+           "text": "Header: icon + one word result on the status-subtle background.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Header: icon + one word…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "mhLkb",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "YK3gz",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "YAqCZ",
+           "type": "text",
+           "text": "Always show the student's answer above the model answer, to compare.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Always show the student…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "uZnuZ",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "BCpx6",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "rrtWb",
+           "type": "text",
+           "text": "Partial answers list the missing points, max three.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Partial answers list th…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "wEhbb",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "7EVh9",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "deZiu",
+           "type": "text",
+           "text": "Wrong is neutral in tone: what is right, not what was wrong.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Wrong is neutral in ton…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "rUQkz",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "hH7MU",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "Rn56j",
+           "type": "text",
+           "text": "Right counts as good, wrong as again. No grade is chosen; a verdict can be contested.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "The result becomes the …"
+          }
+         ],
+         "name": "Frame"
+        }
+       ],
+       "name": "Frame"
+      }
+     ],
+     "name": "Frame"
+    },
+    {
+     "id": "Q35kA",
+     "type": "frame",
+     "name": "Example",
+     "style": {
+      "borderRadius": "var(--r-xl)",
+      "background": "var(--bg-subtle)",
+      "boxShadow": "var(--shadow-ring)",
+      "padding": 40
+     },
+     "children": [
+      {
+       "id": "BMwPK",
+       "type": "frame",
+       "class": "flex gap-6 justify-center items-start",
+       "children": [
+        {
+         "id": "xLKpF",
+         "type": "frame",
+         "class": "flex flex-col",
+         "style": {
+          "width": 360,
+          "borderRadius": "var(--r-lg)",
+          "background": "var(--bg)",
+          "boxShadow": "var(--shadow-ring), var(--shadow-1)",
+          "overflow": "hidden"
+         },
+         "children": [
+          {
+           "id": "sPvXP",
+           "type": "frame",
+           "class": "flex items-center gap-2",
+           "style": {
+            "padding": "12px 16px",
+            "background": "var(--success-subtle)",
+            "color": "var(--success)"
+           },
+           "children": [
+            {
+             "id": "xuB43",
+             "type": "icon",
+             "icon": "circle-check",
+             "style": {
+              "width": 20,
+              "height": 20,
+              "flexShrink": 0
+             },
+             "name": "circle-check"
+            },
+            {
+             "id": "3UtsV",
+             "type": "text",
+             "text": "Giusto",
+             "style": {
+              "fontSize": 15,
+              "fontWeight": 600
+             },
+             "name": "Giusto"
+            }
+           ],
+           "name": "Frame"
+          },
+          {
+           "id": "3ddyV",
+           "type": "frame",
+           "class": "flex flex-col gap-4",
+           "style": {
+            "padding": 20
+           },
+           "children": [
+            {
+             "id": "CsJYh",
+             "type": "frame",
+             "class": "flex flex-col gap-1",
+             "children": [
+              {
+               "id": "bMJuc",
+               "type": "ref",
+               "ref": "ysJQQ",
+               "text": "La tua risposta",
+               "name": "Type/Overline"
+              },
+              {
+               "id": "QUUvX",
+               "type": "text",
+               "text": "Perché era un patto difensivo e l'Austria aveva attaccato per prima.",
+               "style": {
+                "fontSize": 16,
+                "lineHeight": "26px",
+                "color": "var(--fg-body)"
+               },
+               "name": "Perché era un patto dif…"
+              }
+             ],
+             "name": "Frame"
+            }
+           ],
+           "name": "Frame"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "JsFDV",
+         "type": "frame",
+         "class": "flex flex-col",
+         "style": {
+          "width": 360,
+          "borderRadius": "var(--r-lg)",
+          "background": "var(--bg)",
+          "boxShadow": "var(--shadow-ring), var(--shadow-1)",
+          "overflow": "hidden"
+         },
+         "children": [
+          {
+           "id": "nb8qJ",
+           "type": "frame",
+           "class": "flex items-center gap-2",
+           "style": {
+            "padding": "12px 16px",
+            "background": "var(--warning-subtle)",
+            "color": "var(--warning)"
+           },
+           "children": [
+            {
+             "id": "Nudmn",
+             "type": "icon",
+             "icon": "circle-alert",
+             "style": {
+              "width": 20,
+              "height": 20,
+              "flexShrink": 0
+             },
+             "name": "circle-alert"
+            },
+            {
+             "id": "9f3Qu",
+             "type": "text",
+             "text": "Quasi",
+             "style": {
+              "fontSize": 15,
+              "fontWeight": 600
+             },
+             "name": "Quasi"
+            }
+           ],
+           "name": "Frame"
+          },
+          {
+           "id": "tBwpX",
+           "type": "frame",
+           "class": "flex flex-col gap-4",
+           "style": {
+            "padding": 20
+           },
+           "children": [
+            {
+             "id": "PV3Ma",
+             "type": "frame",
+             "class": "flex flex-col gap-1",
+             "children": [
+              {
+               "id": "2uxrT",
+               "type": "ref",
+               "ref": "ysJQQ",
+               "text": "La tua risposta",
+               "name": "Type/Overline"
+              },
+              {
+               "id": "JvVVX",
+               "type": "text",
+               "text": "Perché era un'alleanza solo difensiva.",
+               "style": {
+                "fontSize": 16,
+                "lineHeight": "26px",
+                "color": "var(--fg-body)"
+               },
+               "name": "Perché era un'alleanza …"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "JbQHn",
+             "type": "frame",
+             "class": "flex flex-col gap-1",
+             "children": [
+              {
+               "id": "4GqSS",
+               "type": "ref",
+               "ref": "ysJQQ",
+               "text": "Manca",
+               "name": "Type/Overline"
+              },
+              {
+               "id": "Pegey",
+               "type": "frame",
+               "class": "flex gap-2",
+               "children": [
+                {
+                 "id": "wFsCT",
+                 "type": "icon",
+                 "icon": "minus",
+                 "style": {
+                  "width": 16,
+                  "height": 16,
+                  "flexShrink": 0,
+                  "color": "var(--warning)"
+                 },
+                 "name": "minus"
+                },
+                {
+                 "id": "AJmJB",
+                 "type": "text",
+                 "text": "Chi attaccò per primo (l'Austria)",
+                 "style": {
+                  "flex": 1,
+                  "fontSize": 15,
+                  "lineHeight": "22px"
+                 },
+                 "name": "Chi attaccò per primo (…"
+                }
+               ],
+               "name": "Frame"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "3Ms6N",
+             "type": "frame",
+             "class": "flex flex-col gap-1",
+             "children": [
+              {
+               "id": "XwF8q",
+               "type": "ref",
+               "ref": "ysJQQ",
+               "text": "Risposta attesa",
+               "name": "Type/Overline"
+              },
+              {
+               "id": "ZUmDd",
+               "type": "text",
+               "text": "Era un'alleanza difensiva, e fu l'Austria ad attaccare la Serbia per prima.",
+               "style": {
+                "fontSize": 16,
+                "lineHeight": "26px",
+                "color": "var(--fg-body)"
+               },
+               "name": "Era un'alleanza difensi…"
+              }
+             ],
+             "name": "Frame"
+            }
+           ],
+           "name": "Frame"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "BPUqt",
+         "type": "frame",
+         "class": "flex flex-col",
+         "style": {
+          "width": 360,
+          "borderRadius": "var(--r-lg)",
+          "background": "var(--bg)",
+          "boxShadow": "var(--shadow-ring), var(--shadow-1)",
+          "overflow": "hidden"
+         },
+         "children": [
+          {
+           "id": "qPtfw",
+           "type": "frame",
+           "class": "flex items-center gap-2",
+           "style": {
+            "padding": "12px 16px",
+            "background": "var(--danger-subtle)",
+            "color": "var(--danger)"
+           },
+           "children": [
+            {
+             "id": "3dUx6",
+             "type": "icon",
+             "icon": "circle-x",
+             "style": {
+              "width": 20,
+              "height": 20,
+              "flexShrink": 0
+             },
+             "name": "circle-x"
+            },
+            {
+             "id": "X6J9w",
+             "type": "text",
+             "text": "Da rivedere",
+             "style": {
+              "fontSize": 15,
+              "fontWeight": 600
+             },
+             "name": "Da rivedere"
+            }
+           ],
+           "name": "Frame"
+          },
+          {
+           "id": "qqq9E",
+           "type": "frame",
+           "class": "flex flex-col gap-4",
+           "style": {
+            "padding": 20
+           },
+           "children": [
+            {
+             "id": "ENz5E",
+             "type": "frame",
+             "class": "flex flex-col gap-1",
+             "children": [
+              {
+               "id": "Xpytb",
+               "type": "ref",
+               "ref": "ysJQQ",
+               "text": "La tua risposta",
+               "name": "Type/Overline"
+              },
+              {
+               "id": "P2EUh",
+               "type": "text",
+               "text": "Perché l'Italia era alleata con Francia e Inghilterra.",
+               "style": {
+                "fontSize": 16,
+                "lineHeight": "26px",
+                "color": "var(--fg-body)"
+               },
+               "name": "Perché l'Italia era all…"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "m3tKR",
+             "type": "frame",
+             "class": "flex flex-col gap-1",
+             "children": [
+              {
+               "id": "z6YBv",
+               "type": "ref",
+               "ref": "ysJQQ",
+               "text": "Risposta attesa",
+               "name": "Type/Overline"
+              },
+              {
+               "id": "MKPmu",
+               "type": "text",
+               "text": "Era un'alleanza difensiva, e fu l'Austria ad attaccare la Serbia per prima.",
+               "style": {
+                "fontSize": 16,
+                "lineHeight": "26px",
+                "color": "var(--fg-body)"
+               },
+               "name": "Era un'alleanza difensi…"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "pvyQX",
+             "type": "text",
+             "text": "Nel 1914 l'Italia era ancora nella Triplice. L'accordo con l'Intesa arriva solo nel 1915.",
+             "style": {
+              "fontSize": 14,
+              "lineHeight": "20px",
+              "color": "var(--fg-muted)"
+             },
+             "name": "Nel 1914 l'Italia era a…"
+            }
+           ],
+           "name": "Frame"
+          }
+         ],
+         "name": "Frame"
+        }
+       ],
+       "name": "Frame"
+      }
+     ]
+    }
+   ],
+   "x": 4680,
+   "y": 0
+  },
+  {
+   "id": "bHetR",
+   "type": "frame",
+   "name": "Prerequisite gate",
+   "style": {
+    "width": 1440,
+    "background": "var(--bg)",
+    "color": "var(--fg)",
+    "fontFamily": "var(--font-sans)",
+    "padding": "72px 96px",
+    "display": "flex",
+    "flexDirection": "column",
+    "gap": 40
+   },
+   "children": [
+    {
+     "id": "cPF2W",
+     "type": "frame",
+     "class": "grid",
+     "style": {
+      "gridTemplateColumns": "1fr 520px",
+      "gap": 64
+     },
+     "children": [
+      {
+       "id": "xTruT",
+       "type": "frame",
+       "class": "flex flex-col gap-3",
+       "children": [
+        {
+         "id": "9fH4T",
+         "type": "text",
+         "text": "Pattern 5 · Graph",
+         "style": {
+          "fontSize": 14,
+          "fontWeight": 600,
+          "color": "var(--accent-text)"
+         },
+         "name": "Pattern 5 · Graph"
+        },
+        {
+         "id": "8y77F",
+         "type": "ref",
+         "ref": "Qqx4q",
+         "text": "Prerequisite gate",
+         "name": "Type/H1"
+        },
+        {
+         "id": "Ts577",
+         "type": "ref",
+         "ref": "UV4nZ",
+         "text": "A skill topic unlocks when each key prerequisite is learned and its latest review did not fail. A locked topic always names what it waits for.",
+         "name": "Type/Reading"
+        }
+       ],
+       "name": "Frame"
+      },
+      {
+       "id": "dgcGr",
+       "type": "frame",
+       "class": "flex flex-col gap-2",
+       "style": {
+        "paddingTop": 8
+       },
+       "children": [
+        {
+         "id": "pnffc",
+         "type": "ref",
+         "ref": "ysJQQ",
+         "text": "Rules",
+         "name": "Type/Overline"
+        },
+        {
+         "id": "cwXyi",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "wxtcH",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "fxQqE",
+           "type": "text",
+           "text": "Unlock rule: every key prerequisite learned (lesson passed), latest review not failed.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Unlock threshold: every…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "mYW2K",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "FWa5V",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "Fepzf",
+           "type": "text",
+           "text": "States: done (green check), in progress (blue ring), locked (lock, muted).",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "States: done (green che…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "mbvZ7",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "5jUz8",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "ZqLZK",
+           "type": "text",
+           "text": "A locked row opens a panel naming the prerequisite it waits for.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "A locked row opens a pa…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "LimCj",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "p7Vzp",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "dAu2i",
+           "type": "text",
+           "text": "Primary action goes to the prerequisite; a ghost action allows a preview anyway.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Primary action goes to …"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "DdJFH",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "kkWbH",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "6B8zS",
+           "type": "text",
+           "text": "Reviewing an advanced topic also credits the topics it contains (encompassing).",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Reviewing an advanced t…"
+          }
+         ],
+         "name": "Frame"
+        }
+       ],
+       "name": "Frame"
+      }
+     ],
+     "name": "Frame"
+    },
+    {
+     "id": "PHZzi",
+     "type": "frame",
+     "name": "Example",
+     "style": {
+      "borderRadius": "var(--r-xl)",
+      "background": "var(--bg-subtle)",
+      "boxShadow": "var(--shadow-ring)",
+      "padding": 40
+     },
+     "children": [
+      {
+       "id": "XiSzV",
+       "type": "frame",
+       "class": "flex flex-col gap-8",
+       "children": [
+        {
+         "id": "ySNeU",
+         "type": "frame",
+         "class": "flex flex-col gap-3",
+         "children": [
+          {
+           "id": "J9GGx",
+           "type": "ref",
+           "ref": "ysJQQ",
+           "text": "Path",
+           "name": "Type/Overline"
+          },
+          {
+           "id": "Upkcp",
+           "type": "frame",
+           "class": "flex items-center gap-2",
+           "children": [
+            {
+             "id": "GrfWq",
+             "type": "frame",
+             "class": "flex flex-col gap-2",
+             "style": {
+              "width": 200,
+              "padding": "14px 16px",
+              "borderRadius": "var(--r-md)",
+              "background": "var(--bg)",
+              "boxShadow": "inset 0 0 0 1px var(--border-strong)"
+             },
+             "children": [
+              {
+               "id": "XGbZY",
+               "type": "frame",
+               "class": "flex items-center gap-2",
+               "children": [
+                {
+                 "id": "jhNui",
+                 "type": "icon",
+                 "icon": "circle-check",
+                 "style": {
+                  "width": 16,
+                  "height": 16,
+                  "flexShrink": 0,
+                  "color": "var(--success)"
+                 },
+                 "name": "circle-check"
+                },
+                {
+                 "id": "4mZRy",
+                 "type": "text",
+                 "text": "Derivate",
+                 "style": {
+                  "flex": 1,
+                  "fontSize": 14,
+                  "lineHeight": "20px",
+                  "fontWeight": 600,
+                  "color": "var(--fg)"
+                 },
+                 "name": "Prima guerra mondiale"
+                }
+               ],
+               "name": "Frame"
+              },
+              {
+               "id": "bYwLi",
+               "type": "frame",
+               "style": {
+                "height": 4,
+                "borderRadius": "var(--r-full)",
+                "background": "var(--bg-active)",
+                "overflow": "hidden"
+               },
+               "children": [
+                {
+                 "id": "j6t8Y",
+                 "type": "frame",
+                 "style": {
+                  "width": "85%",
+                  "height": "100%",
+                  "background": "var(--success)"
+                 },
+                 "name": "Frame"
+                }
+               ],
+               "name": "Frame"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "qHcte",
+             "type": "frame",
+             "class": "flex items-center",
+             "style": {
+              "color": "var(--fg-subtle)"
+             },
+             "children": [
+              {
+               "id": "Sqn69",
+               "type": "frame",
+               "style": {
+                "width": 24,
+                "height": 1,
+                "background": "var(--border-strong)"
+               },
+               "name": "Frame"
+              },
+              {
+               "id": "9dQdB",
+               "type": "icon",
+               "icon": "chevron-right",
+               "style": {
+                "width": 16,
+                "height": 16,
+                "flexShrink": 0
+               },
+               "name": "chevron-right"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "mwcZy",
+             "type": "frame",
+             "class": "flex flex-col gap-2",
+             "style": {
+              "width": 200,
+              "padding": "14px 16px",
+              "borderRadius": "var(--r-md)",
+              "background": "var(--bg)",
+              "boxShadow": "inset 0 0 0 1px var(--border-strong)"
+             },
+             "children": [
+              {
+               "id": "ekQZL",
+               "type": "frame",
+               "class": "flex items-center gap-2",
+               "children": [
+                {
+                 "id": "ZDGAi",
+                 "type": "icon",
+                 "icon": "circle-check",
+                 "style": {
+                  "width": 16,
+                  "height": 16,
+                  "flexShrink": 0,
+                  "color": "var(--success)"
+                 },
+                 "name": "circle-check"
+                },
+                {
+                 "id": "SzLZa",
+                 "type": "text",
+                 "text": "Integrali immediati",
+                 "style": {
+                  "flex": 1,
+                  "fontSize": 14,
+                  "lineHeight": "20px",
+                  "fontWeight": 600,
+                  "color": "var(--fg)"
+                 },
+                 "name": "Rivoluzione russa"
+                }
+               ],
+               "name": "Frame"
+              },
+              {
+               "id": "nqu7j",
+               "type": "frame",
+               "style": {
+                "height": 4,
+                "borderRadius": "var(--r-full)",
+                "background": "var(--bg-active)",
+                "overflow": "hidden"
+               },
+               "children": [
+                {
+                 "id": "zWxrC",
+                 "type": "frame",
+                 "style": {
+                  "width": "74%",
+                  "height": "100%",
+                  "background": "var(--success)"
+                 },
+                 "name": "Frame"
+                }
+               ],
+               "name": "Frame"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "HvQbV",
+             "type": "frame",
+             "class": "flex items-center",
+             "style": {
+              "color": "var(--fg-subtle)"
+             },
+             "children": [
+              {
+               "id": "rwQzr",
+               "type": "frame",
+               "style": {
+                "width": 24,
+                "height": 1,
+                "background": "var(--border-strong)"
+               },
+               "name": "Frame"
+              },
+              {
+               "id": "3iyeT",
+               "type": "icon",
+               "icon": "chevron-right",
+               "style": {
+                "width": 16,
+                "height": 16,
+                "flexShrink": 0
+               },
+               "name": "chevron-right"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "HWMPH",
+             "type": "frame",
+             "class": "flex flex-col gap-2",
+             "style": {
+              "width": 200,
+              "padding": "14px 16px",
+              "borderRadius": "var(--r-md)",
+              "background": "var(--bg)",
+              "boxShadow": "inset 0 0 0 2px var(--accent)"
+             },
+             "children": [
+              {
+               "id": "rPe3q",
+               "type": "frame",
+               "class": "flex items-center gap-2",
+               "children": [
+                {
+                 "id": "W8cmX",
+                 "type": "icon",
+                 "icon": "circle-dashed",
+                 "style": {
+                  "width": 16,
+                  "height": 16,
+                  "flexShrink": 0,
+                  "color": "var(--accent-text)"
+                 },
+                 "name": "circle-dashed"
+                },
+                {
+                 "id": "Ey9QJ",
+                 "type": "text",
+                 "text": "Integrazione per parti",
+                 "style": {
+                  "flex": 1,
+                  "fontSize": 14,
+                  "lineHeight": "20px",
+                  "fontWeight": 600,
+                  "color": "var(--fg)"
+                 },
+                 "name": "Biennio rosso"
+                }
+               ],
+               "name": "Frame"
+              },
+              {
+               "id": "JW5CQ",
+               "type": "frame",
+               "style": {
+                "height": 4,
+                "borderRadius": "var(--r-full)",
+                "background": "var(--bg-active)",
+                "overflow": "hidden"
+               },
+               "children": [
+                {
+                 "id": "UG2fm",
+                 "type": "frame",
+                 "style": {
+                  "width": "40%",
+                  "height": "100%",
+                  "background": "var(--accent)"
+                 },
+                 "name": "Frame"
+                }
+               ],
+               "name": "Frame"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "SzHLQ",
+             "type": "frame",
+             "class": "flex items-center",
+             "style": {
+              "color": "var(--fg-subtle)"
+             },
+             "children": [
+              {
+               "id": "G7gSj",
+               "type": "frame",
+               "style": {
+                "width": 24,
+                "height": 1,
+                "background": "var(--border-strong)"
+               },
+               "name": "Frame"
+              },
+              {
+               "id": "BufNA",
+               "type": "icon",
+               "icon": "chevron-right",
+               "style": {
+                "width": 16,
+                "height": 16,
+                "flexShrink": 0
+               },
+               "name": "chevron-right"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "AutqK",
+             "type": "frame",
+             "class": "flex flex-col gap-2",
+             "style": {
+              "width": 200,
+              "padding": "14px 16px",
+              "borderRadius": "var(--r-md)",
+              "background": "var(--bg-muted)",
+              "boxShadow": "inset 0 0 0 1px var(--border)"
+             },
+             "children": [
+              {
+               "id": "SNCv4",
+               "type": "frame",
+               "class": "flex items-center gap-2",
+               "children": [
+                {
+                 "id": "6sGjW",
+                 "type": "icon",
+                 "icon": "lock",
+                 "style": {
+                  "width": 16,
+                  "height": 16,
+                  "flexShrink": 0,
+                  "color": "var(--fg-subtle)"
+                 },
+                 "name": "lock"
+                },
+                {
+                 "id": "4SB4d",
+                 "type": "text",
+                 "text": "Integrale definito",
+                 "style": {
+                  "flex": 1,
+                  "fontSize": 14,
+                  "lineHeight": "20px",
+                  "fontWeight": 600,
+                  "color": "var(--fg-muted)"
+                 },
+                 "name": "Il fascismo"
+                }
+               ],
+               "name": "Frame"
+              },
+              {
+               "id": "UbzYd",
+               "type": "frame",
+               "style": {
+                "height": 4,
+                "borderRadius": "var(--r-full)",
+                "background": "var(--bg-active)",
+                "overflow": "hidden"
+               },
+               "children": [
+                {
+                 "id": "VwZCs",
+                 "type": "frame",
+                 "style": {
+                  "width": "0%",
+                  "height": "100%",
+                  "background": "var(--accent)"
+                 },
+                 "name": "Frame"
+                }
+               ],
+               "name": "Frame"
+              }
+             ],
+             "name": "Frame"
+            }
+           ],
+           "name": "Frame"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "9ftgJ",
+         "type": "frame",
+         "class": "flex flex-col gap-3",
+         "style": {
+          "width": 720
+         },
+         "children": [
+          {
+           "id": "Vaj5m",
+           "type": "ref",
+           "ref": "ysJQQ",
+           "text": "Locked row, opened",
+           "name": "Type/Overline"
+          },
+          {
+           "id": "fQY3R",
+           "type": "frame",
+           "style": {
+            "borderRadius": "var(--r-lg)",
+            "background": "var(--bg)",
+            "boxShadow": "var(--shadow-ring), var(--shadow-2)",
+            "overflow": "hidden"
+           },
+           "children": [
+            {
+             "id": "t8iy5",
+             "type": "ref",
+             "ref": "W7YBG",
+             "style": {
+              "width": "100%",
+              "borderRadius": 0
+             },
+             "overrides": {
+              "Status": {
+               "icon": "lock",
+               "style": {
+                "color": "var(--fg-subtle)"
+               }
+              },
+              "Title": {
+               "text": "Integrale definito",
+               "style": {
+                "color": "var(--fg-muted)"
+               }
+              },
+              "Meta": {
+               "text": "Aspetta: Integrazione per parti"
+              },
+              "KindLabel": {
+               "text": "Bloccato"
+              },
+              "Due": {
+               "text": ""
+              }
+             },
+             "name": "TopicRow"
+            },
+            {
+             "id": "Dk75p",
+             "type": "frame",
+             "class": "flex flex-col gap-4",
+             "style": {
+              "padding": "16px 20px 20px 44px",
+              "borderTop": "1px solid var(--border)"
+             },
+             "children": [
+              {
+               "id": "tS38N",
+               "type": "text",
+               "text": "Aspetta: Integrazione per parti",
+               "style": {
+                "fontSize": 16,
+                "lineHeight": "26px"
+               },
+               "name": "Si sblocca quando Bienn…"
+              },
+              {
+               "id": "YFzWL",
+               "type": "frame",
+               "class": "flex gap-2",
+               "children": [
+                {
+                 "id": "FwG57",
+                 "type": "ref",
+                 "ref": "NEd7X",
+                 "overrides": {
+                  "Label": {
+                   "text": "Vai a Integrazione per parti"
+                  }
+                 },
+                 "name": "Button/Primary"
+                },
+                {
+                 "id": "iRaJF",
+                 "type": "ref",
+                 "ref": "iX7yE",
+                 "overrides": {
+                  "Icon": {
+                   "icon": "eye"
+                  },
+                  "Label": {
+                   "text": "Anteprima"
+                  }
+                 },
+                 "name": "Button/Ghost"
+                }
+               ],
+               "name": "Frame"
+              }
+             ],
+             "name": "Frame"
+            }
+           ],
+           "name": "Frame"
+          }
+         ],
+         "name": "Frame"
+        }
+       ],
+       "name": "Frame"
+      }
+     ]
+    }
+   ],
+   "x": 6240,
+   "y": 0
+  },
+  {
+   "id": "K5d32",
+   "type": "frame",
+   "name": "Empty and loading",
+   "style": {
+    "width": 1440,
+    "background": "var(--bg)",
+    "color": "var(--fg)",
+    "fontFamily": "var(--font-sans)",
+    "padding": "72px 96px",
+    "display": "flex",
+    "flexDirection": "column",
+    "gap": 40
+   },
+   "children": [
+    {
+     "id": "Y6CYT",
+     "type": "frame",
+     "class": "grid",
+     "style": {
+      "gridTemplateColumns": "1fr 520px",
+      "gap": 64
+     },
+     "children": [
+      {
+       "id": "8jzpQ",
+       "type": "frame",
+       "class": "flex flex-col gap-3",
+       "children": [
+        {
+         "id": "2tmfq",
+         "type": "text",
+         "text": "Pattern 6 · States",
+         "style": {
+          "fontSize": 14,
+          "fontWeight": 600,
+          "color": "var(--accent-text)"
+         },
+         "name": "Pattern 6 · States"
+        },
+        {
+         "id": "8GwTL",
+         "type": "ref",
+         "ref": "Qqx4q",
+         "text": "Empty and loading",
+         "name": "Type/H1"
+        },
+        {
+         "id": "hrp7n",
+         "type": "ref",
+         "ref": "UV4nZ",
+         "text": "Every list has a designed empty state that points to the next useful action, and a skeleton that matches the final layout while loading.",
+         "name": "Type/Reading"
+        }
+       ],
+       "name": "Frame"
+      },
+      {
+       "id": "H5Y7W",
+       "type": "frame",
+       "class": "flex flex-col gap-2",
+       "style": {
+        "paddingTop": 8
+       },
+       "children": [
+        {
+         "id": "ve4Yn",
+         "type": "ref",
+         "ref": "ysJQQ",
+         "text": "Rules",
+         "name": "Type/Overline"
+        },
+        {
+         "id": "vaxsB",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "3juMW",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "ZHbQC",
+           "type": "text",
+           "text": "Empty state: icon disc, one-line title, one sentence, one action.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Empty state: icon disc,…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "jAfFW",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "abZht",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "iJXGH",
+           "type": "text",
+           "text": "Empty never means failure: say what is next, not what is missing.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Empty never means failu…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "37rvi",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "UpGy6",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "sTDqn",
+           "type": "text",
+           "text": "Skeletons mirror the real rows (same heights and gaps), so nothing jumps.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Skeletons mirror the re…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "EGmSN",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "L67nk",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "ZJ6HN",
+           "type": "text",
+           "text": "Skeleton pulse 1.4s; show it only after 300ms to avoid flicker.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Skeleton pulse 1.4s; sh…"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "9XLAi",
+         "type": "frame",
+         "class": "flex gap-2",
+         "children": [
+          {
+           "id": "gMhbM",
+           "type": "icon",
+           "icon": "check",
+           "style": {
+            "width": 16,
+            "height": 16,
+            "flexShrink": 0,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "check"
+          },
+          {
+           "id": "qXabb",
+           "type": "text",
+           "text": "Errors use the same shape with a Riprova action.",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-body)"
+           },
+           "name": "Errors use the same sha…"
+          }
+         ],
+         "name": "Frame"
+        }
+       ],
+       "name": "Frame"
+      }
+     ],
+     "name": "Frame"
+    },
+    {
+     "id": "5Vf4H",
+     "type": "frame",
+     "name": "Example",
+     "style": {
+      "borderRadius": "var(--r-xl)",
+      "background": "var(--bg-subtle)",
+      "boxShadow": "var(--shadow-ring)",
+      "padding": 40
+     },
+     "children": [
+      {
+       "id": "LLJWE",
+       "type": "frame",
+       "class": "flex gap-6 justify-center",
+       "children": [
+        {
+         "id": "MWird",
+         "type": "frame",
+         "class": "flex flex-col items-center gap-4",
+         "style": {
+          "width": 360,
+          "minHeight": 300,
+          "padding": "40px 28px",
+          "borderRadius": "var(--r-lg)",
+          "background": "var(--bg)",
+          "boxShadow": "var(--shadow-ring), var(--shadow-1)",
+          "textAlign": "center",
+          "justifyContent": "center"
+         },
+         "children": [
+          {
+           "id": "VYmuT",
+           "type": "frame",
+           "class": "flex items-center justify-center",
+           "style": {
+            "width": 48,
+            "height": 48,
+            "borderRadius": "var(--r-full)",
+            "background": "var(--success-subtle)"
+           },
+           "children": [
+            {
+             "id": "BcMes",
+             "type": "icon",
+             "icon": "sparkles",
+             "style": {
+              "width": 24,
+              "height": 24,
+              "flexShrink": 0,
+              "color": "var(--fg-muted)"
+             },
+             "name": "sparkles"
+            }
+           ],
+           "name": "Frame"
+          },
+          {
+           "id": "2rYNK",
+           "type": "ref",
+           "ref": "WwDzM",
+           "text": "Niente da ripassare",
+           "name": "Type/H3"
+          },
+          {
+           "id": "Ay8wN",
+           "type": "text",
+           "text": "Hai finito i ripassi di oggi. Il prossimo arriva domani alle 7:00.",
+           "style": {
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-muted)"
+           },
+           "name": "Hai finito i ripassi di…"
+          },
+          {
+           "id": "xnwd9",
+           "type": "ref",
+           "ref": "AnHyD",
+           "overrides": {
+            "Label": {
+             "text": "Studia un argomento nuovo"
+            }
+           },
+           "name": "Button/Secondary"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "DX4ec",
+         "type": "frame",
+         "class": "flex flex-col items-center gap-4",
+         "style": {
+          "width": 360,
+          "minHeight": 300,
+          "padding": "40px 28px",
+          "borderRadius": "var(--r-lg)",
+          "background": "var(--bg)",
+          "boxShadow": "var(--shadow-ring), var(--shadow-1)",
+          "textAlign": "center",
+          "justifyContent": "center"
+         },
+         "children": [
+          {
+           "id": "kEAFF",
+           "type": "frame",
+           "class": "flex items-center justify-center",
+           "style": {
+            "width": 48,
+            "height": 48,
+            "borderRadius": "var(--r-full)",
+            "background": "var(--tag-blue-bg)"
+           },
+           "children": [
+            {
+             "id": "TksCv",
+             "type": "icon",
+             "icon": "sigma",
+             "style": {
+              "width": 24,
+              "height": 24,
+              "flexShrink": 0,
+              "color": "var(--fg-muted)"
+             },
+             "name": "sigma"
+            }
+           ],
+           "name": "Frame"
+          },
+          {
+           "id": "Zpqjp",
+           "type": "ref",
+           "ref": "WwDzM",
+           "text": "Matematica non iniziata",
+           "name": "Type/H3"
+          },
+          {
+           "id": "cUi45",
+           "type": "text",
+           "text": "Partiamo dalle basi: equazioni e disequazioni. Circa 20 minuti.",
+           "style": {
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "color": "var(--fg-muted)"
+           },
+           "name": "Partiamo dalle basi: eq…"
+          },
+          {
+           "id": "Zrjxp",
+           "type": "ref",
+           "ref": "NEd7X",
+           "overrides": {
+            "Label": {
+             "text": "Inizia dalla prima lezione"
+            }
+           },
+           "name": "Button/Primary"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "R3sC2",
+         "type": "frame",
+         "class": "flex flex-col gap-1",
+         "style": {
+          "width": 360,
+          "minHeight": 300,
+          "padding": 16,
+          "borderRadius": "var(--r-lg)",
+          "background": "var(--bg)",
+          "boxShadow": "var(--shadow-ring), var(--shadow-1)"
+         },
+         "children": [
+          {
+           "id": "Ka46A",
+           "type": "frame",
+           "class": "flex items-center gap-3",
+           "style": {
+            "padding": "10px 12px"
+           },
+           "children": [
+            {
+             "id": "hEeyj",
+             "type": "frame",
+             "style": {
+              "width": 20,
+              "height": 20,
+              "borderRadius": "var(--r-full)",
+              "background": "var(--bg-active)",
+              "animation": "shimmer 1.4s ease-in-out infinite"
+             },
+             "name": "Frame"
+            },
+            {
+             "id": "ykBRi",
+             "type": "frame",
+             "class": "flex flex-col gap-2",
+             "style": {
+              "flex": 1
+             },
+             "children": [
+              {
+               "id": "ZHSri",
+               "type": "frame",
+               "style": {
+                "width": "70%",
+                "height": 14,
+                "borderRadius": "var(--r-xs)",
+                "background": "var(--bg-active)",
+                "animation": "shimmer 1.4s ease-in-out infinite"
+               },
+               "name": "Frame"
+              },
+              {
+               "id": "ku76E",
+               "type": "frame",
+               "style": {
+                "width": "40%",
+                "height": 10,
+                "borderRadius": "var(--r-xs)",
+                "background": "var(--bg-active)",
+                "animation": "shimmer 1.4s ease-in-out infinite"
+               },
+               "name": "Frame"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "EMyha",
+             "type": "frame",
+             "style": {
+              "width": 44,
+              "height": 18,
+              "borderRadius": "var(--r-xs)",
+              "background": "var(--bg-active)",
+              "animation": "shimmer 1.4s ease-in-out infinite"
+             },
+             "name": "Frame"
+            }
+           ],
+           "name": "Frame"
+          },
+          {
+           "id": "nJqbA",
+           "type": "frame",
+           "class": "flex items-center gap-3",
+           "style": {
+            "padding": "10px 12px"
+           },
+           "children": [
+            {
+             "id": "nw4Ax",
+             "type": "frame",
+             "style": {
+              "width": 20,
+              "height": 20,
+              "borderRadius": "var(--r-full)",
+              "background": "var(--bg-active)",
+              "animation": "shimmer 1.4s ease-in-out infinite"
+             },
+             "name": "Frame"
+            },
+            {
+             "id": "hdvE9",
+             "type": "frame",
+             "class": "flex flex-col gap-2",
+             "style": {
+              "flex": 1
+             },
+             "children": [
+              {
+               "id": "QgXDL",
+               "type": "frame",
+               "style": {
+                "width": "55%",
+                "height": 14,
+                "borderRadius": "var(--r-xs)",
+                "background": "var(--bg-active)",
+                "animation": "shimmer 1.4s ease-in-out infinite"
+               },
+               "name": "Frame"
+              },
+              {
+               "id": "UKyDL",
+               "type": "frame",
+               "style": {
+                "width": "50%",
+                "height": 10,
+                "borderRadius": "var(--r-xs)",
+                "background": "var(--bg-active)",
+                "animation": "shimmer 1.4s ease-in-out infinite"
+               },
+               "name": "Frame"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "Ezp73",
+             "type": "frame",
+             "style": {
+              "width": 44,
+              "height": 18,
+              "borderRadius": "var(--r-xs)",
+              "background": "var(--bg-active)",
+              "animation": "shimmer 1.4s ease-in-out infinite"
+             },
+             "name": "Frame"
+            }
+           ],
+           "name": "Frame"
+          },
+          {
+           "id": "fms7F",
+           "type": "frame",
+           "class": "flex items-center gap-3",
+           "style": {
+            "padding": "10px 12px"
+           },
+           "children": [
+            {
+             "id": "Y5DaZ",
+             "type": "frame",
+             "style": {
+              "width": 20,
+              "height": 20,
+              "borderRadius": "var(--r-full)",
+              "background": "var(--bg-active)",
+              "animation": "shimmer 1.4s ease-in-out infinite"
+             },
+             "name": "Frame"
+            },
+            {
+             "id": "r4VLv",
+             "type": "frame",
+             "class": "flex flex-col gap-2",
+             "style": {
+              "flex": 1
+             },
+             "children": [
+              {
+               "id": "M4pZc",
+               "type": "frame",
+               "style": {
+                "width": "80%",
+                "height": 14,
+                "borderRadius": "var(--r-xs)",
+                "background": "var(--bg-active)",
+                "animation": "shimmer 1.4s ease-in-out infinite"
+               },
+               "name": "Frame"
+              },
+              {
+               "id": "v2BnU",
+               "type": "frame",
+               "style": {
+                "width": "35%",
+                "height": 10,
+                "borderRadius": "var(--r-xs)",
+                "background": "var(--bg-active)",
+                "animation": "shimmer 1.4s ease-in-out infinite"
+               },
+               "name": "Frame"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "XhnnM",
+             "type": "frame",
+             "style": {
+              "width": 44,
+              "height": 18,
+              "borderRadius": "var(--r-xs)",
+              "background": "var(--bg-active)",
+              "animation": "shimmer 1.4s ease-in-out infinite"
+             },
+             "name": "Frame"
+            }
+           ],
+           "name": "Frame"
+          },
+          {
+           "id": "Rycmv",
+           "type": "frame",
+           "class": "flex items-center gap-3",
+           "style": {
+            "padding": "10px 12px"
+           },
+           "children": [
+            {
+             "id": "U8f5T",
+             "type": "frame",
+             "style": {
+              "width": 20,
+              "height": 20,
+              "borderRadius": "var(--r-full)",
+              "background": "var(--bg-active)",
+              "animation": "shimmer 1.4s ease-in-out infinite"
+             },
+             "name": "Frame"
+            },
+            {
+             "id": "XDVAX",
+             "type": "frame",
+             "class": "flex flex-col gap-2",
+             "style": {
+              "flex": 1
+             },
+             "children": [
+              {
+               "id": "xcEag",
+               "type": "frame",
+               "style": {
+                "width": "60%",
+                "height": 14,
+                "borderRadius": "var(--r-xs)",
+                "background": "var(--bg-active)",
+                "animation": "shimmer 1.4s ease-in-out infinite"
+               },
+               "name": "Frame"
+              },
+              {
+               "id": "JYtkm",
+               "type": "frame",
+               "style": {
+                "width": "45%",
+                "height": 10,
+                "borderRadius": "var(--r-xs)",
+                "background": "var(--bg-active)",
+                "animation": "shimmer 1.4s ease-in-out infinite"
+               },
+               "name": "Frame"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "6n3Hr",
+             "type": "frame",
+             "style": {
+              "width": 44,
+              "height": 18,
+              "borderRadius": "var(--r-xs)",
+              "background": "var(--bg-active)",
+              "animation": "shimmer 1.4s ease-in-out infinite"
+             },
+             "name": "Frame"
+            }
+           ],
+           "name": "Frame"
+          },
+          {
+           "id": "PELpW",
+           "type": "frame",
+           "class": "flex items-center gap-3",
+           "style": {
+            "padding": "10px 12px"
+           },
+           "children": [
+            {
+             "id": "i3AfW",
+             "type": "frame",
+             "style": {
+              "width": 20,
+              "height": 20,
+              "borderRadius": "var(--r-full)",
+              "background": "var(--bg-active)",
+              "animation": "shimmer 1.4s ease-in-out infinite"
+             },
+             "name": "Frame"
+            },
+            {
+             "id": "jLYuC",
+             "type": "frame",
+             "class": "flex flex-col gap-2",
+             "style": {
+              "flex": 1
+             },
+             "children": [
+              {
+               "id": "6Fhyi",
+               "type": "frame",
+               "style": {
+                "width": "65%",
+                "height": 14,
+                "borderRadius": "var(--r-xs)",
+                "background": "var(--bg-active)",
+                "animation": "shimmer 1.4s ease-in-out infinite"
+               },
+               "name": "Frame"
+              },
+              {
+               "id": "RZRSY",
+               "type": "frame",
+               "style": {
+                "width": "30%",
+                "height": 10,
+                "borderRadius": "var(--r-xs)",
+                "background": "var(--bg-active)",
+                "animation": "shimmer 1.4s ease-in-out infinite"
+               },
+               "name": "Frame"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "DFKFG",
+             "type": "frame",
+             "style": {
+              "width": 44,
+              "height": 18,
+              "borderRadius": "var(--r-xs)",
+              "background": "var(--bg-active)",
+              "animation": "shimmer 1.4s ease-in-out infinite"
+             },
+             "name": "Frame"
+            }
+           ],
+           "name": "Frame"
+          }
+         ],
+         "name": "Frame"
+        }
+       ],
+       "name": "Frame"
+      }
+     ]
+    }
+   ],
+   "x": 7800,
+   "y": 0
+  }
+ ]
+}

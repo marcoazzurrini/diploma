@@ -1,0 +1,2346 @@
+{
+ "version": 2,
+ "name": "Components",
+ "children": [
+  {
+   "id": "QW96q",
+   "type": "frame",
+   "name": "Library",
+   "style": {
+    "width": 1200,
+    "background": "var(--bg)",
+    "color": "var(--fg)",
+    "fontFamily": "var(--font-sans)",
+    "padding": 48,
+    "display": "flex",
+    "flexDirection": "column",
+    "gap": 32
+   },
+   "children": [
+    {
+     "id": "AcieG",
+     "type": "ref",
+     "ref": "MqwzG",
+     "text": "Library (source components)",
+     "name": "Type/H2"
+    },
+    {
+     "id": "47JsN",
+     "type": "frame",
+     "class": "flex flex-wrap items-center gap-4",
+     "children": [
+      {
+       "id": "NEd7X",
+       "type": "frame",
+       "name": "Button/Primary",
+       "component": true,
+       "class": "inline-flex items-center justify-center gap-2 self-start transition duration-(--fast) ease-(--ease-out) active:scale-[0.98] cursor-pointer hover:bg-(--primary-hover)",
+       "style": {
+        "padding": "8px 20px",
+        "borderRadius": "var(--r-full)",
+        "background": "var(--primary)",
+        "color": "var(--primary-fg)"
+       },
+       "children": [
+        {
+         "id": "rRXfi",
+         "type": "text",
+         "name": "Label",
+         "text": "Inizia ripasso",
+         "style": {
+          "fontSize": 15,
+          "lineHeight": "22px",
+          "fontWeight": 500
+         }
+        }
+       ]
+      },
+      {
+       "id": "AnHyD",
+       "type": "frame",
+       "name": "Button/Secondary",
+       "component": true,
+       "class": "inline-flex items-center justify-center gap-2 self-start transition duration-(--fast) ease-(--ease-out) active:scale-[0.98] cursor-pointer hover:bg-(--bg-active)",
+       "style": {
+        "padding": "8px 20px",
+        "borderRadius": "var(--r-full)",
+        "background": "var(--bg-muted)",
+        "color": "var(--fg)"
+       },
+       "children": [
+        {
+         "id": "2fivS",
+         "type": "text",
+         "name": "Label",
+         "text": "Più tardi",
+         "style": {
+          "fontSize": 15,
+          "lineHeight": "22px",
+          "fontWeight": 500
+         }
+        }
+       ]
+      },
+      {
+       "id": "5x5kU",
+       "type": "frame",
+       "name": "Button/Accent",
+       "component": true,
+       "class": "inline-flex items-center justify-center gap-2 self-start transition duration-(--fast) ease-(--ease-out) active:scale-[0.98] cursor-pointer hover:bg-(--accent-hover)",
+       "style": {
+        "padding": "8px 16px",
+        "borderRadius": "var(--r-md)",
+        "background": "var(--accent)",
+        "color": "var(--accent-fg)"
+       },
+       "children": [
+        {
+         "id": "7FhK5",
+         "type": "text",
+         "name": "Label",
+         "text": "Salva",
+         "style": {
+          "fontSize": 15,
+          "lineHeight": "22px",
+          "fontWeight": 500
+         }
+        }
+       ]
+      },
+      {
+       "id": "iX7yE",
+       "type": "frame",
+       "name": "Button/Ghost",
+       "component": true,
+       "class": "inline-flex items-center justify-center gap-2 self-start transition duration-(--fast) ease-(--ease-out) active:scale-[0.98] cursor-pointer hover:bg-(--bg-hover)",
+       "style": {
+        "padding": "6px 10px",
+        "borderRadius": "var(--r-sm)",
+        "color": "var(--fg-muted)"
+       },
+       "children": [
+        {
+         "id": "2ZUDt",
+         "type": "icon",
+         "name": "Icon",
+         "icon": "plus",
+         "style": {
+          "width": 18,
+          "height": 18,
+          "flexShrink": 0
+         }
+        },
+        {
+         "id": "3xaZv",
+         "type": "text",
+         "name": "Label",
+         "text": "Nuova carta",
+         "style": {
+          "fontSize": 15,
+          "lineHeight": "22px",
+          "fontWeight": 500
+         }
+        }
+       ]
+      },
+      {
+       "id": "XcCHP",
+       "type": "frame",
+       "name": "IconButton",
+       "component": true,
+       "class": "inline-flex items-center justify-center gap-2 self-start transition duration-(--fast) ease-(--ease-out) active:scale-[0.98] cursor-pointer hover:bg-(--bg-hover)",
+       "style": {
+        "width": 32,
+        "height": 32,
+        "borderRadius": "var(--r-sm)",
+        "color": "var(--fg-muted)"
+       },
+       "children": [
+        {
+         "id": "kQspg",
+         "type": "icon",
+         "name": "Icon",
+         "icon": "more-horizontal",
+         "style": {
+          "width": 18,
+          "height": 18,
+          "flexShrink": 0
+         }
+        }
+       ]
+      },
+      {
+       "id": "FzvNp",
+       "type": "frame",
+       "name": "Tag",
+       "component": true,
+       "class": "inline-flex items-center self-start",
+       "style": {
+        "padding": "1px 8px",
+        "borderRadius": "var(--r-xs)",
+        "background": "var(--tag-gray-bg)",
+        "color": "var(--tag-gray-fg)"
+       },
+       "children": [
+        {
+         "id": "kckA3",
+         "type": "text",
+         "name": "Label",
+         "text": "Storia",
+         "style": {
+          "fontSize": 14,
+          "lineHeight": "20px",
+          "fontWeight": 500
+         }
+        }
+       ]
+      }
+     ],
+     "name": "Frame"
+    },
+    {
+     "id": "aa82u",
+     "type": "frame",
+     "name": "Input",
+     "component": true,
+     "class": "flex flex-col gap-2",
+     "style": {
+      "width": 360
+     },
+     "children": [
+      {
+       "id": "tvQNr",
+       "type": "text",
+       "name": "Label",
+       "text": "Risposta",
+       "style": {
+        "fontSize": 14,
+        "lineHeight": "20px",
+        "fontWeight": 500,
+        "color": "var(--fg)"
+       }
+      },
+      {
+       "id": "a8pHD",
+       "type": "frame",
+       "name": "Field",
+       "class": "flex items-center gap-2 transition duration-(--fast) focus-within:shadow-[0_0_0_3px_var(--focus)]",
+       "style": {
+        "height": 40,
+        "padding": "0 12px",
+        "borderRadius": "var(--r-sm)",
+        "background": "var(--bg)",
+        "boxShadow": "inset 0 0 0 1px var(--border-strong)"
+       },
+       "children": [
+        {
+         "id": "vpT8a",
+         "type": "text",
+         "name": "Value",
+         "text": "Scrivi la tua risposta…",
+         "style": {
+          "fontSize": 16,
+          "lineHeight": "24px",
+          "color": "var(--fg-subtle)"
+         }
+        }
+       ]
+      },
+      {
+       "id": "G4Vpn",
+       "type": "text",
+       "name": "Help",
+       "text": "Rispondi a parole tue, poi scopri la soluzione.",
+       "style": {
+        "fontSize": 13,
+        "lineHeight": "18px",
+        "color": "var(--fg-muted)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "zdeuR",
+     "type": "frame",
+     "name": "Progress",
+     "component": true,
+     "class": "flex flex-col gap-2",
+     "style": {
+      "width": 320
+     },
+     "children": [
+      {
+       "id": "WJeMQ",
+       "type": "frame",
+       "class": "flex justify-between",
+       "children": [
+        {
+         "id": "ywRA7",
+         "type": "text",
+         "name": "Label",
+         "text": "Padronanza",
+         "style": {
+          "fontSize": 13,
+          "fontWeight": 500,
+          "color": "var(--fg-muted)"
+         }
+        },
+        {
+         "id": "qRWyL",
+         "type": "text",
+         "name": "Value",
+         "text": "42%",
+         "style": {
+          "fontSize": 13,
+          "fontWeight": 600,
+          "color": "var(--fg)"
+         }
+        }
+       ],
+       "name": "Frame"
+      },
+      {
+       "id": "3adUq",
+       "type": "frame",
+       "name": "Track",
+       "style": {
+        "height": 6,
+        "borderRadius": "var(--r-full)",
+        "background": "var(--bg-active)",
+        "overflow": "hidden"
+       },
+       "children": [
+        {
+         "id": "7vZaq",
+         "type": "frame",
+         "name": "Fill",
+         "style": {
+          "width": "42%",
+          "height": "100%",
+          "borderRadius": "var(--r-full)",
+          "background": "var(--accent)"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "iAfpz",
+     "type": "frame",
+     "name": "NavItem",
+     "component": true,
+     "class": "flex items-center gap-2 transition duration-(--fast) hover:bg-(--bg-hover) data-[state=active]:bg-(--bg-active) data-[state=active]:text-(--fg) cursor-pointer",
+     "style": {
+      "width": 240,
+      "height": 32,
+      "padding": "0 8px",
+      "borderRadius": "var(--r-sm)",
+      "color": "var(--fg-muted)"
+     },
+     "children": [
+      {
+       "id": "jXMej",
+       "type": "icon",
+       "name": "Icon",
+       "icon": "landmark",
+       "style": {
+        "width": 18,
+        "height": 18,
+        "flexShrink": 0
+       }
+      },
+      {
+       "id": "82xRq",
+       "type": "text",
+       "name": "Label",
+       "text": "Storia",
+       "style": {
+        "flex": 1,
+        "fontSize": 15,
+        "lineHeight": "22px",
+        "fontWeight": 500
+       }
+      },
+      {
+       "id": "h99WC",
+       "type": "text",
+       "name": "Count",
+       "text": "12",
+       "style": {
+        "fontSize": 13,
+        "fontWeight": 500,
+        "color": "var(--fg-subtle)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "jhxQh",
+     "type": "frame",
+     "name": "Callout",
+     "component": true,
+     "class": "flex gap-3",
+     "style": {
+      "width": 560,
+      "padding": "16px 16px 16px 14px",
+      "borderRadius": "var(--r-md)",
+      "background": "var(--bg-muted)"
+     },
+     "children": [
+      {
+       "id": "nkUAd",
+       "type": "icon",
+       "name": "Icon",
+       "icon": "lightbulb",
+       "style": {
+        "width": 20,
+        "height": 20,
+        "flexShrink": 0,
+        "color": "var(--warning)"
+       }
+      },
+      {
+       "id": "JWKAk",
+       "type": "text",
+       "name": "Text",
+       "text": "Collega sempre un evento alla sua causa: all'orale conta il perché, non solo la data.",
+       "style": {
+        "flex": 1,
+        "fontSize": 16,
+        "lineHeight": "26px",
+        "color": "var(--fg-body)"
+       }
+      }
+     ]
+    }
+   ],
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "bGJT2",
+   "type": "frame",
+   "name": "Library · Study",
+   "style": {
+    "width": 1200,
+    "background": "var(--bg)",
+    "color": "var(--fg)",
+    "fontFamily": "var(--font-sans)",
+    "padding": 48,
+    "display": "flex",
+    "flexDirection": "column",
+    "gap": 32
+   },
+   "children": [
+    {
+     "id": "YDUFV",
+     "type": "ref",
+     "ref": "MqwzG",
+     "text": "Library · Study components",
+     "name": "Type/H2"
+    },
+    {
+     "id": "sFTw2",
+     "type": "frame",
+     "class": "flex gap-6 items-start",
+     "children": [
+      {
+       "id": "EzG8Z",
+       "type": "frame",
+       "name": "SubjectCard",
+       "component": true,
+       "class": "flex flex-col gap-4 transition duration-(--base) hover:shadow-(--shadow-2) cursor-pointer",
+       "style": {
+        "width": 300,
+        "padding": 20,
+        "borderRadius": "var(--r-lg)",
+        "background": "var(--bg)",
+        "boxShadow": "var(--shadow-ring), var(--shadow-1)"
+       },
+       "children": [
+        {
+         "id": "3tJnV",
+         "type": "frame",
+         "class": "flex items-center justify-between",
+         "children": [
+          {
+           "id": "Xeet6",
+           "type": "frame",
+           "name": "IconWrap",
+           "class": "flex items-center justify-center",
+           "style": {
+            "width": 40,
+            "height": 40,
+            "borderRadius": "var(--r-md)",
+            "background": "var(--tag-brown-bg)",
+            "color": "var(--tag-brown-fg)"
+           },
+           "children": [
+            {
+             "id": "t6hCj",
+             "type": "icon",
+             "name": "Icon",
+             "icon": "landmark",
+             "style": {
+              "width": 22,
+              "height": 22,
+              "flexShrink": 0
+             }
+            }
+           ]
+          },
+          {
+           "id": "RB5Cg",
+           "type": "frame",
+           "name": "Due",
+           "class": "inline-flex items-center self-start",
+           "style": {
+            "padding": "1px 8px",
+            "borderRadius": "var(--r-xs)",
+            "background": "var(--accent-subtle)",
+            "color": "var(--accent-text)"
+           },
+           "children": [
+            {
+             "id": "xfhRE",
+             "type": "text",
+             "name": "DueLabel",
+             "text": "12 da ripassare",
+             "style": {
+              "fontSize": 14,
+              "lineHeight": "20px",
+              "fontWeight": 500
+             }
+            }
+           ]
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "gfn5A",
+         "type": "frame",
+         "class": "flex flex-col gap-1",
+         "children": [
+          {
+           "id": "TTUWG",
+           "type": "text",
+           "name": "Title",
+           "text": "Storia",
+           "style": {
+            "fontSize": 22,
+            "lineHeight": "30px",
+            "fontWeight": 600,
+            "letterSpacing": "-0.01em"
+           }
+          },
+          {
+           "id": "Zfguf",
+           "type": "text",
+           "name": "Meta",
+           "text": "Orale · 34 argomenti",
+           "style": {
+            "fontSize": 14,
+            "lineHeight": "20px",
+            "color": "var(--fg-muted)"
+           }
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "YucAA",
+         "type": "frame",
+         "name": "Progress",
+         "class": "flex flex-col gap-2",
+         "children": [
+          {
+           "id": "rAKXp",
+           "type": "frame",
+           "class": "flex justify-between",
+           "children": [
+            {
+             "id": "BRZ85",
+             "type": "text",
+             "text": "Padronanza",
+             "style": {
+              "fontSize": 13,
+              "fontWeight": 500,
+              "color": "var(--fg-muted)"
+             },
+             "name": "Padronanza"
+            },
+            {
+             "id": "xycmg",
+             "type": "text",
+             "name": "Mastery",
+             "text": "42%",
+             "style": {
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "var(--fg)"
+             }
+            }
+           ],
+           "name": "Frame"
+          },
+          {
+           "id": "vUwLy",
+           "type": "frame",
+           "style": {
+            "height": 6,
+            "borderRadius": "var(--r-full)",
+            "background": "var(--bg-active)",
+            "overflow": "hidden"
+           },
+           "children": [
+            {
+             "id": "3HSBu",
+             "type": "frame",
+             "name": "MasteryFill",
+             "style": {
+              "width": "42%",
+              "height": "100%",
+              "borderRadius": "var(--r-full)",
+              "background": "var(--accent)"
+             }
+            }
+           ],
+           "name": "Frame"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "e3TQK",
+       "type": "frame",
+       "name": "Flashcard",
+       "component": true,
+       "class": "flex flex-col",
+       "style": {
+        "width": 560,
+        "borderRadius": "var(--r-xl)",
+        "background": "var(--bg)",
+        "boxShadow": "var(--shadow-ring), var(--shadow-3)",
+        "overflow": "hidden"
+       },
+       "children": [
+        {
+         "id": "9FYEK",
+         "type": "frame",
+         "class": "flex items-center justify-between",
+         "style": {
+          "padding": "16px 24px",
+          "borderBottom": "1px solid var(--border)"
+         },
+         "children": [
+          {
+           "id": "EUSfq",
+           "type": "ref",
+           "name": "Topic",
+           "ref": "FzvNp",
+           "overrides": {
+            "Label": {
+             "text": "Storia · Prima guerra mondiale"
+            }
+           },
+           "style": {
+            "background": "var(--tag-brown-bg)",
+            "color": "var(--tag-brown-fg)"
+           }
+          },
+          {
+           "id": "mMjHQ",
+           "type": "text",
+           "name": "Counter",
+           "text": "3 / 12",
+           "style": {
+            "fontSize": 13,
+            "fontWeight": 500,
+            "color": "var(--fg-muted)"
+           }
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "8Fxiq",
+         "type": "frame",
+         "class": "flex flex-col gap-5",
+         "style": {
+          "padding": "32px 32px 28px"
+         },
+         "children": [
+          {
+           "id": "8SN9L",
+           "type": "text",
+           "name": "Prompt",
+           "text": "Perché l'Italia entrò in guerra nel 1915 nonostante la Triplice Alleanza?",
+           "style": {
+            "fontSize": 22,
+            "lineHeight": "32px",
+            "fontWeight": 600,
+            "letterSpacing": "-0.01em"
+           }
+          },
+          {
+           "id": "S5bhU",
+           "type": "frame",
+           "name": "Field",
+           "class": "flex items-center",
+           "style": {
+            "minHeight": 52,
+            "padding": "0 16px",
+            "borderRadius": "var(--r-md)",
+            "background": "var(--bg)",
+            "boxShadow": "inset 0 0 0 1px var(--border-strong)"
+           },
+           "children": [
+            {
+             "id": "24ZF3",
+             "type": "text",
+             "name": "Value",
+             "text": "Scrivi la risposta",
+             "style": {
+              "fontSize": 18,
+              "lineHeight": "30px",
+              "color": "var(--fg-subtle)"
+             }
+            }
+           ]
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "iCUWi",
+         "type": "frame",
+         "name": "Actions",
+         "class": "flex items-center",
+         "style": {
+          "padding": "0 32px 28px",
+          "gap": 12
+         },
+         "children": [
+          {
+           "id": "EV6fj",
+           "type": "ref",
+           "name": "Skip",
+           "ref": "AnHyD",
+           "overrides": {
+            "Label": {
+             "text": "Non lo so"
+            }
+           }
+          },
+          {
+           "id": "B8dSg",
+           "type": "frame",
+           "style": {
+            "flex": 1
+           },
+           "name": "Frame"
+          },
+          {
+           "id": "bsjWQ",
+           "type": "ref",
+           "name": "Submit",
+           "ref": "NEd7X",
+           "overrides": {
+            "Label": {
+             "text": "Conferma"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "name": "Frame"
+    },
+    {
+     "id": "W7YBG",
+     "type": "frame",
+     "name": "TopicRow",
+     "component": true,
+     "class": "flex items-center gap-3 transition duration-(--fast) hover:bg-(--bg-hover) cursor-pointer",
+     "style": {
+      "width": 720,
+      "padding": "10px 12px",
+      "borderRadius": "var(--r-sm)"
+     },
+     "children": [
+      {
+       "id": "Ry25x",
+       "type": "icon",
+       "name": "Status",
+       "icon": "circle-check",
+       "style": {
+        "width": 20,
+        "height": 20,
+        "flexShrink": 0,
+        "color": "var(--success)"
+       }
+      },
+      {
+       "id": "EYxS2",
+       "type": "frame",
+       "class": "flex flex-col",
+       "style": {
+        "flex": 1
+       },
+       "children": [
+        {
+         "id": "d9VW9",
+         "type": "text",
+         "name": "Title",
+         "text": "La Rivoluzione russa e Stalin",
+         "style": {
+          "fontSize": 16,
+          "lineHeight": "24px",
+          "fontWeight": 500
+         }
+        },
+        {
+         "id": "XXsQG",
+         "type": "text",
+         "name": "Meta",
+         "text": "Prerequisito: La Prima guerra mondiale",
+         "style": {
+          "fontSize": 13,
+          "lineHeight": "18px",
+          "color": "var(--fg-muted)"
+         }
+        }
+       ],
+       "name": "Frame"
+      },
+      {
+       "id": "AwBjK",
+       "type": "frame",
+       "name": "Kind",
+       "class": "inline-flex items-center",
+       "style": {
+        "padding": "1px 8px",
+        "borderRadius": "var(--r-xs)",
+        "background": "var(--tag-gray-bg)",
+        "color": "var(--tag-gray-fg)"
+       },
+       "children": [
+        {
+         "id": "jE4KA",
+         "type": "text",
+         "name": "KindLabel",
+         "text": "Lezione",
+         "style": {
+          "fontSize": 14,
+          "lineHeight": "20px",
+          "fontWeight": 500
+         }
+        }
+       ]
+      },
+      {
+       "id": "v5FYV",
+       "type": "text",
+       "name": "Due",
+       "text": "tra 3 g",
+       "style": {
+        "width": 64,
+        "textAlign": "right",
+        "fontSize": 13,
+        "color": "var(--fg-muted)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "u68X8",
+     "type": "frame",
+     "name": "FlashcardResult",
+     "component": true,
+     "class": "flex flex-col",
+     "style": {
+      "width": 560,
+      "borderRadius": "var(--r-xl)",
+      "background": "var(--bg)",
+      "boxShadow": "var(--shadow-ring), var(--shadow-3)",
+      "padding": 32,
+      "gap": 20
+     },
+     "children": [
+      {
+       "id": "rzeNb",
+       "type": "text",
+       "name": "Prompt",
+       "text": "Perché l'Italia entrò in guerra nel 1915 nonostante la Triplice Alleanza?",
+       "style": {
+        "fontSize": 18,
+        "lineHeight": "30px",
+        "color": "var(--fg-muted)"
+       }
+      },
+      {
+       "id": "V79hn",
+       "type": "frame",
+       "class": "flex items-start",
+       "style": {
+        "gap": 14
+       },
+       "children": [
+        {
+         "id": "AFbzh",
+         "type": "frame",
+         "name": "Mark",
+         "class": "flex items-center justify-center",
+         "style": {
+          "width": 26,
+          "height": 26,
+          "borderRadius": "var(--r-full)",
+          "background": "var(--success-subtle)",
+          "color": "var(--success)",
+          "flexShrink": 0,
+          "marginTop": 2
+         },
+         "children": [
+          {
+           "id": "z3467",
+           "type": "icon",
+           "name": "MarkIcon",
+           "icon": "check",
+           "style": {
+            "width": 14,
+            "height": 14
+           }
+          }
+         ]
+        },
+        {
+         "id": "z7e8U",
+         "type": "text",
+         "name": "AnswerText",
+         "text": "Con il Patto di Londra (aprile 1915) l'Intesa promise Trentino, Alto Adige, Istria e parte della Dalmazia.",
+         "style": {
+          "flex": 1,
+          "fontSize": 22,
+          "lineHeight": "30px",
+          "fontWeight": 600,
+          "letterSpacing": "-0.01em"
+         }
+        }
+       ],
+       "name": "Frame"
+      },
+      {
+       "id": "5H8vw",
+       "type": "frame",
+       "class": "flex items-center",
+       "children": [
+        {
+         "id": "Yvneh",
+         "type": "ref",
+         "name": "Contest",
+         "ref": "iX7yE",
+         "overrides": {
+          "Icon": {
+           "hidden": true
+          },
+          "Label": {
+           "text": "Non sono d'accordo"
+          }
+         }
+        },
+        {
+         "id": "nn7dz",
+         "type": "frame",
+         "style": {
+          "flex": 1
+         },
+         "name": "Frame"
+        },
+        {
+         "id": "SHDqQ",
+         "type": "ref",
+         "name": "Next",
+         "ref": "NEd7X",
+         "overrides": {
+          "Label": {
+           "text": "Continua"
+          }
+         }
+        }
+       ],
+       "name": "Frame"
+      }
+     ]
+    }
+   ],
+   "x": 1320,
+   "y": 0
+  },
+  {
+   "id": "6xUbX",
+   "type": "frame",
+   "name": "Overview",
+   "style": {
+    "width": 1440,
+    "background": "var(--bg)",
+    "color": "var(--fg)",
+    "fontFamily": "var(--font-sans)",
+    "padding": "80px 96px",
+    "display": "flex",
+    "flexDirection": "column",
+    "gap": 48
+   },
+   "children": [
+    {
+     "id": "rNkXc",
+     "type": "frame",
+     "class": "flex flex-col gap-3",
+     "style": {
+      "maxWidth": 760
+     },
+     "children": [
+      {
+       "id": "na59N",
+       "type": "text",
+       "text": "Components",
+       "style": {
+        "fontSize": 14,
+        "fontWeight": 600,
+        "color": "var(--accent-text)"
+       },
+       "name": "Components"
+      },
+      {
+       "id": "A78JF",
+       "type": "ref",
+       "ref": "fhN4J",
+       "text": "Components",
+       "name": "Type/Display"
+      },
+      {
+       "id": "vNWM7",
+       "type": "ref",
+       "ref": "UV4nZ",
+       "text": "Built only from Foundations tokens. Each subject has one tag colour, used for its icon, tags and cards.",
+       "name": "Type/Reading"
+      }
+     ],
+     "name": "Frame"
+    },
+    {
+     "id": "5jSvd",
+     "type": "frame",
+     "class": "flex flex-col gap-4",
+     "children": [
+      {
+       "id": "uJrZX",
+       "type": "ref",
+       "ref": "ysJQQ",
+       "text": "Actions",
+       "name": "Type/Overline"
+      },
+      {
+       "id": "KL9ck",
+       "type": "frame",
+       "class": "flex items-center gap-3",
+       "children": [
+        {
+         "id": "FZXT6",
+         "type": "ref",
+         "ref": "NEd7X",
+         "name": "Button/Primary"
+        },
+        {
+         "id": "SmLgn",
+         "type": "ref",
+         "ref": "AnHyD",
+         "name": "Button/Secondary"
+        },
+        {
+         "id": "KNBLk",
+         "type": "ref",
+         "ref": "5x5kU",
+         "name": "Button/Accent"
+        },
+        {
+         "id": "dmCBB",
+         "type": "ref",
+         "ref": "iX7yE",
+         "name": "Button/Ghost"
+        },
+        {
+         "id": "tZBxj",
+         "type": "ref",
+         "ref": "XcCHP",
+         "name": "IconButton"
+        }
+       ],
+       "name": "Frame"
+      }
+     ],
+     "name": "Frame"
+    },
+    {
+     "id": "e2nZJ",
+     "type": "frame",
+     "class": "flex flex-col gap-4",
+     "children": [
+      {
+       "id": "c7cvY",
+       "type": "ref",
+       "ref": "ysJQQ",
+       "text": "Subjects",
+       "name": "Type/Overline"
+      },
+      {
+       "id": "VsTgX",
+       "type": "frame",
+       "class": "grid",
+       "style": {
+        "gridTemplateColumns": "repeat(3, 1fr)",
+        "gap": 20
+       },
+       "children": [
+        {
+         "id": "5M7Cn",
+         "type": "ref",
+         "ref": "EzG8Z",
+         "style": {
+          "width": "auto"
+         },
+         "overrides": {
+          "IconWrap": {
+           "style": {
+            "background": "var(--tag-red-bg)",
+            "color": "var(--tag-red-fg)"
+           }
+          },
+          "Icon": {
+           "icon": "book-open"
+          },
+          "Title": {
+           "text": "Italiano"
+          },
+          "Meta": {
+           "text": "Scritto + orale · prima prova"
+          },
+          "Due": {
+           "style": {}
+          },
+          "DueLabel": {
+           "text": "8 da ripassare"
+          },
+          "Mastery": {
+           "text": "31%"
+          },
+          "MasteryFill": {
+           "style": {
+            "width": "31%"
+           }
+          }
+         },
+         "name": "SubjectCard"
+        },
+        {
+         "id": "9VmJb",
+         "type": "ref",
+         "ref": "EzG8Z",
+         "style": {
+          "width": "auto"
+         },
+         "overrides": {
+          "IconWrap": {
+           "style": {
+            "background": "var(--tag-brown-bg)",
+            "color": "var(--tag-brown-fg)"
+           }
+          },
+          "Icon": {
+           "icon": "landmark"
+          },
+          "Title": {
+           "text": "Storia"
+          },
+          "Meta": {
+           "text": "Orale · 34 argomenti"
+          },
+          "Due": {
+           "style": {}
+          },
+          "DueLabel": {
+           "text": "12 da ripassare"
+          },
+          "Mastery": {
+           "text": "42%"
+          },
+          "MasteryFill": {
+           "style": {
+            "width": "42%"
+           }
+          }
+         },
+         "name": "SubjectCard"
+        },
+        {
+         "id": "TkYPq",
+         "type": "ref",
+         "ref": "EzG8Z",
+         "style": {
+          "width": "auto"
+         },
+         "overrides": {
+          "IconWrap": {
+           "style": {
+            "background": "var(--tag-purple-bg)",
+            "color": "var(--tag-purple-fg)"
+           }
+          },
+          "Icon": {
+           "icon": "languages"
+          },
+          "Title": {
+           "text": "Inglese"
+          },
+          "Meta": {
+           "text": "Scritto + orale"
+          },
+          "Due": {
+           "style": {}
+          },
+          "DueLabel": {
+           "text": "4 da ripassare"
+          },
+          "Mastery": {
+           "text": "55%"
+          },
+          "MasteryFill": {
+           "style": {
+            "width": "55%"
+           }
+          }
+         },
+         "name": "SubjectCard"
+        },
+        {
+         "id": "uMA67",
+         "type": "ref",
+         "ref": "EzG8Z",
+         "style": {
+          "width": "auto"
+         },
+         "overrides": {
+          "IconWrap": {
+           "style": {
+            "background": "var(--tag-blue-bg)",
+            "color": "var(--tag-blue-fg)"
+           }
+          },
+          "Icon": {
+           "icon": "sigma"
+          },
+          "Title": {
+           "text": "Matematica"
+          },
+          "Meta": {
+           "text": "Scritto + orale"
+          },
+          "Due": {
+           "style": {}
+          },
+          "DueLabel": {
+           "text": "21 da ripassare"
+          },
+          "Mastery": {
+           "text": "12%"
+          },
+          "MasteryFill": {
+           "style": {
+            "width": "12%"
+           }
+          }
+         },
+         "name": "SubjectCard"
+        },
+        {
+         "id": "QQbrm",
+         "type": "ref",
+         "ref": "EzG8Z",
+         "style": {
+          "width": "auto"
+         },
+         "overrides": {
+          "IconWrap": {
+           "style": {
+            "background": "var(--tag-green-bg)",
+            "color": "var(--tag-green-fg)"
+           }
+          },
+          "Icon": {
+           "icon": "database"
+          },
+          "Title": {
+           "text": "Informatica"
+          },
+          "Meta": {
+           "text": "Scritto/pratico + orale"
+          },
+          "Due": {
+           "style": {}
+          },
+          "DueLabel": {
+           "text": "6 da ripassare"
+          },
+          "Mastery": {
+           "text": "48%"
+          },
+          "MasteryFill": {
+           "style": {
+            "width": "48%"
+           }
+          }
+         },
+         "name": "SubjectCard"
+        },
+        {
+         "id": "iYAv6",
+         "type": "ref",
+         "ref": "EzG8Z",
+         "style": {
+          "width": "auto"
+         },
+         "overrides": {
+          "IconWrap": {
+           "style": {
+            "background": "var(--tag-orange-bg)",
+            "color": "var(--tag-orange-fg)"
+           }
+          },
+          "Icon": {
+           "icon": "network"
+          },
+          "Title": {
+           "text": "Sistemi e reti"
+          },
+          "Meta": {
+           "text": "Scritto/pratico + orale"
+          },
+          "Due": {
+           "style": {}
+          },
+          "DueLabel": {
+           "text": "15 da ripassare"
+          },
+          "Mastery": {
+           "text": "20%"
+          },
+          "MasteryFill": {
+           "style": {
+            "width": "20%"
+           }
+          }
+         },
+         "name": "SubjectCard"
+        },
+        {
+         "id": "VhSFR",
+         "type": "ref",
+         "ref": "EzG8Z",
+         "style": {
+          "width": "auto"
+         },
+         "overrides": {
+          "IconWrap": {
+           "style": {
+            "background": "var(--tag-yellow-bg)",
+            "color": "var(--tag-yellow-fg)"
+           }
+          },
+          "Icon": {
+           "icon": "code"
+          },
+          "Title": {
+           "text": "TPSIT"
+          },
+          "Meta": {
+           "text": "Scritto/pratico + orale"
+          },
+          "Due": {
+           "style": {}
+          },
+          "DueLabel": {
+           "text": "3 da ripassare"
+          },
+          "Mastery": {
+           "text": "35%"
+          },
+          "MasteryFill": {
+           "style": {
+            "width": "35%"
+           }
+          }
+         },
+         "name": "SubjectCard"
+        },
+        {
+         "id": "X68t8",
+         "type": "ref",
+         "ref": "EzG8Z",
+         "style": {
+          "width": "auto"
+         },
+         "overrides": {
+          "IconWrap": {
+           "style": {
+            "background": "var(--tag-pink-bg)",
+            "color": "var(--tag-pink-fg)"
+           }
+          },
+          "Icon": {
+           "icon": "kanban"
+          },
+          "Title": {
+           "text": "GPOI"
+          },
+          "Meta": {
+           "text": "Scritto/pratico + orale"
+          },
+          "Due": {
+           "style": {
+            "background": "var(--success-subtle)",
+            "color": "var(--success)"
+           }
+          },
+          "DueLabel": {
+           "text": "In pari"
+          },
+          "Mastery": {
+           "text": "8%"
+          },
+          "MasteryFill": {
+           "style": {
+            "width": "8%"
+           }
+          }
+         },
+         "name": "SubjectCard"
+        },
+        {
+         "id": "5GAbM",
+         "type": "ref",
+         "ref": "EzG8Z",
+         "style": {
+          "width": "auto"
+         },
+         "overrides": {
+          "IconWrap": {
+           "style": {
+            "background": "var(--tag-gray-bg)",
+            "color": "var(--tag-gray-fg)"
+           }
+          },
+          "Icon": {
+           "icon": "heart-pulse"
+          },
+          "Title": {
+           "text": "Scienze motorie"
+          },
+          "Meta": {
+           "text": "Orale"
+          },
+          "Due": {
+           "style": {}
+          },
+          "DueLabel": {
+           "text": "2 da ripassare"
+          },
+          "Mastery": {
+           "text": "60%"
+          },
+          "MasteryFill": {
+           "style": {
+            "width": "60%"
+           }
+          }
+         },
+         "name": "SubjectCard"
+        }
+       ],
+       "name": "Frame"
+      }
+     ],
+     "name": "Frame"
+    },
+    {
+     "id": "L8dYb",
+     "type": "frame",
+     "class": "grid",
+     "style": {
+      "gridTemplateColumns": "560px 1fr",
+      "gap": 48,
+      "alignItems": "start"
+     },
+     "children": [
+      {
+       "id": "UJJvg",
+       "type": "frame",
+       "class": "flex flex-col gap-4",
+       "children": [
+        {
+         "id": "3STg4",
+         "type": "ref",
+         "ref": "ysJQQ",
+         "text": "Review",
+         "name": "Type/Overline"
+        },
+        {
+         "id": "zBLVm",
+         "type": "ref",
+         "ref": "e3TQK",
+         "name": "Flashcard"
+        }
+       ],
+       "name": "Frame"
+      },
+      {
+       "id": "XYCzb",
+       "type": "frame",
+       "class": "flex flex-col gap-6",
+       "children": [
+        {
+         "id": "VCEvu",
+         "type": "frame",
+         "class": "flex flex-col gap-2",
+         "children": [
+          {
+           "id": "F6XQi",
+           "type": "ref",
+           "ref": "ysJQQ",
+           "text": "Navigation",
+           "name": "Type/Overline"
+          },
+          {
+           "id": "5EciV",
+           "type": "frame",
+           "class": "flex flex-col gap-0.5",
+           "children": [
+            {
+             "id": "iqwzP",
+             "type": "ref",
+             "ref": "iAfpz",
+             "state": "active",
+             "overrides": {
+              "Icon": {
+               "icon": "sun"
+              },
+              "Label": {
+               "text": "Oggi"
+              },
+              "Count": {
+               "text": "38"
+              }
+             },
+             "name": "NavItem"
+            },
+            {
+             "id": "cBHL2",
+             "type": "ref",
+             "ref": "iAfpz",
+             "overrides": {
+              "Icon": {
+               "icon": "landmark"
+              },
+              "Label": {
+               "text": "Storia"
+              }
+             },
+             "name": "NavItem"
+            },
+            {
+             "id": "JFmij",
+             "type": "ref",
+             "ref": "iAfpz",
+             "overrides": {
+              "Icon": {
+               "icon": "sigma"
+              },
+              "Label": {
+               "text": "Matematica"
+              },
+              "Count": {
+               "text": "21"
+              }
+             },
+             "name": "NavItem"
+            }
+           ],
+           "name": "Frame"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "sdhwg",
+         "type": "frame",
+         "class": "flex flex-col gap-2",
+         "children": [
+          {
+           "id": "dceDS",
+           "type": "ref",
+           "ref": "ysJQQ",
+           "text": "Topics",
+           "name": "Type/Overline"
+          },
+          {
+           "id": "k42Yt",
+           "type": "ref",
+           "ref": "W7YBG",
+           "style": {
+            "width": "100%"
+           },
+           "name": "TopicRow"
+          },
+          {
+           "id": "dNTJN",
+           "type": "ref",
+           "ref": "W7YBG",
+           "style": {
+            "width": "100%"
+           },
+           "overrides": {
+            "Status": {
+             "icon": "lock",
+             "style": {
+              "color": "var(--fg-subtle)"
+             }
+            },
+            "Title": {
+             "text": "Il fascismo"
+            },
+            "Meta": {
+             "text": "Prerequisito: Biennio rosso"
+            },
+            "Due": {
+             "text": "—"
+            },
+            "KindLabel": {
+             "text": "Bloccato"
+            }
+           },
+           "name": "TopicRow"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "EJYYs",
+         "type": "ref",
+         "ref": "aa82u",
+         "name": "Input"
+        },
+        {
+         "id": "EDY8t",
+         "type": "ref",
+         "ref": "jhxQh",
+         "style": {
+          "width": "100%"
+         },
+         "name": "Callout"
+        }
+       ],
+       "name": "Frame"
+      }
+     ],
+     "name": "Frame"
+    }
+   ],
+   "x": 2640,
+   "y": 0
+  },
+  {
+   "id": "KnENT",
+   "type": "frame",
+   "name": "Overview (dark)",
+   "theme": "dark",
+   "style": {
+    "width": 1440,
+    "background": "var(--bg)",
+    "color": "var(--fg)",
+    "fontFamily": "var(--font-sans)",
+    "padding": "80px 96px",
+    "display": "flex",
+    "flexDirection": "column",
+    "gap": 48
+   },
+   "children": [
+    {
+     "id": "WaB7w",
+     "type": "frame",
+     "class": "flex flex-col gap-3",
+     "style": {
+      "maxWidth": 760
+     },
+     "children": [
+      {
+       "id": "Z589e",
+       "type": "text",
+       "text": "Components · Dark",
+       "style": {
+        "fontSize": 14,
+        "fontWeight": 600,
+        "color": "var(--accent-text)"
+       },
+       "name": "Components · Dark"
+      },
+      {
+       "id": "SMAE6",
+       "type": "ref",
+       "ref": "fhN4J",
+       "text": "Components",
+       "name": "Type/Display"
+      },
+      {
+       "id": "WjGRk",
+       "type": "ref",
+       "ref": "UV4nZ",
+       "text": "Built only from Foundations tokens. Each subject has one tag colour, used for its icon, tags and cards.",
+       "name": "Type/Reading"
+      }
+     ],
+     "name": "Frame"
+    },
+    {
+     "id": "NfVQe",
+     "type": "frame",
+     "class": "flex flex-col gap-4",
+     "children": [
+      {
+       "id": "hCyBD",
+       "type": "ref",
+       "ref": "ysJQQ",
+       "text": "Actions",
+       "name": "Type/Overline"
+      },
+      {
+       "id": "sMKsm",
+       "type": "frame",
+       "class": "flex items-center gap-3",
+       "children": [
+        {
+         "id": "FPrGG",
+         "type": "ref",
+         "ref": "NEd7X",
+         "name": "Button/Primary"
+        },
+        {
+         "id": "PjngC",
+         "type": "ref",
+         "ref": "AnHyD",
+         "name": "Button/Secondary"
+        },
+        {
+         "id": "iTpAg",
+         "type": "ref",
+         "ref": "5x5kU",
+         "name": "Button/Accent"
+        },
+        {
+         "id": "6rcbK",
+         "type": "ref",
+         "ref": "iX7yE",
+         "name": "Button/Ghost"
+        },
+        {
+         "id": "MGB86",
+         "type": "ref",
+         "ref": "XcCHP",
+         "name": "IconButton"
+        }
+       ],
+       "name": "Frame"
+      }
+     ],
+     "name": "Frame"
+    },
+    {
+     "id": "ic8tS",
+     "type": "frame",
+     "class": "flex flex-col gap-4",
+     "children": [
+      {
+       "id": "CSDCe",
+       "type": "ref",
+       "ref": "ysJQQ",
+       "text": "Subjects",
+       "name": "Type/Overline"
+      },
+      {
+       "id": "RF9v3",
+       "type": "frame",
+       "class": "grid",
+       "style": {
+        "gridTemplateColumns": "repeat(3, 1fr)",
+        "gap": 20
+       },
+       "children": [
+        {
+         "id": "9gw9N",
+         "type": "ref",
+         "ref": "EzG8Z",
+         "style": {
+          "width": "auto"
+         },
+         "overrides": {
+          "IconWrap": {
+           "style": {
+            "background": "var(--tag-red-bg)",
+            "color": "var(--tag-red-fg)"
+           }
+          },
+          "Icon": {
+           "icon": "book-open"
+          },
+          "Title": {
+           "text": "Italiano"
+          },
+          "Meta": {
+           "text": "Scritto + orale · prima prova"
+          },
+          "Due": {
+           "style": {}
+          },
+          "DueLabel": {
+           "text": "8 da ripassare"
+          },
+          "Mastery": {
+           "text": "31%"
+          },
+          "MasteryFill": {
+           "style": {
+            "width": "31%"
+           }
+          }
+         },
+         "name": "SubjectCard"
+        },
+        {
+         "id": "3WeSP",
+         "type": "ref",
+         "ref": "EzG8Z",
+         "style": {
+          "width": "auto"
+         },
+         "overrides": {
+          "IconWrap": {
+           "style": {
+            "background": "var(--tag-brown-bg)",
+            "color": "var(--tag-brown-fg)"
+           }
+          },
+          "Icon": {
+           "icon": "landmark"
+          },
+          "Title": {
+           "text": "Storia"
+          },
+          "Meta": {
+           "text": "Orale · 34 argomenti"
+          },
+          "Due": {
+           "style": {}
+          },
+          "DueLabel": {
+           "text": "12 da ripassare"
+          },
+          "Mastery": {
+           "text": "42%"
+          },
+          "MasteryFill": {
+           "style": {
+            "width": "42%"
+           }
+          }
+         },
+         "name": "SubjectCard"
+        },
+        {
+         "id": "8EDVr",
+         "type": "ref",
+         "ref": "EzG8Z",
+         "style": {
+          "width": "auto"
+         },
+         "overrides": {
+          "IconWrap": {
+           "style": {
+            "background": "var(--tag-purple-bg)",
+            "color": "var(--tag-purple-fg)"
+           }
+          },
+          "Icon": {
+           "icon": "languages"
+          },
+          "Title": {
+           "text": "Inglese"
+          },
+          "Meta": {
+           "text": "Scritto + orale"
+          },
+          "Due": {
+           "style": {}
+          },
+          "DueLabel": {
+           "text": "4 da ripassare"
+          },
+          "Mastery": {
+           "text": "55%"
+          },
+          "MasteryFill": {
+           "style": {
+            "width": "55%"
+           }
+          }
+         },
+         "name": "SubjectCard"
+        },
+        {
+         "id": "xdwj3",
+         "type": "ref",
+         "ref": "EzG8Z",
+         "style": {
+          "width": "auto"
+         },
+         "overrides": {
+          "IconWrap": {
+           "style": {
+            "background": "var(--tag-blue-bg)",
+            "color": "var(--tag-blue-fg)"
+           }
+          },
+          "Icon": {
+           "icon": "sigma"
+          },
+          "Title": {
+           "text": "Matematica"
+          },
+          "Meta": {
+           "text": "Scritto + orale"
+          },
+          "Due": {
+           "style": {}
+          },
+          "DueLabel": {
+           "text": "21 da ripassare"
+          },
+          "Mastery": {
+           "text": "12%"
+          },
+          "MasteryFill": {
+           "style": {
+            "width": "12%"
+           }
+          }
+         },
+         "name": "SubjectCard"
+        },
+        {
+         "id": "Atz5s",
+         "type": "ref",
+         "ref": "EzG8Z",
+         "style": {
+          "width": "auto"
+         },
+         "overrides": {
+          "IconWrap": {
+           "style": {
+            "background": "var(--tag-green-bg)",
+            "color": "var(--tag-green-fg)"
+           }
+          },
+          "Icon": {
+           "icon": "database"
+          },
+          "Title": {
+           "text": "Informatica"
+          },
+          "Meta": {
+           "text": "Scritto/pratico + orale"
+          },
+          "Due": {
+           "style": {}
+          },
+          "DueLabel": {
+           "text": "6 da ripassare"
+          },
+          "Mastery": {
+           "text": "48%"
+          },
+          "MasteryFill": {
+           "style": {
+            "width": "48%"
+           }
+          }
+         },
+         "name": "SubjectCard"
+        },
+        {
+         "id": "SKGkd",
+         "type": "ref",
+         "ref": "EzG8Z",
+         "style": {
+          "width": "auto"
+         },
+         "overrides": {
+          "IconWrap": {
+           "style": {
+            "background": "var(--tag-orange-bg)",
+            "color": "var(--tag-orange-fg)"
+           }
+          },
+          "Icon": {
+           "icon": "network"
+          },
+          "Title": {
+           "text": "Sistemi e reti"
+          },
+          "Meta": {
+           "text": "Scritto/pratico + orale"
+          },
+          "Due": {
+           "style": {}
+          },
+          "DueLabel": {
+           "text": "15 da ripassare"
+          },
+          "Mastery": {
+           "text": "20%"
+          },
+          "MasteryFill": {
+           "style": {
+            "width": "20%"
+           }
+          }
+         },
+         "name": "SubjectCard"
+        },
+        {
+         "id": "yXNgn",
+         "type": "ref",
+         "ref": "EzG8Z",
+         "style": {
+          "width": "auto"
+         },
+         "overrides": {
+          "IconWrap": {
+           "style": {
+            "background": "var(--tag-yellow-bg)",
+            "color": "var(--tag-yellow-fg)"
+           }
+          },
+          "Icon": {
+           "icon": "code"
+          },
+          "Title": {
+           "text": "TPSIT"
+          },
+          "Meta": {
+           "text": "Scritto/pratico + orale"
+          },
+          "Due": {
+           "style": {}
+          },
+          "DueLabel": {
+           "text": "3 da ripassare"
+          },
+          "Mastery": {
+           "text": "35%"
+          },
+          "MasteryFill": {
+           "style": {
+            "width": "35%"
+           }
+          }
+         },
+         "name": "SubjectCard"
+        },
+        {
+         "id": "9PG55",
+         "type": "ref",
+         "ref": "EzG8Z",
+         "style": {
+          "width": "auto"
+         },
+         "overrides": {
+          "IconWrap": {
+           "style": {
+            "background": "var(--tag-pink-bg)",
+            "color": "var(--tag-pink-fg)"
+           }
+          },
+          "Icon": {
+           "icon": "kanban"
+          },
+          "Title": {
+           "text": "GPOI"
+          },
+          "Meta": {
+           "text": "Scritto/pratico + orale"
+          },
+          "Due": {
+           "style": {
+            "background": "var(--success-subtle)",
+            "color": "var(--success)"
+           }
+          },
+          "DueLabel": {
+           "text": "In pari"
+          },
+          "Mastery": {
+           "text": "8%"
+          },
+          "MasteryFill": {
+           "style": {
+            "width": "8%"
+           }
+          }
+         },
+         "name": "SubjectCard"
+        },
+        {
+         "id": "Ftzv5",
+         "type": "ref",
+         "ref": "EzG8Z",
+         "style": {
+          "width": "auto"
+         },
+         "overrides": {
+          "IconWrap": {
+           "style": {
+            "background": "var(--tag-gray-bg)",
+            "color": "var(--tag-gray-fg)"
+           }
+          },
+          "Icon": {
+           "icon": "heart-pulse"
+          },
+          "Title": {
+           "text": "Scienze motorie"
+          },
+          "Meta": {
+           "text": "Orale"
+          },
+          "Due": {
+           "style": {}
+          },
+          "DueLabel": {
+           "text": "2 da ripassare"
+          },
+          "Mastery": {
+           "text": "60%"
+          },
+          "MasteryFill": {
+           "style": {
+            "width": "60%"
+           }
+          }
+         },
+         "name": "SubjectCard"
+        }
+       ],
+       "name": "Frame"
+      }
+     ],
+     "name": "Frame"
+    },
+    {
+     "id": "P6uz2",
+     "type": "frame",
+     "class": "grid",
+     "style": {
+      "gridTemplateColumns": "560px 1fr",
+      "gap": 48,
+      "alignItems": "start"
+     },
+     "children": [
+      {
+       "id": "JKECP",
+       "type": "frame",
+       "class": "flex flex-col gap-4",
+       "children": [
+        {
+         "id": "QRDdM",
+         "type": "ref",
+         "ref": "ysJQQ",
+         "text": "Review",
+         "name": "Type/Overline"
+        },
+        {
+         "id": "fPXcg",
+         "type": "ref",
+         "ref": "e3TQK",
+         "name": "Flashcard"
+        }
+       ],
+       "name": "Frame"
+      },
+      {
+       "id": "Zf4Jy",
+       "type": "frame",
+       "class": "flex flex-col gap-6",
+       "children": [
+        {
+         "id": "kux6u",
+         "type": "frame",
+         "class": "flex flex-col gap-2",
+         "children": [
+          {
+           "id": "VtqE4",
+           "type": "ref",
+           "ref": "ysJQQ",
+           "text": "Navigation",
+           "name": "Type/Overline"
+          },
+          {
+           "id": "ViReB",
+           "type": "frame",
+           "class": "flex flex-col gap-0.5",
+           "children": [
+            {
+             "id": "hWfcA",
+             "type": "ref",
+             "ref": "iAfpz",
+             "state": "active",
+             "overrides": {
+              "Icon": {
+               "icon": "sun"
+              },
+              "Label": {
+               "text": "Oggi"
+              },
+              "Count": {
+               "text": "38"
+              }
+             },
+             "name": "NavItem"
+            },
+            {
+             "id": "udfQE",
+             "type": "ref",
+             "ref": "iAfpz",
+             "overrides": {
+              "Icon": {
+               "icon": "landmark"
+              },
+              "Label": {
+               "text": "Storia"
+              }
+             },
+             "name": "NavItem"
+            },
+            {
+             "id": "dBA9G",
+             "type": "ref",
+             "ref": "iAfpz",
+             "overrides": {
+              "Icon": {
+               "icon": "sigma"
+              },
+              "Label": {
+               "text": "Matematica"
+              },
+              "Count": {
+               "text": "21"
+              }
+             },
+             "name": "NavItem"
+            }
+           ],
+           "name": "Frame"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "FUsiB",
+         "type": "frame",
+         "class": "flex flex-col gap-2",
+         "children": [
+          {
+           "id": "EFRSb",
+           "type": "ref",
+           "ref": "ysJQQ",
+           "text": "Topics",
+           "name": "Type/Overline"
+          },
+          {
+           "id": "UHJeG",
+           "type": "ref",
+           "ref": "W7YBG",
+           "style": {
+            "width": "100%"
+           },
+           "name": "TopicRow"
+          },
+          {
+           "id": "Xbr2u",
+           "type": "ref",
+           "ref": "W7YBG",
+           "style": {
+            "width": "100%"
+           },
+           "overrides": {
+            "Status": {
+             "icon": "lock",
+             "style": {
+              "color": "var(--fg-subtle)"
+             }
+            },
+            "Title": {
+             "text": "Il fascismo"
+            },
+            "Meta": {
+             "text": "Prerequisito: Biennio rosso"
+            },
+            "Due": {
+             "text": "—"
+            },
+            "KindLabel": {
+             "text": "Bloccato"
+            }
+           },
+           "name": "TopicRow"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "siqJj",
+         "type": "ref",
+         "ref": "aa82u",
+         "name": "Input"
+        },
+        {
+         "id": "uwVFR",
+         "type": "ref",
+         "ref": "jhxQh",
+         "style": {
+          "width": "100%"
+         },
+         "name": "Callout"
+        }
+       ],
+       "name": "Frame"
+      }
+     ],
+     "name": "Frame"
+    }
+   ],
+   "x": 4200,
+   "y": 0
+  }
+ ]
+}

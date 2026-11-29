@@ -1,0 +1,20 @@
+# Documents that contain personal data (name, exam situation, records)
+REQUIREMENTS.md
+research/
+design/context-diploma.md
+design/brief-diploma-study-app.md
+design/blueprint-learner-model.html
+design/journey-study-flows.html
+design/evaluation-wireframes.md
+design/decisions.md
+design/DESIGN.md
+
+# Third-party material: screenshots and raw CSS dump of notion.com
+design/reference/notion/*.png
+design/reference/notion/ledger.json
+
+# Local and OS files
+.DS_Store
+.env
+.env.*
+node_modules/
