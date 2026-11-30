@@ -18,6 +18,11 @@
       "name": "@diploma/web",
       "dependencies": {
         "@diploma/core": "workspace:*",
+        "@diploma/course-format": "workspace:*",
+        "@diploma/courses": "workspace:*",
+        "@diploma/flows": "workspace:*",
+        "@diploma/grading": "workspace:*",
+        "@diploma/log": "workspace:*",
         "@diploma/ui": "workspace:*",
         "@fontsource-variable/inter": "5.3.0",
         "@fontsource-variable/inter-tight": "5.3.0",
@@ -26,10 +31,14 @@
         "@stylexjs/stylex": "0.19.2",
         "@tanstack/react-router": "1.170.46",
         "@tanstack/react-start": "1.170.0",
+        "@xstate/effect": "1.0.0-beta.3",
+        "effect": "4.1.7",
+        "katex": "0.19.1",
         "lucide-react": "1.84.0",
         "react": "^19.2.0",
         "react-dom": "^19.2.0",
         "ts-fsrs": "6.0.1",
+        "xstate": "6.0.0-beta.7",
       },
       "devDependencies": {
         "@cloudflare/vite-plugin": "^1.26.0",
@@ -765,6 +774,8 @@
     "json5": ["json5@2.2.3", "", { "bin": { "json5": "lib/cli.js" } }, "sha512-XmOWe7eyHYH14cLdVPoyg+GOH3rYX++KpzrylJwSW98t3Nk+U8XOl8FWKOgwtzdb8lXGf6zYwDUzeHMWfxasyg=="],
 
     "jsonc-parser": ["jsonc-parser@3.3.1", "", {}, "sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ=="],
+
+    "katex": ["katex@0.19.1", "", { "dependencies": { "commander": "^15.0.0" }, "bin": { "katex": "cli.js" } }, "sha512-jG8uKntjSEcm2EpQOh0XturpPuuC9r3Sq5HLHdsFdWZT27E672SF19QEi+of0/YeOy15lDgRhKvr5614uRrEfA=="],
 
     "kleur": ["kleur@4.1.5", "", {}, "sha512-o+NO+8WrRiQEE4/7nwRJhN1HWpVmJm511pBHUxPLtp0BUISzlBplORYSmTclCnJvQq2tKu/sgl3xVpkc7ZWuQQ=="],
 

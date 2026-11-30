@@ -533,6 +533,41 @@ export const buildSession = (
   };
 };
 
+/** What one course asks of the learner today. */
+export interface CourseLoad {
+  /** Reviews owed now. */
+  readonly dueCount: number;
+  /** Time those reviews take, after compression. */
+  readonly dueMinutes: number;
+  /** Topic whose lesson comes next, if one is open. */
+  readonly nextLesson: TopicId | undefined;
+  /** False until the course has any progress. */
+  readonly started: boolean;
+}
+
+export const courseLoad = (
+  inputs: Inputs,
+  courseId: CourseId,
+  now: number
+): CourseLoad => {
+  const { curriculum, scheduler, state } = inputs;
+  const due = dueReviews(curriculum, scheduler, state, courseId, now);
+  const topics = curriculum.courses.get(courseId)?.topics ?? [];
+
+  const started = topics.some(
+    (topic) =>
+      state.skills.has(topic.id) ||
+      state.knowledge.get(topic.id)?.studiedAt !== undefined
+  );
+
+  return {
+    dueCount: due.length,
+    dueMinutes: total(reviewTasks(inputs, due)),
+    nextLesson: lessonTopics(inputs, courseId)[0],
+    started: started || state.placedCourses.has(courseId),
+  };
+};
+
 /** Earliest moment at which a review comes due, across every course. */
 export const nextDueAt = (state: LearnerState): number | undefined => {
   const times = [

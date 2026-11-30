@@ -182,6 +182,22 @@ export const topicReadiness = (
     : "unknown";
 };
 
+/** Share of a course's topics that count as known today, from 0 to 1. */
+export const courseReadiness = (
+  curriculum: Curriculum,
+  state: LearnerState,
+  courseId: CourseId,
+  now: number
+): number => {
+  const topics = curriculum.courses.get(courseId)?.topics ?? [];
+
+  const known = topics.filter(
+    (topic) => topicReadiness(curriculum, state, topic.id, now) === "known"
+  );
+
+  return topics.length === 0 ? 0 : known.length / topics.length;
+};
+
 /** A review that is owed now. */
 export type DueReview =
   | {

@@ -31,9 +31,11 @@ export { replay } from "./replay.ts";
 
 export {
   buildSession,
+  courseLoad,
   lessonsPaused,
   nextDueAt,
   pickProblem,
+  type CourseLoad,
   type SessionBlock,
   type SessionPlan,
   type SessionRequest,
@@ -49,6 +51,7 @@ export type {
 } from "./state.ts";
 
 export {
+  courseReadiness,
   dueReviews,
   missingPrerequisites,
   ratingOf,

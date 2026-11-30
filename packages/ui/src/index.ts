@@ -1,6 +1,7 @@
 export {
   Button,
   IconButton,
+  Kbd,
   type ButtonProps,
   type ButtonVariant,
 } from "./button.tsx";

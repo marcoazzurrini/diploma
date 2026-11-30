@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { color, font, radius, shadow } from "./tokens.stylex.ts";
 
 const card = stylex.create({
-  lg: { boxShadow: `${shadow.ring}, ${shadow["3"]}` },
+  lg: { boxShadow: `${shadow.ring}, ${shadow["2"]}` },
   md: { boxShadow: `${shadow.ring}, ${shadow["1"]}` },
   root: {
     backgroundColor: color.bg,

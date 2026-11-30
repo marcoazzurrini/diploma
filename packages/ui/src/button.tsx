@@ -41,6 +41,7 @@ const styles = stylex.create({
     paddingBlock: 6,
     paddingInline: 10,
   },
+  large: { height: 44, paddingBlock: 0, paddingInline: 22 },
   icon: {
     backgroundColor: { ":hover": color.bgHover, default: "transparent" },
     borderRadius: radius.sm,
@@ -70,6 +71,8 @@ export type ButtonVariant = "primary" | "secondary" | "accent" | "ghost";
 export interface ButtonProps {
   /** A screen has one primary button at most. */
   readonly variant?: ButtonVariant;
+  /** `large` is the 44 pixel button of session screens. */
+  readonly size?: "medium" | "large";
   readonly disabled?: boolean;
   readonly type?: "button" | "submit";
   readonly onClick?: () => void;
@@ -81,6 +84,7 @@ export const Button = ({
   children,
   disabled = false,
   onClick,
+  size = "medium",
   style,
   type = "button",
   variant = "secondary",
@@ -89,7 +93,12 @@ export const Button = ({
     disabled={disabled}
     onClick={onClick}
     type={type}
-    {...stylex.props(styles.base, styles[variant], style)}
+    {...stylex.props(
+      styles.base,
+      styles[variant],
+      size === "large" && styles.large,
+      style
+    )}
   >
     {children}
   </BaseButton>
@@ -111,4 +120,26 @@ export const IconButton = ({ children, label, onClick }: IconButtonProps) => (
   >
     {children}
   </BaseButton>
+);
+
+const kbd = stylex.create({
+  onPrimary: { backgroundColor: "#ffffff29" },
+  root: {
+    backgroundColor: color.bgActive,
+    borderRadius: 4,
+    fontSize: 12,
+    lineHeight: "18px",
+    paddingInline: 6,
+  },
+});
+
+export interface KbdProps {
+  /** Set inside a primary button, where the chip sits on a dark fill. */
+  readonly onPrimary?: boolean;
+  readonly children: ReactNode;
+}
+
+/** The key that triggers a button, shown inside it. */
+export const Kbd = ({ children, onPrimary = false }: KbdProps) => (
+  <kbd {...stylex.props(kbd.root, onPrimary && kbd.onPrimary)}>{children}</kbd>
 );
