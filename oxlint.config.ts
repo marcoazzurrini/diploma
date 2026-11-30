@@ -13,6 +13,11 @@ export default defineConfig({
     "**/routeTree.gen.ts",
   ],
   options: { typeAware: true },
+  rules: {
+    // A schema and its type share one name (`const Topic` and `type Topic`).
+    // TypeScript already rejects real redeclarations.
+    "no-redeclare": "off",
+  },
   overrides: [
     {
       // Effect services expose `.use(...)`, which the React hook rule

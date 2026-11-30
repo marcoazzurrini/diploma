@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@diploma/course-format": "workspace:*",
     "effect": "4.1.7",
     "ts-fsrs": "6.0.1"
   }

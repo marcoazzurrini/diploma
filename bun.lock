@@ -40,8 +40,15 @@
     "packages/core": {
       "name": "@diploma/core",
       "dependencies": {
+        "@diploma/course-format": "workspace:*",
         "effect": "4.1.7",
         "ts-fsrs": "6.0.1",
+      },
+    },
+    "packages/course-format": {
+      "name": "@diploma/course-format",
+      "dependencies": {
+        "effect": "4.1.7",
       },
     },
     "packages/flows": {
@@ -144,6 +151,8 @@
     "@cspotcode/source-map-support": ["@cspotcode/source-map-support@0.8.1", "", { "dependencies": { "@jridgewell/trace-mapping": "0.3.9" } }, "sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw=="],
 
     "@diploma/core": ["@diploma/core@workspace:packages/core"],
+
+    "@diploma/course-format": ["@diploma/course-format@workspace:packages/course-format"],
 
     "@diploma/flows": ["@diploma/flows@workspace:packages/flows"],
 

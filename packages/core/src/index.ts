@@ -1,6 +1,70 @@
 export {
+  fittingDifficulty,
+  isExamReadyRating,
+  isLearnedRating,
+  predictedSuccess,
+  updatedRating,
+} from "./ability.ts";
+
+export { buildCurriculum, type Curriculum } from "./curriculum.ts";
+
+export { AnswerId, Grader, LearnerEvent, StepOutcome } from "./events.ts";
+
+export {
   createMemoryScheduler,
   DESIRED_RETENTION,
   MAX_INTERVAL_DAYS,
+  type Memory,
   type MemoryScheduler,
+  type ReviewRecord,
 } from "./memory.ts";
+
+export {
+  emptyPlacement,
+  nextPlacementTopic,
+  placementShare,
+  recordPlacement,
+  type PlacementProgress,
+} from "./placement.ts";
+
+export { replay } from "./replay.ts";
+
+export {
+  buildSession,
+  lessonsPaused,
+  nextDueAt,
+  pickProblem,
+  type SessionBlock,
+  type SessionPlan,
+  type SessionRequest,
+  type Task,
+} from "./session.ts";
+
+export type {
+  ItemState,
+  KnowledgeState,
+  LearnerState,
+  SkillPhase,
+  SkillState,
+} from "./state.ts";
+
+export {
+  dueReviews,
+  missingPrerequisites,
+  ratingOf,
+  skillLevel,
+  topicReadiness,
+  topicStatus,
+  type DueReview,
+  type Readiness,
+  type SkillLevel,
+  type TopicStatus,
+} from "./status.ts";
+
+export {
+  EXAM_LEVEL,
+  LEARNED_RATING,
+  MINUTES,
+  SESSION_LENGTHS,
+  type SessionLength,
+} from "./tuning.ts";
