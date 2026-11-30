@@ -16,6 +16,7 @@ export {
   Difficulty,
   Encompassed,
   Exam,
+  Icon,
   Item,
   KnowledgeTopic,
   Misconception,

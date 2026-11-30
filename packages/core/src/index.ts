@@ -62,9 +62,12 @@ export {
 } from "./status.ts";
 
 export {
+  DAY_MS,
   EXAM_LEVEL,
   LEARNED_RATING,
+  LESSON_PROBLEM_LIMIT,
   MINUTES,
   SESSION_LENGTHS,
+  START_RATING,
   type SessionLength,
 } from "./tuning.ts";

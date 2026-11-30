@@ -37,6 +37,7 @@ const knowledgeTopic = (
 
 export const sampleKnowledgeCourse = {
   color: "brown",
+  icon: "landmark",
   exams: [
     {
       date: "2027-05-17",
@@ -111,6 +112,7 @@ const skillTopic = (
 
 export const sampleSkillCourse = {
   color: "blue",
+  icon: "sigma",
   exams: [
     { date: "2027-05-18", id: "mate.preliminare", title: "Esame preliminare" },
   ],

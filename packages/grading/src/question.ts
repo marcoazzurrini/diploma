@@ -1,0 +1,48 @@
+import { Check, RubricPoint } from "@diploma/course-format";
+import { Context, Data, Schema } from "effect";
+import type { Effect } from "effect";
+
+/** One thing to judge: an item, or one step of a problem. */
+export const Question = Schema.Struct({
+  check: Schema.optionalKey(Check),
+  expected: Schema.String,
+  id: Schema.String,
+  /** A long answer, such as an explanation, is too weak to self-mark. */
+  long: Schema.Boolean,
+  prompt: Schema.String,
+  rubric: Schema.optionalKey(Schema.NonEmptyArray(RubricPoint)),
+});
+
+export type Question = typeof Question.Type;
+
+/** Who decided: code, a language model, or the learner against a checklist. */
+export const GradedBy = Schema.Literals(["code", "model", "self"]);
+
+export type GradedBy = typeof GradedBy.Type;
+
+/** The verdict on one answer, with the reason when a model gave one. */
+export const Judgement = Schema.Struct({
+  correct: Schema.Boolean,
+  grader: GradedBy,
+  reason: Schema.optionalKey(Schema.String),
+});
+
+export type Judgement = typeof Judgement.Type;
+
+/** The language model could not be reached, or did not answer in time. */
+export class ModelUnavailable extends Data.TaggedError("ModelUnavailable")<{
+  readonly reason: string;
+}> {}
+
+/**
+ * Judges the answers that code cannot. One call covers every such answer of a
+ * task, so a problem costs one request.
+ */
+export class ModelGrader extends Context.Service<
+  ModelGrader,
+  {
+    readonly judge: (
+      asked: readonly { readonly question: Question; readonly answer: string }[]
+    ) => Effect.Effect<readonly Judgement[], ModelUnavailable>;
+  }
+>()("@diploma/grading/ModelGrader") {}

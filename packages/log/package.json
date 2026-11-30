@@ -2,10 +2,14 @@
   "name": "@diploma/log",
   "private": true,
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@diploma/core": "workspace:*",
     "effect": "4.1.7"
   }
 }

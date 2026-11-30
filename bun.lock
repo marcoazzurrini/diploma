@@ -43,6 +43,13 @@
         "wrangler": "^4.70.0",
       },
     },
+    "courses": {
+      "name": "@diploma/courses",
+      "dependencies": {
+        "@diploma/course-format": "workspace:*",
+        "effect": "4.1.7",
+      },
+    },
     "packages/core": {
       "name": "@diploma/core",
       "dependencies": {
@@ -60,14 +67,25 @@
     "packages/flows": {
       "name": "@diploma/flows",
       "dependencies": {
+        "@diploma/core": "workspace:*",
+        "@diploma/course-format": "workspace:*",
+        "@diploma/grading": "workspace:*",
         "@xstate/effect": "1.0.0-beta.3",
         "effect": "4.1.7",
         "xstate": "6.0.0-beta.7",
       },
     },
+    "packages/grading": {
+      "name": "@diploma/grading",
+      "dependencies": {
+        "@diploma/course-format": "workspace:*",
+        "effect": "4.1.7",
+      },
+    },
     "packages/log": {
       "name": "@diploma/log",
       "dependencies": {
+        "@diploma/core": "workspace:*",
         "effect": "4.1.7",
       },
     },
@@ -160,7 +178,11 @@
 
     "@diploma/course-format": ["@diploma/course-format@workspace:packages/course-format"],
 
+    "@diploma/courses": ["@diploma/courses@workspace:courses"],
+
     "@diploma/flows": ["@diploma/flows@workspace:packages/flows"],
+
+    "@diploma/grading": ["@diploma/grading@workspace:packages/grading"],
 
     "@diploma/log": ["@diploma/log@workspace:packages/log"],
 

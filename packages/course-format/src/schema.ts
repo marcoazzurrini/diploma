@@ -186,6 +186,22 @@ export const Color = Schema.Literals([
 
 export type Color = typeof Color.Type;
 
+/** Icons the harness can draw. A course picks one for its subject. */
+export const Icon = Schema.Literals([
+  "book-open",
+  "code",
+  "database",
+  "graduation-cap",
+  "heart-pulse",
+  "kanban",
+  "landmark",
+  "languages",
+  "network",
+  "sigma",
+]);
+
+export type Icon = typeof Icon.Type;
+
 /**
  * A course package: everything the harness knows about one subject. Topics are
  * listed in study order.
@@ -193,6 +209,7 @@ export type Color = typeof Color.Type;
 export const Course = Schema.Struct({
   color: Color,
   exams: Schema.Array(Exam),
+  icon: Icon,
   id: CourseId,
   title: Text,
   topics: Schema.NonEmptyArray(Topic),

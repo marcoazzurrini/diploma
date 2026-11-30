@@ -2,10 +2,16 @@
   "name": "@diploma/flows",
   "private": true,
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@diploma/core": "workspace:*",
+    "@diploma/course-format": "workspace:*",
+    "@diploma/grading": "workspace:*",
     "@xstate/effect": "1.0.0-beta.3",
     "effect": "4.1.7",
     "xstate": "6.0.0-beta.7"

@@ -17,6 +17,10 @@ export default defineConfig({
     // A schema and its type share one name (`const Topic` and `type Topic`).
     // TypeScript already rejects real redeclarations.
     "no-redeclare": "off",
+    // Effect services and tagged errors are small classes that belong
+    // together, and `Effect.gen` takes an anonymous generator by convention.
+    "max-classes-per-file": "off",
+    "func-names": "off",
   },
   overrides: [
     {

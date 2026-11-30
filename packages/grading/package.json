@@ -1,0 +1,15 @@
+{
+  "name": "@diploma/grading",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@diploma/course-format": "workspace:*",
+    "effect": "4.1.7"
+  }
+}
