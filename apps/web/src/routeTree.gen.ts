@@ -11,9 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ImpostazioniRouteImport } from './routes/impostazioni'
+import { Route as ProgressiRouteImport } from './routes/progressi'
 import { Route as SessioneRouteImport } from './routes/sessione'
 import { Route as UiRouteImport } from './routes/ui'
 import { Route as ApiLogRouteImport } from './routes/api/log'
+import { Route as ArgomentoTopicIdRouteImport } from './routes/argomento.$topicId'
+import { Route as MateriaCourseIdRouteImport } from './routes/materia.$courseId'
+import { Route as TestCourseIdRouteImport } from './routes/test.$courseId'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -24,6 +28,11 @@ const IndexRoute = IndexRouteImport.update({
 const ImpostazioniRoute = ImpostazioniRouteImport.update({
   id: '/impostazioni',
   path: '/impostazioni',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgressiRoute = ProgressiRouteImport.update({
+  id: '/progressi',
+  path: '/progressi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SessioneRoute = SessioneRouteImport.update({
@@ -41,6 +50,21 @@ const ApiLogRoute = ApiLogRouteImport.update({
   path: '/api/log',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArgomentoTopicIdRoute = ArgomentoTopicIdRouteImport.update({
+  id: '/argomento/$topicId',
+  path: '/argomento/$topicId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MateriaCourseIdRoute = MateriaCourseIdRouteImport.update({
+  id: '/materia/$courseId',
+  path: '/materia/$courseId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestCourseIdRoute = TestCourseIdRouteImport.update({
+  id: '/test/$courseId',
+  path: '/test/$courseId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -50,50 +74,89 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/impostazioni': typeof ImpostazioniRoute
+  '/progressi': typeof ProgressiRoute
   '/sessione': typeof SessioneRoute
   '/ui': typeof UiRoute
   '/api/log': typeof ApiLogRoute
+  '/argomento/$topicId': typeof ArgomentoTopicIdRoute
+  '/materia/$courseId': typeof MateriaCourseIdRoute
+  '/test/$courseId': typeof TestCourseIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/impostazioni': typeof ImpostazioniRoute
+  '/progressi': typeof ProgressiRoute
   '/sessione': typeof SessioneRoute
   '/ui': typeof UiRoute
   '/api/log': typeof ApiLogRoute
+  '/argomento/$topicId': typeof ArgomentoTopicIdRoute
+  '/materia/$courseId': typeof MateriaCourseIdRoute
+  '/test/$courseId': typeof TestCourseIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/impostazioni': typeof ImpostazioniRoute
+  '/progressi': typeof ProgressiRoute
   '/sessione': typeof SessioneRoute
   '/ui': typeof UiRoute
   '/api/log': typeof ApiLogRoute
+  '/argomento/$topicId': typeof ArgomentoTopicIdRoute
+  '/materia/$courseId': typeof MateriaCourseIdRoute
+  '/test/$courseId': typeof TestCourseIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/impostazioni' | '/sessione' | '/ui' | '/api/log' | '/api/auth/$'
+    | '/'
+    | '/impostazioni'
+    | '/progressi'
+    | '/sessione'
+    | '/ui'
+    | '/api/log'
+    | '/argomento/$topicId'
+    | '/materia/$courseId'
+    | '/test/$courseId'
+    | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/impostazioni' | '/sessione' | '/ui' | '/api/log' | '/api/auth/$'
+  to:
+    | '/'
+    | '/impostazioni'
+    | '/progressi'
+    | '/sessione'
+    | '/ui'
+    | '/api/log'
+    | '/argomento/$topicId'
+    | '/materia/$courseId'
+    | '/test/$courseId'
+    | '/api/auth/$'
   id:
     | '__root__'
     | '/'
     | '/impostazioni'
+    | '/progressi'
     | '/sessione'
     | '/ui'
     | '/api/log'
+    | '/argomento/$topicId'
+    | '/materia/$courseId'
+    | '/test/$courseId'
     | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ImpostazioniRoute: typeof ImpostazioniRoute
+  ProgressiRoute: typeof ProgressiRoute
   SessioneRoute: typeof SessioneRoute
   UiRoute: typeof UiRoute
   ApiLogRoute: typeof ApiLogRoute
+  ArgomentoTopicIdRoute: typeof ArgomentoTopicIdRoute
+  MateriaCourseIdRoute: typeof MateriaCourseIdRoute
+  TestCourseIdRoute: typeof TestCourseIdRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -111,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/impostazioni'
       fullPath: '/impostazioni'
       preLoaderRoute: typeof ImpostazioniRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/progressi': {
+      id: '/progressi'
+      path: '/progressi'
+      fullPath: '/progressi'
+      preLoaderRoute: typeof ProgressiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sessione': {
@@ -134,6 +204,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiLogRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/argomento/$topicId': {
+      id: '/argomento/$topicId'
+      path: '/argomento/$topicId'
+      fullPath: '/argomento/$topicId'
+      preLoaderRoute: typeof ArgomentoTopicIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/materia/$courseId': {
+      id: '/materia/$courseId'
+      path: '/materia/$courseId'
+      fullPath: '/materia/$courseId'
+      preLoaderRoute: typeof MateriaCourseIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/test/$courseId': {
+      id: '/test/$courseId'
+      path: '/test/$courseId'
+      fullPath: '/test/$courseId'
+      preLoaderRoute: typeof TestCourseIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -147,9 +238,13 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ImpostazioniRoute: ImpostazioniRoute,
+  ProgressiRoute: ProgressiRoute,
   SessioneRoute: SessioneRoute,
   UiRoute: UiRoute,
   ApiLogRoute: ApiLogRoute,
+  ArgomentoTopicIdRoute: ArgomentoTopicIdRoute,
+  MateriaCourseIdRoute: MateriaCourseIdRoute,
+  TestCourseIdRoute: TestCourseIdRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

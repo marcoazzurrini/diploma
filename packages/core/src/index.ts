@@ -22,9 +22,11 @@ export {
 export {
   emptyPlacement,
   nextPlacementTopic,
+  placementQuestion,
   placementShare,
   recordPlacement,
   type PlacementProgress,
+  type PlacementQuestion,
 } from "./placement.ts";
 
 export { replay } from "./replay.ts";
@@ -57,11 +59,14 @@ export {
   missingPrerequisites,
   ratingOf,
   skillLevel,
+  topicDueAt,
   topicReadiness,
+  topicStage,
   topicStatus,
   type DueReview,
   type Readiness,
   type SkillLevel,
+  type TopicStage,
   type TopicStatus,
 } from "./status.ts";
 

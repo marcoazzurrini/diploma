@@ -1,6 +1,13 @@
-import type { CourseId, TopicId } from "@diploma/course-format";
+import type {
+  CourseId,
+  Item,
+  Problem,
+  Topic,
+  TopicId,
+} from "@diploma/course-format";
 
 import type { Curriculum } from "./curriculum.ts";
+import { LEARNED_RATING } from "./tuning.ts";
 
 /** What a placement test has decided so far. Every other topic is undecided. */
 export interface PlacementProgress {
@@ -125,4 +132,35 @@ export const placementShare = (
   return total === 0
     ? 1
     : 1 - undecidedIn(curriculum, courseId, progress).length / total;
+};
+
+/** The one question that stands for a topic in a placement test. */
+export type PlacementQuestion =
+  | { readonly _tag: "Item"; readonly item: Item }
+  | { readonly _tag: "Problem"; readonly problem: Problem };
+
+/**
+ * Picks the placement question of a topic: an item, or the problem closest to
+ * standard level. Only questions code can check qualify, because a placement
+ * test gives no feedback and so has no room for self-marking. Undefined when
+ * the topic has none; such a topic counts as not known.
+ */
+export const placementQuestion = (
+  topic: Topic
+): PlacementQuestion | undefined => {
+  if (topic.kind === "knowledge") {
+    const item = topic.items.find((entry) => entry.check !== undefined);
+
+    return item === undefined ? undefined : { _tag: "Item", item };
+  }
+
+  const [problem] = topic.problems
+    .filter((entry) => entry.steps.every((step) => step.check !== undefined))
+    .toSorted(
+      (first, second) =>
+        Math.abs(first.difficulty - LEARNED_RATING) -
+        Math.abs(second.difficulty - LEARNED_RATING)
+    );
+
+  return problem === undefined ? undefined : { _tag: "Problem", problem };
 };

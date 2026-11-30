@@ -63,6 +63,7 @@ export const storiaDemo = {
       ],
       prerequisites: [],
       title: "L’età giolittiana",
+      unit: "Il primo Novecento",
     },
     {
       encompasses: [],
@@ -129,6 +130,7 @@ export const storiaDemo = {
       ],
       prerequisites: [{ key: false, topicId: "sd.giolitti" }],
       title: "La Prima guerra mondiale",
+      unit: "Il primo Novecento",
     },
     {
       encompasses: [],
@@ -157,6 +159,7 @@ export const storiaDemo = {
       ],
       prerequisites: [{ key: false, topicId: "sd.guerra" }],
       title: "Il primo dopoguerra",
+      unit: "Il primo Novecento",
     },
   ],
   version: 1,

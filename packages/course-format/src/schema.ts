@@ -139,6 +139,8 @@ const topicFields = {
   lesson: Schema.NonEmptyArray(Block),
   prerequisites: Schema.Array(Prerequisite),
   title: Text,
+  /** Name of the chapter the topic belongs to. Topics are listed under it. */
+  unit: Schema.optionalKey(Text),
 };
 
 export const KnowledgeTopic = Schema.Struct({

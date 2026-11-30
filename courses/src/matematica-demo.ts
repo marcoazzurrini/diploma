@@ -322,6 +322,7 @@ export const matematicaDemo = {
       prerequisites: [],
       problems: equations,
       title: "Equazioni di primo grado",
+      unit: "Algebra",
       workedExample: {
         prompt: [formula("3x + 5 = 17")],
         steps: [
@@ -343,6 +344,7 @@ export const matematicaDemo = {
       prerequisites: [],
       problems: primitives,
       title: "Primitiva di un polinomio",
+      unit: "Integrali",
       workedExample: {
         prompt: [
           formula("f(x) = 6x^{2} + 4"),
@@ -369,6 +371,7 @@ export const matematicaDemo = {
       prerequisites: [{ key: true, topicId: PRIMITIVE }],
       problems: definite,
       title: "Integrale definito",
+      unit: "Integrali",
       workedExample: {
         prompt: [formula("\\int_{1}^{3} 2x\\,dx")],
         steps: [
@@ -416,6 +419,7 @@ export const matematicaDemo = {
       ],
       problems: areas,
       title: "Area tra due curve",
+      unit: "Integrali",
       workedExample: {
         prompt: [formula("f(x) = x^{2} \\qquad g(x) = 2x")],
         steps: [

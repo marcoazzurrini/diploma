@@ -8,6 +8,8 @@ import type { ReactNode } from "react";
 import { curriculum } from "../app/courses.ts";
 import { formatMinutes } from "../app/format.ts";
 import { subjectFill } from "./level-scale.tsx";
+import type { SubjectColor } from "./level-scale.tsx";
+import { SaveNotice } from "./save-notice.tsx";
 
 const styles = stylex.create({
   bar: {
@@ -62,9 +64,20 @@ const styles = stylex.create({
   },
 });
 
+/** One labelled progress bar, for a flow that is not split into subjects. */
+export interface ChromeBar {
+  readonly label: string;
+  readonly share: number;
+  readonly color: SubjectColor;
+}
+
 export interface SessionChromeProps {
   /** The subject blocks of the session. Empty while there is no session to show. */
   readonly blocks: readonly BlockProgress[];
+  /** A single bar shown in place of the blocks, as in a placement test. */
+  readonly bar?: ChromeBar;
+  /** The word on the way out. A session says "Esci". */
+  readonly exitLabel?: string;
   readonly onExit: () => void;
   readonly children: ReactNode;
 }
@@ -74,17 +87,35 @@ export interface SessionChromeProps {
  * nothing else. There is no sidebar, so nothing competes with the task.
  */
 export const SessionChrome = ({
+  bar,
   blocks,
   children,
+  exitLabel = "Esci",
   onExit,
 }: SessionChromeProps) => (
   <div {...stylex.props(styles.page)}>
     <header {...stylex.props(styles.bar)}>
       <Button onClick={onExit} variant="ghost">
         <X aria-hidden size={16} />
-        Esci
+        {exitLabel}
       </Button>
       <div {...stylex.props(styles.blocks)}>
+        {bar === undefined ? null : (
+          <div {...stylex.props(styles.blockBase, styles.block(1))}>
+            <div {...stylex.props(styles.track)}>
+              <div
+                {...stylex.props(
+                  styles.fillBase,
+                  subjectFill(bar.color),
+                  styles.fill(bar.share)
+                )}
+              />
+            </div>
+            <div {...stylex.props(styles.label)}>
+              <span {...stylex.props(styles.name)}>{bar.label}</span>
+            </div>
+          </div>
+        )}
         {blocks.map((block) => {
           const course = curriculum.courses.get(block.courseId);
 
@@ -116,6 +147,7 @@ export const SessionChrome = ({
       </div>
       <div {...stylex.props(styles.spacer)} />
     </header>
+    <SaveNotice />
     <main {...stylex.props(styles.body)}>{children}</main>
   </div>
 );

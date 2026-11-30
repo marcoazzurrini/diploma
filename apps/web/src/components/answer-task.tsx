@@ -1,6 +1,6 @@
 import { isRight } from "@diploma/flows";
 import type { FlowOutput } from "@diploma/flows";
-import { formulaTex } from "@diploma/grading";
+import { formulaTex, MAX_ANSWER_LENGTH } from "@diploma/grading";
 import type { Question } from "@diploma/grading";
 import { AnswerField, Button, Callout, Kbd, Text } from "@diploma/ui";
 import { color, font, radius } from "@diploma/ui/tokens.stylex";
@@ -121,6 +121,9 @@ const styles = stylex.create({
     lineHeight: "30px",
   },
 });
+
+/** The length of an answer is shown once it nears the limit. */
+const COUNT_FROM = 1200;
 
 const isFormula = (question: Question): boolean =>
   question.check?._tag === "Formula";
@@ -327,7 +330,7 @@ const useEnter = (active: boolean, handler: () => void) => {
   }, [active, handler]);
 };
 
-interface AnsweringProps {
+export interface AnswerFieldsProps {
   readonly questions: readonly Question[];
   readonly stepPrompts: boolean;
   /** Locked while the answer is being graded. */
@@ -341,13 +344,13 @@ interface AnsweringProps {
  * be changed until the last one is confirmed. Every task has the same two
  * actions: confirm, or "Non lo so".
  */
-const Answering = ({
+export const AnswerFields = ({
   grading,
   onConfirm,
   onGiveUp,
   questions,
   stepPrompts,
-}: AnsweringProps) => {
+}: AnswerFieldsProps) => {
   const [answers, setAnswers] = useState<readonly string[]>(() =>
     questions.map(() => "")
   );
@@ -466,7 +469,7 @@ const Answering = ({
                 onChange={(next) => {
                   setAnswers(
                     answers.map((entry, slot) =>
-                      slot === index ? next : entry
+                      slot === index ? next.slice(0, MAX_ANSWER_LENGTH) : entry
                     )
                   );
                 }}
@@ -475,6 +478,11 @@ const Answering = ({
                 value={value}
               />
             )}
+            {value.length >= COUNT_FROM ? (
+              <span {...stylex.props(styles.stepLabel)}>
+                {value.length} / {MAX_ANSWER_LENGTH}
+              </span>
+            ) : null}
           </div>
         );
       })}
@@ -591,7 +599,7 @@ export const AnswerTask = ({
     return (
       <div {...stylex.props(styles.stack)}>
         {asking}
-        <Answering
+        <AnswerFields
           grading={stage === "grading"}
           onConfirm={(answers) => {
             dispatch({ answers: [...answers], type: "CONFIRM" });

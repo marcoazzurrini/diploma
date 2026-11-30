@@ -56,6 +56,11 @@ interface Context {
   readonly draft: Draft;
   /** Latest override per answer and step. An item answer uses the key "". */
   readonly overrides: ReadonlyMap<string, boolean>;
+  /** Placement answers that still stand, by course, in the order given. */
+  readonly placementAnswers: Map<
+    CourseId,
+    readonly { readonly topicId: TopicId; readonly passed: boolean }[]
+  >;
 }
 
 const newSkill = (topicId: TopicId): SkillState => ({
@@ -507,6 +512,25 @@ const applyDiagnostic = (
   });
 };
 
+/**
+ * Works out again what a placement test has decided, from the answers that
+ * still stand. An answer taken back takes its inferences with it.
+ */
+const rebuildPlacement = (context: Context, courseId: CourseId) => {
+  let progress = emptyPlacement;
+
+  for (const answer of context.placementAnswers.get(courseId) ?? []) {
+    progress = recordPlacement(
+      context.curriculum,
+      progress,
+      answer.topicId,
+      answer.passed
+    );
+  }
+
+  context.draft.placements.set(courseId, progress);
+};
+
 const readBeforeReplay = (): void => {
   // Overrides and suspensions are collected before the replay starts.
 };
@@ -540,11 +564,16 @@ const applyEvent = (context: Context, event: LearnerEvent) => {
       }
     },
     PlacementAnswered: ({ courseId, passed, topicId }) => {
-      const progress = draft.placements.get(courseId) ?? emptyPlacement;
-      draft.placements.set(
-        courseId,
-        recordPlacement(context.curriculum, progress, topicId, passed)
-      );
+      const answers = context.placementAnswers.get(courseId) ?? [];
+
+      context.placementAnswers.set(courseId, [...answers, { passed, topicId }]);
+      rebuildPlacement(context, courseId);
+    },
+    PlacementRetracted: ({ courseId }) => {
+      const answers = context.placementAnswers.get(courseId) ?? [];
+
+      context.placementAnswers.set(courseId, answers.slice(0, -1));
+      rebuildPlacement(context, courseId);
     },
     PlacementCompleted: ({ at, courseId, known }) => {
       draft.placedCourses.add(courseId);
@@ -598,7 +627,13 @@ export const replay = (
     suspended,
   };
 
-  const context: Context = { curriculum, draft, overrides, scheduler };
+  const context: Context = {
+    curriculum,
+    draft,
+    overrides,
+    placementAnswers: new Map(),
+    scheduler,
+  };
 
   for (const event of events) {
     applyEvent(context, event);

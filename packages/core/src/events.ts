@@ -110,6 +110,12 @@ export const DiagnosticAnswered = Schema.TaggedStruct("DiagnosticAnswered", {
   topicId: TopicId,
 });
 
+/** The latest placement answer of a course was taken back, to answer it again. */
+export const PlacementRetracted = Schema.TaggedStruct(
+  "PlacementRetracted",
+  base
+);
+
 /** A placement test ended. `known` lists the topics passed or inferred known. */
 export const PlacementCompleted = Schema.TaggedStruct("PlacementCompleted", {
   ...base,
@@ -132,6 +138,7 @@ export const LearnerEvent = Schema.Union([
   MisconceptionSuspected,
   DiagnosticAnswered,
   PlacementAnswered,
+  PlacementRetracted,
   PlacementCompleted,
   StudyTimeLogged,
 ]).pipe(Schema.toTaggedUnion("_tag"));

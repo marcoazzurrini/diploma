@@ -198,6 +198,73 @@ export const courseReadiness = (
   return topics.length === 0 ? 0 : known.length / topics.length;
 };
 
+/** When a topic is next reviewed: its card, or the earliest of its items. */
+export const topicDueAt = (
+  curriculum: Curriculum,
+  state: LearnerState,
+  topicId: TopicId
+): number | undefined => {
+  const topic = curriculum.topics.get(topicId);
+
+  if (topic === undefined) {
+    return undefined;
+  }
+
+  if (topic.kind === "skill") {
+    const memory = state.skills.get(topicId)?.memory;
+
+    return memory === undefined ? undefined : dueAt(memory);
+  }
+
+  const times = topic.items.flatMap((item) => {
+    const memory = state.items.get(item.id)?.memory;
+
+    return memory === undefined ? [] : [dueAt(memory)];
+  });
+
+  return times.length === 0 ? undefined : Math.min(...times);
+};
+
+/** How far a topic has come, as one word for lists and bars. */
+export type TopicStage =
+  | "mastered"
+  | "examReady"
+  | "learned"
+  | "inProgress"
+  | "todo";
+
+/**
+ * The stage of a topic. A knowledge topic has no rating: it is learned once
+ * read, and exam-ready when every item is known and not overdue.
+ */
+export const topicStage = (
+  curriculum: Curriculum,
+  state: LearnerState,
+  topicId: TopicId,
+  now: number
+): TopicStage => {
+  const topic = curriculum.topics.get(topicId);
+
+  if (topic?.kind === "skill") {
+    const skill = state.skills.get(topicId);
+    const level = skillLevel(skill);
+
+    if (level !== "none") {
+      return level;
+    }
+
+    return skill?.phase === "learning" ? "inProgress" : "todo";
+  }
+
+  if (state.knowledge.get(topicId)?.studiedAt === undefined) {
+    return "todo";
+  }
+
+  return topicReadiness(curriculum, state, topicId, now) === "known"
+    ? "examReady"
+    : "learned";
+};
+
 /** A review that is owed now. */
 export type DueReview =
   | {

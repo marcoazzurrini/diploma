@@ -15,6 +15,7 @@ import type { MemoryScheduler } from "./memory.ts";
 import {
   emptyPlacement,
   nextPlacementTopic,
+  placementQuestion,
   recordPlacement,
 } from "./placement.ts";
 import { replay } from "./replay.ts";
@@ -23,6 +24,7 @@ import {
   dueReviews,
   skillLevel,
   topicReadiness,
+  topicStage,
   topicStatus,
 } from "./status.ts";
 import {
@@ -581,4 +583,55 @@ test("a confirmed misconception is asked again once a day, first in the session"
 
   expect(planAt(T0 + 2).some((task) => task._tag === "Diagnostic")).toBe(false);
   expect(planAt(T0 + DAY_MS)[0]?._tag).toBe("Diagnostic");
+});
+
+test("taking back a placement answer also takes back what it implied", () => {
+  const answered = (
+    topicId: TopicId,
+    knewIt: boolean,
+    at: number
+  ): LearnerEvent => ({
+    _tag: "PlacementAnswered",
+    at,
+    courseId: MATH,
+    passed: knewIt,
+    topicId,
+  });
+
+  const events: LearnerEvent[] = [answered(DEFINITO, true, T0)];
+
+  const known = (list: readonly LearnerEvent[]) =>
+    [...(stateAfter(list).placements.get(MATH)?.known ?? [])].toSorted();
+
+  expect(known(events)).toEqual([DEFINITO, EQUAZIONI, POLINOMI].toSorted());
+
+  const retracted: LearnerEvent = {
+    _tag: "PlacementRetracted",
+    at: T0 + 1,
+    courseId: MATH,
+  };
+
+  expect(known([...events, retracted])).toEqual([]);
+  expect(
+    known([...events, retracted, answered(EQUAZIONI, true, T0 + 2)])
+  ).toEqual([EQUAZIONI]);
+});
+
+test("a placement question is one that code can check, near standard level", () => {
+  const topic = sampleCurriculum.topics.get(EQUAZIONI);
+  const question = topic === undefined ? undefined : placementQuestion(topic);
+
+  expect(question?._tag).toBe("Problem");
+  expect(question?._tag === "Problem" ? question.problem.difficulty : 0).toBe(
+    5
+  );
+});
+
+test("a topic moves from to-do to learned as its lesson is passed", () => {
+  const stage = (events: readonly LearnerEvent[]) =>
+    topicStage(sampleCurriculum, stateAfter(events), EQUAZIONI, T0 + DAY_MS);
+
+  expect(stage([])).toBe("todo");
+  expect(stage([failed(EQUAZIONI, T0)])).toBe("inProgress");
+  expect(stage([placedAll(T0, [EQUAZIONI])])).toBe("learned");
 });

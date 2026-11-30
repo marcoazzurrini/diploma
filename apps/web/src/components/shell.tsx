@@ -2,13 +2,14 @@ import { courseLoad } from "@diploma/core";
 import { color, font, radius } from "@diploma/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { Link } from "@tanstack/react-router";
-import { GraduationCap, Settings, Sun } from "lucide-react";
+import { ChartLine, GraduationCap, Settings, Sun } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { courses, curriculum } from "../app/courses.ts";
 import { formatMinutes } from "../app/format.ts";
 import type { Learner } from "../app/learner.ts";
 import { CourseIcon } from "./course-icon.tsx";
+import { SaveNotice } from "./save-notice.tsx";
 
 const styles = stylex.create({
   brand: {
@@ -65,6 +66,7 @@ const styles = stylex.create({
   },
   itemActive: { backgroundColor: color.bgActive, color: color.fg },
   itemLabel: { flex: 1 },
+  main: { display: "flex", flex: 1, flexDirection: "column", minWidth: 0 },
   page: {
     backgroundColor: color.bg,
     color: color.fg,
@@ -113,6 +115,14 @@ export const Shell = ({ children, learner, now }: ShellProps) => (
           <Sun aria-hidden size={18} />
           <span {...stylex.props(styles.itemLabel)}>Oggi</span>
         </Link>
+        <Link
+          activeProps={stylex.props(styles.item, styles.itemActive)}
+          to="/progressi"
+          {...stylex.props(styles.item)}
+        >
+          <ChartLine aria-hidden size={18} />
+          <span {...stylex.props(styles.itemLabel)}>Progressi</span>
+        </Link>
       </div>
       <div {...stylex.props(styles.group)}>
         <span {...stylex.props(styles.groupTitle)}>Materie</span>
@@ -131,7 +141,13 @@ export const Shell = ({ children, learner, now }: ShellProps) => (
               : undefined;
 
           return (
-            <span key={course.id} {...stylex.props(styles.item)}>
+            <Link
+              activeProps={stylex.props(styles.item, styles.itemActive)}
+              key={course.id}
+              params={{ courseId: course.id }}
+              to="/materia/$courseId"
+              {...stylex.props(styles.item)}
+            >
               <CourseIcon icon={course.icon} />
               <span {...stylex.props(styles.itemLabel)}>{course.title}</span>
               {load === undefined || load.dueMinutes === 0 ? null : (
@@ -139,7 +155,7 @@ export const Shell = ({ children, learner, now }: ShellProps) => (
                   {formatMinutes(load.dueMinutes)}
                 </span>
               )}
-            </span>
+            </Link>
           );
         })}
       </div>
@@ -153,6 +169,9 @@ export const Shell = ({ children, learner, now }: ShellProps) => (
         <span {...stylex.props(styles.itemLabel)}>Impostazioni</span>
       </Link>
     </nav>
-    <main {...stylex.props(styles.content)}>{children}</main>
+    <div {...stylex.props(styles.main)}>
+      <SaveNotice />
+      <main {...stylex.props(styles.content)}>{children}</main>
+    </div>
   </div>
 );

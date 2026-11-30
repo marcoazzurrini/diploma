@@ -35,6 +35,7 @@ import { curriculum } from "../app/courses.ts";
 import { formatLevel, formatMinutes } from "../app/format.ts";
 import { readLearner, record, useLearner } from "../app/learner.ts";
 import type { Learner } from "../app/learner.ts";
+import { markSessionClosed, markSessionOpen } from "../app/open-session.ts";
 import {
   eventsOf,
   questionsOfItem,
@@ -852,6 +853,18 @@ const RunningSession = (props: RunningProps) => {
         logTime(nextSpent);
       }
 
+      // While tasks remain, remember the session so it can be offered again
+      // if the tab closes. Once it is over there is nothing to resume.
+      if (next.activity === undefined) {
+        markSessionClosed();
+      } else {
+        markSessionOpen(
+          courseId === undefined
+            ? { at: now, minutes: props.minutes }
+            : { at: now, courseId, minutes: props.minutes }
+        );
+      }
+
       setRunning({
         activity: next.activity,
         progress: next.progress,
@@ -859,10 +872,21 @@ const RunningSession = (props: RunningProps) => {
         turn: turn + 1,
       });
     },
-    [activity, learner.scheduler, learner.state, progress, spent, turn]
+    [
+      activity,
+      courseId,
+      learner.scheduler,
+      learner.state,
+      progress,
+      props.minutes,
+      spent,
+      turn,
+    ]
   );
 
   const exit = () => {
+    markSessionClosed();
+
     if (!logged.current) {
       logged.current = true;
       logTime(spent);
