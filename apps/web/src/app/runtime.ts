@@ -1,9 +1,10 @@
 import { ModelGrader, ModelUnavailable } from "@diploma/grading";
-import { answerLogLayer, identityLayer } from "@diploma/log";
+import { answerLogLayer, httpRemoteLayer, identityLayer } from "@diploma/log";
 import { Effect, Layer, ManagedRuntime } from "effect";
 import { EventJournal } from "effect/eventlog";
 
 import { gradeAnswers } from "./grade.ts";
+import { syncTransport } from "./sync.ts";
 
 const IDENTITY_KEY = "diploma.identity";
 
@@ -47,7 +48,13 @@ const makeRuntime = () => {
     EventJournal.layerIndexedDb({ database: "diploma-log" })
   ).pipe(Layer.provide(identity));
 
-  return ManagedRuntime.make(Layer.mergeAll(answerLog, modelGrader));
+  // Entries reach the server within this long of being written, and entries
+  // from another device arrive within the same time.
+  const synced = httpRemoteLayer(syncTransport, "15 seconds").pipe(
+    Layer.provideMerge(answerLog)
+  );
+
+  return ManagedRuntime.make(Layer.mergeAll(synced, modelGrader));
 };
 
 export type AppRuntime = ReturnType<typeof makeRuntime>;

@@ -4,4 +4,12 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "main": "@tanstack/react-start/server-entry",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "diploma",
+      "database_id": "b2c43f51-1403-4fa8-bb83-34f0e7cc4300",
+      "migrations_dir": "../../packages/db/migrations",
+    },
+  ],
 }

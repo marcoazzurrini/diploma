@@ -2,7 +2,7 @@ import { courseLoad } from "@diploma/core";
 import { color, font, radius } from "@diploma/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { Link } from "@tanstack/react-router";
-import { GraduationCap, Sun } from "lucide-react";
+import { GraduationCap, Settings, Sun } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { courses, curriculum } from "../app/courses.ts";
@@ -72,6 +72,7 @@ const styles = stylex.create({
     fontFamily: font.sans,
     minHeight: "100dvh",
   },
+  spacer: { flex: 1 },
   sidebar: {
     backgroundColor: color.bgSubtle,
     borderInlineEndColor: color.border,
@@ -142,6 +143,15 @@ export const Shell = ({ children, learner, now }: ShellProps) => (
           );
         })}
       </div>
+      <span {...stylex.props(styles.spacer)} />
+      <Link
+        activeProps={stylex.props(styles.item, styles.itemActive)}
+        to="/impostazioni"
+        {...stylex.props(styles.item)}
+      >
+        <Settings aria-hidden size={18} />
+        <span {...stylex.props(styles.itemLabel)}>Impostazioni</span>
+      </Link>
     </nav>
     <main {...stylex.props(styles.content)}>{children}</main>
   </div>

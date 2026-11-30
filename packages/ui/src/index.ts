@@ -26,3 +26,5 @@ export {
 } from "./tag.tsx";
 
 export { Text, type TextProps, type TextVariant } from "./text.tsx";
+
+export { TextField, type TextFieldProps } from "./text-field.tsx";

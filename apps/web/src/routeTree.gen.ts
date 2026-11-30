@@ -10,12 +10,20 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ImpostazioniRouteImport } from './routes/impostazioni'
 import { Route as SessioneRouteImport } from './routes/sessione'
 import { Route as UiRouteImport } from './routes/ui'
+import { Route as ApiLogRouteImport } from './routes/api/log'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImpostazioniRoute = ImpostazioniRouteImport.update({
+  id: '/impostazioni',
+  path: '/impostazioni',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SessioneRoute = SessioneRouteImport.update({
@@ -28,35 +36,65 @@ const UiRoute = UiRouteImport.update({
   path: '/ui',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiLogRoute = ApiLogRouteImport.update({
+  id: '/api/log',
+  path: '/api/log',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/impostazioni': typeof ImpostazioniRoute
   '/sessione': typeof SessioneRoute
   '/ui': typeof UiRoute
+  '/api/log': typeof ApiLogRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/impostazioni': typeof ImpostazioniRoute
   '/sessione': typeof SessioneRoute
   '/ui': typeof UiRoute
+  '/api/log': typeof ApiLogRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/impostazioni': typeof ImpostazioniRoute
   '/sessione': typeof SessioneRoute
   '/ui': typeof UiRoute
+  '/api/log': typeof ApiLogRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sessione' | '/ui'
+  fullPaths:
+    '/' | '/impostazioni' | '/sessione' | '/ui' | '/api/log' | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sessione' | '/ui'
-  id: '__root__' | '/' | '/sessione' | '/ui'
+  to: '/' | '/impostazioni' | '/sessione' | '/ui' | '/api/log' | '/api/auth/$'
+  id:
+    | '__root__'
+    | '/'
+    | '/impostazioni'
+    | '/sessione'
+    | '/ui'
+    | '/api/log'
+    | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ImpostazioniRoute: typeof ImpostazioniRoute
   SessioneRoute: typeof SessioneRoute
   UiRoute: typeof UiRoute
+  ApiLogRoute: typeof ApiLogRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -66,6 +104,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/impostazioni': {
+      id: '/impostazioni'
+      path: '/impostazioni'
+      fullPath: '/impostazioni'
+      preLoaderRoute: typeof ImpostazioniRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sessione': {
@@ -82,13 +127,30 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/log': {
+      id: '/api/log'
+      path: '/api/log'
+      fullPath: '/api/log'
+      preLoaderRoute: typeof ApiLogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ImpostazioniRoute: ImpostazioniRoute,
   SessioneRoute: SessioneRoute,
   UiRoute: UiRoute,
+  ApiLogRoute: ApiLogRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

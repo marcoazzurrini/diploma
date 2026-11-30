@@ -1,0 +1,32 @@
+import {
+  index,
+  integer,
+  sqliteTable,
+  text,
+  uniqueIndex,
+} from "drizzle-orm/sqlite-core";
+
+import { user } from "./auth-schema.ts";
+
+/**
+ * One entry of a learner's answer log, as the browser encoded it. The server
+ * never reads inside it: it only keeps entries and hands them back in order.
+ */
+export const logEntry = sqliteTable(
+  "log_entry",
+  {
+    /** The encoded entry, as base64. */
+    data: text("data").notNull(),
+    /** The entry's own id, as the browser's event log made it. */
+    entryId: text("entry_id").notNull(),
+    /** Order of arrival. A device asks for everything from a sequence on. */
+    sequence: integer("sequence").primaryKey({ autoIncrement: true }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+  },
+  (table) => [
+    uniqueIndex("log_entry_user_entry_idx").on(table.userId, table.entryId),
+    index("log_entry_user_sequence_idx").on(table.userId, table.sequence),
+  ]
+);

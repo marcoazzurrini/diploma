@@ -12,8 +12,11 @@ import {
 } from "@diploma/grading";
 import type { Judgement } from "@diploma/grading";
 import { createServerFn } from "@tanstack/react-start";
+import { getRequest } from "@tanstack/react-start/server";
 import { env } from "cloudflare:workers";
 import { Schema } from "effect";
+
+import { userIdOf } from "../server/auth.ts";
 
 const DEFAULT_MODEL = "claude-opus-5-5";
 
@@ -74,6 +77,11 @@ const ask = async (
 export const gradeAnswers = createServerFn({ method: "POST" })
   .validator((data: GradingRequest) => decodeRequest(data))
   .handler(async ({ data }): Promise<GradeReply> => {
+    // Grading spends money, so only a signed-in learner may ask for it.
+    if ((await userIdOf(getRequest())) === undefined) {
+      return unavailable("not signed in");
+    }
+
     const apiKey = env.ANTHROPIC_API_KEY;
 
     if (apiKey === undefined || apiKey === "") {
