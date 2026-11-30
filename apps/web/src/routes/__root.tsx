@@ -1,14 +1,25 @@
+import { color, font } from "@diploma/ui/tokens.stylex";
+import * as stylex from "@stylexjs/stylex";
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+
+const styles = stylex.create({
+  body: {
+    backgroundColor: color.bgSubtle,
+    color: color.fg,
+    fontFamily: font.sans,
+    minHeight: "100dvh",
+  },
+});
 
 const RootDocument = ({ children }: { children: ReactNode }) => (
   <html lang="it">
     <head>
       <HeadContent />
     </head>
-    <body>
+    <body {...stylex.props(styles.body)}>
       {children}
       <Scripts />
     </body>

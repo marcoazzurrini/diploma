@@ -1,21 +1,114 @@
+import { Button as BaseButton } from "@base-ui/react/button";
 import * as stylex from "@stylexjs/stylex";
-import type { ComponentProps } from "react";
+import type { ReactNode } from "react";
 
-import { color } from "./tokens.stylex.ts";
+import { color, font, motion, radius } from "./tokens.stylex.ts";
 
 const styles = stylex.create({
+  accent: {
+    backgroundColor: { ":hover": color.accentHover, default: color.accent },
+    borderRadius: radius.md,
+    color: color.accentFg,
+    paddingBlock: 8,
+    paddingInline: 16,
+  },
   base: {
-    backgroundColor: color.primary,
-    color: color.primaryFg,
-    borderRadius: 9999,
+    alignItems: "center",
     borderStyle: "none",
-    paddingBlock: 10,
-    paddingInline: 20,
+    cursor: { ":disabled": "default", default: "pointer" },
+    display: "inline-flex",
+    fontFamily: font.sans,
     fontSize: 15,
     fontWeight: 500,
+    gap: 8,
+    justifyContent: "center",
+    lineHeight: "22px",
+    opacity: { ":disabled": 0.4, default: 1 },
+    outlineColor: color.focus,
+    outlineOffset: 2,
+    outlineStyle: { ":focus-visible": "solid", default: "none" },
+    outlineWidth: 3,
+    scale: { ":active": "0.98", default: null },
+    transitionDuration: motion.fast,
+    transitionProperty: "background-color, scale, opacity",
+    transitionTimingFunction: motion.easeOut,
+    whiteSpace: "nowrap",
+  },
+  ghost: {
+    backgroundColor: { ":hover": color.bgHover, default: "transparent" },
+    borderRadius: radius.sm,
+    color: color.fgMuted,
+    paddingBlock: 6,
+    paddingInline: 10,
+  },
+  icon: {
+    backgroundColor: { ":hover": color.bgHover, default: "transparent" },
+    borderRadius: radius.sm,
+    color: color.fgMuted,
+    height: 32,
+    padding: 0,
+    width: 32,
+  },
+  primary: {
+    backgroundColor: { ":hover": color.primaryHover, default: color.primary },
+    borderRadius: radius.full,
+    color: color.primaryFg,
+    paddingBlock: 8,
+    paddingInline: 20,
+  },
+  secondary: {
+    backgroundColor: { ":hover": color.bgActive, default: color.bgMuted },
+    borderRadius: radius.full,
+    color: color.fg,
+    paddingBlock: 8,
+    paddingInline: 20,
   },
 });
 
-export const Button = (props: ComponentProps<"button">) => (
-  <button type="button" {...props} {...stylex.props(styles.base)} />
+export type ButtonVariant = "primary" | "secondary" | "accent" | "ghost";
+
+export interface ButtonProps {
+  /** A screen has one primary button at most. */
+  readonly variant?: ButtonVariant;
+  readonly disabled?: boolean;
+  readonly type?: "button" | "submit";
+  readonly onClick?: () => void;
+  readonly style?: stylex.StyleXStyles;
+  readonly children: ReactNode;
+}
+
+export const Button = ({
+  children,
+  disabled = false,
+  onClick,
+  style,
+  type = "button",
+  variant = "secondary",
+}: ButtonProps) => (
+  <BaseButton
+    disabled={disabled}
+    onClick={onClick}
+    type={type}
+    {...stylex.props(styles.base, styles[variant], style)}
+  >
+    {children}
+  </BaseButton>
+);
+
+export interface IconButtonProps {
+  /** What the button does, for screen readers. It has no visible text. */
+  readonly label: string;
+  readonly onClick?: () => void;
+  readonly children: ReactNode;
+}
+
+export const IconButton = ({ children, label, onClick }: IconButtonProps) => (
+  <BaseButton
+    aria-label={label}
+    onClick={onClick}
+    type="button"
+    {...stylex.props(styles.base, styles.icon)}
+  >
+    {children}
+  </BaseButton>
 );
