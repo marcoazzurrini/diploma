@@ -1,0 +1,24 @@
+import { defineConfig } from "oxlint";
+import antiSlop from "ultracite/oxlint/anti-slop";
+import core from "ultracite/oxlint/core";
+import react from "ultracite/oxlint/react";
+import tanstack from "ultracite/oxlint/tanstack";
+
+export default defineConfig({
+  env: core.env,
+  extends: [core, react, tanstack, antiSlop],
+  ignorePatterns: [
+    ...(core.ignorePatterns ?? []),
+    ".penna/**",
+    "**/routeTree.gen.ts",
+  ],
+  options: { typeAware: true },
+  overrides: [
+    {
+      // Effect services expose `.use(...)`, which the React hook rule
+      // mistakes for a hook. Only the app and the UI package hold React code.
+      files: ["packages/{core,flows,log,grading,course-format,db,auth}/**"],
+      rules: { "react-hooks/rules-of-hooks": "off" },
+    },
+  ],
+});

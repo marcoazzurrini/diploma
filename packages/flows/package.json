@@ -1,0 +1,13 @@
+{
+  "name": "@diploma/flows",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@xstate/effect": "1.0.0-beta.3",
+    "effect": "4.1.7",
+    "xstate": "6.0.0-beta.7"
+  }
+}

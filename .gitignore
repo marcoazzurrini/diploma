@@ -18,3 +18,10 @@ design/reference/notion/ledger.json
 .env
 .env.*
 node_modules/
+
+# Build output and local tool state
+dist/
+.wrangler/
+.tanstack/
+.dev.vars
+*.tsbuildinfo

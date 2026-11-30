@@ -1,0 +1,11 @@
+{
+  "name": "@diploma/log",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "effect": "4.1.7"
+  }
+}
