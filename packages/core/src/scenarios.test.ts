@@ -1,6 +1,12 @@
 import { beforeAll, expect, test } from "bun:test";
 
-import { ItemId, ProblemId, StepId, TopicId } from "@diploma/course-format";
+import {
+  ItemId,
+  MisconceptionId,
+  ProblemId,
+  StepId,
+  TopicId,
+} from "@diploma/course-format";
 
 import { AnswerId } from "./events.ts";
 import type { LearnerEvent } from "./events.ts";
@@ -12,6 +18,7 @@ import {
   recordPlacement,
 } from "./placement.ts";
 import { replay } from "./replay.ts";
+import { buildSession } from "./session.ts";
 import {
   dueReviews,
   skillLevel,
@@ -472,4 +479,106 @@ test("in the last weeks before an exam every card comes due again", () => {
 
   expect(dueBeforePass.length).toBe(0);
   expect(dueOnEve.length).toBe(items.length);
+});
+
+test("a wrong follow-up confirms a misconception, a right one drops it", () => {
+  const misconceptionId = MisconceptionId.make("m1");
+
+  const suspected: LearnerEvent = {
+    _tag: "MisconceptionSuspected",
+    at: T0,
+    courseId: MATH,
+    misconceptionId,
+    topicId: AREA,
+  };
+
+  const follow = (at: number, correct: boolean): LearnerEvent => ({
+    _tag: "DiagnosticAnswered",
+    at,
+    correct,
+    courseId: MATH,
+    misconceptionId,
+    topicId: AREA,
+  });
+
+  expect(
+    stateAfter([suspected]).misconceptions.get(misconceptionId)?.status
+  ).toBe("suspected");
+  expect(
+    stateAfter([suspected, follow(T0 + 1, true)]).misconceptions.size
+  ).toBe(0);
+
+  const confirmed = [suspected, follow(T0 + 1, false)];
+
+  expect(
+    stateAfter(confirmed).misconceptions.get(misconceptionId)?.status
+  ).toBe("confirmed");
+});
+
+test("a confirmed misconception is resolved by right answers on two different days", () => {
+  const misconceptionId = MisconceptionId.make("m1");
+
+  const follow = (at: number, correct: boolean): LearnerEvent => ({
+    _tag: "DiagnosticAnswered",
+    at,
+    correct,
+    courseId: MATH,
+    misconceptionId,
+    topicId: AREA,
+  });
+
+  const confirmed = [follow(T0, false)];
+
+  const sameDay = [
+    ...confirmed,
+    follow(T0 + 1000, true),
+    follow(T0 + 2000, true),
+  ];
+
+  const twoDays = [
+    ...confirmed,
+    follow(T0 + 1000, true),
+    follow(T0 + DAY_MS, true),
+  ];
+
+  const relapse = [
+    ...confirmed,
+    follow(T0 + 1000, true),
+    follow(T0 + DAY_MS, false),
+  ];
+
+  expect(stateAfter(sameDay).misconceptions.get(misconceptionId)?.status).toBe(
+    "confirmed"
+  );
+  expect(stateAfter(twoDays).misconceptions.get(misconceptionId)?.status).toBe(
+    "resolved"
+  );
+  expect(
+    stateAfter(relapse).misconceptions.get(misconceptionId)?.rightDays
+  ).toEqual([]);
+});
+
+test("a confirmed misconception is asked again once a day, first in the session", () => {
+  const misconceptionId = MisconceptionId.make("m1");
+
+  const events: LearnerEvent[] = [
+    placedAll(T0, [EQUAZIONI, POLINOMI, DEFINITO, AREA]),
+    {
+      _tag: "DiagnosticAnswered",
+      at: T0 + 1,
+      correct: false,
+      courseId: MATH,
+      misconceptionId,
+      topicId: AREA,
+    },
+  ];
+
+  const planAt = (now: number) =>
+    buildSession(
+      { curriculum: sampleCurriculum, scheduler, state: stateAfter(events) },
+      { courseId: MATH, minutes: 15, now }
+    ).blocks.flatMap((block) => block.tasks);
+
+  expect(planAt(T0 + 2).some((task) => task._tag === "Diagnostic")).toBe(false);
+  expect(planAt(T0 + DAY_MS)[0]?._tag).toBe("Diagnostic");
 });

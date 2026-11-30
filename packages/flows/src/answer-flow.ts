@@ -37,15 +37,27 @@ export type FlowOutput = typeof FlowOutput.Type;
 export const isRight = (slot: Slot): boolean =>
   slot.judgement !== undefined && slot.judgement.correct !== slot.overruled;
 
+/** The misconception a wrong answer gives away, when it walks into one of the question's traps. */
+const trapped = (question: Question, answer: string): string | undefined =>
+  question.traps?.find((trap) => runCheck(trap.check, answer) === "right")
+    ?.misconceptionId;
+
 const judgeByCode = (
   question: Question,
   answer: string
 ): Judgement | undefined => {
   const result = runCheck(question.check, answer);
 
-  return result === "undecided"
-    ? undefined
-    : { correct: result === "right", grader: "code" };
+  if (result === "undecided") {
+    return undefined;
+  }
+
+  const misconceptionId =
+    result === "wrong" ? trapped(question, answer) : undefined;
+
+  return misconceptionId === undefined
+    ? { correct: result === "right", grader: "code" }
+    : { correct: false, grader: "code", misconceptionId };
 };
 
 const undecided = (slots: readonly Slot[]) =>

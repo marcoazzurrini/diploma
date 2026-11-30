@@ -1,6 +1,7 @@
 import type {
   CourseId,
   ItemId,
+  MisconceptionId,
   ProblemId,
   TopicId,
 } from "@diploma/course-format";
@@ -17,6 +18,7 @@ import type {
   ItemState,
   KnowledgeState,
   LearnerState,
+  MisconceptionState,
   SkillState,
 } from "./state.ts";
 import {
@@ -45,6 +47,7 @@ interface Draft {
   readonly placedCourses: Set<CourseId>;
   readonly minutesByDay: Map<number, number>;
   readonly suspended: Set<string>;
+  readonly misconceptions: Map<MisconceptionId, MisconceptionState>;
 }
 
 interface Context {
@@ -441,6 +444,69 @@ const placeTopic = (context: Context, topicId: TopicId, at: number) => {
   }
 };
 
+/** Days with a right follow-up answer that resolve a confirmed misconception. */
+const RIGHT_DAYS_TO_RESOLVE = 2;
+
+/** A topic that is the remedy of a confirmed misconception is reviewed at once. */
+const queueRemedy = (context: Context, misconceptionId: MisconceptionId) => {
+  const { curriculum, draft } = context;
+
+  for (const topic of curriculum.topics.values()) {
+    const found =
+      topic.kind === "skill"
+        ? topic.misconceptions.find((entry) => entry.id === misconceptionId)
+        : undefined;
+
+    const remedy =
+      found === undefined ? undefined : draft.skills.get(found.remedyTopicId);
+
+    if (remedy?.memory !== undefined) {
+      draft.skills.set(remedy.topicId, { ...remedy, checkDue: true });
+    }
+  }
+};
+
+/**
+ * A follow-up answer settles a suspicion: wrong confirms the misconception,
+ * right drops it. A confirmed one is resolved by right answers on two days.
+ */
+const applyDiagnostic = (
+  context: Context,
+  answer: Extract<LearnerEvent, { _tag: "DiagnosticAnswered" }>
+) => {
+  const { draft } = context;
+  const { at, correct, misconceptionId, topicId } = answer;
+  const known = draft.misconceptions.get(misconceptionId);
+  const day = Math.floor(at / DAY_MS);
+
+  if (known === undefined || known.status === "suspected") {
+    if (correct) {
+      draft.misconceptions.delete(misconceptionId);
+    } else {
+      draft.misconceptions.set(misconceptionId, {
+        askedAt: at,
+        misconceptionId,
+        rightDays: [],
+        status: "confirmed",
+        topicId,
+      });
+      queueRemedy(context, misconceptionId);
+    }
+
+    return;
+  }
+
+  const rightDays = correct ? [...new Set([...known.rightDays, day])] : [];
+
+  draft.misconceptions.set(misconceptionId, {
+    ...known,
+    askedAt: at,
+    rightDays,
+    status:
+      rightDays.length >= RIGHT_DAYS_TO_RESOLVE ? "resolved" : "confirmed",
+  });
+};
+
 const readBeforeReplay = (): void => {
   // Overrides and suspensions are collected before the replay starts.
 };
@@ -449,6 +515,22 @@ const applyEvent = (context: Context, event: LearnerEvent) => {
   const { draft } = context;
   LearnerEvent.match(event, {
     ContentSuspended: readBeforeReplay,
+    DiagnosticAnswered: (answer) => {
+      applyDiagnostic(context, answer);
+    },
+    MisconceptionSuspected: ({ misconceptionId, topicId }) => {
+      const known = draft.misconceptions.get(misconceptionId);
+
+      if (known === undefined || known.status === "resolved") {
+        draft.misconceptions.set(misconceptionId, {
+          askedAt: undefined,
+          misconceptionId,
+          rightDays: [],
+          status: "suspected",
+          topicId,
+        });
+      }
+    },
     ItemAnswered: (answer) => {
       applyItem(context, answer);
     },
@@ -512,6 +594,7 @@ export const replay = (
     placedCourses: new Set(),
     placements: new Map(),
     skills: new Map(),
+    misconceptions: new Map(),
     suspended,
   };
 

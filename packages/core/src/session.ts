@@ -1,6 +1,7 @@
 import type {
   CourseId,
   ItemId,
+  MisconceptionId,
   Problem,
   ProblemId,
   SkillTopic,
@@ -43,6 +44,14 @@ export type Task =
       readonly _tag: "Lesson";
       readonly courseId: CourseId;
       readonly topicId: TopicId;
+      readonly minutes: number;
+    }
+  /** The follow-up question of a suspected or confirmed misconception. */
+  | {
+      readonly _tag: "Diagnostic";
+      readonly courseId: CourseId;
+      readonly topicId: TopicId;
+      readonly misconceptionId: MisconceptionId;
       readonly minutes: number;
     };
 
@@ -409,6 +418,42 @@ interface Subject {
   readonly lessons: readonly TopicId[];
 }
 
+/**
+ * Follow-up questions owed in a course: every suspected misconception, and
+ * every confirmed one not yet asked today.
+ */
+const diagnosticTasks = (
+  inputs: Inputs,
+  courseId: CourseId,
+  now: number
+): readonly Task[] => {
+  const { curriculum, state } = inputs;
+  const today = Math.floor(now / DAY_MS);
+  const tasks: Task[] = [];
+
+  for (const entry of state.misconceptions.values()) {
+    const askedToday =
+      entry.askedAt !== undefined &&
+      Math.floor(entry.askedAt / DAY_MS) === today;
+
+    const owed =
+      entry.status === "suspected" ||
+      (entry.status === "confirmed" && !askedToday);
+
+    if (owed && curriculum.courseOf.get(entry.topicId) === courseId) {
+      tasks.push({
+        _tag: "Diagnostic",
+        courseId,
+        minutes: MINUTES.recall,
+        misconceptionId: entry.misconceptionId,
+        topicId: entry.topicId,
+      });
+    }
+  }
+
+  return tasks;
+};
+
 const subjectOf = (
   inputs: Inputs,
   request: SessionRequest,
@@ -431,7 +476,11 @@ const subjectOf = (
     courseId,
     dueCount: due.length,
     lessons: withLessons ? lessonTopics(inputs, courseId) : [],
-    reviews: [...remediation, ...owed],
+    reviews: [
+      ...diagnosticTasks(inputs, courseId, request.now),
+      ...remediation,
+      ...owed,
+    ],
   };
 };
 

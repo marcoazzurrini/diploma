@@ -7,14 +7,28 @@ import {
 } from "@diploma/core";
 import type { LearnerEvent, SessionLength } from "@diploma/core";
 import { CourseId } from "@diploma/course-format";
-import type { Course, Problem, Topic } from "@diploma/course-format";
-import { currentActivity, finishActivity, startSession } from "@diploma/flows";
+import type {
+  Course,
+  Misconception,
+  Problem,
+  Topic,
+} from "@diploma/course-format";
+import {
+  currentActivity,
+  extendSession,
+  finishActivity,
+  insertFirst,
+  isRight,
+  minutesLeft,
+  startSession,
+} from "@diploma/flows";
 import type { Activity, FlowOutput, SessionProgress } from "@diploma/flows";
-import { Button, Card, IconTile, Kbd, Tag, Text } from "@diploma/ui";
+import { Button, Callout, Card, IconTile, Kbd, Tag, Text } from "@diploma/ui";
 import { color, radius, shadow } from "@diploma/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Schema } from "effect";
+import { Search as SearchIcon } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { curriculum } from "../app/courses.ts";
@@ -24,6 +38,7 @@ import type { Learner } from "../app/learner.ts";
 import {
   eventsOf,
   questionsOfItem,
+  questionsOfDiagnostic,
   questionsOfProblem,
 } from "../app/session-events.ts";
 import { AnswerTask } from "../components/answer-task.tsx";
@@ -33,6 +48,8 @@ import { LevelScale } from "../components/level-scale.tsx";
 import { SessionChrome } from "../components/session-chrome.tsx";
 
 type Ready = Extract<Learner, { status: "ready" }>;
+
+const NONE: readonly Misconception[] = [];
 
 const Search = Schema.Struct({
   materia: Schema.optionalKey(CourseId),
@@ -181,7 +198,7 @@ const CardTask = ({ activity, course, onDone, topic }: TaskProps) => {
   const tag = <Tag color={course.color}>{topic.title}</Tag>;
 
   return (
-    <div {...stylex.props(styles.column, styles.narrow)}>
+    <div data-task={item.id} {...stylex.props(styles.column, styles.narrow)}>
       <Card kind="task" style={styles.card}>
         <AnswerTask
           asking={
@@ -230,9 +247,12 @@ const ProblemTask = ({
       ? topic.problems.find((entry) => entry.id === activity.problemId)
       : undefined;
 
+  const misconceptions = topic.kind === "skill" ? topic.misconceptions : NONE;
+
   const questions = useMemo(
-    () => (problem === undefined ? [] : questionsOfProblem(problem)),
-    [problem]
+    () =>
+      problem === undefined ? [] : questionsOfProblem(problem, misconceptions),
+    [misconceptions, problem]
   );
 
   const [judging, setJudging] = useState(false);
@@ -281,6 +301,7 @@ const ProblemTask = ({
 
   return (
     <div
+      data-task={problem.id}
       {...stylex.props(styles.column, judging ? styles.regular : styles.wide)}
     >
       <div {...stylex.props(styles.panes)}>
@@ -420,8 +441,90 @@ const ExampleTask = ({ course, learner, onDone, topic }: TaskProps) => {
   );
 };
 
+/** The follow-up question of a misconception. A wrong answer confirms it. */
+const DiagnosticTask = ({ activity, course, onDone, topic }: TaskProps) => {
+  const misconception =
+    activity._tag === "Diagnostic" && topic.kind === "skill"
+      ? topic.misconceptions.find(
+          (entry) => entry.id === activity.misconceptionId
+        )
+      : undefined;
+
+  const questions = useMemo(
+    () =>
+      misconception === undefined ? [] : questionsOfDiagnostic(misconception),
+    [misconception]
+  );
+
+  const finish = useCallback(
+    (output: FlowOutput) => {
+      const [slot] = output._tag === "Graded" ? output.slots : [];
+
+      onDone(
+        slot === undefined || misconception === undefined
+          ? []
+          : [
+              {
+                _tag: "DiagnosticAnswered",
+                at: Date.now(),
+                correct: isRight(slot),
+                courseId: activity.courseId,
+                misconceptionId: misconception.id,
+                topicId: topic.id,
+              },
+            ]
+      );
+    },
+    [activity.courseId, misconception, onDone, topic.id]
+  );
+
+  const noteIfWrong = useCallback(
+    (wrong: number) => (wrong === 0 ? "" : (misconception?.note ?? "")),
+    [misconception]
+  );
+
+  if (misconception === undefined) {
+    return null;
+  }
+
+  const tag = <Tag color={course.color}>{topic.title}</Tag>;
+
+  return (
+    <div
+      data-task={misconception.id}
+      {...stylex.props(styles.column, styles.narrow)}
+    >
+      <Card kind="task" style={styles.card}>
+        <AnswerTask
+          afterVerdict={noteIfWrong}
+          asking={
+            <>
+              <div {...stylex.props(styles.cardHead)}>{tag}</div>
+              <Text as="h1" variant="h2">
+                {misconception.diagnostic.prompt}
+              </Text>
+            </>
+          }
+          judgedHead={
+            <>
+              <div {...stylex.props(styles.cardHead)}>{tag}</div>
+              <Text style={styles.muted} variant="reading">
+                {misconception.diagnostic.prompt}
+              </Text>
+            </>
+          }
+          onFinished={finish}
+          questions={questions}
+          stepPrompts={false}
+        />
+      </Card>
+    </div>
+  );
+};
+
 const tasks = {
   Card: CardTask,
+  Diagnostic: DiagnosticTask,
   Example: ExampleTask,
   Problem: ProblemTask,
   Reading: ReadingTask,
@@ -517,6 +620,26 @@ interface EndProps {
 const End = ({ learner, onHome, onMore, progress, spent }: EndProps) => {
   const summaries = summarize(learner, progress, spent);
 
+  /** Misconceptions a follow-up question confirmed during this session. */
+  const confirmed = [...learner.state.misconceptions.values()].flatMap(
+    (entry) => {
+      const topic = curriculum.topics.get(entry.topicId);
+
+      const known =
+        topic?.kind === "skill"
+          ? topic.misconceptions.find(
+              (found) => found.id === entry.misconceptionId
+            )
+          : undefined;
+
+      const now =
+        entry.status === "confirmed" &&
+        (entry.askedAt ?? 0) >= progress.startedAt;
+
+      return known !== undefined && now ? [known.description] : [];
+    }
+  );
+
   const totalMinutes = summaries.reduce(
     (sum, summary) => sum + summary.minutes,
     0
@@ -567,6 +690,15 @@ const End = ({ learner, onHome, onMore, progress, spent }: EndProps) => {
           </div>
         ))}
       </div>
+      {confirmed.map((text) => (
+        <Callout
+          icon={<SearchIcon aria-hidden size={18} />}
+          key={text}
+          tone="warning"
+        >
+          Errore ricorrente: {text}
+        </Callout>
+      ))}
       {progress.postponed === 0 ? null : (
         <Text variant="body">
           {progress.postponed === 1
@@ -677,7 +809,43 @@ const RunningSession = (props: RunningProps) => {
 
       const latest = readLearner();
       const state = latest.status === "ready" ? latest.state : learner.state;
-      const next = currentActivity(curriculum, state, finishActivity(progress));
+      let finished = finishActivity(progress);
+
+      // A suspicion is followed up at once, by its question, before anything else.
+      for (const event of events) {
+        if (event._tag === "MisconceptionSuspected") {
+          finished = insertFirst(finished, {
+            _tag: "Diagnostic",
+            courseId: event.courseId,
+            misconceptionId: event.misconceptionId,
+            topicId: event.topicId,
+          });
+        }
+      }
+
+      let next = currentActivity(curriculum, state, finished);
+
+      // When the queue runs out with time to spare, plan the rest: a lesson
+      // may have unlocked the next topic since the session began.
+      const lastCourse = next.progress.blocks.at(-1)?.courseId;
+      const spare = minutesLeft(next.progress);
+
+      if (
+        next.activity === undefined &&
+        lastCourse !== undefined &&
+        spare >= 5
+      ) {
+        const more = buildSession(
+          { curriculum, scheduler: learner.scheduler, state },
+          { courseId: lastCourse, minutes: spare, now }
+        );
+
+        next = currentActivity(
+          curriculum,
+          state,
+          extendSession(curriculum, next.progress, more)
+        );
+      }
 
       if (next.activity === undefined && !logged.current) {
         logged.current = true;
@@ -691,7 +859,7 @@ const RunningSession = (props: RunningProps) => {
         turn: turn + 1,
       });
     },
-    [activity, learner.state, progress, spent, turn]
+    [activity, learner.scheduler, learner.state, progress, spent, turn]
   );
 
   const exit = () => {

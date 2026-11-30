@@ -44,6 +44,7 @@ export {
 
 export type {
   ItemState,
+  MisconceptionState,
   KnowledgeState,
   LearnerState,
   SkillPhase,

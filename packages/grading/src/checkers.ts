@@ -1,5 +1,7 @@
 import type { Check } from "@diploma/course-format";
 
+import { sameFormula } from "./formula.ts";
+
 /**
  * What a code check concluded. `undecided` means code cannot judge the
  * answer, so a language model or the learner has to.
@@ -92,7 +94,13 @@ export const runCheck = (
     }
 
     case "Formula": {
-      return "undecided";
+      const same = sameFormula(check.expected, answer);
+
+      if (same === undefined) {
+        return "undecided";
+      }
+
+      return same ? "right" : "wrong";
     }
 
     default: {

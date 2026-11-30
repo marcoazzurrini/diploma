@@ -191,3 +191,48 @@ test("contesting a verdict flips it, and contesting again restores it", async ()
     restored: [false],
   });
 });
+
+test("a wrong answer that walks into a trap names its misconception", async () => {
+  const area: Question = {
+    check: { _tag: "Numeric", tolerance: 0.001, value: 4 },
+    expected: "4",
+    id: "area",
+    long: false,
+    prompt: "Area",
+    traps: [
+      {
+        check: { _tag: "Numeric", tolerance: 0.001, value: -4 },
+        misconceptionId: "ordine",
+      },
+    ],
+  };
+
+  const judge = (answer: string) =>
+    Effect.gen(function* () {
+      const actor = yield* createEffectActor(answerFlow, {
+        input: { questions: [area] },
+      });
+
+      yield* send(actor, { answers: [answer], type: "CONFIRM" });
+
+      const snapshot = yield* waitFor(actor, (state) =>
+        state.matches("verdict")
+      );
+
+      return snapshot.context.slots[0]?.judgement;
+    });
+
+  expect(await run(judge("-4"), offline)).toEqual({
+    correct: false,
+    grader: "code",
+    misconceptionId: "ordine",
+  });
+  expect(await run(judge("9"), offline)).toEqual({
+    correct: false,
+    grader: "code",
+  });
+  expect(await run(judge("4"), offline)).toEqual({
+    correct: true,
+    grader: "code",
+  });
+});

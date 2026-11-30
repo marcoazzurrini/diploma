@@ -68,6 +68,17 @@ export const Item = Schema.Struct({
 
 export type Item = typeof Item.Type;
 
+/**
+ * A wrong answer that gives a misconception away. When an answer passes the
+ * trap's check, the misconception is suspected without asking a model.
+ */
+export const Trap = Schema.Struct({
+  check: Check,
+  misconceptionId: MisconceptionId,
+});
+
+export type Trap = typeof Trap.Type;
+
 /** One graded step of a problem. It names the topic it exercises. */
 export const Step = Schema.Struct({
   check: Schema.optionalKey(Check),
@@ -77,6 +88,7 @@ export const Step = Schema.Struct({
   id: StepId,
   prompt: Text,
   topicId: TopicId,
+  traps: Schema.optionalKey(Schema.Array(Trap)),
 });
 
 export type Step = typeof Step.Type;

@@ -2,8 +2,18 @@ import { Check, RubricPoint } from "@diploma/course-format";
 import { Context, Data, Schema } from "effect";
 import type { Effect } from "effect";
 
+/** A known wrong idea the grader may recognise in an answer. */
+export const KnownMisconception = Schema.Struct({
+  description: Schema.String,
+  id: Schema.String,
+});
+
+export type KnownMisconception = typeof KnownMisconception.Type;
+
 /** One thing to judge: an item, or one step of a problem. */
 export const Question = Schema.Struct({
+  /** Wrong ideas of the question's topic. A verdict may name one of these and no other. */
+  misconceptions: Schema.optionalKey(Schema.Array(KnownMisconception)),
   check: Schema.optionalKey(Check),
   expected: Schema.String,
   id: Schema.String,
@@ -11,6 +21,12 @@ export const Question = Schema.Struct({
   long: Schema.Boolean,
   prompt: Schema.String,
   rubric: Schema.optionalKey(Schema.NonEmptyArray(RubricPoint)),
+  /** Wrong answers that give a misconception away without asking a model. */
+  traps: Schema.optionalKey(
+    Schema.Array(
+      Schema.Struct({ check: Check, misconceptionId: Schema.String })
+    )
+  ),
 });
 
 export type Question = typeof Question.Type;
@@ -24,6 +40,8 @@ export type GradedBy = typeof GradedBy.Type;
 export const Judgement = Schema.Struct({
   correct: Schema.Boolean,
   grader: GradedBy,
+  /** A misconception this wrong answer points to. It is only a suspicion until a follow-up question confirms it. */
+  misconceptionId: Schema.optionalKey(Schema.String),
   reason: Schema.optionalKey(Schema.String),
 });
 

@@ -7,7 +7,10 @@ export {
 
 export {
   currentActivity,
+  extendSession,
   finishActivity,
+  insertFirst,
+  minutesLeft,
   skipTopic,
   startSession,
   type Activity,

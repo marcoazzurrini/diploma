@@ -1,6 +1,7 @@
 import type {
   CourseId,
   ItemId,
+  MisconceptionId,
   ProblemId,
   TopicId,
 } from "@diploma/course-format";
@@ -59,6 +60,21 @@ export interface ItemState {
   readonly memory: Memory | undefined;
 }
 
+/**
+ * A misconception the learner may hold. `suspected` waits for its follow-up
+ * question; `confirmed` stays until that question is answered right on two
+ * different days.
+ */
+export interface MisconceptionState {
+  readonly misconceptionId: MisconceptionId;
+  readonly topicId: TopicId;
+  readonly status: "suspected" | "confirmed" | "resolved";
+  /** Day numbers on which the follow-up was answered right since it was confirmed. */
+  readonly rightDays: readonly number[];
+  /** When the follow-up question was last answered. */
+  readonly askedAt: number | undefined;
+}
+
 /** Everything the app believes about the learner, rebuilt from the answer log. */
 export interface LearnerState {
   readonly skills: ReadonlyMap<TopicId, SkillState>;
@@ -72,4 +88,5 @@ export interface LearnerState {
   readonly minutesByDay: ReadonlyMap<number, number>;
   /** Items and problems the user reported as wrong. */
   readonly suspended: ReadonlySet<string>;
+  readonly misconceptions: ReadonlyMap<MisconceptionId, MisconceptionState>;
 }

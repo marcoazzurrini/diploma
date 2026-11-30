@@ -1,15 +1,18 @@
 import { isRight } from "@diploma/flows";
 import type { FlowOutput } from "@diploma/flows";
+import { formulaTex } from "@diploma/grading";
 import type { Question } from "@diploma/grading";
-import { AnswerField, Button, Kbd, Text } from "@diploma/ui";
+import { AnswerField, Button, Callout, Kbd, Text } from "@diploma/ui";
 import { color, font, radius } from "@diploma/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
-import { Check, Sparkles, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Check, Search, Sparkles, X } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
 import { useAnswerFlow } from "../app/use-answer-flow.ts";
 import type { FlowSnapshot } from "../app/use-answer-flow.ts";
+import { Formula } from "./blocks.tsx";
+import { FormulaField, formulaReads } from "./formula-field.tsx";
 
 type Slot = FlowSnapshot["context"]["slots"][number];
 
@@ -119,6 +122,21 @@ const styles = stylex.create({
   },
 });
 
+const isFormula = (question: Question): boolean =>
+  question.check?._tag === "Formula";
+
+interface ShownProps {
+  readonly question: Question;
+  readonly text: string;
+}
+
+/** An answer as the learner should read it: a formula typeset, anything else as text. */
+const Shown = ({ question, text }: ShownProps) => {
+  const tex = isFormula(question) ? formulaTex(text) : undefined;
+
+  return tex === undefined ? text : <Formula tex={tex} />;
+};
+
 const graderNote = (slot: Slot): string | undefined => {
   if (slot.overruled) {
     return "Corretto da te";
@@ -182,13 +200,15 @@ const SlotVerdict = ({ onContest, showPrompt, slot }: SlotVerdictProps) => {
           {slot.answer.trim() === "" ? null : (
             <div {...stylex.props(styles.box, styles.boxGiven)}>
               <span {...stylex.props(styles.boxLabel)}>Tu</span>
-              <span {...stylex.props(styles.boxValue)}>{slot.answer}</span>
+              <span {...stylex.props(styles.boxValue)}>
+                <Shown question={slot.question} text={slot.answer} />
+              </span>
             </div>
           )}
           <div {...stylex.props(styles.box, styles.boxExpected)}>
             <span {...stylex.props(styles.boxLabel)}>Atteso</span>
             <span {...stylex.props(styles.boxValue)}>
-              {slot.question.expected}
+              <Shown question={slot.question} text={slot.question.expected} />
             </span>
           </div>
         </div>
@@ -253,7 +273,7 @@ const SelfMark = ({ onMark, slots }: SelfMarkProps) => {
           <div {...stylex.props(styles.box, styles.boxExpected)}>
             <span {...stylex.props(styles.boxLabel)}>Atteso</span>
             <span {...stylex.props(styles.boxValue)}>
-              {slot.question.expected}
+              <Shown question={slot.question} text={slot.question.expected} />
             </span>
           </div>
           {(
@@ -337,8 +357,16 @@ const Answering = ({
   const last = at === questions.length - 1;
   const current = answers[at] ?? "";
 
+  const currentQuestion = questions[at];
+
+  const ready =
+    current.trim() !== "" &&
+    (currentQuestion === undefined ||
+      !isFormula(currentQuestion) ||
+      formulaReads(current));
+
   const forward = () => {
-    if (current.trim() === "" || grading) {
+    if (!ready || grading) {
       return;
     }
 
@@ -379,7 +407,9 @@ const Answering = ({
                   <span {...stylex.props(styles.stepLabel)}>
                     {question.prompt}
                   </span>
-                  <span {...stylex.props(styles.answered)}>{value}</span>
+                  <span {...stylex.props(styles.answered)}>
+                    <Shown question={question} text={value} />
+                  </span>
                 </div>
               ) : (
                 <span {...stylex.props(styles.stepTitle, styles.stepTitleWait)}>
@@ -414,19 +444,37 @@ const Answering = ({
                 </span>
               </div>
             ) : null}
-            <AnswerField
-              autoFocus
-              label={question.prompt}
-              locked={grading}
-              onChange={(next) => {
-                setAnswers(
-                  answers.map((entry, slot) => (slot === index ? next : entry))
-                );
-              }}
-              onSubmit={forward}
-              rows={question.long ? 5 : 1}
-              value={value}
-            />
+            {isFormula(question) ? (
+              <FormulaField
+                label={question.prompt}
+                locked={grading}
+                onChange={(next) => {
+                  setAnswers(
+                    answers.map((entry, slot) =>
+                      slot === index ? next : entry
+                    )
+                  );
+                }}
+                onSubmit={forward}
+                value={value}
+              />
+            ) : (
+              <AnswerField
+                autoFocus
+                label={question.prompt}
+                locked={grading}
+                onChange={(next) => {
+                  setAnswers(
+                    answers.map((entry, slot) =>
+                      slot === index ? next : entry
+                    )
+                  );
+                }}
+                onSubmit={forward}
+                rows={question.long ? 5 : 1}
+                value={value}
+              />
+            )}
           </div>
         );
       })}
@@ -436,7 +484,7 @@ const Answering = ({
         </Button>
         <span {...stylex.props(styles.grow)} />
         <Button
-          disabled={current.trim() === "" || grading}
+          disabled={!ready || grading}
           onClick={forward}
           size="large"
           variant="primary"
@@ -464,6 +512,8 @@ export interface AnswerTaskProps {
   readonly headline?: (wrong: number) => string;
   /** Called when the verdict comes on screen. */
   readonly onJudging?: () => void;
+  /** A note under the verdict, from the number of wrong answers. Empty for none. */
+  readonly afterVerdict?: (wrong: number) => string;
   readonly onFinished: (output: FlowOutput) => void;
 }
 
@@ -472,6 +522,7 @@ export interface AnswerTaskProps {
  * The flow decides who grades; this component only shows where it stands.
  */
 export const AnswerTask = ({
+  afterVerdict,
   asking,
   headline,
   judgedHead,
@@ -484,11 +535,21 @@ export const AnswerTask = ({
   const output = snapshot?.status === "done" ? snapshot.output : undefined;
   const stage = snapshot?.value;
 
+  const postponed = output?._tag === "Postponed";
+
   useEffect(() => {
+    if (output?._tag === "Graded") {
+      onFinished(output);
+    }
+  }, [output, onFinished]);
+
+  const skip = useCallback(() => {
     if (output !== undefined) {
       onFinished(output);
     }
   }, [output, onFinished]);
+
+  useEnter(postponed, skip);
 
   useEnter(stage === "verdict", () => {
     dispatch({ type: "CONTINUE" });
@@ -501,6 +562,24 @@ export const AnswerTask = ({
       onJudging?.();
     }
   }, [judging, onJudging]);
+
+  if (postponed) {
+    return (
+      <div {...stylex.props(styles.stack)}>
+        {asking}
+        <Callout tone="neutral">
+          La correzione non è disponibile ora. Questa domanda torna più tardi.
+        </Callout>
+        <div {...stylex.props(styles.actions)}>
+          <span {...stylex.props(styles.grow)} />
+          <Button onClick={skip} size="large" variant="primary">
+            Continua
+            <Kbd onPrimary>↵</Kbd>
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   if (snapshot === undefined || output !== undefined) {
     return null;
@@ -543,6 +622,20 @@ export const AnswerTask = ({
 
   const wrong = slots.filter((slot) => !isRight(slot)).length;
 
+  const note = afterVerdict?.(wrong) ?? "";
+
+  const suspected = [
+    ...new Set(
+      slots.flatMap((slot) => {
+        const known = slot.question.misconceptions?.find(
+          (entry) => entry.id === slot.judgement?.misconceptionId
+        );
+
+        return known === undefined || isRight(slot) ? [] : [known.description];
+      })
+    ),
+  ];
+
   return (
     <div {...stylex.props(styles.stack)}>
       {judgedHead}
@@ -563,6 +656,16 @@ export const AnswerTask = ({
           />
         </div>
       ))}
+      {suspected.map((text) => (
+        <Callout
+          icon={<Search aria-hidden size={18} />}
+          key={text}
+          tone="warning"
+        >
+          Possibile errore ricorrente: {text}
+        </Callout>
+      ))}
+      {note === "" ? null : <Callout tone="neutral">{note}</Callout>}
       <div {...stylex.props(styles.actions)}>
         <Button
           onClick={() => {

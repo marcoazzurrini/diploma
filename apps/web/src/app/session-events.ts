@@ -1,6 +1,7 @@
 import { AnswerId } from "@diploma/core";
 import type { LearnerEvent } from "@diploma/core";
-import type { Item, Problem } from "@diploma/course-format";
+import { MisconceptionId } from "@diploma/course-format";
+import type { Item, Misconception, Problem } from "@diploma/course-format";
 import { isRight } from "@diploma/flows";
 import type { Activity, FlowOutput } from "@diploma/flows";
 import type { Question } from "@diploma/grading";
@@ -27,8 +28,14 @@ export const questionsOfItem = (item: Item): readonly Question[] => {
   return [question];
 };
 
-/** One question per graded step of a problem. */
-export const questionsOfProblem = (problem: Problem): readonly Question[] =>
+/**
+ * One question per graded step of a problem. Each carries the misconceptions
+ * of the problem's topic, so a wrong answer can be matched to one of them.
+ */
+export const questionsOfProblem = (
+  problem: Problem,
+  misconceptions: readonly Misconception[]
+): readonly Question[] =>
   problem.steps.map((step) => {
     const question: QuestionDraft = {
       expected: step.expected,
@@ -41,8 +48,37 @@ export const questionsOfProblem = (problem: Problem): readonly Question[] =>
       question.check = step.check;
     }
 
+    if (step.traps !== undefined && step.traps.length > 0) {
+      question.traps = step.traps;
+    }
+
+    if (misconceptions.length > 0) {
+      question.misconceptions = misconceptions.map((entry) => ({
+        description: entry.description,
+        id: entry.id,
+      }));
+    }
+
     return question;
   });
+
+/** The follow-up question of a misconception. */
+export const questionsOfDiagnostic = (
+  misconception: Misconception
+): readonly Question[] => {
+  const question: QuestionDraft = {
+    expected: misconception.diagnostic.answer,
+    id: misconception.id,
+    long: false,
+    prompt: misconception.diagnostic.prompt,
+  };
+
+  if (misconception.diagnostic.check !== undefined) {
+    question.check = misconception.diagnostic.check;
+  }
+
+  return [question];
+};
 
 type Graded = Extract<FlowOutput, { _tag: "Graded" }>;
 
@@ -129,6 +165,24 @@ export const eventsOf = (
         });
       }
     }
+  }
+
+  const suspected = new Set(
+    output.slots.flatMap((slot) =>
+      slot.judgement?.misconceptionId === undefined || isRight(slot)
+        ? []
+        : [slot.judgement.misconceptionId]
+    )
+  );
+
+  for (const id of suspected) {
+    events.push({
+      ...base,
+      _tag: "MisconceptionSuspected",
+      at: at + 50,
+      misconceptionId: MisconceptionId.make(id),
+      topicId: activity.topicId,
+    });
   }
 
   if (output.reported) {

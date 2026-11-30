@@ -26,6 +26,7 @@ export {
   SkillTopic,
   Step,
   Topic,
+  Trap,
   Weight,
   WorkedExample,
 } from "./schema.ts";

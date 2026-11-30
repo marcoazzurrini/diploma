@@ -8,6 +8,7 @@ import type {
 import type {
   CourseId,
   ItemId,
+  MisconceptionId,
   ProblemId,
   TopicId,
 } from "@diploma/course-format";
@@ -38,6 +39,13 @@ export type Activity =
       readonly _tag: "Example";
       readonly courseId: CourseId;
       readonly topicId: TopicId;
+    }
+  /** The follow-up question that confirms or drops a suspected misconception. */
+  | {
+      readonly _tag: "Diagnostic";
+      readonly courseId: CourseId;
+      readonly topicId: TopicId;
+      readonly misconceptionId: MisconceptionId;
     };
 
 /**
@@ -85,6 +93,17 @@ const expand = (curriculum: Curriculum, task: Task): readonly Queued[] => {
         courseId,
         mode: "review",
         problemId: task.problemId,
+        topicId,
+      },
+    ];
+  }
+
+  if (task._tag === "Diagnostic") {
+    return [
+      {
+        _tag: "Diagnostic",
+        courseId,
+        misconceptionId: task.misconceptionId,
         topicId,
       },
     ];
@@ -239,3 +258,61 @@ export const skipTopic = (
   ...progress,
   queue: progress.queue.filter((queued) => queued.topicId !== topicId),
 });
+
+/**
+ * Puts an activity at the front of the queue. A suspected misconception is
+ * followed up next, while the answer is still fresh.
+ */
+export const insertFirst = (
+  progress: SessionProgress,
+  activity: Activity
+): SessionProgress => ({
+  ...progress,
+  blocks: progress.blocks.map((block) =>
+    block.courseId === activity.courseId
+      ? { ...block, total: block.total + 1 }
+      : block
+  ),
+  queue: [activity, ...progress.queue],
+});
+
+/** Minutes of the session that no task has been planned for yet. */
+export const minutesLeft = (progress: SessionProgress): number =>
+  progress.minutes -
+  progress.blocks.reduce((sum, block) => sum + block.minutes, 0);
+
+/**
+ * Adds a further plan to a session whose queue ran out with time to spare,
+ * for example because a lesson just unlocked the next topic. The plan must be
+ * for the subject studied last, so that subjects are never alternated.
+ */
+export const extendSession = (
+  curriculum: Curriculum,
+  progress: SessionProgress,
+  plan: SessionPlan
+): SessionProgress => {
+  const added = startSession(curriculum, plan, 0, progress.startedAt);
+  const last = progress.blocks.at(-1);
+  const [more] = added.blocks;
+
+  if (
+    last === undefined ||
+    more === undefined ||
+    more.courseId !== last.courseId
+  ) {
+    return progress;
+  }
+
+  return {
+    ...progress,
+    blocks: [
+      ...progress.blocks.slice(0, -1),
+      {
+        ...last,
+        minutes: last.minutes + more.minutes,
+        total: last.total + more.total,
+      },
+    ],
+    queue: [...progress.queue, ...added.queue],
+  };
+};

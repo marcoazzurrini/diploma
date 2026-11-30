@@ -3,11 +3,36 @@ import { answerLogLayer, identityLayer } from "@diploma/log";
 import { Effect, Layer, ManagedRuntime } from "effect";
 import { EventJournal } from "effect/eventlog";
 
+import { gradeAnswers } from "./grade.ts";
+
 const IDENTITY_KEY = "diploma.identity";
 
-/** Step 4 has no language model yet: every request fails, so answers are self-marked. */
+const unreachable = (reason: string) => new ModelUnavailable({ reason });
+
+/**
+ * Sends the answers code cannot judge to the server, which asks the language
+ * model. Offline, it fails at once so the learner is not kept waiting.
+ */
 const modelGrader = Layer.succeed(ModelGrader, {
-  judge: () => Effect.fail(new ModelUnavailable({ reason: "not configured" })),
+  judge: (asked) => {
+    const [first, ...rest] = asked;
+
+    if (first === undefined || !navigator.onLine) {
+      return Effect.fail(unreachable("offline"));
+    }
+
+    return Effect.tryPromise({
+      catch: () => unreachable("request failed"),
+      try: async () =>
+        await gradeAnswers({ data: { asked: [first, ...rest] } }),
+    }).pipe(
+      Effect.flatMap((reply) =>
+        reply._tag === "Graded"
+          ? Effect.succeed(reply.judgements)
+          : Effect.fail(unreachable(reply.reason))
+      )
+    );
+  },
 });
 
 const makeRuntime = () => {

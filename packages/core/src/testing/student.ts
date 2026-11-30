@@ -227,6 +227,10 @@ const perform = (run: Run, task: Task) => {
     return;
   }
 
+  if (task._tag === "Diagnostic") {
+    return;
+  }
+
   const topic = curriculum.topics.get(task.topicId);
 
   if (task._tag === "ProblemReview") {

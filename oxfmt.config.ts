@@ -10,5 +10,6 @@ export default defineConfig({
     "research/**",
     "REQUIREMENTS.md",
     "**/routeTree.gen.ts",
+    "**/worker-configuration.d.ts",
   ],
 });

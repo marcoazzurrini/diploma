@@ -10,9 +10,11 @@
     "build": "vite build",
     "preview": "vite preview",
     "deploy": "bun run build && wrangler deploy",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "wrangler types > /dev/null && tsc --noEmit",
+    "types": "wrangler types"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.15.0",
     "@diploma/core": "workspace:*",
     "@diploma/course-format": "workspace:*",
     "@diploma/courses": "workspace:*",

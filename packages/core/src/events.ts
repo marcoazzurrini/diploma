@@ -2,6 +2,7 @@ import {
   CourseId,
   Difficulty,
   ItemId,
+  MisconceptionId,
   ProblemId,
   StepId,
   TopicId,
@@ -92,6 +93,23 @@ export const PlacementAnswered = Schema.TaggedStruct("PlacementAnswered", {
   topicId: TopicId,
 });
 
+/**
+ * A wrong answer pointed to a known misconception. It is only a suspicion: one
+ * match proves nothing until a follow-up question confirms it.
+ */
+export const MisconceptionSuspected = Schema.TaggedStruct(
+  "MisconceptionSuspected",
+  { ...base, misconceptionId: MisconceptionId, topicId: TopicId }
+);
+
+/** The follow-up question of a misconception was answered. */
+export const DiagnosticAnswered = Schema.TaggedStruct("DiagnosticAnswered", {
+  ...base,
+  correct: Schema.Boolean,
+  misconceptionId: MisconceptionId,
+  topicId: TopicId,
+});
+
 /** A placement test ended. `known` lists the topics passed or inferred known. */
 export const PlacementCompleted = Schema.TaggedStruct("PlacementCompleted", {
   ...base,
@@ -111,6 +129,8 @@ export const LearnerEvent = Schema.Union([
   ProblemAnswered,
   VerdictOverruled,
   ContentSuspended,
+  MisconceptionSuspected,
+  DiagnosticAnswered,
   PlacementAnswered,
   PlacementCompleted,
   StudyTimeLogged,

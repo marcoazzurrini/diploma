@@ -11,6 +11,7 @@ export default defineConfig({
     ...(core.ignorePatterns ?? []),
     ".penna/**",
     "**/routeTree.gen.ts",
+    "**/worker-configuration.d.ts",
   ],
   options: { typeAware: true },
   rules: {

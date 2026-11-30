@@ -18,9 +18,16 @@ const PRIMITIVE = "md.primitive";
 const DEFINITO = "md.definito";
 const AREA = "md.area";
 
+const ORDINE = "md.area.ordine";
+
 interface Step {
+  /** A wrong value that gives the "order of the functions" misconception away. */
+  readonly trap?: number;
   readonly prompt: string;
+  /** The numeric answer. Ignored when the step asks for a formula. */
   readonly value: number;
+  /** A formula to compare by value, for a step that asks for one. */
+  readonly formula?: string;
   readonly topicId: string;
 }
 
@@ -34,9 +41,16 @@ const problem = (
   id,
   prompt,
   steps: steps.map((step, index) => ({
-    check: numeric(step.value),
+    check:
+      step.formula === undefined
+        ? numeric(step.value)
+        : { _tag: "Formula" as const, expected: step.formula },
     core: true,
-    expected: String(step.value),
+    expected: step.formula ?? String(step.value),
+    traps:
+      step.trap === undefined
+        ? []
+        : [{ check: numeric(step.trap), misconceptionId: ORDINE }],
     id: `${id}.s${index + 1}`,
     prompt: step.prompt,
     topicId: step.topicId,
@@ -104,8 +118,32 @@ const equations = [
   )
 );
 
+/** A polynomial as a learner would type it, for example `2x^3 - 4x`. */
+const polynomialText = (
+  parts: readonly { readonly coefficient: number; readonly power: number }[]
+): string => {
+  let written = "";
+
+  for (const { coefficient, power } of parts) {
+    if (coefficient !== 0) {
+      const size = Math.abs(coefficient);
+      const variable = power === 1 ? "x" : `x^${power}`;
+      const body = size === 1 ? variable : `${size}${variable}`;
+      const sign = coefficient < 0 ? "-" : "+";
+
+      written +=
+        written === ""
+          ? `${coefficient < 0 ? "-" : ""}${body}`
+          : ` ${sign} ${body}`;
+    }
+  }
+
+  return written;
+};
+
 /** A term a·xⁿ and the value of its antiderivative at k. */
 const term = (a: number, n: number) => ({
+  primitive: { coefficient: a / (n + 1), power: n + 1 },
   primitiveAt: (k: number) => (a * k ** (n + 1)) / (n + 1),
   tex: n === 1 ? `${a}x` : `${a}x^{${n}}`,
 });
@@ -169,6 +207,15 @@ const primitives = polynomials.map((entry, index) =>
       text(`Calcola F(${entry.k}).`),
     ],
     [
+      {
+        prompt: "F(x) =",
+        topicId: PRIMITIVE,
+        value: 0,
+        formula: polynomialText([
+          ...entry.terms.map((part) => part.primitive),
+          { coefficient: entry.constant, power: 1 },
+        ]),
+      },
       {
         prompt: `F(${entry.k}) =`,
         topicId: PRIMITIVE,
@@ -235,9 +282,15 @@ const areas = regions.map(({ a, c, difficulty, m }, index) => {
       {
         prompt: `Valore dell’integrale di g(x) − f(x) tra 0 e ${m}`,
         topicId: DEFINITO,
+        trap: -(a * m ** 3) / 6,
         value: (a * m ** 3) / 6,
       },
-      { prompt: "Area", topicId: AREA, value: (a * m ** 3) / 6 },
+      {
+        prompt: "Area",
+        topicId: AREA,
+        trap: -(a * m ** 3) / 6,
+        value: (a * m ** 3) / 6,
+      },
     ]
   );
 });
@@ -342,7 +395,21 @@ export const matematicaDemo = {
         formula("A = \\int_{a}^{b} \\left(g(x) - f(x)\\right)dx"),
         text("Gli estremi a e b sono i punti in cui le curve si incontrano."),
       ],
-      misconceptions: [],
+      misconceptions: [
+        {
+          description:
+            "Ordine delle funzioni: integri la curva sotto meno quella sopra",
+          diagnostic: {
+            answer: "g",
+            check: { _tag: "Exact", accept: ["g", "g(x)"] },
+            prompt:
+              "Tra 0 e 2, quale curva sta sopra: f(x) = x² oppure g(x) = 2x? Scrivi f o g.",
+          },
+          id: ORDINE,
+          note: "Si integra sempre la curva sopra meno quella sotto. Un’area non è mai negativa.",
+          remedyTopicId: DEFINITO,
+        },
+      ],
       prerequisites: [
         { key: true, topicId: DEFINITO },
         { key: false, topicId: EQUAZIONI },
