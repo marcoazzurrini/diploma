@@ -7,7 +7,7 @@ A study app built as a harness: it knows the format of a course, never its conte
 - **The answer log is the source of truth.** Every answer is appended to a log in the browser. The learner state (memory cards, ability ratings, credit between topics) is rebuilt from the log, so a threshold can change without losing history.
 - **Two kinds of topic.** A knowledge item has one FSRS card. A skill topic has one FSRS card and an ability rating on the scale of problem difficulty; each review serves a fresh problem.
 - **Grading.** Code checks run first (text, numbers, formulas compared by value). What code cannot judge goes to a language model. If the model is out of reach, a short answer is self-marked and a long one is postponed.
-- **Offline data, optional sync.** The app works without an account. Signing in adds sync between devices and model grading.
+- **Private, with offline data.** Every page needs a Google login, and only the allowed emails get in. Answers are stored on the device first and synced between devices afterwards.
 
 ## Layout
 
@@ -40,9 +40,13 @@ Set these on the Worker with `bunx wrangler secret put <NAME>`, from `apps/web`.
 
 | Name | Purpose |
 | --- | --- |
-| `BETTER_AUTH_SECRET` | Signs session cookies. Without it, login and sync are off |
+| `BETTER_AUTH_SECRET` | Signs session cookies. Without it, nobody can sign in |
+| `GOOGLE_CLIENT_ID` | Client id of the OAuth client in Google Cloud |
+| `GOOGLE_CLIENT_SECRET` | Client secret of the same OAuth client |
 | `ALLOWED_EMAILS` | Comma-separated emails that may create an account. Empty means nobody can |
 | `ANTHROPIC_API_KEY` | Lets the server ask Claude to grade. Without it, answers are self-marked or postponed |
 | `GRADER_MODEL` | Optional. The model that grades; defaults to `claude-opus-5-5` |
+
+The OAuth client is of type "Web application". Its authorised redirect URI is `<origin>/api/auth/callback/google`, once for the deployed origin and once for `http://localhost:3000`. A local development server without the Google settings runs without login.
 
 The database is D1. Apply migrations with `bunx wrangler d1 migrations apply diploma --remote`.

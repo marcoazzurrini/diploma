@@ -1,155 +1,112 @@
-import { Button, Text, TextField } from "@diploma/ui";
-import { color } from "@diploma/ui/tokens.stylex";
+import { Button, Text } from "@diploma/ui";
+import { color, radius } from "@diploma/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, useTransition } from "react";
-import type { SubmitEvent } from "react";
+import { LogOut } from "lucide-react";
+import { useState } from "react";
 
-import { authClient } from "../app/account.ts";
+import { signOut } from "../app/account.ts";
+import type { Viewer } from "../app/account.ts";
 import { useLearner } from "../app/learner.ts";
 import { Shell } from "../components/shell.tsx";
 
 const styles = stylex.create({
-  actions: {
+  avatar: {
     alignItems: "center",
+    backgroundColor: color.tagBlueBg,
+    borderRadius: radius.full,
+    color: color.tagBlueFg,
     display: "flex",
-    gap: 12,
-    justifyContent: "flex-end",
+    flexShrink: 0,
+    fontSize: 18,
+    fontWeight: 600,
+    height: 44,
+    justifyContent: "center",
+    objectFit: "cover",
+    width: 44,
   },
   column: {
     display: "flex",
     flexDirection: "column",
     gap: 40,
-    maxWidth: 480,
+    maxWidth: 720,
     width: "100%",
   },
-  form: { display: "flex", flexDirection: "column", gap: 16 },
-  problem: { color: color.danger, fontSize: 14, lineHeight: "20px" },
+  email: { color: color.fgMuted, fontSize: 15, lineHeight: "22px" },
+  identity: {
+    display: "flex",
+    flex: 1,
+    flexDirection: "column",
+    minWidth: 0,
+  },
+  name: { fontSize: 17, fontWeight: 500, lineHeight: "26px" },
   row: {
     alignItems: "center",
+    borderBlockColor: color.border,
+    borderBlockStyle: "solid",
+    borderBlockWidth: 1,
     display: "flex",
     gap: 16,
-    justifyContent: "space-between",
+    paddingBlock: 20,
   },
-  section: { display: "flex", flexDirection: "column", gap: 16 },
+  section: { display: "flex", flexDirection: "column", gap: 8 },
 });
 
-/** What went wrong, in words the learner can act on. */
-const problems = {
-  refused: "Questo indirizzo non può creare un account.",
-  unreachable: "Non riesco a collegarmi. Riprova.",
-  wrong: "Email o password non corretti.",
-} as const;
+const Avatar = ({ viewer }: { viewer: Viewer }) =>
+  viewer.image === undefined ? (
+    <span aria-hidden {...stylex.props(styles.avatar)}>
+      {viewer.name.slice(0, 1).toUpperCase()}
+    </span>
+  ) : (
+    <img
+      alt=""
+      referrerPolicy="no-referrer"
+      src={viewer.image}
+      {...stylex.props(styles.avatar)}
+    />
+  );
 
-type Problem = keyof typeof problems;
-
-const problemOf = (status: number | undefined, creating: boolean): Problem => {
-  if (status === 403) {
-    return "refused";
-  }
-
-  if (status === undefined || status >= 500) {
-    return "unreachable";
-  }
-
-  return creating ? "refused" : "wrong";
-};
-
-/** Sign in, or create the account the first time. An account is only needed to sync devices. */
-const LoginForm = () => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [problem, setProblem] = useState<Problem>();
-  const [busy, startTransition] = useTransition();
-
-  const submit = (creating: boolean) => {
-    startTransition(async () => {
-      const { error } = creating
-        ? await authClient.signUp.email({
-            email,
-            name: email.split("@")[0] ?? email,
-            password,
-          })
-        : await authClient.signIn.email({ email, password });
-
-      setProblem(
-        error === null ? undefined : problemOf(error.status, creating)
-      );
-    });
-  };
-
-  const onSubmit = (event: SubmitEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    submit(false);
-  };
+const Account = ({ viewer }: { viewer: Viewer }) => {
+  const [leaving, setLeaving] = useState(false);
 
   return (
-    <form onSubmit={onSubmit} {...stylex.props(styles.form)}>
-      <TextField
-        autoComplete="email"
-        label="Email"
-        onChange={setEmail}
-        type="email"
-        value={email}
-      />
-      <TextField
-        autoComplete="current-password"
-        label="Password"
-        onChange={setPassword}
-        type="password"
-        value={password}
-      />
-      {problem === undefined ? null : (
-        <span role="alert" {...stylex.props(styles.problem)}>
-          {problems[problem]}
-        </span>
-      )}
-      <div {...stylex.props(styles.actions)}>
-        <Button
-          disabled={busy}
-          onClick={() => {
-            submit(true);
-          }}
-        >
-          Crea account
-        </Button>
-        <Button disabled={busy} type="submit" variant="primary">
-          Accedi
-        </Button>
+    <div {...stylex.props(styles.row)}>
+      <Avatar viewer={viewer} />
+      <div {...stylex.props(styles.identity)}>
+        <span {...stylex.props(styles.name)}>{viewer.name}</span>
+        <span {...stylex.props(styles.email)}>{viewer.email}</span>
       </div>
-    </form>
+      <Button
+        disabled={leaving}
+        onClick={() => {
+          setLeaving(true);
+          void signOut();
+        }}
+      >
+        <LogOut aria-hidden size={16} />
+        Esci
+      </Button>
+    </div>
   );
 };
 
 const Settings = () => {
   const learner = useLearner();
   const { now } = Route.useLoaderData();
-  const session = authClient.useSession();
-  const user = session.data?.user;
+  const { viewer } = Route.useRouteContext();
 
   return (
     <Shell learner={learner} now={now}>
       <div {...stylex.props(styles.column)}>
         <Text variant="h1">Impostazioni</Text>
-        <section {...stylex.props(styles.section)}>
-          <Text as="h2" variant="title">
-            Account
-          </Text>
-          {user === undefined ? (
-            <LoginForm />
-          ) : (
-            <div {...stylex.props(styles.row)}>
-              <Text variant="body">{user.email}</Text>
-              <Button
-                onClick={() => {
-                  void authClient.signOut();
-                }}
-              >
-                Esci
-              </Button>
-            </div>
-          )}
-        </section>
+        {viewer === undefined ? null : (
+          <section {...stylex.props(styles.section)}>
+            <Text as="h2" variant="title">
+              Account
+            </Text>
+            <Account viewer={viewer} />
+          </section>
+        )}
       </div>
     </Shell>
   );

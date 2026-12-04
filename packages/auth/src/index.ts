@@ -4,7 +4,11 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError } from "better-auth/api";
 
-import { hashPassword, verifyPassword } from "./password.ts";
+/**
+ * The error code the login page receives when a Google account is not on the
+ * list of allowed emails.
+ */
+export const EMAIL_NOT_ALLOWED = "email_not_allowed";
 
 export interface AuthSettings {
   readonly db: Db;
@@ -12,6 +16,11 @@ export interface AuthSettings {
   readonly secret: string;
   /** Origin the app is served from, such as https://example.com. */
   readonly baseURL: string;
+  /** The OAuth client of the app in Google Cloud. */
+  readonly google: {
+    readonly clientId: string;
+    readonly clientSecret: string;
+  };
   /**
    * Emails that may create an account. The app is for one learner, so an
    * empty list means nobody can sign up.
@@ -30,7 +39,8 @@ export const parseAllowedEmails = (
 
 /**
  * Builds the auth instance for one request. A Worker has no long-lived
- * process, so the database handle arrives with each request.
+ * process, so the database handle arrives with each request. Google is the
+ * only way in: the app keeps no passwords.
  */
 export const createAuth = (settings: AuthSettings) =>
   betterAuth({
@@ -44,6 +54,7 @@ export const createAuth = (settings: AuthSettings) =>
           before: async (user) => {
             if (!settings.allowedEmails.includes(user.email.toLowerCase())) {
               throw new APIError("FORBIDDEN", {
+                code: EMAIL_NOT_ALLOWED,
                 message: "This email is not allowed to create an account.",
               });
             }
@@ -53,12 +64,15 @@ export const createAuth = (settings: AuthSettings) =>
         },
       },
     },
-    emailAndPassword: {
-      enabled: true,
-      minPasswordLength: 10,
-      password: { hash: hashPassword, verify: verifyPassword },
-    },
     secret: settings.secret,
+    socialProviders: {
+      google: {
+        clientId: settings.google.clientId,
+        clientSecret: settings.google.clientSecret,
+        // Always show the account chooser, so a refused account can be swapped.
+        prompt: "select_account",
+      },
+    },
   });
 
 export type Auth = ReturnType<typeof createAuth>;

@@ -5,11 +5,12 @@ import {
   Outlet,
   Scripts,
   createRootRoute,
+  redirect,
 } from "@tanstack/react-router";
 import { useEffect } from "react";
 import type { ReactNode } from "react";
 
-import { authClient, setSignedIn } from "../app/account.ts";
+import { LOGIN_PATH, readViewer, setSignedIn } from "../app/account.ts";
 
 import appCss from "../styles.css?url";
 
@@ -39,8 +40,8 @@ const RootDocument = ({ children }: { children: ReactNode }) => (
  * the sync transport informed of the login state.
  */
 const Root = () => {
-  const session = authClient.useSession();
-  const signedIn = session.data !== null && session.data !== undefined;
+  const { viewer } = Route.useRouteContext();
+  const signedIn = viewer !== undefined;
 
   useEffect(() => {
     setSignedIn(signedIn);
@@ -50,6 +51,26 @@ const Root = () => {
 };
 
 export const Route = createRootRoute({
+  /**
+   * The whole app is private. Every page asks who is signed in, and a
+   * stranger is sent to the login page before anything else loads.
+   */
+  beforeLoad: async ({ location }) => {
+    const viewer = await readViewer();
+    const onLogin = location.pathname === LOGIN_PATH;
+
+    if (viewer === undefined && !onLogin) {
+      // oxlint-disable-next-line typescript/only-throw-error -- the router's redirect is a value made to be thrown
+      throw redirect({ to: LOGIN_PATH });
+    }
+
+    if (viewer !== undefined && onLogin) {
+      // oxlint-disable-next-line typescript/only-throw-error -- the router's redirect is a value made to be thrown
+      throw redirect({ to: "/" });
+    }
+
+    return { viewer };
+  },
   component: Root,
   head: () => ({
     links: [{ href: appCss, rel: "stylesheet" }],

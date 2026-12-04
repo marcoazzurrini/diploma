@@ -1853,6 +1853,814 @@
    ]
   },
   {
+   "id": "UnpZ5",
+   "type": "frame",
+   "name": "Impostazioni · Account",
+   "x": 10800,
+   "y": 4320,
+   "style": {
+    "width": 2540,
+    "minHeight": 1300,
+    "background": "var(--bg)",
+    "color": "var(--fg)",
+    "fontFamily": "var(--font-sans)",
+    "display": "flex"
+   },
+   "children": [
+    {
+     "id": "rPfh8",
+     "type": "frame",
+     "style": {
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": 24,
+      "width": 248,
+      "flexShrink": 0,
+      "padding": "16px 8px",
+      "background": "var(--bg-subtle)",
+      "borderRight": "1px solid var(--border)"
+     },
+     "name": "Frame",
+     "children": [
+      {
+       "id": "j6gfd",
+       "type": "frame",
+       "style": {
+        "display": "flex",
+        "alignItems": "center",
+        "gap": 8,
+        "padding": "4px 8px"
+       },
+       "name": "Frame",
+       "children": [
+        {
+         "id": "UMTs5",
+         "type": "frame",
+         "style": {
+          "width": 24,
+          "height": 24,
+          "borderRadius": "var(--r-sm)",
+          "background": "var(--primary)",
+          "color": "var(--primary-fg)",
+          "display": "flex",
+          "alignItems": "center",
+          "justifyContent": "center"
+         },
+         "name": "Frame",
+         "children": [
+          {
+           "id": "vsWtD",
+           "type": "icon",
+           "icon": "graduation-cap",
+           "style": {
+            "width": 15,
+            "height": 15,
+            "flexShrink": 0
+           },
+           "name": "graduation-cap"
+          }
+         ]
+        },
+        {
+         "id": "iG5qg",
+         "type": "text",
+         "text": "Maturità 2027",
+         "style": {
+          "fontFamily": "var(--font-sans)",
+          "fontSize": 15,
+          "lineHeight": "22px",
+          "fontWeight": 600,
+          "letterSpacing": "normal",
+          "color": "var(--fg)"
+         },
+         "name": "Maturità 2027"
+        }
+       ]
+      },
+      {
+       "id": "zw6Zx",
+       "type": "frame",
+       "style": {
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": 2
+       },
+       "name": "Frame",
+       "children": [
+        {
+         "id": "BLVGU",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "alignItems": "center",
+          "gap": 8,
+          "height": 32,
+          "padding": "0 8px",
+          "borderRadius": "var(--r-sm)",
+          "background": "transparent",
+          "color": "var(--fg-muted)"
+         },
+         "name": "Frame",
+         "children": [
+          {
+           "id": "DWtkk",
+           "type": "icon",
+           "icon": "sun",
+           "style": {
+            "width": 18,
+            "height": 18,
+            "flexShrink": 0
+           },
+           "name": "sun"
+          },
+          {
+           "id": "bHXct",
+           "type": "text",
+           "text": "Oggi",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "fontWeight": 500
+           },
+           "name": "Oggi"
+          }
+         ]
+        },
+        {
+         "id": "RMfLS",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "alignItems": "center",
+          "gap": 8,
+          "height": 32,
+          "padding": "0 8px",
+          "borderRadius": "var(--r-sm)",
+          "background": "transparent",
+          "color": "var(--fg-muted)"
+         },
+         "name": "Frame",
+         "children": [
+          {
+           "id": "aeygq",
+           "type": "icon",
+           "icon": "chart-line",
+           "style": {
+            "width": 18,
+            "height": 18,
+            "flexShrink": 0
+           },
+           "name": "chart-line"
+          },
+          {
+           "id": "et5dn",
+           "type": "text",
+           "text": "Progressi",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "fontWeight": 500
+           },
+           "name": "Progressi"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "tYXTR",
+       "type": "frame",
+       "style": {
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": 2
+       },
+       "name": "Frame",
+       "children": [
+        {
+         "id": "YzrDv",
+         "type": "text",
+         "text": "Materie",
+         "style": {
+          "fontFamily": "var(--font-sans)",
+          "fontSize": 12,
+          "lineHeight": "16px",
+          "fontWeight": 600,
+          "letterSpacing": "0.04em",
+          "color": "var(--fg-muted)",
+          "textTransform": "uppercase",
+          "padding": "0 8px 6px"
+         },
+         "name": "Materie"
+        },
+        {
+         "id": "zezZ8",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "alignItems": "center",
+          "gap": 8,
+          "height": 32,
+          "padding": "0 8px",
+          "borderRadius": "var(--r-sm)",
+          "background": "transparent",
+          "color": "var(--fg-muted)"
+         },
+         "name": "Frame",
+         "children": [
+          {
+           "id": "BiReg",
+           "type": "icon",
+           "icon": "sigma",
+           "style": {
+            "width": 18,
+            "height": 18,
+            "flexShrink": 0
+           },
+           "name": "sigma"
+          },
+          {
+           "id": "YELrS",
+           "type": "text",
+           "text": "Matematica",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "fontWeight": 500
+           },
+           "name": "Matematica"
+          },
+          {
+           "id": "9zJ5f",
+           "type": "text",
+           "text": "22 min",
+           "style": {
+            "fontSize": 13,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "22"
+          }
+         ]
+        },
+        {
+         "id": "KJYDG",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "alignItems": "center",
+          "gap": 8,
+          "height": 32,
+          "padding": "0 8px",
+          "borderRadius": "var(--r-sm)",
+          "background": "transparent",
+          "color": "var(--fg-muted)"
+         },
+         "name": "Frame",
+         "children": [
+          {
+           "id": "eeLrQ",
+           "type": "icon",
+           "icon": "landmark",
+           "style": {
+            "width": 18,
+            "height": 18,
+            "flexShrink": 0
+           },
+           "name": "landmark"
+          },
+          {
+           "id": "KFtB2",
+           "type": "text",
+           "text": "Storia",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "fontWeight": 500
+           },
+           "name": "Storia"
+          },
+          {
+           "id": "fDbfN",
+           "type": "text",
+           "text": "14 min",
+           "style": {
+            "fontSize": 13,
+            "color": "var(--fg-subtle)"
+           },
+           "name": "14"
+          }
+         ]
+        },
+        {
+         "id": "4bpY9",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "alignItems": "center",
+          "gap": 8,
+          "height": 32,
+          "padding": "0 8px",
+          "borderRadius": "var(--r-sm)",
+          "background": "transparent",
+          "color": "var(--fg-muted)"
+         },
+         "name": "Frame",
+         "children": [
+          {
+           "id": "9U7zs",
+           "type": "icon",
+           "icon": "book-open",
+           "style": {
+            "width": 18,
+            "height": 18,
+            "flexShrink": 0
+           },
+           "name": "book-open"
+          },
+          {
+           "id": "32e6G",
+           "type": "text",
+           "text": "Italiano",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "fontWeight": 500
+           },
+           "name": "Italiano"
+          }
+         ]
+        },
+        {
+         "id": "aAXAm",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "alignItems": "center",
+          "gap": 8,
+          "height": 32,
+          "padding": "0 8px",
+          "borderRadius": "var(--r-sm)",
+          "background": "transparent",
+          "color": "var(--fg-muted)"
+         },
+         "name": "Frame",
+         "children": [
+          {
+           "id": "RwVrc",
+           "type": "icon",
+           "icon": "network",
+           "style": {
+            "width": 18,
+            "height": 18,
+            "flexShrink": 0
+           },
+           "name": "network"
+          },
+          {
+           "id": "8BWCW",
+           "type": "text",
+           "text": "Sistemi e reti",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "fontWeight": 500
+           },
+           "name": "Sistemi e reti"
+          }
+         ]
+        },
+        {
+         "id": "nr54u",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "alignItems": "center",
+          "gap": 8,
+          "height": 32,
+          "padding": "0 8px",
+          "borderRadius": "var(--r-sm)",
+          "background": "transparent",
+          "color": "var(--fg-muted)"
+         },
+         "name": "Frame",
+         "children": [
+          {
+           "id": "2SnhW",
+           "type": "icon",
+           "icon": "database",
+           "style": {
+            "width": 18,
+            "height": 18,
+            "flexShrink": 0
+           },
+           "name": "database"
+          },
+          {
+           "id": "iB8w9",
+           "type": "text",
+           "text": "Informatica",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "fontWeight": 500
+           },
+           "name": "Informatica"
+          }
+         ]
+        },
+        {
+         "id": "e8zfB",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "alignItems": "center",
+          "gap": 8,
+          "height": 32,
+          "padding": "0 8px",
+          "borderRadius": "var(--r-sm)",
+          "background": "transparent",
+          "color": "var(--fg-muted)"
+         },
+         "name": "Frame",
+         "children": [
+          {
+           "id": "wgmc3",
+           "type": "icon",
+           "icon": "code",
+           "style": {
+            "width": 18,
+            "height": 18,
+            "flexShrink": 0
+           },
+           "name": "code"
+          },
+          {
+           "id": "3aZSd",
+           "type": "text",
+           "text": "TPSIT",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "fontWeight": 500
+           },
+           "name": "TPSIT"
+          }
+         ]
+        },
+        {
+         "id": "zEPgA",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "alignItems": "center",
+          "gap": 8,
+          "height": 32,
+          "padding": "0 8px",
+          "borderRadius": "var(--r-sm)",
+          "background": "transparent",
+          "color": "var(--fg-muted)"
+         },
+         "name": "Frame",
+         "children": [
+          {
+           "id": "JKKHV",
+           "type": "icon",
+           "icon": "kanban",
+           "style": {
+            "width": 18,
+            "height": 18,
+            "flexShrink": 0
+           },
+           "name": "kanban"
+          },
+          {
+           "id": "UuveM",
+           "type": "text",
+           "text": "GPOI",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "fontWeight": 500
+           },
+           "name": "GPOI"
+          }
+         ]
+        },
+        {
+         "id": "f4j9U",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "alignItems": "center",
+          "gap": 8,
+          "height": 32,
+          "padding": "0 8px",
+          "borderRadius": "var(--r-sm)",
+          "background": "transparent",
+          "color": "var(--fg-muted)"
+         },
+         "name": "Frame",
+         "children": [
+          {
+           "id": "qZaQm",
+           "type": "icon",
+           "icon": "languages",
+           "style": {
+            "width": 18,
+            "height": 18,
+            "flexShrink": 0
+           },
+           "name": "languages"
+          },
+          {
+           "id": "YYrRQ",
+           "type": "text",
+           "text": "Inglese",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "fontWeight": 500
+           },
+           "name": "Inglese"
+          }
+         ]
+        },
+        {
+         "id": "vi3C5",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "alignItems": "center",
+          "gap": 8,
+          "height": 32,
+          "padding": "0 8px",
+          "borderRadius": "var(--r-sm)",
+          "background": "transparent",
+          "color": "var(--fg-muted)"
+         },
+         "name": "Frame",
+         "children": [
+          {
+           "id": "m2eYr",
+           "type": "icon",
+           "icon": "heart-pulse",
+           "style": {
+            "width": 18,
+            "height": 18,
+            "flexShrink": 0
+           },
+           "name": "heart-pulse"
+          },
+          {
+           "id": "DJhL9",
+           "type": "text",
+           "text": "Scienze motorie",
+           "style": {
+            "flex": 1,
+            "fontSize": 15,
+            "lineHeight": "22px",
+            "fontWeight": 500
+           },
+           "name": "Scienze motorie"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "irUrK",
+       "type": "frame",
+       "style": {
+        "flex": 1
+       },
+       "name": "Frame"
+      },
+      {
+       "id": "nQJkc",
+       "type": "frame",
+       "style": {
+        "display": "flex",
+        "alignItems": "center",
+        "gap": 8,
+        "height": 32,
+        "padding": "0 8px",
+        "borderRadius": "var(--r-sm)",
+        "background": "var(--bg-active)",
+        "color": "var(--fg)"
+       },
+       "name": "Frame",
+       "children": [
+        {
+         "id": "br6ZP",
+         "type": "icon",
+         "icon": "settings",
+         "style": {
+          "width": 18,
+          "height": 18,
+          "flexShrink": 0
+         },
+         "name": "settings"
+        },
+        {
+         "id": "q7u3Q",
+         "type": "text",
+         "text": "Impostazioni",
+         "style": {
+          "flex": 1,
+          "fontSize": 15,
+          "lineHeight": "22px",
+          "fontWeight": 500
+         },
+         "name": "Impostazioni"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "f99Ry",
+     "type": "frame",
+     "style": {
+      "flex": 1,
+      "display": "flex",
+      "justifyContent": "center",
+      "padding": "88px 72px"
+     },
+     "name": "Frame",
+     "children": [
+      {
+       "id": "Dsiwu",
+       "type": "frame",
+       "name": "Colonna",
+       "style": {
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": 40,
+        "width": 720
+       },
+       "children": [
+        {
+         "id": "YrfJA",
+         "type": "text",
+         "text": "Impostazioni",
+         "style": {
+          "fontFamily": "var(--font-display)",
+          "fontSize": 40,
+          "lineHeight": "48px",
+          "fontWeight": 600,
+          "letterSpacing": "-0.025em"
+         },
+         "name": "Impostazioni"
+        },
+        {
+         "id": "EKF4r",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "flexDirection": "column"
+         },
+         "children": [
+          {
+           "id": "8fLbP",
+           "type": "text",
+           "text": "Account",
+           "style": {
+            "fontSize": 18,
+            "lineHeight": "26px",
+            "fontWeight": 600,
+            "paddingBottom": 8,
+            "borderBottom": "1px solid var(--border)"
+           },
+           "name": "Account"
+          },
+          {
+           "id": "VpLXi",
+           "type": "frame",
+           "style": {
+            "display": "flex",
+            "alignItems": "center",
+            "gap": 16,
+            "padding": "20px 0",
+            "borderBottom": "1px solid var(--border)"
+           },
+           "children": [
+            {
+             "id": "GXRPy",
+             "type": "frame",
+             "style": {
+              "width": 44,
+              "height": 44,
+              "borderRadius": "var(--r-full)",
+              "background": "var(--tag-blue-bg)",
+              "color": "var(--tag-blue-fg)",
+              "display": "flex",
+              "alignItems": "center",
+              "justifyContent": "center",
+              "fontSize": 18,
+              "fontWeight": 600,
+              "flexShrink": 0
+             },
+             "children": [
+              {
+               "id": "yryXL",
+               "type": "text",
+               "text": "M",
+               "name": "M"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "P6xUK",
+             "type": "frame",
+             "style": {
+              "flex": 1,
+              "display": "flex",
+              "flexDirection": "column"
+             },
+             "children": [
+              {
+               "id": "KrpLk",
+               "type": "text",
+               "text": "Marco",
+               "style": {
+                "fontSize": 17,
+                "lineHeight": "26px",
+                "fontWeight": 500
+               },
+               "name": "Marco"
+              },
+              {
+               "id": "zfMXR",
+               "type": "text",
+               "text": "marco@example.com",
+               "style": {
+                "fontSize": 15,
+                "lineHeight": "22px",
+                "color": "var(--fg-muted)"
+               },
+               "name": "marco@example.com"
+              }
+             ],
+             "name": "Frame"
+            },
+            {
+             "id": "niUz5",
+             "type": "frame",
+             "name": "Esci",
+             "style": {
+              "display": "flex",
+              "alignItems": "center",
+              "gap": 8,
+              "height": 40,
+              "padding": "0 16px",
+              "borderRadius": "var(--r-full)",
+              "boxShadow": "inset 0 0 0 1px var(--border-strong)",
+              "fontSize": 15,
+              "fontWeight": 500
+             },
+             "children": [
+              {
+               "id": "sZpd7",
+               "type": "icon",
+               "icon": "log-out",
+               "style": {
+                "width": 16,
+                "height": 16
+               },
+               "name": "log-out"
+              },
+              {
+               "id": "vcZ9h",
+               "type": "text",
+               "text": "Esci",
+               "name": "Esci"
+              }
+             ]
+            }
+           ],
+           "name": "Frame"
+          }
+         ],
+         "name": "Frame"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "P2iNL",
    "type": "frame",
    "name": "Sessione · Carta",
@@ -13402,6 +14210,647 @@
       }
      ],
      "name": "Frame"
+    }
+   ]
+  },
+  {
+   "id": "2gPxK",
+   "type": "frame",
+   "name": "Accedi",
+   "x": 0,
+   "y": 4320,
+   "style": {
+    "width": 2540,
+    "minHeight": 1300,
+    "background": "var(--bg-subtle)",
+    "color": "var(--fg)",
+    "fontFamily": "var(--font-sans)",
+    "display": "flex",
+    "flexDirection": "column",
+    "alignItems": "center",
+    "padding": "240px 32px 96px"
+   },
+   "children": [
+    {
+     "id": "76YQX",
+     "type": "frame",
+     "name": "Card",
+     "style": {
+      "width": 440,
+      "borderRadius": "var(--r-xl)",
+      "background": "var(--bg)",
+      "boxShadow": "var(--shadow-ring), var(--shadow-2)",
+      "padding": 40,
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": 28
+     },
+     "children": [
+      {
+       "id": "dTxyA",
+       "type": "frame",
+       "style": {
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": 20
+       },
+       "children": [
+        {
+         "id": "jSjcf",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "alignItems": "center",
+          "gap": 12
+         },
+         "children": [
+          {
+           "id": "CPRWF",
+           "type": "frame",
+           "style": {
+            "width": 44,
+            "height": 44,
+            "borderRadius": "var(--r-md)",
+            "background": "var(--primary)",
+            "color": "var(--primary-fg)",
+            "display": "flex",
+            "alignItems": "center",
+            "justifyContent": "center"
+           },
+           "children": [
+            {
+             "id": "kcdPQ",
+             "type": "icon",
+             "icon": "graduation-cap",
+             "style": {
+              "width": 26.4,
+              "height": 26.4,
+              "flexShrink": 0
+             },
+             "name": "graduation-cap"
+            }
+           ],
+           "name": "Frame"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "yZtA4",
+         "type": "text",
+         "text": "Maturità 2027",
+         "style": {
+          "fontFamily": "var(--font-display)",
+          "fontSize": 40,
+          "lineHeight": "48px",
+          "fontWeight": 600,
+          "letterSpacing": "-0.025em",
+          "color": "var(--fg)"
+         },
+         "name": "Maturità 2027"
+        }
+       ],
+       "name": "Frame"
+      },
+      {
+       "id": "NUNEz",
+       "type": "frame",
+       "name": "Accedi con Google",
+       "style": {
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "gap": 12,
+        "height": 52,
+        "borderRadius": "var(--r-full)",
+        "background": "var(--bg)",
+        "boxShadow": "inset 0 0 0 1px var(--border-strong)",
+        "fontSize": 17,
+        "fontWeight": 500,
+        "color": "var(--fg)"
+       },
+       "children": [
+        {
+         "id": "wqZem",
+         "type": "svg",
+         "svg": "<svg viewBox=\"0 0 18 18\" xmlns=\"http://www.w3.org/2000/svg\"><path fill=\"#4285F4\" d=\"M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z\"/><path fill=\"#34A853\" d=\"M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.33-1.58-5.04-3.71H.96v2.33A9 9 0 0 0 9 18z\"/><path fill=\"#FBBC05\" d=\"M3.96 10.71A5.4 5.4 0 0 1 3.68 9c0-.6.1-1.17.28-1.71V4.96H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.04l3-2.33z\"/><path fill=\"#EA4335\" d=\"M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.59C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.96l3 2.33C4.67 5.16 6.66 3.58 9 3.58z\"/></svg>",
+         "style": {
+          "width": 20,
+          "height": 20,
+          "flexShrink": 0
+         },
+         "name": "Vector"
+        },
+        {
+         "id": "vyJ3r",
+         "type": "text",
+         "text": "Accedi con Google",
+         "name": "Accedi con Google"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7RPnR",
+   "type": "frame",
+   "name": "Accedi · Attesa",
+   "x": 2700,
+   "y": 4320,
+   "style": {
+    "width": 2540,
+    "minHeight": 1300,
+    "background": "var(--bg-subtle)",
+    "color": "var(--fg)",
+    "fontFamily": "var(--font-sans)",
+    "display": "flex",
+    "flexDirection": "column",
+    "alignItems": "center",
+    "padding": "240px 32px 96px"
+   },
+   "children": [
+    {
+     "id": "VArYT",
+     "type": "frame",
+     "name": "Card",
+     "style": {
+      "width": 440,
+      "borderRadius": "var(--r-xl)",
+      "background": "var(--bg)",
+      "boxShadow": "var(--shadow-ring), var(--shadow-2)",
+      "padding": 40,
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": 28
+     },
+     "children": [
+      {
+       "id": "RYqzx",
+       "type": "frame",
+       "style": {
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": 20
+       },
+       "children": [
+        {
+         "id": "R7wC8",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "alignItems": "center",
+          "gap": 12
+         },
+         "children": [
+          {
+           "id": "hWjB3",
+           "type": "frame",
+           "style": {
+            "width": 44,
+            "height": 44,
+            "borderRadius": "var(--r-md)",
+            "background": "var(--primary)",
+            "color": "var(--primary-fg)",
+            "display": "flex",
+            "alignItems": "center",
+            "justifyContent": "center"
+           },
+           "children": [
+            {
+             "id": "wpvfj",
+             "type": "icon",
+             "icon": "graduation-cap",
+             "style": {
+              "width": 26.4,
+              "height": 26.4,
+              "flexShrink": 0
+             },
+             "name": "graduation-cap"
+            }
+           ],
+           "name": "Frame"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "Mrdbz",
+         "type": "text",
+         "text": "Maturità 2027",
+         "style": {
+          "fontFamily": "var(--font-display)",
+          "fontSize": 40,
+          "lineHeight": "48px",
+          "fontWeight": 600,
+          "letterSpacing": "-0.025em",
+          "color": "var(--fg)"
+         },
+         "name": "Maturità 2027"
+        }
+       ],
+       "name": "Frame"
+      },
+      {
+       "id": "UsZGu",
+       "type": "frame",
+       "name": "Accedi con Google",
+       "style": {
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "gap": 12,
+        "height": 52,
+        "borderRadius": "var(--r-full)",
+        "background": "var(--bg)",
+        "boxShadow": "inset 0 0 0 1px var(--border-strong)",
+        "fontSize": 17,
+        "fontWeight": 500,
+        "color": "var(--fg-subtle)"
+       },
+       "children": [
+        {
+         "id": "DKsDE",
+         "type": "icon",
+         "icon": "loader-circle",
+         "style": {
+          "width": 20,
+          "height": 20,
+          "flexShrink": 0,
+          "color": "var(--fg-muted)"
+         },
+         "name": "loader-circle"
+        },
+        {
+         "id": "CzEqi",
+         "type": "text",
+         "text": "Apro Google…",
+         "name": "Apro Google…"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pxJVK",
+   "type": "frame",
+   "name": "Accedi · Account non ammesso",
+   "x": 5400,
+   "y": 4320,
+   "style": {
+    "width": 2540,
+    "minHeight": 1300,
+    "background": "var(--bg-subtle)",
+    "color": "var(--fg)",
+    "fontFamily": "var(--font-sans)",
+    "display": "flex",
+    "flexDirection": "column",
+    "alignItems": "center",
+    "padding": "240px 32px 96px"
+   },
+   "children": [
+    {
+     "id": "5WNN8",
+     "type": "frame",
+     "name": "Card",
+     "style": {
+      "width": 440,
+      "borderRadius": "var(--r-xl)",
+      "background": "var(--bg)",
+      "boxShadow": "var(--shadow-ring), var(--shadow-2)",
+      "padding": 40,
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": 28
+     },
+     "children": [
+      {
+       "id": "DP9vR",
+       "type": "frame",
+       "style": {
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": 20
+       },
+       "children": [
+        {
+         "id": "b4EHe",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "alignItems": "center",
+          "gap": 12
+         },
+         "children": [
+          {
+           "id": "9DpMz",
+           "type": "frame",
+           "style": {
+            "width": 44,
+            "height": 44,
+            "borderRadius": "var(--r-md)",
+            "background": "var(--primary)",
+            "color": "var(--primary-fg)",
+            "display": "flex",
+            "alignItems": "center",
+            "justifyContent": "center"
+           },
+           "children": [
+            {
+             "id": "Ea9fS",
+             "type": "icon",
+             "icon": "graduation-cap",
+             "style": {
+              "width": 26.4,
+              "height": 26.4,
+              "flexShrink": 0
+             },
+             "name": "graduation-cap"
+            }
+           ],
+           "name": "Frame"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "MkMKw",
+         "type": "text",
+         "text": "Maturità 2027",
+         "style": {
+          "fontFamily": "var(--font-display)",
+          "fontSize": 40,
+          "lineHeight": "48px",
+          "fontWeight": 600,
+          "letterSpacing": "-0.025em",
+          "color": "var(--fg)"
+         },
+         "name": "Maturità 2027"
+        }
+       ],
+       "name": "Frame"
+      },
+      {
+       "id": "Kpprx",
+       "type": "frame",
+       "name": "Avviso",
+       "style": {
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": 12,
+        "padding": "14px 16px",
+        "borderRadius": "var(--r-md)",
+        "background": "var(--danger-subtle)",
+        "color": "var(--fg)"
+       },
+       "children": [
+        {
+         "id": "L2cKP",
+         "type": "icon",
+         "icon": "circle-alert",
+         "style": {
+          "width": 20,
+          "height": 20,
+          "flexShrink": 0,
+          "color": "var(--danger)",
+          "marginTop": 3
+         },
+         "name": "circle-alert"
+        },
+        {
+         "id": "FG9L8",
+         "type": "text",
+         "text": "Questo account Google non può accedere.",
+         "style": {
+          "fontSize": 17,
+          "lineHeight": "26px",
+          "flex": 1
+         },
+         "name": "Questo account Google n…"
+        }
+       ]
+      },
+      {
+       "id": "wYZfF",
+       "type": "frame",
+       "name": "Accedi con Google",
+       "style": {
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "gap": 12,
+        "height": 52,
+        "borderRadius": "var(--r-full)",
+        "background": "var(--bg)",
+        "boxShadow": "inset 0 0 0 1px var(--border-strong)",
+        "fontSize": 17,
+        "fontWeight": 500,
+        "color": "var(--fg)"
+       },
+       "children": [
+        {
+         "id": "j7f4g",
+         "type": "svg",
+         "svg": "<svg viewBox=\"0 0 18 18\" xmlns=\"http://www.w3.org/2000/svg\"><path fill=\"#4285F4\" d=\"M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z\"/><path fill=\"#34A853\" d=\"M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.33-1.58-5.04-3.71H.96v2.33A9 9 0 0 0 9 18z\"/><path fill=\"#FBBC05\" d=\"M3.96 10.71A5.4 5.4 0 0 1 3.68 9c0-.6.1-1.17.28-1.71V4.96H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.04l3-2.33z\"/><path fill=\"#EA4335\" d=\"M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.59C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.96l3 2.33C4.67 5.16 6.66 3.58 9 3.58z\"/></svg>",
+         "style": {
+          "width": 20,
+          "height": 20,
+          "flexShrink": 0
+         },
+         "name": "Vector"
+        },
+        {
+         "id": "kCLni",
+         "type": "text",
+         "text": "Usa un altro account",
+         "name": "Usa un altro account"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jzpMr",
+   "type": "frame",
+   "name": "Accedi · Errore",
+   "x": 8100,
+   "y": 4320,
+   "style": {
+    "width": 2540,
+    "minHeight": 1300,
+    "background": "var(--bg-subtle)",
+    "color": "var(--fg)",
+    "fontFamily": "var(--font-sans)",
+    "display": "flex",
+    "flexDirection": "column",
+    "alignItems": "center",
+    "padding": "240px 32px 96px"
+   },
+   "children": [
+    {
+     "id": "FqV3H",
+     "type": "frame",
+     "name": "Card",
+     "style": {
+      "width": 440,
+      "borderRadius": "var(--r-xl)",
+      "background": "var(--bg)",
+      "boxShadow": "var(--shadow-ring), var(--shadow-2)",
+      "padding": 40,
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": 28
+     },
+     "children": [
+      {
+       "id": "kLQzi",
+       "type": "frame",
+       "style": {
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": 20
+       },
+       "children": [
+        {
+         "id": "eYr3G",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "alignItems": "center",
+          "gap": 12
+         },
+         "children": [
+          {
+           "id": "AEnfs",
+           "type": "frame",
+           "style": {
+            "width": 44,
+            "height": 44,
+            "borderRadius": "var(--r-md)",
+            "background": "var(--primary)",
+            "color": "var(--primary-fg)",
+            "display": "flex",
+            "alignItems": "center",
+            "justifyContent": "center"
+           },
+           "children": [
+            {
+             "id": "c363f",
+             "type": "icon",
+             "icon": "graduation-cap",
+             "style": {
+              "width": 26.4,
+              "height": 26.4,
+              "flexShrink": 0
+             },
+             "name": "graduation-cap"
+            }
+           ],
+           "name": "Frame"
+          }
+         ],
+         "name": "Frame"
+        },
+        {
+         "id": "UvCyw",
+         "type": "text",
+         "text": "Maturità 2027",
+         "style": {
+          "fontFamily": "var(--font-display)",
+          "fontSize": 40,
+          "lineHeight": "48px",
+          "fontWeight": 600,
+          "letterSpacing": "-0.025em",
+          "color": "var(--fg)"
+         },
+         "name": "Maturità 2027"
+        }
+       ],
+       "name": "Frame"
+      },
+      {
+       "id": "AGuKt",
+       "type": "frame",
+       "name": "Avviso",
+       "style": {
+        "display": "flex",
+        "alignItems": "flex-start",
+        "gap": 12,
+        "padding": "14px 16px",
+        "borderRadius": "var(--r-md)",
+        "background": "var(--danger-subtle)",
+        "color": "var(--fg)"
+       },
+       "children": [
+        {
+         "id": "Watzi",
+         "type": "icon",
+         "icon": "wifi-off",
+         "style": {
+          "width": 20,
+          "height": 20,
+          "flexShrink": 0,
+          "color": "var(--danger)",
+          "marginTop": 3
+         },
+         "name": "wifi-off"
+        },
+        {
+         "id": "UbQR2",
+         "type": "text",
+         "text": "Accesso non riuscito. Riprova.",
+         "style": {
+          "fontSize": 17,
+          "lineHeight": "26px",
+          "flex": 1
+         },
+         "name": "Accesso non riuscito. R…"
+        }
+       ]
+      },
+      {
+       "id": "crm87",
+       "type": "frame",
+       "name": "Accedi con Google",
+       "style": {
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "center",
+        "gap": 12,
+        "height": 52,
+        "borderRadius": "var(--r-full)",
+        "background": "var(--bg)",
+        "boxShadow": "inset 0 0 0 1px var(--border-strong)",
+        "fontSize": 17,
+        "fontWeight": 500,
+        "color": "var(--fg)"
+       },
+       "children": [
+        {
+         "id": "gS9Nw",
+         "type": "svg",
+         "svg": "<svg viewBox=\"0 0 18 18\" xmlns=\"http://www.w3.org/2000/svg\"><path fill=\"#4285F4\" d=\"M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z\"/><path fill=\"#34A853\" d=\"M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.33-1.58-5.04-3.71H.96v2.33A9 9 0 0 0 9 18z\"/><path fill=\"#FBBC05\" d=\"M3.96 10.71A5.4 5.4 0 0 1 3.68 9c0-.6.1-1.17.28-1.71V4.96H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.04l3-2.33z\"/><path fill=\"#EA4335\" d=\"M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.59C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.96l3 2.33C4.67 5.16 6.66 3.58 9 3.58z\"/></svg>",
+         "style": {
+          "width": 20,
+          "height": 20,
+          "flexShrink": 0
+         },
+         "name": "Vector"
+        },
+        {
+         "id": "wGFTg",
+         "type": "text",
+         "text": "Accedi con Google",
+         "name": "Accedi con Google"
+        }
+       ]
+      }
+     ]
     }
    ]
   }

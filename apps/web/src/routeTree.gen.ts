@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccediRouteImport } from './routes/accedi'
 import { Route as ImpostazioniRouteImport } from './routes/impostazioni'
 import { Route as ProgressiRouteImport } from './routes/progressi'
 import { Route as SessioneRouteImport } from './routes/sessione'
@@ -23,6 +24,11 @@ import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccediRoute = AccediRouteImport.update({
+  id: '/accedi',
+  path: '/accedi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImpostazioniRoute = ImpostazioniRouteImport.update({
@@ -73,6 +79,7 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/accedi': typeof AccediRoute
   '/impostazioni': typeof ImpostazioniRoute
   '/progressi': typeof ProgressiRoute
   '/sessione': typeof SessioneRoute
@@ -85,6 +92,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/accedi': typeof AccediRoute
   '/impostazioni': typeof ImpostazioniRoute
   '/progressi': typeof ProgressiRoute
   '/sessione': typeof SessioneRoute
@@ -98,6 +106,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/accedi': typeof AccediRoute
   '/impostazioni': typeof ImpostazioniRoute
   '/progressi': typeof ProgressiRoute
   '/sessione': typeof SessioneRoute
@@ -112,6 +121,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/accedi'
     | '/impostazioni'
     | '/progressi'
     | '/sessione'
@@ -124,6 +134,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/accedi'
     | '/impostazioni'
     | '/progressi'
     | '/sessione'
@@ -136,6 +147,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/accedi'
     | '/impostazioni'
     | '/progressi'
     | '/sessione'
@@ -149,6 +161,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccediRoute: typeof AccediRoute
   ImpostazioniRoute: typeof ImpostazioniRoute
   ProgressiRoute: typeof ProgressiRoute
   SessioneRoute: typeof SessioneRoute
@@ -167,6 +180,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/accedi': {
+      id: '/accedi'
+      path: '/accedi'
+      fullPath: '/accedi'
+      preLoaderRoute: typeof AccediRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/impostazioni': {
@@ -237,6 +257,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccediRoute: AccediRoute,
   ImpostazioniRoute: ImpostazioniRoute,
   ProgressiRoute: ProgressiRoute,
   SessioneRoute: SessioneRoute,
