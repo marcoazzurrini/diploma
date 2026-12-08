@@ -1,16 +1,23 @@
-import { Button, Text } from "@diploma/ui";
+import { Button, Callout, Text } from "@diploma/ui";
 import { color, radius } from "@diploma/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { createFileRoute } from "@tanstack/react-router";
-import { LogOut } from "lucide-react";
+import { CircleAlert, KeyRound, LogOut, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 
-import { signOut } from "../app/account.ts";
+import {
+  addPasskey,
+  authClient,
+  deletePasskey,
+  signOut,
+} from "../app/account.ts";
 import type { Viewer } from "../app/account.ts";
 import { useLearner } from "../app/learner.ts";
+import { usePasskeySupport } from "../app/use-passkey-support.ts";
 import { Shell } from "../components/shell.tsx";
 
 const styles = stylex.create({
+  add: { display: "flex", paddingBlock: 20 },
   avatar: {
     alignItems: "center",
     backgroundColor: color.tagBlueBg,
@@ -33,23 +40,41 @@ const styles = stylex.create({
     width: "100%",
   },
   email: { color: color.fgMuted, fontSize: 15, lineHeight: "22px" },
+  heading: {
+    borderBlockEndColor: color.border,
+    borderBlockEndStyle: "solid",
+    borderBlockEndWidth: 1,
+    paddingBlockEnd: 8,
+  },
   identity: {
     display: "flex",
     flex: 1,
     flexDirection: "column",
     minWidth: 0,
   },
+  key: {
+    alignItems: "center",
+    backgroundColor: color.bgSubtle,
+    borderRadius: radius.full,
+    color: color.fgMuted,
+    display: "flex",
+    flexShrink: 0,
+    height: 44,
+    justifyContent: "center",
+    width: 44,
+  },
   name: { fontSize: 17, fontWeight: 500, lineHeight: "26px" },
+  notice: { paddingBlockStart: 20 },
   row: {
     alignItems: "center",
-    borderBlockColor: color.border,
-    borderBlockStyle: "solid",
-    borderBlockWidth: 1,
+    borderBlockEndColor: color.border,
+    borderBlockEndStyle: "solid",
+    borderBlockEndWidth: 1,
     display: "flex",
     gap: 16,
     paddingBlock: 20,
   },
-  section: { display: "flex", flexDirection: "column", gap: 8 },
+  section: { display: "flex", flexDirection: "column" },
 });
 
 const Avatar = ({ viewer }: { viewer: Viewer }) =>
@@ -90,10 +115,97 @@ const Account = ({ viewer }: { viewer: Viewer }) => {
   );
 };
 
+const day = new Intl.DateTimeFormat("it-IT", { dateStyle: "long" });
+
+/** What went wrong with the last passkey action. */
+type PasskeyProblem = "add" | "delete";
+
+const PROBLEM_TEXT: Record<PasskeyProblem, string> = {
+  add: "Passkey non aggiunta. Riprova.",
+  delete: "Passkey non eliminata. Riprova.",
+};
+
+const Passkeys = () => {
+  const { data } = authClient.useListPasskeys();
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<PasskeyProblem>();
+
+  const add = async () => {
+    setBusy(true);
+    setProblem(undefined);
+
+    const outcome = await addPasskey();
+
+    setBusy(false);
+    setProblem(outcome === "failed" ? "add" : undefined);
+  };
+
+  const remove = async (id: string) => {
+    setBusy(true);
+    setProblem(undefined);
+
+    const removed = await deletePasskey(id);
+
+    setBusy(false);
+    setProblem(removed ? undefined : "delete");
+  };
+
+  return (
+    <section {...stylex.props(styles.section)}>
+      <Text as="h2" style={styles.heading} variant="title">
+        Passkey
+      </Text>
+      {(data ?? []).map((passkey) => (
+        <div key={passkey.id} {...stylex.props(styles.row)}>
+          <span {...stylex.props(styles.key)}>
+            <KeyRound aria-hidden size={20} />
+          </span>
+          <div {...stylex.props(styles.identity)}>
+            <span {...stylex.props(styles.name)}>
+              {passkey.name ?? "Passkey"}
+            </span>
+            <span {...stylex.props(styles.email)}>
+              {day.format(new Date(passkey.createdAt))}
+            </span>
+          </div>
+          <Button
+            disabled={busy}
+            onClick={() => {
+              void remove(passkey.id);
+            }}
+          >
+            <Trash2 aria-hidden size={16} />
+            Elimina
+          </Button>
+        </div>
+      ))}
+      {problem === undefined ? null : (
+        <div role="alert" {...stylex.props(styles.notice)}>
+          <Callout icon={<CircleAlert aria-hidden size={20} />} tone="danger">
+            {PROBLEM_TEXT[problem]}
+          </Callout>
+        </div>
+      )}
+      <div {...stylex.props(styles.add)}>
+        <Button
+          disabled={busy}
+          onClick={() => {
+            void add();
+          }}
+        >
+          <Plus aria-hidden size={16} />
+          Aggiungi passkey
+        </Button>
+      </div>
+    </section>
+  );
+};
+
 const Settings = () => {
   const learner = useLearner();
   const { now } = Route.useLoaderData();
   const { viewer } = Route.useRouteContext();
+  const passkeys = usePasskeySupport();
 
   return (
     <Shell learner={learner} now={now}>
@@ -101,12 +213,13 @@ const Settings = () => {
         <Text variant="h1">Impostazioni</Text>
         {viewer === undefined ? null : (
           <section {...stylex.props(styles.section)}>
-            <Text as="h2" variant="title">
+            <Text as="h2" style={styles.heading} variant="title">
               Account
             </Text>
             <Account viewer={viewer} />
           </section>
         )}
+        {viewer !== undefined && passkeys ? <Passkeys /> : null}
       </div>
     </Shell>
   );

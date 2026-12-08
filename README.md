@@ -7,7 +7,7 @@ A study app built as a harness: it knows the format of a course, never its conte
 - **The answer log is the source of truth.** Every answer is appended to a log in the browser. The learner state (memory cards, ability ratings, credit between topics) is rebuilt from the log, so a threshold can change without losing history.
 - **Two kinds of topic.** A knowledge item has one FSRS card. A skill topic has one FSRS card and an ability rating on the scale of problem difficulty; each review serves a fresh problem.
 - **Grading.** Code checks run first (text, numbers, formulas compared by value). What code cannot judge goes to a language model. If the model is out of reach, a short answer is self-marked and a long one is postponed.
-- **Private, with offline data.** Every page needs a Google login, and only the allowed emails get in. Answers are stored on the device first and synced between devices afterwards.
+- **Private, with offline data.** Every page needs a login. An account starts with Google, and only the allowed emails get in; a signed-in user can add passkeys in the settings and sign in with them afterwards. Answers are stored on the device first and synced between devices afterwards.
 
 ## Layout
 
@@ -48,5 +48,7 @@ Set these on the Worker with `bunx wrangler secret put <NAME>`, from `apps/web`.
 | `GRADER_MODEL` | Optional. The model that grades; defaults to `claude-opus-5-5` |
 
 The OAuth client is of type "Web application". Its authorised redirect URI is `<origin>/api/auth/callback/google`, once for the deployed origin and once for `http://localhost:3000`. A local development server without the Google settings runs without login.
+
+A passkey is bound to the host name it was created on, so the deployed app and `localhost` each need their own, and a passkey stops working if the app moves to another address.
 
 The database is D1. Apply migrations with `bunx wrangler d1 migrations apply diploma --remote`.

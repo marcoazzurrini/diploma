@@ -7,12 +7,14 @@ import { Option, Schema } from "effect";
 import {
   CircleAlert,
   GraduationCap,
+  KeyRound,
   LoaderCircle,
   WifiOff,
 } from "lucide-react";
 import { useState } from "react";
 
-import { signInWithGoogle } from "../app/account.ts";
+import { signInWithGoogle, signInWithPasskey } from "../app/account.ts";
+import { usePasskeySupport } from "../app/use-passkey-support.ts";
 import { GoogleMark } from "../components/google-mark.tsx";
 
 const spin = stylex.keyframes({ to: { rotate: "360deg" } });
@@ -39,6 +41,7 @@ const styles = stylex.create({
     outlineStyle: { ":focus-visible": "solid", default: "none" },
     outlineWidth: 3,
   },
+  actions: { display: "flex", flexDirection: "column", gap: 12 },
   card: {
     display: "flex",
     flexDirection: "column",
@@ -102,8 +105,14 @@ const problemOf = (
   return error === EMAIL_NOT_ALLOWED ? "refused" : "failed";
 };
 
-const labelOf = (busy: boolean, problem: Problem | undefined): string => {
-  if (busy) {
+/** Which way in is being tried right now. */
+type Busy = "google" | "passkey";
+
+const labelOf = (
+  busy: Busy | undefined,
+  problem: Problem | undefined
+): string => {
+  if (busy === "google") {
     return "Apro Google…";
   }
 
@@ -121,22 +130,46 @@ const Notice = ({ problem }: { problem: Problem }) =>
     </Callout>
   );
 
+const Spinner = () => (
+  <span {...stylex.props(styles.spinner)}>
+    <LoaderCircle aria-hidden size={20} />
+  </span>
+);
+
 const Login = () => {
   const { error } = Route.useSearch();
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<Busy>();
   const [failed, setFailed] = useState(false);
+  const passkeys = usePasskeySupport();
 
   const problem = problemOf(error, failed);
 
   const signIn = async () => {
-    setBusy(true);
+    setBusy("google");
     setFailed(false);
 
     // On success the browser leaves for Google, so the button stays busy.
     if (!(await signInWithGoogle())) {
-      setBusy(false);
+      setBusy(undefined);
       setFailed(true);
     }
+  };
+
+  const enterWithPasskey = async () => {
+    setBusy("passkey");
+    setFailed(false);
+
+    const outcome = await signInWithPasskey();
+
+    if (outcome === "done") {
+      // A full load, so every page starts from the new session.
+      globalThis.location.assign("/");
+
+      return;
+    }
+
+    setBusy(undefined);
+    setFailed(outcome === "failed");
   };
 
   return (
@@ -155,23 +188,36 @@ const Login = () => {
             <Notice problem={problem} />
           </div>
         )}
-        <button
-          disabled={busy}
-          onClick={() => {
-            void signIn();
-          }}
-          type="button"
-          {...stylex.props(styles.button)}
-        >
-          {busy ? (
-            <span {...stylex.props(styles.spinner)}>
-              <LoaderCircle aria-hidden size={20} />
-            </span>
-          ) : (
-            <GoogleMark />
-          )}
-          {labelOf(busy, problem)}
-        </button>
+        <div {...stylex.props(styles.actions)}>
+          <button
+            disabled={busy !== undefined}
+            onClick={() => {
+              void signIn();
+            }}
+            type="button"
+            {...stylex.props(styles.button)}
+          >
+            {busy === "google" ? <Spinner /> : <GoogleMark />}
+            {labelOf(busy, problem)}
+          </button>
+          {passkeys ? (
+            <button
+              disabled={busy !== undefined}
+              onClick={() => {
+                void enterWithPasskey();
+              }}
+              type="button"
+              {...stylex.props(styles.button)}
+            >
+              {busy === "passkey" ? (
+                <Spinner />
+              ) : (
+                <KeyRound aria-hidden size={20} />
+              )}
+              Accedi con passkey
+            </button>
+          ) : null}
+        </div>
       </Card>
     </main>
   );

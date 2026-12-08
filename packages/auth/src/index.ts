@@ -1,3 +1,4 @@
+import { passkey } from "@better-auth/passkey";
 import { schema } from "@diploma/db";
 import type { Db } from "@diploma/db";
 import { betterAuth } from "better-auth";
@@ -40,7 +41,8 @@ export const parseAllowedEmails = (
 /**
  * Builds the auth instance for one request. A Worker has no long-lived
  * process, so the database handle arrives with each request. Google is the
- * only way in: the app keeps no passwords.
+ * way to create an account: the app keeps no passwords. A signed-in user can
+ * add passkeys and sign in with them afterwards.
  */
 export const createAuth = (settings: AuthSettings) =>
   betterAuth({
@@ -64,6 +66,13 @@ export const createAuth = (settings: AuthSettings) =>
         },
       },
     },
+    plugins: [
+      // A passkey belongs to one host name, so it follows the address of the app.
+      passkey({
+        rpID: new URL(settings.baseURL).hostname,
+        rpName: "Diploma",
+      }),
+    ],
     secret: settings.secret,
     socialProviders: {
       google: {
