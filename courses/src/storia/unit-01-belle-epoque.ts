@@ -15,7 +15,13 @@ export const belleEpoque = [
         "st.massa.rivoluzione",
         "Quale rivoluzione industriale è alla base della società di massa?",
         "La seconda rivoluzione industriale",
-        ["seconda rivoluzione industriale", "la seconda", "seconda"]
+        [
+          "seconda rivoluzione industriale",
+          "la seconda",
+          "seconda",
+          "la seconda rivoluzione",
+          "seconda rivoluzione",
+        ]
       ),
       recall(
         "st.massa.taylor",
@@ -33,7 +39,12 @@ export const belleEpoque = [
         "st.massa.magazzini",
         "Come si chiamano i grandi negozi, nati nelle città di fine Ottocento, che vendono a basso prezzo merci prodotte in serie?",
         "Grandi magazzini",
-        ["i grandi magazzini", "grande magazzino", "il grande magazzino"]
+        [
+          "i grandi magazzini",
+          "grande magazzino",
+          "il grande magazzino",
+          "magazzini",
+        ]
       ),
       recall(
         "st.massa.internazionale",
@@ -86,9 +97,10 @@ export const belleEpoque = [
     lesson: [
       "Tra la fine dell’Ottocento e l’inizio del Novecento la seconda rivoluzione industriale cambia l’Europa e gli Stati Uniti. Acciaio, elettricità, chimica e petrolio fanno crescere la produzione. Milioni di persone lasciano le campagne e vanno a vivere nelle città.",
       "Nelle città vivono fianco a fianco gli operai delle fabbriche e un ceto medio sempre più numeroso: impiegati, commercianti, insegnanti. Per la prima volta la maggioranza della popolazione conta nella vita economica e politica. Per questo si parla di società di massa.",
-      "Cambia il modo di produrre. Frederick Taylor propone l’organizzazione scientifica del lavoro (1911): ogni lavoro è diviso in operazioni semplici, con tempi misurati. Henry Ford applica questa idea con la catena di montaggio (1913). Le automobili costano meno e gli operai, pagati meglio, possono comprarle.",
-      "Cambia il modo di consumare e di vivere. Nascono i grandi magazzini, la pubblicità, i giornali a grande tiratura. La giornata di lavoro si accorcia e cresce il tempo libero: sport, cinema, caffè, le prime vacanze.",
-      "Cambia anche la politica. Il diritto di voto si allarga. Nascono i partiti di massa, con iscritti, sedi e giornali, e i sindacati. I partiti socialisti si collegano nella Seconda Internazionale (1889). Le donne chiedono il voto: in Gran Bretagna lottano le suffragette.",
+      "Cambia il modo di produrre. Nel 1911 l’ingegnere americano Frederick Taylor pubblica «L’organizzazione scientifica del lavoro». Propone di dividere ogni lavoro in operazioni semplici e ripetute, con tempi misurati. Questo metodo è il taylorismo.",
+      "Nel 1913 l’imprenditore americano Henry Ford applica il metodo nelle sue fabbriche di automobili con la catena di montaggio. Il prodotto scorre su un nastro e ogni operaio ripete sempre la stessa operazione: è il fordismo. Così si produce in serie, di più e a costi più bassi. Le automobili costano meno. Ford paga salari più alti, quindi anche gli operai possono comprarle.",
+      "Cambia il modo di consumare e di vivere. Nelle città nascono i grandi magazzini: grandi negozi che vendono a basso prezzo merci prodotte in serie. Si diffondono la pubblicità e i giornali a grande tiratura. La giornata di lavoro si accorcia e cresce il tempo libero: sport, cinema, caffè, le prime vacanze.",
+      "Cambia anche la politica. Il diritto di voto si allarga. Nascono i partiti di massa, con iscritti, sedi e giornali, e i sindacati, che difendono i lavoratori. Nel 1889 i partiti socialisti europei si collegano nella Seconda Internazionale. Le donne chiedono il voto: in Gran Bretagna lottano le suffragette.",
     ],
     title: "La società di massa",
     unit,
@@ -109,13 +121,35 @@ export const belleEpoque = [
           "scoppio della Prima guerra mondiale",
           "l’inizio della Prima guerra mondiale",
           "inizio della Prima guerra mondiale",
+          "lo scoppio della Grande Guerra",
+          "scoppio della Grande Guerra",
+          "l’inizio della Grande Guerra",
+          "inizio della Grande Guerra",
+          "la guerra mondiale",
+          "guerra mondiale",
+          "lo scoppio della guerra",
+          "scoppio della guerra",
+          "la guerra",
+          "la prima guerra",
+          "prima guerra",
         ]
       ),
       recall(
         "st.belle-epoque.depressione",
         "Come si chiama la lunga crisi economica del 1873-1896 che precede la Belle époque?",
         "Grande Depressione",
-        ["la Grande Depressione", "Grande Depressione di fine Ottocento"]
+        [
+          "la Grande Depressione",
+          "Grande Depressione di fine Ottocento",
+          "lunga depressione",
+          "la lunga depressione",
+        ]
+      ),
+      recall(
+        "st.belle-epoque.antisemitismo",
+        "Come si chiama l’odio contro gli ebrei, che si diffonde in Europa negli anni della Belle époque?",
+        "Antisemitismo",
+        ["l’antisemitismo"]
       ),
       recall(
         "st.belle-epoque.esposizione",
@@ -127,7 +161,13 @@ export const belleEpoque = [
         "st.belle-epoque.dreyfus",
         "Come si chiamava l’ufficiale francese di origine ebraica condannato ingiustamente per spionaggio nel 1894?",
         "Alfred Dreyfus",
-        ["Dreyfus"]
+        [
+          "Dreyfus",
+          "capitano Dreyfus",
+          "il capitano Dreyfus",
+          "capitano Alfred Dreyfus",
+          "il capitano Alfred Dreyfus",
+        ]
       ),
       explain(
         "st.belle-epoque.luci-ombre",
@@ -157,7 +197,8 @@ export const belleEpoque = [
       "Nel 1896 finisce la Grande Depressione, la lunga crisi economica iniziata nel 1873. L’economia torna a crescere. Tra le grandi potenze europee non ci sono guerre dal 1871.",
       "La scienza e la tecnica cambiano la vita di tutti i giorni: luce elettrica, telefono, automobile, cinema, radio, i primi aerei. La medicina sconfigge molte malattie e si vive più a lungo. L’Esposizione universale di Parigi del 1900 celebra questa fiducia nel progresso.",
       "Ma il benessere riguarda soprattutto la borghesia delle città. Operai e contadini vivono ancora in condizioni dure, e milioni di europei emigrano verso le Americhe.",
-      "Sotto la superficie crescono i pericoli. Il nazionalismo diventa aggressivo. Le potenze si contendono le colonie e si riarmano. Si diffondono il razzismo e l’antisemitismo: in Francia il caso Dreyfus (1894) divide il paese. Queste tensioni esplodono nel 1914.",
+      "Sotto la superficie crescono i pericoli. Il nazionalismo diventa aggressivo. Le potenze si contendono le colonie: è l’imperialismo. Sono rivali tra loro e si riarmano.",
+      "Si diffondono il razzismo e l’antisemitismo, cioè l’odio contro gli ebrei. In Francia nel 1894 il capitano Alfred Dreyfus, ufficiale di origine ebraica, è condannato ingiustamente per spionaggio. Il caso Dreyfus divide il paese per anni. Tutte queste tensioni portano nel 1914 allo scoppio della Prima guerra mondiale, che chiude la Belle époque.",
     ],
     title: "La Belle époque",
     unit,
@@ -170,7 +211,32 @@ export const belleEpoque = [
         "st.rerum.papa",
         "Quale papa scrisse l’enciclica Rerum novarum?",
         "Leone XIII",
-        ["papa Leone XIII", "Leone tredicesimo", "Leone 13"]
+        [
+          "papa Leone XIII",
+          "Leone tredicesimo",
+          "papa Leone tredicesimo",
+          "Leone 13",
+        ]
+      ),
+      recall(
+        "st.rerum.dottrina",
+        "Quale insegnamento della Chiesa sui problemi del lavoro e della società nasce con la Rerum novarum?",
+        "Dottrina sociale della Chiesa",
+        [
+          "la dottrina sociale della Chiesa",
+          "dottrina sociale",
+          "la dottrina sociale",
+          "dottrina sociale cattolica",
+          "la dottrina sociale cattolica",
+          "dottrina sociale della Chiesa cattolica",
+          "la dottrina sociale della Chiesa cattolica",
+        ]
+      ),
+      recall(
+        "st.rerum.leghe",
+        "Con quale colore sono chiamate le leghe contadine cattoliche, per distinguerle da quelle socialiste?",
+        "Bianche",
+        ["leghe bianche", "le leghe bianche", "bianco", "il bianco"]
       ),
       recall(
         "st.rerum.anno",
@@ -218,7 +284,7 @@ export const belleEpoque = [
       "La Chiesa cattolica risponde nel 1891 con l’enciclica Rerum novarum («Delle cose nuove») di papa Leone XIII. Un’enciclica è una lettera del papa a tutti i vescovi.",
       "Il papa condanna il socialismo e la lotta di classe e difende la proprietà privata come diritto naturale. Ma condanna anche lo sfruttamento: i padroni devono pagare un salario giusto e rispettare la dignità degli operai. Lo Stato deve proteggere i più deboli.",
       "Le classi sociali non devono combattersi ma collaborare. I lavoratori possono unirsi in associazioni proprie, di ispirazione cattolica. Con questa enciclica nasce la dottrina sociale della Chiesa.",
-      "In Italia la Rerum novarum spinge i cattolici a organizzarsi: nascono società di mutuo soccorso, leghe contadine dette «bianche» e casse rurali. Resta però il non expedit, il divieto del papa di partecipare alla vita politica dello Stato italiano, nato dopo la presa di Roma del 1870.",
+      "In Italia la Rerum novarum spinge i cattolici a organizzarsi. Nascono società di mutuo soccorso e casse rurali, piccole banche che prestano denaro ai contadini. Nascono anche leghe contadine cattoliche, dette «bianche» per distinguerle da quelle socialiste. Resta però il non expedit («non conviene»): è il divieto ai cattolici di votare e di fare politica nello Stato italiano. Lo aveva imposto papa Pio IX dopo la presa di Roma del 1870.",
     ],
     title: "Leone XIII e la Rerum novarum",
     unit,
@@ -236,20 +302,43 @@ export const belleEpoque = [
         "st.fine-secolo.bava",
         "Quale generale fece sparare con i cannoni sulla folla a Milano nel 1898?",
         "Bava Beccaris",
-        ["Fiorenzo Bava Beccaris", "il generale Bava Beccaris", "Bava-Beccaris"]
+        [
+          "Fiorenzo Bava Beccaris",
+          "il generale Bava Beccaris",
+          "generale Bava Beccaris",
+          "il generale Fiorenzo Bava Beccaris",
+          "generale Fiorenzo Bava Beccaris",
+          "Bava-Beccaris",
+          "BavaBeccaris",
+          "Beccaris",
+        ]
       ),
       recall(
         "st.fine-secolo.bresci",
         "Chi uccise il re Umberto I?",
         "Gaetano Bresci",
-        ["Bresci", "l’anarchico Gaetano Bresci", "l’anarchico Bresci"]
+        [
+          "Bresci",
+          "l’anarchico Gaetano Bresci",
+          "l’anarchico Bresci",
+          "anarchico Gaetano Bresci",
+          "anarchico Bresci",
+        ]
       ),
       recall("st.fine-secolo.anno", "In che anno fu ucciso Umberto I?", "1900"),
       recall(
         "st.fine-secolo.re",
         "Chi salì al trono dopo la morte di Umberto I?",
         "Vittorio Emanuele III",
-        ["Vittorio Emanuele terzo", "Vittorio Emanuele 3"]
+        [
+          "Vittorio Emanuele terzo",
+          "Vittorio Emanuele 3",
+          "re Vittorio Emanuele III",
+          "il re Vittorio Emanuele III",
+          "Vittorio Emanuele III di Savoia",
+          "suo figlio Vittorio Emanuele III",
+          "il figlio Vittorio Emanuele III",
+        ]
       ),
       recall(
         "st.fine-secolo.zanardelli",
@@ -282,9 +371,9 @@ export const belleEpoque = [
       ),
     ],
     lesson: [
-      "Gli ultimi anni dell’Ottocento sono difficili per l’Italia. Il governo di Francesco Crispi cerca colonie in Africa, ma il 1° marzo 1896 l’esercito italiano è sconfitto dagli etiopi ad Adua. Crispi si dimette.",
-      "Il paese è in crisi economica. Per tenere in pareggio i conti dello Stato i governi aumentano le tasse sui consumi, che pesano sui più poveri. Crescono gli scioperi e le proteste nelle campagne e nelle città.",
-      "I governi rispondono con l’esercito. Nel maggio 1898 a Milano la folla protesta per l’aumento del prezzo del pane: il generale Bava Beccaris fa sparare con i cannoni, e i morti sono molti. Il governo, d’accordo con il re Umberto I, propone poi leggi per limitare la libertà di stampa, di riunione e di sciopero. L’opposizione di socialisti e liberali di sinistra le blocca.",
+      "Gli ultimi anni dell’Ottocento sono difficili per l’Italia. Il governo di Francesco Crispi cerca di conquistare l’Etiopia, in Africa. Ma il 1° marzo 1896 l’esercito italiano è sconfitto dagli etiopi ad Adua. Crispi si dimette.",
+      "Il paese è in crisi economica. Per tenere in pareggio i conti dello Stato i governi aumentano le tasse sui consumi, che pesano sui più poveri. Per questo crescono gli scioperi e le proteste nelle campagne e nelle città.",
+      "I governi rispondono con l’esercito. Nel maggio 1898 a Milano la folla protesta per l’aumento del prezzo del pane. Il generale Bava Beccaris fa sparare con i cannoni sulla folla, e i morti sono molti. Il governo, d’accordo con il re Umberto I, propone poi leggi per limitare la libertà di stampa, di riunione e di sciopero. Ma in Parlamento l’opposizione di socialisti e liberali di sinistra le blocca.",
       "Il 29 luglio 1900 a Monza l’anarchico Gaetano Bresci uccide Umberto I, per vendicare i morti di Milano. Sale al trono il figlio, Vittorio Emanuele III.",
       "Il nuovo re sceglie il dialogo. Nel febbraio 1901 affida il governo a Giuseppe Zanardelli, capo dei liberali di sinistra. Ministro dell’Interno è Giovanni Giolitti. Finisce la stagione della repressione e comincia una svolta liberale.",
     ],
@@ -335,10 +424,22 @@ export const belleEpoque = [
           "Confederazione Generale del Lavoro (CGdL)",
         ]
       ),
+      recall(
+        "st.giolitti-metodo.confindustria",
+        "Quale organizzazione nazionale degli industriali nasce nel 1910?",
+        "Confindustria",
+        [
+          "la Confindustria",
+          "Confederazione italiana dell’industria",
+          "la Confederazione italiana dell’industria",
+          "Confederazione generale dell’industria italiana",
+          "la Confederazione generale dell’industria italiana",
+        ]
+      ),
       explain(
         "st.giolitti-metodo.neutralita",
         "Come si comporta Giolitti di fronte ai conflitti tra operai e padroni?",
-        "Giolitti pensa che lo Stato debba restare neutrale nei conflitti di lavoro: non deve usare l’esercito contro gli scioperi, ma lasciare che operai e padroni trattino tra loro e fare da mediatore. Lo sciopero è legittimo se non diventa violento. Così vuole avvicinare le masse allo Stato liberale e togliere forza ai rivoluzionari. Lo dimostra nel 1904: durante il primo sciopero generale nazionale non interviene con la forza e lascia che la protesta si esaurisca.",
+        "Giolitti pensa che lo Stato debba restare neutrale nei conflitti di lavoro: non deve usare l’esercito contro gli scioperi, ma lasciare che operai e padroni trattino tra loro e fare da mediatore. Così vuole avvicinare le masse allo Stato liberale e togliere forza ai rivoluzionari. Lo dimostra nel 1904: durante il primo sciopero generale nazionale non interviene con la forza e lascia che la protesta si esaurisca.",
         [
           [
             "neutrale",
@@ -360,7 +461,7 @@ export const belleEpoque = [
       explain(
         "st.giolitti-metodo.socialisti",
         "Quali correnti dividono il Partito socialista all’inizio del Novecento e quale rapporto ha Giolitti con esse?",
-        "Il PSI è diviso tra riformisti e rivoluzionari. I riformisti, guidati da Filippo Turati, vogliono ottenere riforme collaborando in Parlamento con le altre forze: è il programma minimo. I rivoluzionari, guidati da Arturo Labriola, rifiutano ogni accordo con i governi borghesi e vogliono la rivoluzione: è il programma massimo. Giolitti cerca l’intesa con i riformisti e offre a Turati di entrare nel governo. Turati rifiuta per non dividere il partito, ma il dialogo continua.",
+        "Il PSI è diviso tra riformisti e rivoluzionari. I riformisti, guidati da Filippo Turati, vogliono ottenere riforme collaborando in Parlamento con le altre forze: è il programma minimo. I rivoluzionari, guidati da Arturo Labriola, rifiutano ogni accordo con i governi liberali e vogliono la rivoluzione: è il programma massimo. Giolitti cerca l’intesa con i riformisti e nel 1903 offre a Turati di entrare nel governo. Turati rifiuta per non dividere il partito, ma il dialogo continua.",
         [
           [
             "correnti",
@@ -380,10 +481,10 @@ export const belleEpoque = [
     lesson: [
       "Nel novembre 1903 Zanardelli si dimette per malattia e Giovanni Giolitti diventa presidente del Consiglio. Resta al centro della politica italiana fino al 1914: sono gli anni dell’età giolittiana.",
       "Giolitti ha un’idea nuova, che espone alla Camera già nel febbraio 1901. Nei conflitti tra operai e padroni lo Stato deve restare neutrale. Non deve mandare l’esercito contro chi sciopera, ma fare da mediatore. Se i lavoratori stanno meglio, saranno meno attratti dalla rivoluzione e più vicini allo Stato.",
-      "I sindacati tornano a crescere: si diffondono le Camere del lavoro e nel 1901 nasce la Federterra, che organizza i lavoratori agricoli. I salari aumentano.",
-      "Il Partito socialista, nato nel 1892, è diviso. I riformisti di Filippo Turati vogliono riforme attraverso il Parlamento. I rivoluzionari di Arturo Labriola rifiutano ogni accordo con i governi borghesi. Giolitti offre a Turati di entrare nel governo. Turati rifiuta, per non spaccare il partito, ma il dialogo con i riformisti continua.",
-      "Nel settembre 1904 la forza pubblica uccide alcuni minatori a Buggerru, in Sardegna, e alcuni contadini a Castelluzzo, in Sicilia. I socialisti rivoluzionari proclamano il primo sciopero generale nazionale. Molti chiedono a Giolitti di usare l’esercito. Giolitti non lo fa e lascia che lo sciopero si esaurisca da solo.",
-      "Negli anni seguenti lavoratori e industriali si organizzano su scala nazionale: nel 1906 nasce la Confederazione Generale del Lavoro (CGdL), nel 1910 la Confindustria.",
+      "Grazie a questa linea i sindacati tornano a crescere. Si diffondono le Camere del lavoro, che riuniscono i lavoratori di una città. Nel 1901 nasce la Federterra, che organizza i lavoratori agricoli. I salari aumentano.",
+      "Il Partito socialista italiano (PSI), nato nel 1892, è diviso in due correnti. I riformisti di Filippo Turati vogliono ottenere riforme in Parlamento, d’accordo con altre forze: è il «programma minimo». I rivoluzionari di Arturo Labriola rifiutano ogni accordo con i governi liberali e vogliono la rivoluzione: è il «programma massimo». Giolitti cerca l’intesa con i riformisti, per isolare i rivoluzionari, e nel 1903 offre a Turati di entrare nel governo. Turati rifiuta, per non spaccare il partito, ma il dialogo con i riformisti continua.",
+      "Nel settembre 1904 la forza pubblica uccide alcuni minatori in sciopero a Buggerru, in Sardegna, e alcuni contadini a Castelluzzo, in Sicilia. Per protesta i socialisti rivoluzionari proclamano il primo sciopero generale nazionale: in tutto il paese i lavoratori di ogni settore si fermano. Molti chiedono a Giolitti di usare l’esercito. Giolitti non lo fa e lascia che lo sciopero si esaurisca da solo.",
+      "Negli anni seguenti lavoratori e industriali si organizzano su scala nazionale. Nel 1906 nasce a Milano un grande sindacato, la Confederazione Generale del Lavoro (CGdL). Nel 1910 gli industriali fondano la Confindustria.",
     ],
     title: "Giolitti e i conflitti sociali",
     unit,
@@ -406,19 +507,35 @@ export const belleEpoque = [
         "st.giolitti-riforme.orlando",
         "Fino a quale età la legge Orlando del 1904 porta l’obbligo scolastico?",
         "12 anni",
-        ["12", "dodici anni", "dodici", "fino a 12 anni", "ai 12 anni"]
+        [
+          "12",
+          "dodici anni",
+          "dodici",
+          "fino a 12 anni",
+          "ai 12 anni",
+          "a 12 anni",
+          "fino a dodici anni",
+          "ai dodici anni",
+          "a dodici anni",
+        ]
       ),
       recall(
-        "st.giolitti-riforme.elettori",
-        "Con la riforma del 1912 gli elettori passano da circa 3 milioni a circa quanti milioni?",
-        "9 milioni",
+        "st.giolitti-riforme.trenta",
+        "Con la riforma elettorale del 1912, da quale età possono votare anche gli uomini analfabeti?",
+        "30 anni",
         [
-          "9",
-          "nove milioni",
-          "nove",
-          "circa 9 milioni",
-          "quasi 9 milioni",
-          "circa 9",
+          "30",
+          "trenta",
+          "trenta anni",
+          "trent’anni",
+          "trentanni",
+          "trent anni",
+          "dai 30 anni",
+          "da 30 anni",
+          "a 30 anni",
+          "dai trenta anni",
+          "dai trent’anni",
+          "a trent’anni",
         ]
       ),
       recall(
@@ -476,10 +593,10 @@ export const belleEpoque = [
       ),
     ],
     lesson: [
-      "Giolitti governa con riforme prudenti e concrete. Molte riguardano il lavoro. Già con il governo Zanardelli arrivano leggi che tutelano il lavoro delle donne e limitano quello dei bambini, e forme di assicurazione per gli infortuni e la vecchiaia.",
-      "Nel 1904 la legge Orlando porta l’obbligo scolastico fino a 12 anni. Tra il 1904 e il 1906 leggi speciali aiutano alcune zone del Sud: l’industria a Napoli, l’agricoltura in Basilicata, l’acquedotto in Puglia.",
+      "Giolitti governa con riforme prudenti e concrete. Molte riguardano il lavoro. Già con il governo Zanardelli (1901-1903) arrivano leggi che tutelano il lavoro delle donne e limitano quello dei bambini. Si rafforzano anche le assicurazioni per gli infortuni sul lavoro e per la vecchiaia.",
+      "Nel 1904 la legge Orlando porta l’obbligo scolastico fino a 12 anni. Tra il 1904 e il 1906 leggi speciali aiutano alcune zone del Sud, detto anche Mezzogiorno: l’industria a Napoli, l’agricoltura in Basilicata, l’acquedotto in Puglia.",
       "Nel 1905 le ferrovie, prima gestite da società private, passano allo Stato: nascono le Ferrovie dello Stato. Servizi come tram, gas e luce possono essere gestiti dai Comuni. Lo Stato entra così nell’economia.",
-      "La riforma più importante è quella elettorale del 1912: il suffragio universale maschile. Votano tutti gli uomini dai 30 anni, anche analfabeti, e dai 21 anni chi sa leggere e scrivere o ha fatto il servizio militare. Gli elettori passano da circa 3 a quasi 9 milioni. Le donne restano escluse.",
+      "La riforma più importante è quella elettorale del 1912: il suffragio universale maschile. Votano tutti gli uomini dai 30 anni, anche se analfabeti. Dai 21 anni vota chi sa leggere e scrivere o ha fatto il servizio militare. Gli elettori passano da circa 3 a quasi 9 milioni. Le donne restano escluse.",
       "Sempre nel 1912 lo Stato assume il monopolio delle assicurazioni sulla vita, per finanziare le pensioni dei lavoratori. Con queste riforme Giolitti vuole avvicinare le masse allo Stato liberale.",
     ],
     title: "Le riforme e il suffragio universale maschile",
@@ -511,7 +628,19 @@ export const belleEpoque = [
         "st.industria-sud.fiat",
         "Quale industria di automobili nasce a Torino nel 1899?",
         "FIAT",
-        ["la FIAT"]
+        ["la FIAT", "Fabbrica Italiana Automobili Torino"]
+      ),
+      recall(
+        "st.industria-sud.banche",
+        "Come si chiamano le banche che raccolgono i risparmi e finanziano le imprese, decisive per il decollo industriale italiano?",
+        "Banche miste",
+        ["le banche miste", "banca mista", "la banca mista", "miste"]
+      ),
+      recall(
+        "st.industria-sud.scambio",
+        "Come si chiama il voto dato a un candidato in cambio di un favore personale?",
+        "Voto di scambio",
+        ["il voto di scambio"]
       ),
       recall(
         "st.industria-sud.salvemini",
@@ -523,7 +652,7 @@ export const belleEpoque = [
         "st.industria-sud.latifondo",
         "Come si chiama la grande proprietà terriera, spesso mal coltivata, tipica del Mezzogiorno?",
         "Latifondo",
-        ["il latifondo"]
+        ["il latifondo", "latifondi", "i latifondi"]
       ),
       recall(
         "st.industria-sud.messina",
@@ -597,10 +726,11 @@ export const belleEpoque = [
     ],
     lesson: [
       "Negli anni di Giolitti l’Italia vive il suo decollo industriale. Inizia intorno al 1896 e dura fino alla guerra. L’Italia resta lontana da Gran Bretagna e Germania, ma diventa un paese in parte industriale.",
-      "Crescono tre settori. La siderurgia: Terni, l’Ansaldo di Genova, l’Ilva (1905). La meccanica: nel 1899 nasce a Torino la FIAT. L’elettricità: le centrali idroelettriche sostituiscono il carbone, che l’Italia non ha. Cresce anche la chimica, con la Pirelli.",
-      "Lo sviluppo ha due motori. Il primo è lo Stato: ordina ferrovie, navi e armi e protegge le industrie con i dazi sulle merci straniere. Il secondo sono le banche miste, come la Banca Commerciale e il Credito Italiano, che raccolgono i risparmi e finanziano le imprese.",
-      "Ma l’industria si concentra al Nord, nel triangolo industriale Torino-Milano-Genova. Il Sud resta agricolo e povero. La terra è in mano a pochi grandi proprietari: è il latifondo. Molti contadini sono analfabeti e milioni di meridionali emigrano, soprattutto verso le Americhe. Il terremoto di Messina e Reggio Calabria (1908) peggiora la situazione.",
-      "Qui si vede la contraddizione di Giolitti. Al Nord è neutrale negli scioperi e aperto alle riforme. Al Sud non tocca il latifondo e manda la forza pubblica contro i contadini. Per avere deputati fedeli usa i prefetti, le clientele dei notabili e il voto di scambio: voti in cambio di favori. Lo storico Gaetano Salvemini lo chiama per questo «ministro della malavita».",
+      "Crescono tre settori. La siderurgia, cioè la produzione di acciaio: le acciaierie di Terni, l’Ansaldo di Genova, l’Ilva (1905). La meccanica: nel 1899 nasce a Torino la FIAT. L’elettricità: le centrali idroelettriche sostituiscono in parte il carbone, che l’Italia non ha. Cresce anche l’industria della gomma, con la Pirelli di Milano.",
+      "Lo sviluppo ha due motori. Il primo è lo Stato: ordina ferrovie, navi e armi e protegge le industrie con i dazi sulle merci straniere (protezionismo). Il secondo sono le banche miste, come la Banca Commerciale e il Credito Italiano. Sono banche che raccolgono i risparmi e finanziano le imprese.",
+      "Ma l’industria si concentra al Nord, nel triangolo industriale Torino-Milano-Genova. Il Sud resta agricolo e povero. La terra è in mano a pochi grandi proprietari, che spesso la coltivano male: è il latifondo. Molti contadini sono analfabeti e milioni di meridionali emigrano, soprattutto verso le Americhe. Nel 1908 un terremoto distrugge Messina e Reggio Calabria e peggiora la situazione. Questo ritardo del Sud è la questione meridionale.",
+      "Qui si vede la contraddizione della politica di Giolitti. Al Nord resta neutrale negli scioperi, dialoga con i socialisti riformisti e fa riforme. Al Sud invece non tocca il latifondo, perché ha bisogno dell’appoggio dei grandi proprietari. Contro le proteste dei contadini manda la forza pubblica. Così il divario tra Nord e Sud cresce.",
+      "Nel Sud Giolitti si assicura deputati fedeli con il voto di scambio: l’elettore dà il voto in cambio di un favore, come un posto di lavoro, denaro o una protezione. I candidati del governo vincono grazie ai prefetti, che rappresentano il governo nelle province, e alle clientele dei notabili, le persone più potenti del luogo. Si usano anche la corruzione e le intimidazioni, a volte con l’aiuto della criminalità. Il prezzo è alto: per non perdere questi voti Giolitti rinuncia a riformare il Sud. Per questo lo storico pugliese Gaetano Salvemini lo chiama «ministro della malavita».",
     ],
     title: "Il decollo industriale e la questione meridionale",
     unit,
@@ -625,6 +755,11 @@ export const belleEpoque = [
           "l’Impero turco",
           "Turchia",
           "la Turchia",
+          "all’Impero ottomano",
+          "all’Impero turco",
+          "turco",
+          "ottomani",
+          "agli ottomani",
         ]
       ),
       recall(
@@ -637,7 +772,10 @@ export const belleEpoque = [
           "trattato di Losanna",
           "il trattato di Losanna",
           "pace di Ouchy",
+          "la pace di Ouchy",
           "trattato di Ouchy",
+          "il trattato di Ouchy",
+          "Ouchy",
         ]
       ),
       recall(
@@ -648,14 +786,14 @@ export const belleEpoque = [
       ),
       recall(
         "st.libia.scatolone",
-        "Con quale espressione Gaetano Salvemini descrisse la Libia, per dire che la conquista era inutile?",
+        "Con quale espressione, attribuita a Gaetano Salvemini, i contrari alla guerra descrivono la Libia come una terra povera e inutile?",
         "Scatolone di sabbia",
         ["uno scatolone di sabbia", "lo scatolone di sabbia"]
       ),
       explain(
         "st.libia.perche",
         "Perché Giolitti decide la conquista della Libia e chi è favorevole e chi contrario?",
-        "Giolitti decide la guerra nel 1911 sotto la spinta dei nazionalisti, che vogliono un’Italia potenza coloniale e una terra per gli emigranti, di gruppi industriali e finanziari come il Banco di Roma, e di una parte dei cattolici. Pesa anche la situazione internazionale: la Francia sta per prendere il Marocco e le potenze hanno riconosciuto gli interessi italiani sulla Libia. Sono contrari i socialisti e intellettuali come Salvemini, che chiama la Libia «scatolone di sabbia».",
+        "Giolitti decide la guerra nel 1911 sotto la spinta dei nazionalisti, che vogliono un’Italia potenza coloniale e una terra per gli emigranti, di gruppi industriali e finanziari come il Banco di Roma, e di una parte dei cattolici. Pesa anche la situazione internazionale: la Francia sta per prendere il Marocco e le potenze hanno riconosciuto gli interessi italiani sulla Libia. Sono contrari i socialisti e intellettuali come Salvemini, a cui è attribuita la definizione della Libia come «scatolone di sabbia».",
         [
           [
             "favorevoli",
@@ -675,7 +813,7 @@ export const belleEpoque = [
       explain(
         "st.libia.conseguenze",
         "Quali conseguenze ha la guerra di Libia sulla politica italiana?",
-        "La guerra mette in crisi il sistema di Giolitti, fondato sulla mediazione. Rafforza i nazionalisti, che rifiutano sia il socialismo sia il liberalismo. Nel Partito socialista i riformisti, accusati di debolezza, perdono la guida: al congresso del 1912 vincono i rivoluzionari e Benito Mussolini diventa direttore dell’«Avanti!». Con due forze così ostili al compromesso, governare mediando diventa sempre più difficile.",
+        "La guerra mette in crisi il sistema di Giolitti, fondato sulla mediazione. Rafforza i nazionalisti, che attaccano lo Stato liberale. Nel Partito socialista i riformisti, accusati di debolezza, perdono la guida: al congresso del 1912 vincono i rivoluzionari e Benito Mussolini diventa direttore dell’«Avanti!». Con due forze così ostili al compromesso, governare mediando diventa sempre più difficile.",
         [
           ["nazionalisti", "Dice che la guerra rafforza i nazionalisti"],
           [
@@ -690,11 +828,11 @@ export const belleEpoque = [
       ),
     ],
     lesson: [
-      "Dopo la sconfitta di Adua l’Italia aveva messo da parte le conquiste coloniali. Intorno al 1910 cresce però il movimento nazionalista. I nazionalisti vogliono un’Italia grande potenza. Dicono che una colonia darebbe terra ai contadini italiani, costretti a emigrare.",
-      "La meta è la Libia, che appartiene al debole Impero ottomano. Spingono per la guerra anche alcuni gruppi industriali e il Banco di Roma, banca cattolica con interessi in Libia. Le altre potenze hanno già riconosciuto gli interessi italiani, e nel 1911 la Francia ottiene il Marocco. Giolitti è prudente, ma decide di agire.",
-      "La guerra inizia alla fine di settembre del 1911. Sono contrari i socialisti. Lo storico Gaetano Salvemini chiama la Libia «uno scatolone di sabbia». La conquista è più difficile del previsto: gli ottomani e la popolazione araba rispondono con la guerriglia.",
-      "Nell’ottobre 1912 la pace di Losanna dà all’Italia la Tripolitania e la Cirenaica. L’Italia tiene anche Rodi e il Dodecaneso, isole dell’Egeo occupate durante la guerra. La resistenza araba all’interno però non finisce, e gli italiani la reprimono con durezza.",
-      "La vittoria non rafforza Giolitti. I nazionalisti escono più forti e attaccano lo Stato liberale. Nel Partito socialista vincono i rivoluzionari: al congresso di Reggio Emilia del 1912 i riformisti perdono la guida e Benito Mussolini diventa direttore dell’«Avanti!», il giornale del partito.",
+      "Dopo la sconfitta di Adua (1896) l’Italia mette da parte le conquiste coloniali. Intorno al 1910 cresce però il movimento nazionalista. I nazionalisti vogliono un’Italia grande potenza. Dicono che una colonia darebbe terra ai contadini italiani, costretti a emigrare.",
+      "La meta è la Libia, che appartiene al debole Impero ottomano. Spingono per la guerra anche alcuni gruppi industriali e il Banco di Roma, banca cattolica con interessi in Libia. Per questo anche una parte dei cattolici è favorevole. Le altre potenze hanno già riconosciuto gli interessi italiani sulla Libia. Nel 1911 la Francia sta per ottenere il Marocco, quindi Giolitti, pur prudente, decide di agire.",
+      "La guerra inizia alla fine di settembre del 1911. Sono contrari i socialisti. È contrario anche lo storico Gaetano Salvemini: a lui è attribuita la definizione della Libia come «uno scatolone di sabbia», cioè una terra povera e inutile. La conquista è più difficile del previsto, perché gli ottomani e la popolazione araba rispondono con la guerriglia.",
+      "Nell’ottobre 1912 la pace di Losanna dà all’Italia la Tripolitania e la Cirenaica, le due regioni della Libia. L’Italia tiene anche Rodi e il Dodecaneso, isole dell’Egeo occupate durante la guerra. La resistenza araba all’interno però non finisce, e gli italiani la reprimono con durezza.",
+      "La vittoria non rafforza Giolitti. I nazionalisti escono più forti e attaccano lo Stato liberale. Nel Partito socialista i riformisti sono accusati di debolezza e vincono i rivoluzionari. Al congresso di Reggio Emilia del 1912 i riformisti perdono la guida del partito. Il rivoluzionario Benito Mussolini diventa direttore dell’«Avanti!», il giornale del partito. Con due forze così ostili al compromesso, la mediazione di Giolitti entra in crisi.",
     ],
     title: "La conquista della Libia",
     unit,
@@ -712,7 +850,7 @@ export const belleEpoque = [
         "st.gentiloni.patto",
         "Come si chiama l’accordo elettorale del 1913 tra i liberali di Giolitti e i cattolici?",
         "Patto Gentiloni",
-        ["il patto Gentiloni"]
+        ["il patto Gentiloni", "Gentiloni", "patto di Gentiloni"]
       ),
       recall(
         "st.gentiloni.salandra",
@@ -734,7 +872,7 @@ export const belleEpoque = [
       explain(
         "st.gentiloni.cosa",
         "Che cos’è il patto Gentiloni e perché è importante?",
-        "È l’accordo stretto per le elezioni del 1913 tra i liberali di Giolitti e l’Unione elettorale cattolica, presieduta dal conte Gentiloni. I cattolici votano i candidati liberali che si impegnano a non sostenere leggi contrarie alla Chiesa, come il divorzio, e a difendere le scuole cattoliche. Lo scopo comune è fermare i socialisti, dopo che il suffragio universale maschile ha triplicato gli elettori. È importante perché per la prima volta i cattolici entrano apertamente nella vita politica dell’Italia unita: più di duecento deputati liberali sono eletti con i loro voti.",
+        "È l’accordo stretto per le elezioni del 1913 tra i liberali di Giolitti e l’Unione elettorale cattolica, presieduta dal conte Gentiloni. I cattolici votano i candidati liberali che si impegnano a non sostenere leggi contrarie alla Chiesa, come il divorzio, e a difendere le scuole cattoliche. Lo scopo comune è fermare i socialisti, dopo che il suffragio universale maschile ha triplicato gli elettori. È importante perché per la prima volta i cattolici sostengono apertamente i liberali e così entrano nella vita politica dell’Italia unita: più di duecento deputati liberali sono eletti con i loro voti.",
         [
           [
             "accordo",
@@ -760,7 +898,7 @@ export const belleEpoque = [
       explain(
         "st.gentiloni.caduta",
         "Perché nel 1914 finisce l’età giolittiana?",
-        "Il sistema di Giolitti si reggeva sulla mediazione tra forze diverse. Dopo la guerra di Libia questa mediazione non funziona più: i nazionalisti sono più forti e ostili allo Stato liberale, nel PSI comandano i rivoluzionari, i liberali dipendono dai voti cattolici del patto Gentiloni e nel 1913 torna la crisi economica. Nel marzo 1914 alcuni ministri lasciano il governo e Giolitti si dimette, pensando di tornare presto. Gli succede il conservatore Salandra. La settimana rossa del giugno 1914 e poi la guerra rendono impossibile il ritorno.",
+        "Il sistema di Giolitti si reggeva sulla mediazione tra forze diverse. Dopo la guerra di Libia questa mediazione non funziona più: i nazionalisti sono più forti e ostili allo Stato liberale, nel PSI comandano i rivoluzionari, i liberali dipendono dai voti cattolici del patto Gentiloni e nel 1913 torna la crisi economica. Nel marzo 1914 alcuni ministri lasciano il governo e Giolitti si dimette, pensando di tornare presto. Gli succede il conservatore Salandra. La settimana rossa del giugno 1914 e poi la Prima guerra mondiale gli impediscono di tornare e chiudono l’età giolittiana.",
         [
           [
             "mediazione",
@@ -783,7 +921,7 @@ export const belleEpoque = [
       explain(
         "st.gentiloni.bilancio",
         "Fai un bilancio dell’età giolittiana: quali risultati e quali limiti?",
-        "I risultati: il decollo industriale, la crescita dei salari, le leggi sociali, la scuola obbligatoria fino a 12 anni, il suffragio universale maschile, la libertà di sciopero e di organizzazione per i lavoratori. I limiti: lo sviluppo riguarda solo il Nord e il divario con il Sud cresce; il latifondo non è toccato; Giolitti governa con il trasformismo, le clientele e il voto di scambio; la guerra di Libia rafforza i suoi avversari. Il progetto di portare le masse dentro lo Stato liberale riesce solo in parte.",
+        "I risultati: il decollo industriale, la crescita dei salari, le leggi sociali, la scuola obbligatoria fino a 12 anni, il suffragio universale maschile, la libertà di sciopero e di organizzazione per i lavoratori. I limiti: lo sviluppo riguarda solo il Nord e il divario con il Sud cresce; il latifondo non è toccato; Giolitti si assicura la maggioranza con le clientele e il voto di scambio; la guerra di Libia rafforza i suoi avversari. Il progetto di portare le masse dentro lo Stato liberale riesce solo in parte.",
         [
           [
             "risultati",
@@ -804,11 +942,11 @@ export const belleEpoque = [
       ),
     ],
     lesson: [
-      "Nel 1913 si vota per la prima volta con il suffragio universale maschile. Gli elettori sono quasi 9 milioni, il triplo di prima. Giolitti teme l’avanzata dei socialisti e cerca i voti dei cattolici.",
+      "Nel 1913 si vota per la prima volta con il suffragio universale maschile. Gli elettori sono quasi 9 milioni, circa il triplo di prima. Giolitti teme l’avanzata dei socialisti e cerca i voti dei cattolici. Può farlo perché papa Pio X ha attenuato il non expedit: i cattolici ora possono votare per fermare i socialisti.",
       "Nasce così il patto Gentiloni, dal nome del conte Vincenzo Ottorino Gentiloni, presidente dell’Unione elettorale cattolica. I cattolici votano i candidati liberali che promettono di non sostenere leggi contrarie alla Chiesa, come il divorzio, e di difendere le scuole cattoliche.",
-      "I liberali vincono, ma più di duecento dei loro deputati devono l’elezione ai voti cattolici. Per la prima volta i cattolici entrano apertamente nella politica dell’Italia unita. La maggioranza di Giolitti però è meno sua: dipende da conservatori e cattolici.",
-      "Governare con il compromesso diventa difficile. A destra ci sono i nazionalisti, a sinistra i socialisti rivoluzionari, e nel 1913 torna la crisi economica. Nel marzo 1914 alcuni ministri lasciano il governo. Giolitti si dimette e indica come successore Antonio Salandra, liberale conservatore. Pensa di tornare presto, come ha già fatto altre volte.",
-      "Non tornerà. Nel giugno 1914 scoppia la settimana rossa: dopo l’uccisione di alcuni manifestanti ad Ancona, scioperi e rivolte attraversano le Marche e la Romagna, e Salandra li reprime. Poche settimane dopo inizia la Prima guerra mondiale. L’età giolittiana è finita.",
+      "I liberali vincono, ma più di duecento dei loro deputati devono l’elezione ai voti cattolici. Per la prima volta i cattolici sostengono apertamente i liberali: è il loro ingresso nella vita politica dell’Italia unita. La maggioranza di Giolitti però è meno sua: dipende da conservatori e cattolici.",
+      "Governare con il compromesso diventa difficile, perché le forze in campo non vogliono più mediare. A destra ci sono i nazionalisti, a sinistra i socialisti rivoluzionari, e nel 1913 torna la crisi economica. Nel marzo 1914 alcuni ministri lasciano il governo. Giolitti si dimette e indica al re come successore Antonio Salandra, liberale conservatore. Pensa di tornare presto, come ha già fatto nel 1905 e nel 1909.",
+      "Questa volta non ci riesce. Nel giugno 1914 scoppia la settimana rossa: la forza pubblica uccide tre manifestanti ad Ancona, e scioperi e rivolte attraversano le Marche e la Romagna. Salandra li reprime. Poche settimane dopo inizia la Prima guerra mondiale. L’età giolittiana è finita: Giolitti tornerà al governo solo nel 1920, in un’Italia molto diversa.",
     ],
     title: "Il patto Gentiloni e la caduta di Giolitti",
     unit,

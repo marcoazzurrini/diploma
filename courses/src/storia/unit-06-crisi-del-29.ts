@@ -12,7 +12,7 @@ export const crisiDel29 = [
     items: [
       recall(
         "s06.ruggenti.partito",
-        "A quale partito appartengono i presidenti degli Stati Uniti negli anni Venti?",
+        "A quale partito appartengono Harding, Coolidge e Hoover, i presidenti che guidano gli Stati Uniti negli anni Venti?",
         "Partito repubblicano",
         [
           "il Partito repubblicano",
@@ -37,13 +37,13 @@ export const crisiDel29 = [
         "s06.ruggenti.way",
         "Con quale espressione inglese si indica lo stile di vita americano fondato sul benessere e sui consumi?",
         "American way of life",
-        ["l’American way of life", "the American way of life"]
+        ["l’American way of life", "the American way of life", "American way"]
       ),
       recall(
         "s06.ruggenti.lindbergh",
-        "Chi compì nel 1927 il primo volo in solitaria senza scalo attraverso l’Atlantico?",
+        "Chi compie nel 1927 il primo volo in solitaria senza scalo attraverso l’Atlantico?",
         "Charles Lindbergh",
-        ["Lindbergh"]
+        ["Lindbergh", "Charles A. Lindbergh", "Charles Augustus Lindbergh"]
       ),
       recall(
         "s06.ruggenti.jazz",
@@ -88,9 +88,9 @@ export const crisiDel29 = [
     lesson: [
       "Dalla Prima guerra mondiale gli Stati Uniti escono come la prima potenza economica del mondo. Hanno prestato molto denaro ai paesi europei e vendono in Europa le loro merci. Gli anni Venti sono per loro un decennio di crescita e di ottimismo: gli «anni ruggenti».",
       "In politica estera prevale l’isolazionismo: gli Stati Uniti non vogliono occuparsi dei problemi politici dell’Europa. Non entrano nemmeno nella Società delle Nazioni. Pensano alla propria economia e la proteggono con i dazi, cioè con tasse sulle merci straniere.",
-      "Per tutto il decennio governano presidenti del Partito repubblicano: Harding, Coolidge e poi Hoover. Lasciano libere le grandi imprese e abbassano le tasse ai più ricchi. Fanno poco per distribuire meglio la ricchezza.",
-      "La produzione in serie abbassa i prezzi. Automobili, radio ed elettrodomestici entrano nelle case della classe media, spesso comprati a rate. Nasce l’American way of life, cioè il «modo di vivere americano», fondato sul benessere e sui consumi.",
-      "Gli Stati Uniti diventano un modello anche nella cultura. Hollywood è la capitale mondiale del cinema. Le città si riempiono di grattacieli. Il jazz, nato dalla cultura afroamericana, conquista il mondo: si parla di «età del jazz». Nel 1927 Charles Lindbergh attraversa l’Atlantico in aereo, da solo e senza scalo.",
+      "Dal 1921 governano presidenti del Partito repubblicano: Harding, Coolidge e poi Hoover. Lasciano libere le grandi imprese e abbassano le tasse ai più ricchi. Fanno poco per distribuire meglio la ricchezza.",
+      "Le fabbriche producono in serie, cioè moltissimi pezzi uguali alla catena di montaggio. Così i prezzi scendono. Automobili, radio ed elettrodomestici entrano nelle case della classe media, spesso comprati a rate. Nasce l’American way of life, cioè il «modo di vivere americano», fondato sul benessere e sui consumi.",
+      "Gli Stati Uniti diventano un modello anche nella cultura. Hollywood è la capitale mondiale del cinema e le città si riempiono di grattacieli. Il jazz, nato dalla cultura afroamericana, conquista il mondo: si parla di «età del jazz». Nel 1927 Charles Lindbergh vola da New York a Parigi, da solo e senza scalo. È il primo ad attraversare così l’Atlantico.",
     ],
     title: "Gli anni ruggenti negli Stati Uniti",
     unit,
@@ -107,30 +107,42 @@ export const crisiDel29 = [
       ),
       recall(
         "s06.ombre.abolizione",
-        "In che anno fu abolito il proibizionismo?",
+        "In che anno viene abolito il proibizionismo negli Stati Uniti?",
         "1933"
       ),
       recall(
         "s06.ombre.capone",
-        "Quale gangster dominava Chicago grazie al commercio clandestino di alcolici?",
+        "Quale gangster domina Chicago grazie al commercio clandestino di alcolici?",
         "Al Capone",
         ["Capone", "Alphonse Capone"]
       ),
       recall(
         "s06.ombre.klan",
-        "Quale società segreta razzista, rinata nel 1915, colpiva soprattutto i neri del Sud?",
+        "Quale società segreta razzista, rinata nel 1915, colpisce soprattutto i neri del Sud degli Stati Uniti?",
         "Ku Klux Klan",
         ["il Ku Klux Klan", "Ku-Klux Klan", "Ku-Klux-Klan", "KKK", "il KKK"]
       ),
       recall(
+        "s06.ombre.paura",
+        "Con quale espressione si indica la paura dei comunisti e degli anarchici che si diffonde negli Stati Uniti dopo la rivoluzione russa?",
+        "Paura rossa",
+        [
+          "la paura rossa",
+          "Red Scare",
+          "la Red Scare",
+          "paura dei rossi",
+          "la paura dei rossi",
+        ]
+      ),
+      recall(
         "s06.ombre.sacco",
-        "In che anno furono giustiziati gli anarchici italiani Sacco e Vanzetti?",
+        "In che anno sono giustiziati gli anarchici italiani Sacco e Vanzetti?",
         "1927"
       ),
       explain(
         "s06.ombre.quali",
         "Quali sono le ombre degli anni ruggenti?",
-        "Il benessere riguarda soprattutto la borghesia bianca: operai, contadini, immigrati recenti e afroamericani restano poveri. I neri subiscono la segregazione e le violenze del Ku Klux Klan. Cresce la xenofobia: gli ingressi degli immigrati sono limitati con quote che sfavoriscono l’Europa del Sud. La «paura rossa» colpisce socialisti e anarchici, come mostra la condanna a morte di Sacco e Vanzetti nel 1927. Il proibizionismo, infine, arricchisce la criminalità organizzata, che vende alcolici di nascosto.",
+        "Il benessere riguarda soprattutto la borghesia bianca: operai, contadini, immigrati recenti e afroamericani restano poveri. I neri subiscono la segregazione e le violenze del Ku Klux Klan. Cresce la xenofobia: gli ingressi degli immigrati sono limitati con quote che sfavoriscono l’Europa del Sud. La «paura rossa» colpisce socialisti e anarchici, come mostra il caso di Sacco e Vanzetti, giustiziati nel 1927. Il proibizionismo, infine, arricchisce la criminalità organizzata, che vende alcolici di nascosto.",
         [
           [
             "disuguaglianze",
@@ -156,10 +168,10 @@ export const crisiDel29 = [
     ],
     lesson: [
       "Gli anni ruggenti hanno anche molte ombre. La ricchezza va soprattutto alla borghesia bianca, di origine anglosassone e di religione protestante. Operai, contadini, immigrati recenti e afroamericani restano in gran parte poveri.",
-      "All’inizio del decennio entra in vigore il proibizionismo: è vietato produrre e vendere bevande alcoliche. Lo scopo è combattere l’alcolismo. Il risultato è un enorme commercio clandestino, che arricchisce la criminalità organizzata. Gangster come Al Capone, a Chicago, diventano potentissimi. Il divieto viene abolito nel 1933.",
-      "I neri subiscono la segregazione razziale e in molti Stati non hanno diritti civili e politici. Nel 1915 rinasce il Ku Klux Klan, una società segreta razzista. Usa la violenza contro i neri, soprattutto nel Sud, ma anche contro ebrei, cattolici e immigrati.",
+      "Nel 1919 è approvato il proibizionismo, che entra in vigore nel 1920: è vietato produrre e vendere bevande alcoliche. Lo scopo è combattere l’alcolismo. Il risultato è un enorme commercio clandestino, che arricchisce la criminalità organizzata. Gangster come Al Capone, a Chicago, diventano potentissimi. Il divieto viene abolito nel 1933.",
+      "I neri subiscono la segregazione razziale, cioè la separazione forzata dai bianchi. In molti Stati sono privati, di fatto, dei diritti civili e politici. Nel 1915 rinasce il Ku Klux Klan, una società segreta razzista. Usa la violenza contro i neri, soprattutto nel Sud, ma anche contro ebrei, cattolici e immigrati.",
       "Cresce la xenofobia, cioè l’ostilità verso gli stranieri. Gli ingressi degli immigrati sono limitati con quote. Le quote favoriscono chi viene dal Nord Europa e sfavoriscono chi viene dall’Europa del Sud, come gli italiani.",
-      "Dopo la rivoluzione russa si diffonde anche la «paura rossa», cioè la paura dei comunisti e degli anarchici. Ne sono vittime due immigrati italiani anarchici, Nicola Sacco e Bartolomeo Vanzetti. Sono condannati a morte per un omicidio che non avevano commesso e giustiziati nel 1927, tra le proteste di tutto il mondo.",
+      "Dopo la rivoluzione russa si diffonde anche la «paura rossa», cioè la paura dei comunisti e degli anarchici. Ne sono vittime due immigrati italiani anarchici, Nicola Sacco e Bartolomeo Vanzetti. Sono condannati a morte per omicidio, senza prove certe, in un processo segnato dai pregiudizi. Si dichiarano sempre innocenti. Sono giustiziati nel 1927, tra le proteste di tutto il mondo.",
     ],
     title: "Le ombre degli anni Venti: proibizionismo e intolleranza",
     unit,
@@ -201,12 +213,31 @@ export const crisiDel29 = [
         "s06.crollo.speculazione",
         "Come si chiama l’operazione di chi compra un titolo solo per rivenderlo a un prezzo più alto?",
         "Speculazione",
-        ["la speculazione", "speculazione finanziaria", "speculare"]
+        [
+          "la speculazione",
+          "speculazione finanziaria",
+          "la speculazione finanziaria",
+          "speculazione in Borsa",
+          "la speculazione in Borsa",
+          "speculare",
+        ]
+      ),
+      recall(
+        "s06.crollo.azioni",
+        "Come si chiamano le quote di proprietà di una società che si comprano e si vendono in Borsa?",
+        "Azioni",
+        [
+          "le azioni",
+          "azione",
+          "un’azione",
+          "titoli azionari",
+          "i titoli azionari",
+        ]
       ),
       explain(
         "s06.crollo.cause",
         "Quali sono le cause della crisi del 1929?",
-        "Le cause sono due. La prima è la sovrapproduzione: industria e agricoltura producono più di quanto il mercato possa comprare. I salari sono fermi, la ricchezza è mal distribuita e l’Europa, che si è ripresa, compra meno merci americane. La seconda è la speculazione in Borsa: milioni di americani comprano azioni, spesso con denaro preso in prestito, per rivenderle a un prezzo più alto. I prezzi delle azioni salgono molto più del valore reale delle imprese. Quando la fiducia finisce, tutti vendono e la Borsa crolla.",
+        "Le cause sono due. La prima è la sovrapproduzione: industria e agricoltura producono più di quanto il mercato possa comprare. I salari sono quasi fermi, la ricchezza è mal distribuita e l’Europa, che si è ripresa, compra meno merci americane. La seconda è la speculazione in Borsa: milioni di americani comprano azioni, spesso con denaro preso in prestito, per rivenderle a un prezzo più alto. I prezzi delle azioni salgono molto più del valore reale delle imprese. Quando la fiducia finisce, tutti vendono e la Borsa crolla.",
         [
           [
             "sovrapproduzione",
@@ -220,7 +251,7 @@ export const crisiDel29 = [
         [
           [
             "salari",
-            "Collega la sovrapproduzione ai salari fermi o alla ricchezza mal distribuita",
+            "Collega la sovrapproduzione ai salari quasi fermi o alla ricchezza mal distribuita",
           ],
           ["europa", "Ricorda che l’Europa compra meno merci americane"],
           ["debiti", "Dice che molti comprano azioni con denaro prestato"],
@@ -229,11 +260,11 @@ export const crisiDel29 = [
       explain(
         "s06.crollo.fatti",
         "Che cosa accade a Wall Street nell’ottobre del 1929?",
-        "Nell’autunno del 1929 gli investitori cominciano a vendere le azioni e i prezzi scendono. Giovedì 24 ottobre, il «giovedì nero», scoppia il panico: tutti vogliono vendere e nessuno vuole comprare. Il valore delle azioni crolla e nei giorni seguenti continua a cadere. In poco tempo interi patrimoni sono distrutti. Chi aveva comprato azioni con denaro prestato non può più restituirlo alle banche.",
+        "Nell’autunno del 1929 gli investitori cominciano a vendere le azioni e i prezzi scendono. Giovedì 24 ottobre, il «giovedì nero», scoppia il panico: tutti vogliono vendere e nessuno vuole comprare. Il valore delle azioni crolla. Martedì 29 ottobre, il «martedì nero», la caduta è ancora più grave. In poco tempo interi patrimoni sono distrutti. Chi aveva comprato azioni con denaro prestato non può più restituirlo alle banche.",
         [
           [
             "data",
-            "Colloca il crollo nell’ottobre 1929 o nomina il giovedì nero (24 ottobre)",
+            "Colloca il crollo nell’ottobre 1929 o nomina il giovedì nero (24 ottobre) o il martedì nero (29 ottobre)",
           ],
           [
             "panico",
@@ -252,8 +283,8 @@ export const crisiDel29 = [
     lesson: [
       "Negli anni Venti la Borsa di New York, a Wall Street, cresce senza sosta. La Borsa è il mercato dove si comprano e si vendono le azioni, cioè le quote di proprietà delle società. Sempre più americani vi investono i propri risparmi.",
       "Molti comprano azioni solo per rivenderle a un prezzo più alto: è la speculazione. Spesso comprano con denaro preso in prestito dalle banche. Finché tutti comprano, i prezzi salgono. Ma salgono molto più del valore reale delle imprese.",
-      "Intanto l’economia reale dà segni di crisi. Le fabbriche producono sempre di più, ma i salari restano fermi e la ricchezza è mal distribuita. L’Europa, che si è ripresa dalla guerra, compra meno merci americane. Anche l’agricoltura produce troppo e i prezzi dei raccolti scendono. È una crisi di sovrapproduzione: si produce più di quanto il mercato riesca a comprare.",
-      "Nell’autunno del 1929 gli investitori cominciano a vendere. Il 24 ottobre 1929, il «giovedì nero», scoppia il panico: tutti vendono e nessuno compra. Il valore delle azioni crolla e nei giorni seguenti continua a cadere.",
+      "Intanto l’economia reale dà segni di crisi. Le fabbriche producono sempre di più, ma i salari restano quasi fermi e la ricchezza è mal distribuita. L’Europa, che si è ripresa dalla guerra, compra meno merci americane. Anche l’agricoltura produce troppo e i prezzi dei raccolti scendono. È una crisi di sovrapproduzione: si produce più di quanto il mercato riesca a comprare.",
+      "Nell’autunno del 1929 gli investitori cominciano a vendere e i prezzi scendono. Giovedì 24 ottobre 1929, il «giovedì nero», scoppia il panico: tutti vendono e nessuno compra. Il valore delle azioni crolla. Martedì 29 ottobre, il «martedì nero», la caduta è ancora più grave.",
       "In poco tempo interi patrimoni sono distrutti. Chi aveva comprato azioni a credito non può più restituire i prestiti. La crisi colpisce soprattutto la classe media, che aveva investito in Borsa i propri risparmi.",
     ],
     title: "Le cause della crisi e il crollo di Wall Street",
@@ -271,13 +302,19 @@ export const crisiDel29 = [
       ),
       recall(
         "s06.depressione.hoover",
-        "Chi era il presidente degli Stati Uniti al momento del crollo di Wall Street?",
+        "Chi è il presidente degli Stati Uniti al momento del crollo di Wall Street, nel 1929?",
         "Herbert Hoover",
-        ["Hoover", "Herbert C. Hoover", "Herbert Clark Hoover"]
+        [
+          "Hoover",
+          "Herbert C. Hoover",
+          "Herbert Clark Hoover",
+          "il presidente Hoover",
+          "presidente Hoover",
+        ]
       ),
       recall(
         "s06.depressione.hooverville",
-        "Come furono chiamate le baraccopoli dei senzatetto sorte intorno alle città americane?",
+        "Come sono chiamate le baraccopoli dei senzatetto che sorgono intorno alle città americane durante la Grande depressione?",
         "Hooverville",
         ["le Hooverville", "Hoovervilles"]
       ),
@@ -289,9 +326,9 @@ export const crisiDel29 = [
       ),
       recall(
         "s06.depressione.dust",
-        "Con quale nome inglese sono ricordate le tempeste di polvere che rovinarono i campi degli Stati centrali negli anni Trenta?",
+        "Con quale nome inglese è ricordata la zona degli Stati centrali rovinata dalla siccità e dalle tempeste di polvere negli anni Trenta?",
         "Dust Bowl",
-        ["le Dust Bowl", "la Dust Bowl", "il Dust Bowl"]
+        ["le Dust Bowl", "la Dust Bowl", "il Dust Bowl", "Dustbowl"]
       ),
       recall(
         "s06.depressione.sterlina",
@@ -327,7 +364,7 @@ export const crisiDel29 = [
       explain(
         "s06.depressione.mondo",
         "Perché la crisi del 1929 diventa mondiale e perché dura così a lungo?",
-        "Le economie sono legate tra loro. Gli Stati Uniti ritirano i capitali prestati all’Europa e comprano meno merci straniere, così la crisi passa all’Europa, all’America latina e alle colonie. La Germania, che viveva dei prestiti americani, è il paese europeo più colpito. La crisi dura a lungo perché i governi rispondono male. Hoover, fedele al liberismo, non interviene e aspetta che il mercato si riprenda da solo. Poi gli Stati alzano i dazi e svalutano le monete: il commercio mondiale si dimezza e ogni paese cerca una via d’uscita per conto proprio.",
+        "Le economie sono legate tra loro. Gli Stati Uniti ritirano i capitali prestati all’Europa e comprano meno merci straniere, così la crisi passa all’Europa, all’America latina e alle colonie. La Germania, che dipendeva dai prestiti americani, è il paese europeo più colpito. La crisi dura a lungo perché i governi rispondono male. Hoover, fedele al liberismo, non interviene e aspetta che il mercato si riprenda da solo. Poi gli Stati alzano i dazi e svalutano le monete: il commercio mondiale si riduce di più della metà e ogni paese cerca una via d’uscita per conto proprio.",
         [
           [
             "legami",
@@ -348,10 +385,11 @@ export const crisiDel29 = [
     lesson: [
       "Il crollo della Borsa colpisce subito le banche. Chi ha perso tutto non restituisce i prestiti. I risparmiatori, spaventati, corrono a ritirare i depositi. Molte banche falliscono e quelle rimaste non prestano più denaro.",
       "Senza credito e senza clienti, le imprese riducono la produzione, licenziano o chiudono. I disoccupati non comprano, e così altre fabbriche chiudono. In pochi anni la produzione industriale cala di quasi la metà. Nel momento peggiore circa un lavoratore su quattro è senza lavoro. È la Grande depressione, che dura per gran parte degli anni Trenta.",
-      "Milioni di persone cadono in miseria. Intorno alle città nascono baraccopoli di senzatetto. La gente le chiama «Hooverville», dal nome del presidente Herbert Hoover, accusato di non fare nulla. Anche i contadini sono rovinati dai debiti e dal crollo dei prezzi. Negli Stati centrali si aggiungono la siccità e le tempeste di polvere, ricordate come Dust Bowl. Molti lasciano le terre.",
+      "Milioni di persone cadono in miseria. Intorno alle città nascono baraccopoli di senzatetto. La gente le chiama «Hooverville», dal nome del presidente Herbert Hoover, accusato di non fare nulla.",
+      "Anche i contadini sono rovinati dai debiti e dal crollo dei prezzi. Negli Stati centrali si aggiungono la siccità e le tempeste di polvere. La zona colpita è ricordata come Dust Bowl, cioè «conca di polvere». Molti contadini lasciano le terre.",
       "Hoover è repubblicano e crede nel liberismo: lo Stato non deve intervenire, perché il mercato ritrova da solo il suo equilibrio. Pensa soprattutto a tenere in ordine i conti pubblici. I suoi interventi arrivano tardi e sono troppo deboli.",
-      "La crisi diventa mondiale, perché le economie sono legate tra loro. Gli Stati Uniti ritirano i capitali prestati all’Europa e comprano meno merci dall’estero. Sono colpite l’Europa, l’America latina e le colonie, che vendevano materie prime. La Germania, che viveva dei prestiti americani, è il paese europeo più colpito: la disoccupazione di massa aprirà la strada al nazismo.",
-      "Ogni Stato cerca di salvarsi da solo. Gli Stati Uniti e poi gli altri paesi scelgono il protezionismo: alzano i dazi sulle merci straniere. Molti svalutano la moneta per vendere di più all’estero: la Gran Bretagna svaluta la sterlina nel 1931. Il risultato è opposto a quello sperato: tra il 1929 e il 1933 il commercio mondiale si dimezza.",
+      "La crisi diventa mondiale, perché le economie sono legate tra loro. Gli Stati Uniti ritirano i capitali prestati all’Europa e comprano meno merci dall’estero. Sono colpite l’Europa, l’America latina e le colonie, che vendevano materie prime. La Germania è il paese europeo più colpito, perché la sua ripresa dipendeva dai prestiti americani. Qui la disoccupazione di massa aprirà la strada al nazismo.",
+      "Ogni Stato cerca di salvarsi da solo. Gli Stati Uniti e poi gli altri paesi scelgono il protezionismo: alzano i dazi sulle merci straniere. Molti svalutano la moneta per vendere di più all’estero: la Gran Bretagna svaluta la sterlina nel 1931. Il risultato è opposto a quello sperato: tra il 1929 e il 1933 il commercio mondiale si riduce di più della metà.",
     ],
     title: "La Grande depressione negli Stati Uniti e nel mondo",
     unit,
@@ -370,6 +408,20 @@ export const crisiDel29 = [
           "Franklin D. Roosevelt",
           "F. D. Roosevelt",
           "FDR",
+          "il presidente Roosevelt",
+          "presidente Roosevelt",
+        ]
+      ),
+      recall(
+        "s06.newdeal.significato",
+        "Che cosa significa in italiano l’espressione «New Deal»?",
+        "Nuovo patto",
+        [
+          "un nuovo patto",
+          "il nuovo patto",
+          "nuovo corso",
+          "un nuovo corso",
+          "il nuovo corso",
         ]
       ),
       recall(
@@ -394,7 +446,13 @@ export const crisiDel29 = [
         "s06.newdeal.keynes",
         "Quale economista inglese sostiene che nelle crisi lo Stato deve aumentare la spesa pubblica?",
         "John Maynard Keynes",
-        ["Keynes", "John Keynes", "J. M. Keynes"]
+        [
+          "Keynes",
+          "John Keynes",
+          "J. M. Keynes",
+          "John M. Keynes",
+          "Maynard Keynes",
+        ]
       ),
       recall(
         "s06.newdeal.social",
@@ -413,6 +471,9 @@ export const crisiDel29 = [
           "fireside chats",
           "chiacchierate al caminetto",
           "le chiacchierate al caminetto",
+          "discorsi dal caminetto",
+          "i discorsi dal caminetto",
+          "fireside chat",
         ]
       ),
       explain(
@@ -442,7 +503,7 @@ export const crisiDel29 = [
       explain(
         "s06.newdeal.keynes-idee",
         "Che cosa sostiene Keynes e perché le sue idee sono legate al New Deal?",
-        "Keynes è un economista inglese. Critica il liberismo: secondo lui il mercato, lasciato a sé stesso, non esce da solo da una crisi. Il problema è la domanda: se la gente non ha soldi, non compra, e le fabbriche restano ferme. Perciò lo Stato deve spendere, anche facendo debiti, per creare lavoro e redditi. Chi lavora torna a comprare e l’economia riparte. Il New Deal mette in pratica idee molto simili, con i lavori pubblici e i sussidi.",
+        "Keynes è un economista inglese. Critica il liberismo: secondo lui il mercato, lasciato a sé stesso, non esce da solo da una crisi. Il problema è la domanda: se la gente non ha soldi, non compra, e le fabbriche restano ferme. Perciò lo Stato deve spendere, anche facendo debiti e rinunciando al pareggio di bilancio, per creare lavoro e redditi. Chi lavora torna a comprare e l’economia riparte. Il New Deal mette in pratica idee molto simili, con i lavori pubblici e i sussidi.",
         [
           [
             "spesa",
@@ -471,7 +532,7 @@ export const crisiDel29 = [
       explain(
         "s06.newdeal.bilancio",
         "Fai un bilancio della crisi del 1929: da dove nasce, come viene affrontata e che cosa cambia nel mondo?",
-        "La crisi nasce negli Stati Uniti degli anni ruggenti, da una produzione cresciuta più dei consumi e dalla speculazione in Borsa. Il crollo di Wall Street dell’ottobre 1929 travolge banche e imprese e porta alla Grande depressione, che si estende a tutto il mondo. All’inizio i governi non intervengono o si chiudono nel protezionismo, e la crisi peggiora. Con il New Deal di Roosevelt lo Stato interviene nell’economia: l’economia riparte, anche se la piena ripresa arriva solo con la Seconda guerra mondiale. Da allora cambia il rapporto tra Stato ed economia e nasce lo Stato sociale. Gli Stati Uniti escono dalla crisi restando una democrazia. In Europa, invece, la crisi indebolisce le democrazie e favorisce le dittature, come il nazismo in Germania.",
+        "La crisi nasce negli Stati Uniti degli anni ruggenti, dalla sovrapproduzione e dalla speculazione in Borsa. Il crollo di Wall Street dell’ottobre 1929 travolge banche e imprese e porta alla Grande depressione, che si estende a tutto il mondo. All’inizio i governi non intervengono o si chiudono nel protezionismo, e la crisi peggiora. Con il New Deal di Roosevelt lo Stato interviene nell’economia e negli Stati Uniti nasce lo Stato sociale. L’economia riparte, ma la piena ripresa arriva solo con la Seconda guerra mondiale. Gli Stati Uniti restano una democrazia, mentre in Europa la crisi favorisce le dittature, come il nazismo in Germania.",
         [
           [
             "cause",
@@ -497,12 +558,12 @@ export const crisiDel29 = [
       ),
     ],
     lesson: [
-      "Nel novembre 1932 gli americani eleggono presidente Franklin Delano Roosevelt, del Partito democratico. Batte Hoover promettendo un New Deal, cioè un «nuovo patto» tra lo Stato e i cittadini. Entra in carica nel marzo 1933. Spiega le sue scelte alla radio, con un linguaggio semplice, nei «discorsi del caminetto».",
-      "L’idea di fondo è nuova: lo Stato deve intervenire nell’economia. È vicina al pensiero dell’economista inglese John Maynard Keynes. Per Keynes il mercato, lasciato a sé stesso, non esce da solo da una crisi. Lo Stato deve aumentare la spesa pubblica, anche facendo debiti. Così crea lavoro e redditi, la gente torna a comprare e le fabbriche a produrre.",
+      "Nel novembre 1932 gli americani eleggono presidente Franklin Delano Roosevelt, del Partito democratico. Batte Hoover promettendo un New Deal, cioè un «nuovo patto» tra lo Stato e i cittadini. Entra in carica nel marzo 1933. Spiega le sue scelte alla radio, con un linguaggio semplice, nei «discorsi del caminetto». La sua idea di fondo è nuova: lo Stato deve intervenire nell’economia.",
+      "Questa idea è vicina al pensiero dell’economista inglese John Maynard Keynes, che critica il liberismo. Per Keynes il mercato, lasciato a sé stesso, non esce da solo da una crisi. Il problema è la domanda: chi non ha soldi non compra, e le fabbriche restano ferme. Perciò lo Stato deve aumentare la spesa pubblica, anche facendo debiti. Rinuncia così al pareggio di bilancio, cioè a spendere solo quanto incassa. In questo modo crea lavoro e redditi, la gente torna a comprare e le fabbriche a produrre.",
       "Le prime leggi arrivano nel 1933, nei primi «cento giorni». Le banche sono riordinate e messe sotto controllo. Un’altra legge sostiene i prezzi agricoli, limitando la produzione. Nell’industria si fissano regole comuni, il salario minimo e il diritto dei sindacati di firmare i contratti. Il dollaro è svalutato per favorire le esportazioni.",
       "Lo Stato finanzia grandi lavori pubblici per dare lavoro ai disoccupati: strade, case, dighe. L’esempio più noto è la Tennessee Valley Authority. È un ente pubblico che costruisce dighe e centrali elettriche nella valle del fiume Tennessee, una zona molto povera.",
-      "Nel 1935 arrivano le riforme sociali. Il Social Security Act crea pensioni di vecchiaia e sussidi per disoccupati e invalidi: è l’inizio dello Stato sociale americano. Un’altra legge difende la presenza dei sindacati nelle fabbriche. Molti imprenditori accusano Roosevelt di socialismo. Ma gli elettori lo confermano nel 1936 e ancora nel 1940.",
-      "Il bilancio ha luci e ombre. L’economia riparte, ma la disoccupazione resta alta. La crisi finisce davvero solo con la produzione per la Seconda guerra mondiale. Il New Deal dimostra però che il capitalismo si può riformare e che dalla crisi si può uscire restando una democrazia. In Europa, negli stessi anni, la crisi favorisce invece le dittature.",
+      "Nel 1935 arrivano le riforme sociali. Il Social Security Act crea pensioni di vecchiaia e sussidi per disoccupati e invalidi: è l’inizio dello Stato sociale americano. Nello stesso anno la legge Wagner difende la presenza dei sindacati nelle fabbriche. Molti imprenditori accusano Roosevelt di socialismo. Ma gli elettori lo confermano nel 1936 e ancora nel 1940.",
+      "Il bilancio ha luci e ombre: l’economia riparte, ma la disoccupazione resta alta. La crisi finisce davvero solo con la produzione per la Seconda guerra mondiale. Il New Deal dimostra però che il capitalismo si può riformare. Dimostra anche che dalla crisi si può uscire restando una democrazia. In Europa, negli stessi anni, la crisi favorisce invece le dittature.",
     ],
     title: "Roosevelt, il New Deal e le idee di Keynes",
     unit,

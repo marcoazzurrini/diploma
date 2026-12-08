@@ -45,6 +45,18 @@ export const premesse = [
         "Sciopero",
         ["lo sciopero"]
       ),
+      recall(
+        "s00.borghesia.questione-sociale",
+        "Come si chiama il problema delle dure condizioni di vita e di lavoro degli operai nell’Ottocento?",
+        "Questione sociale",
+        ["la questione sociale"]
+      ),
+      recall(
+        "s00.borghesia.sindacati",
+        "Come si chiamano le organizzazioni dei lavoratori che trattano con i padroni su salari e orari?",
+        "Sindacati",
+        ["i sindacati", "sindacato", "il sindacato"]
+      ),
       explain(
         "s00.borghesia.societa",
         "Che cosa si intende per società borghese dell’Ottocento?",
@@ -135,10 +147,22 @@ export const premesse = [
         "Michail Bakunin",
         ["Bakunin", "Mikhail Bakunin", "Michele Bakunin"]
       ),
+      recall(
+        "s00.marx.comunismo",
+        "Come chiama Marx la società senza classi che nasce dopo la rivoluzione del proletariato?",
+        "Comunismo",
+        ["il comunismo", "società comunista", "la società comunista"]
+      ),
+      recall(
+        "s00.marx.partiti-massa",
+        "Come si chiamano i partiti con molti iscritti, sedi stabili, giornali e un programma, come i partiti socialisti di fine Ottocento?",
+        "Partiti di massa",
+        ["i partiti di massa", "partito di massa", "di massa"]
+      ),
       explain(
         "s00.marx.pensiero",
         "Spiega le idee principali di Marx.",
-        "Per Marx la storia è storia di lotte di classe. Nella società industriale si scontrano la borghesia, che possiede i mezzi di produzione, e il proletariato, che possiede solo il proprio lavoro. Il capitalista sfrutta l’operaio: gli paga meno del valore che produce e tiene per sé la differenza, il plusvalore. I proletari devono unirsi e fare la rivoluzione. Dopo la rivoluzione la proprietà privata dei mezzi di produzione sarà abolita e nascerà il comunismo, una società senza classi.",
+        "Marx espone le sue idee nel «Manifesto del Partito comunista» (1848) e nel «Capitale». Per lui la storia è storia di lotte di classe. Nella società industriale si scontrano la borghesia, che possiede i mezzi di produzione, e il proletariato, che possiede solo il proprio lavoro. Il capitalista sfrutta l’operaio: gli paga meno del valore che produce e tiene per sé la differenza, il plusvalore. I proletari devono unirsi e fare la rivoluzione, che abolirà la proprietà privata dei mezzi di produzione. Nascerà così il comunismo, una società senza classi.",
         [
           ["lotta", "Parla di lotta di classe tra borghesia e proletariato"],
           [
@@ -155,7 +179,7 @@ export const premesse = [
       explain(
         "s00.marx.internazionali",
         "Che cosa fu la Prima Internazionale e perché si sciolse?",
-        "La Prima Internazionale è l’Associazione internazionale dei lavoratori, nata a Londra nel 1864. Riunisce le organizzazioni operaie di diversi paesi, perché gli operai hanno gli stessi interessi ovunque. Al suo interno convivono idee diverse. Lo scontro più forte è tra Marx e l’anarchico Bakunin. Marx vuole un partito operaio che conquisti lo Stato. Bakunin vuole distruggere subito ogni Stato. Queste divisioni portano allo scioglimento nel 1876. Nel 1889 nasce la Seconda Internazionale, formata dai partiti socialisti.",
+        "La Prima Internazionale è l’Associazione internazionale dei lavoratori, nata a Londra nel 1864. Riunisce le organizzazioni operaie di diversi paesi, perché gli operai hanno gli stessi interessi ovunque. Al suo interno lo scontro più forte è tra Marx e l’anarchico Bakunin. Marx vuole un partito operaio che conquisti il potere, Bakunin vuole abolire subito ogni Stato. Queste divisioni portano allo scioglimento nel 1876. Nel 1889 nasce la Seconda Internazionale, formata dai partiti socialisti.",
         [
           [
             "cosa",
@@ -178,8 +202,8 @@ export const premesse = [
       "Per Marx la storia è storia di lotte di classe. Nella società industriale si scontrano due classi. La borghesia possiede i mezzi di produzione, cioè fabbriche, macchine e capitali. Il proletariato possiede solo il proprio lavoro.",
       "Nella sua opera principale, «Il Capitale» (1867), Marx spiega lo sfruttamento. L’operaio produce un valore più alto del salario che riceve. La differenza resta al capitalista: è il plusvalore.",
       "Secondo Marx il proletariato deve unirsi e fare la rivoluzione. La proprietà privata dei mezzi di produzione sarà abolita. Nascerà così il comunismo, una società senza classi. Le idee di Marx prendono il nome di marxismo.",
-      "Nel 1864 nasce a Londra la Prima Internazionale, cioè l’Associazione internazionale dei lavoratori. Riunisce organizzazioni operaie di molti paesi. Al suo interno Marx si scontra con l’anarchico russo Michail Bakunin. Gli anarchici rifiutano ogni Stato e ogni partito. Marx invece vuole un partito operaio che conquisti il potere. Per queste divisioni l’Internazionale si scioglie nel 1876.",
-      "Negli anni seguenti nascono i partiti socialisti nazionali. Il primo grande è quello tedesco (1875). In Italia il Partito socialista nasce nel 1892. Sono i primi partiti di massa: hanno molti iscritti, sedi, giornali e un programma. Nel 1889 si collegano nella Seconda Internazionale.",
+      "Nel 1864 nasce a Londra la Prima Internazionale, cioè l’Associazione internazionale dei lavoratori. Riunisce organizzazioni operaie di molti paesi. Al suo interno Marx si scontra con l’anarchico russo Michail Bakunin. Gli anarchici rifiutano ogni partito e vogliono abolire subito ogni Stato. Marx invece vuole un partito operaio che conquisti il potere. Per queste divisioni l’Internazionale si scioglie nel 1876.",
+      "Negli anni seguenti nascono i partiti socialisti nazionali. Il primo grande è quello tedesco (1875). In Italia il Partito socialista nasce nel 1892. Sono i primi partiti di massa: hanno molti iscritti, sedi stabili, giornali e un programma. Nel 1889 si collegano nella Seconda Internazionale.",
     ],
     title: "Marx, il socialismo e le Internazionali",
     unit,
@@ -212,7 +236,7 @@ export const premesse = [
       ),
       recall(
         "s00.destra.macinato",
-        "Quale tassa, introdotta dalla Destra storica, colpiva la macinazione del grano e quindi il prezzo del pane?",
+        "Quale tassa, introdotta dalla Destra storica, colpiva la macinazione del grano e faceva salire il prezzo del pane?",
         "Tassa sul macinato",
         ["la tassa sul macinato", "macinato", "imposta sul macinato"]
       ),
@@ -221,10 +245,21 @@ export const premesse = [
         "In che anno cade l’ultimo governo della Destra storica?",
         "1876"
       ),
+      recall(
+        "s00.destra.veneto",
+        "In che anno il Veneto entra nel Regno d’Italia, dopo la terza guerra d’indipendenza?",
+        "1866"
+      ),
+      recall(
+        "s00.destra.sella",
+        "Quale ministro delle Finanze è il simbolo della politica di rigore della Destra storica?",
+        "Quintino Sella",
+        ["Sella"]
+      ),
       explain(
         "s00.destra.problemi",
         "Quali problemi ha l’Italia appena unita?",
-        "L’Italia del 1861 è un paese povero e agricolo. Circa tre italiani su quattro sono analfabeti e la maggioranza parla solo il dialetto. Gli antichi Stati avevano leggi, monete e dogane diverse, e le ferrovie sono poche. Lo Stato ha un forte debito, dovuto alle guerre d’indipendenza. Vota solo il 2% circa della popolazione. Inoltre l’unità non è completa: mancano il Veneto e Roma. C’è infine un grande divario tra Nord e Sud.",
+        "L’Italia del 1861 è un paese povero e agricolo. Circa tre italiani su quattro sono analfabeti e quasi tutti parlano solo il dialetto. Gli antichi Stati avevano leggi, monete e dogane diverse, e le ferrovie sono poche. Lo Stato ha un forte debito, dovuto alle guerre d’indipendenza. Vota solo il 2% circa della popolazione. Inoltre l’unità non è completa: mancano il Veneto e Roma. C’è infine un grande divario tra Nord e Sud.",
         [
           [
             "arretratezza",
@@ -244,7 +279,7 @@ export const premesse = [
       explain(
         "s00.destra.politica",
         "Che cos’è la Destra storica e quali scelte fa al governo?",
-        "La Destra storica è il gruppo di liberali moderati, eredi di Cavour, che governa l’Italia dal 1861 al 1876. Sceglie uno Stato accentrato: estende a tutto il paese le leggi piemontesi e mette un prefetto in ogni provincia. In economia è liberista. Per pagare il debito aumenta le tasse, soprattutto con la tassa sul macinato, che pesa sui più poveri. Nel 1876 raggiunge il pareggio di bilancio. Completa quasi del tutto l’unità, con il Veneto nel 1866 e Roma nel 1870.",
+        "La Destra storica è il gruppo di liberali moderati, eredi di Cavour, che governa l’Italia dal 1861 al 1876. Sceglie uno Stato accentrato: estende a tutto il paese le leggi piemontesi e mette un prefetto in ogni provincia. In economia è liberista. Per pagare il debito aumenta le tasse, soprattutto con la tassa sul macinato, che pesa sui più poveri. Nel 1876 annuncia il pareggio di bilancio. Completa quasi del tutto l’unità, con il Veneto nel 1866 e Roma nel 1870.",
         [
           [
             "accentramento",
@@ -265,11 +300,12 @@ export const premesse = [
     ],
     lesson: [
       "Il 17 marzo 1861 nasce il Regno d’Italia. Il re è Vittorio Emanuele II di Savoia e la prima capitale è Torino. La costituzione è lo Statuto albertino, già in vigore nel Regno di Sardegna. Pochi mesi dopo muore Cavour, che aveva guidato l’unificazione.",
-      "Il nuovo Stato ha molti problemi. È povero e agricolo. Circa tre italiani su quattro sono analfabeti. Gli antichi Stati avevano leggi, monete e dogane diverse. Le guerre hanno lasciato un forte debito. Vota solo il 2% circa della popolazione: uomini che sanno leggere e pagano una certa somma di tasse. Mancano ancora il Veneto e Roma.",
+      "Il nuovo Stato ha molti problemi. È povero e agricolo, e il Sud è molto più arretrato del Nord. Circa tre italiani su quattro sono analfabeti e quasi tutti parlano solo il dialetto. Gli antichi Stati avevano leggi, monete e dogane diverse, e le ferrovie sono poche. Le guerre d’indipendenza hanno lasciato un forte debito.",
+      "La politica riguarda pochi. Vota solo il 2% circa della popolazione: uomini di almeno 25 anni che sanno leggere e pagano una certa somma di tasse. Inoltre l’unità non è completa: mancano ancora il Veneto e Roma.",
       "Dal 1861 al 1876 governa la Destra storica. È formata da liberali moderati, eredi di Cavour, in gran parte proprietari terrieri del Centro-Nord. Si chiama «storica» per distinguerla dalle destre del Novecento.",
-      "La Destra sceglie uno Stato accentrato, cioè guidato dal centro. Le leggi piemontesi sono estese a tutta l’Italia. In ogni provincia il governo è rappresentato da un prefetto. La leva militare diventa obbligatoria per tutti.",
-      "In economia la Destra è liberista: abolisce le dogane interne e tiene bassi i dazi. Costruisce ferrovie e strade. Per pagare il debito aumenta le tasse. La più odiata è la tassa sul macinato (1868), che fa salire il prezzo del pane e provoca rivolte. Il ministro delle Finanze Quintino Sella è il simbolo di questo rigore. Nel 1876 il governo annuncia il pareggio di bilancio: entrate e uscite dello Stato sono uguali.",
-      "La Destra completa quasi del tutto l’unità: il Veneto arriva nel 1866, Roma nel 1870. Ma resta lontana dalla popolazione. Nel 1876 perde la maggioranza in Parlamento e lascia il governo alla Sinistra.",
+      "La Destra sceglie uno Stato accentrato, cioè guidato dal centro. Le leggi piemontesi sono estese a tutta l’Italia. In ogni provincia il governo è rappresentato da un prefetto. La leva militare, cioè il servizio militare, diventa obbligatoria in tutto il paese.",
+      "In economia la Destra è liberista: abolisce le dogane interne e tiene bassi i dazi, cioè le tasse sulle merci straniere. Costruisce ferrovie e strade. Per pagare il debito aumenta le tasse. La più odiata è la tassa sul macinato, approvata nel 1868 e in vigore dal 1869. Si paga quando si macina il grano, quindi fa salire il prezzo del pane, pesa sui più poveri e provoca rivolte. Il ministro delle Finanze Quintino Sella è il simbolo di questo rigore. Nel 1876 il governo annuncia il pareggio di bilancio: le entrate dello Stato coprono le uscite.",
+      "La Destra completa quasi del tutto l’unità. Il Veneto arriva nel 1866, dopo la terza guerra d’indipendenza contro l’Austria. Roma arriva nel 1870. Ma la Destra resta lontana dalla popolazione. Nel 1876 perde la maggioranza in Parlamento e lascia il governo alla Sinistra.",
     ],
     title: "L’Italia unita e la Destra storica",
     unit,
@@ -280,12 +316,12 @@ export const premesse = [
     items: [
       recall(
         "s00.romana.anno",
-        "In che anno i soldati italiani entrano a Roma?",
+        "In che anno i soldati italiani entrano a Roma e mettono fine al potere del papa sulla città?",
         "1870"
       ),
       recall(
         "s00.romana.breccia",
-        "Attraverso la breccia aperta vicino a quale porta i bersaglieri entrano a Roma?",
+        "I bersaglieri entrano a Roma attraverso una breccia aperta nelle mura vicino a quale porta?",
         "Porta Pia",
         ["a Porta Pia", "breccia di Porta Pia", "la breccia di Porta Pia"]
       ),
@@ -312,6 +348,12 @@ export const premesse = [
         "Con quali accordi del 1929 si chiude la questione romana?",
         "Patti lateranensi",
         ["i Patti lateranensi", "Patti del Laterano", "i Patti del Laterano"]
+      ),
+      recall(
+        "s00.romana.non-expedit",
+        "Con quale formula latina, nel 1874, Pio IX vieta ai cattolici di partecipare alle elezioni politiche?",
+        "Non expedit",
+        ["il non expedit"]
       ),
       explain(
         "s00.romana.cosa",
@@ -359,11 +401,11 @@ export const premesse = [
     ],
     lesson: [
       "Nel 1861 Roma non fa parte dell’Italia. Appartiene ancora al papa, che governa quel che resta dello Stato pontificio. Gli italiani la vogliono come capitale. Il conflitto tra il Regno e il papa per Roma si chiama questione romana.",
-      "Il papa Pio IX non vuole cedere. Lo protegge l’imperatore francese Napoleone III, che tiene soldati a Roma. Garibaldi tenta due volte di prendere la città con i volontari, ma è fermato. Nel 1865 la capitale passa da Torino a Firenze.",
-      "La svolta arriva nel 1870. La Francia è sconfitta dalla Prussia e Napoleone III cade. Il papa resta senza protezione. Il 20 settembre 1870 i bersaglieri entrano a Roma attraverso la breccia di Porta Pia. Nel 1871 Roma diventa la capitale d’Italia.",
+      "Il papa Pio IX non vuole cedere. Lo protegge l’imperatore francese Napoleone III, che tiene soldati a Roma. Garibaldi tenta due volte di prendere la città con i volontari, nel 1862 e nel 1867, ma è fermato. Nel 1865 la capitale passa da Torino a Firenze.",
+      "La svolta arriva nel 1870. La Francia è sconfitta dalla Prussia e Napoleone III cade. Il papa resta senza protezione. Il 20 settembre 1870 i bersaglieri entrano a Roma attraverso la breccia di Porta Pia, un’apertura fatta a cannonate nelle mura. Nel 1871 Roma diventa la capitale d’Italia.",
       "Nel 1871 il Parlamento approva la legge delle guarentigie, cioè delle garanzie. Il papa è considerato inviolabile come un sovrano. Conserva i palazzi del Vaticano e del Laterano. Riceve ogni anno una somma dallo Stato. Può esercitare liberamente il suo ruolo religioso.",
       "Pio IX rifiuta la legge e si dichiara prigioniero in Vaticano. Nel 1874 pronuncia il non expedit, che in latino significa «non conviene». I cattolici non devono votare né farsi eleggere nelle elezioni politiche.",
-      "Così molti italiani restano lontani dallo Stato. La frattura tra Stato e Chiesa si chiude solo nel 1929, con i Patti lateranensi.",
+      "Così molti italiani, che sono cattolici, restano fuori dalla vita politica. Lo Stato liberale ha quindi basi più deboli. La frattura tra Stato e Chiesa si chiude solo nel 1929, con i Patti lateranensi.",
     ],
     title: "La questione romana",
     unit,
@@ -388,11 +430,17 @@ export const premesse = [
         "s00.meridionale.borbone",
         "Quale dinastia regnava nel Sud Italia prima dell’unità?",
         "Borbone",
-        ["i Borbone", "Borboni", "i Borboni", "Borbone di Napoli"]
+        [
+          "i Borbone",
+          "Borboni",
+          "i Borboni",
+          "Borbone di Napoli",
+          "Borbone delle Due Sicilie",
+        ]
       ),
       recall(
         "s00.meridionale.leva",
-        "Quale obbligo, sconosciuto in gran parte del Sud, toglieva per anni i giovani al lavoro dei campi?",
+        "Quale obbligo imposto dal nuovo Stato toglieva per anni i giovani del Sud al lavoro dei campi?",
         "Leva obbligatoria",
         [
           "la leva obbligatoria",
@@ -408,14 +456,20 @@ export const premesse = [
       ),
       recall(
         "s00.meridionale.inchiesta",
-        "Franchetti e Sonnino pubblicarono nel 1876 un’inchiesta sulle condizioni di quale regione?",
+        "Franchetti e Sonnino condussero nel 1876 un’inchiesta sulle condizioni di quale regione?",
         "Sicilia",
         ["la Sicilia", "della Sicilia"]
+      ),
+      recall(
+        "s00.meridionale.latifondo",
+        "Come si chiama la grande proprietà terriera coltivata male, tipica del Sud?",
+        "Latifondo",
+        ["il latifondo", "latifondi", "i latifondi"]
       ),
       explain(
         "s00.meridionale.briganti",
         "Che cosa fu il brigantaggio e come reagì lo Stato?",
-        "Il brigantaggio è una rivolta armata che colpisce il Sud dal 1861 al 1865. Le bande sono formate da contadini poveri, ex soldati borbonici e renitenti alla leva. Le cause sono la delusione per la terra non distribuita, le nuove tasse e la leva obbligatoria. I Borbone in esilio e una parte del clero sostengono le bande. Lo Stato vede solo un problema di ordine pubblico. Manda più di centomila soldati e con la legge Pica del 1863 affida i processi ai tribunali militari. La repressione è durissima.",
+        "Il brigantaggio è una rivolta armata che colpisce il Sud dal 1861 al 1865. Le bande sono formate da contadini poveri, ex soldati borbonici e renitenti alla leva. Le cause sono la delusione per la terra non distribuita, le nuove tasse e la leva obbligatoria. I Borbone in esilio e una parte del clero sostengono le bande. Lo Stato vede solo un problema di ordine pubblico. Manda circa centomila soldati e con la legge Pica del 1863 affida i processi ai tribunali militari: la repressione è durissima.",
         [
           [
             "cause",
@@ -435,7 +489,7 @@ export const premesse = [
       explain(
         "s00.meridionale.questione",
         "Che cos’è la questione meridionale e quali sono le sue cause?",
-        "È il problema del divario economico e sociale tra il Nord e il Sud dell’Italia unita. Il Sud è agricolo e povero. La terra è concentrata nel latifondo, grandi proprietà coltivate male, e i contadini non possiedono nulla. Mancano strade, scuole e industrie, e l’analfabetismo è altissimo. Dopo l’unità il divario cresce: arrivano le tasse e la leva, e il libero scambio danneggia le poche manifatture meridionali. Lo Stato non fa la riforma agraria e si appoggia ai grandi proprietari. Molti meridionali emigrano.",
+        "È il problema del divario economico e sociale tra il Nord e il Sud dell’Italia unita. Il Sud è agricolo e povero: la terra è concentrata nel latifondo, grandi proprietà coltivate male, e i contadini non possiedono nulla. Mancano strade, scuole e industrie, e l’analfabetismo è più alto che al Nord. Dopo l’unità il divario cresce: arrivano le tasse e la leva, e il libero scambio danneggia le poche manifatture meridionali. Lo Stato non fa la riforma agraria e si appoggia ai grandi proprietari. Molti meridionali emigrano.",
         [
           [
             "divario",
@@ -457,12 +511,12 @@ export const premesse = [
       ),
     ],
     lesson: [
-      "Prima dell’unità il Sud era il Regno delle Due Sicilie, governato dai Borbone. Nel 1860 molti contadini avevano sperato che Garibaldi desse loro la terra. Non succede: la terra resta ai grandi proprietari.",
-      "Dal nuovo Stato arrivano invece tasse più alte e la leva obbligatoria. Il servizio militare dura anni e toglie i giovani al lavoro dei campi. La delusione si trasforma in rivolta.",
-      "Tra il 1861 e il 1865 il Sud è scosso dal brigantaggio. Le bande sono formate da contadini poveri, ex soldati borbonici e giovani che fuggono la leva. Le sostengono i Borbone in esilio e una parte del clero. Il governo vede solo un problema di ordine pubblico. Manda più di centomila soldati. Con la legge Pica (1863) i briganti e chi li aiuta sono giudicati da tribunali militari. La repressione è durissima.",
+      "Prima dell’unità il Sud era il Regno delle Due Sicilie, governato dai Borbone. Nel 1860 molti contadini avevano sperato che Garibaldi desse loro la terra. Ma la terra resta ai grandi proprietari. Dal nuovo Stato arrivano invece tasse più alte e una leva obbligatoria più dura. Il servizio militare dura anni e toglie i giovani al lavoro dei campi.",
+      "La delusione si trasforma in rivolta. Tra il 1861 e il 1865 il Sud è scosso dal brigantaggio. Le bande sono formate da contadini poveri, ex soldati borbonici e giovani che fuggono la leva. Le sostengono i Borbone in esilio e una parte del clero.",
+      "Il governo vede solo un problema di ordine pubblico. Manda nel Sud circa centomila soldati. Con la legge Pica (1863) i briganti e chi li aiuta sono giudicati da tribunali militari. La repressione è durissima.",
       "Il brigantaggio è sconfitto, ma le sue cause restano. Nasce così la questione meridionale: il divario economico e sociale tra Nord e Sud.",
-      "Nel Sud la terra è concentrata nel latifondo, cioè in grandi proprietà coltivate male. I contadini sono braccianti senza terra. Mancano strade, scuole e industrie. Il libero scambio voluto dalla Destra mette in crisi le poche manifatture meridionali. Lo Stato non distribuisce la terra e si appoggia ai grandi proprietari.",
-      "Alcuni studiosi, detti meridionalisti, denunciano questa situazione. Nel 1876 Leopoldo Franchetti e Sidney Sonnino pubblicano un’inchiesta sulla Sicilia. Descrivono la miseria dei contadini, il potere dei proprietari e la mafia. Negli ultimi decenni del secolo milioni di meridionali cominciano a emigrare.",
+      "Nel Sud la terra è concentrata nel latifondo, cioè in grandi proprietà coltivate male. I contadini sono braccianti senza terra. Mancano strade, scuole e industrie, e l’analfabetismo è più alto che al Nord. Le scelte dello Stato aggravano il divario. Il libero scambio voluto dalla Destra mette in crisi le poche manifatture meridionali. Lo Stato non distribuisce la terra e si appoggia ai grandi proprietari.",
+      "Alcuni studiosi, detti meridionalisti, denunciano questa situazione. Nel 1876 Leopoldo Franchetti e Sidney Sonnino conducono un’inchiesta sulla Sicilia. Descrivono la miseria dei contadini, il potere dei proprietari e la mafia. Dagli ultimi decenni del secolo moltissimi meridionali emigrano, soprattutto verso le Americhe.",
     ],
     title: "Il brigantaggio e la questione meridionale",
     unit,
@@ -479,7 +533,7 @@ export const premesse = [
       ),
       recall(
         "s00.sinistra.coppino",
-        "Quale legge del 1877 rende obbligatoria e gratuita la scuola elementare fino a 9 anni?",
+        "Quale legge del 1877 rende obbligatoria la scuola elementare, gratuita, fino a 9 anni?",
         "Legge Coppino",
         ["la legge Coppino", "Coppino"]
       ),
@@ -492,7 +546,21 @@ export const premesse = [
         "s00.sinistra.elettori",
         "Con la riforma elettorale della Sinistra gli elettori passano da circa 600 000 a circa quanti milioni?",
         "2 milioni",
-        ["2", "due milioni", "due", "circa 2 milioni", "circa due milioni"]
+        [
+          "2",
+          "due milioni",
+          "due",
+          "circa 2 milioni",
+          "circa due milioni",
+          "2000000",
+          "2 000 000",
+        ]
+      ),
+      recall(
+        "s00.sinistra.eta",
+        "Con la riforma elettorale del 1882 l’età minima per votare scende da 25 a quanti anni?",
+        "21",
+        ["21 anni", "ventuno", "ventuno anni", "ventun anni", "a 21 anni"]
       ),
       recall(
         "s00.sinistra.trasformismo",
@@ -503,7 +571,7 @@ export const premesse = [
       explain(
         "s00.sinistra.riforme",
         "Quali riforme realizza la Sinistra storica di Depretis?",
-        "La Sinistra storica va al governo nel 1876 con Agostino Depretis. Nel 1877 la legge Coppino rende la scuola elementare obbligatoria e gratuita fino a 9 anni. La tassa sul macinato è abolita per gradi. Nel 1882 la riforma elettorale abbassa l’età del voto da 25 a 21 anni e la somma di tasse richiesta. Può votare anche chi ha fatto i primi anni di scuola elementare. Gli elettori passano da circa 600 000 a circa 2 milioni. Restano esclusi gli analfabeti, cioè gran parte dei contadini, e le donne.",
+        "La Sinistra storica va al governo nel 1876 con Agostino Depretis. Nel 1877 la legge Coppino rende obbligatoria la scuola elementare, gratuita, fino a 9 anni. La tassa sul macinato è abolita per gradi. Nel 1882 la riforma elettorale abbassa l’età del voto da 25 a 21 anni e la somma di tasse richiesta, e fa votare anche chi ha fatto i primi anni di scuola elementare. Gli elettori passano da circa 600 000 a circa 2 milioni. Restano esclusi gli analfabeti, cioè gran parte dei contadini, e le donne.",
         [
           ["scuola", "Nomina la legge Coppino o l’obbligo scolastico"],
           [
@@ -523,7 +591,7 @@ export const premesse = [
       explain(
         "s00.sinistra.cosa-trasformismo",
         "Che cos’è il trasformismo e quali conseguenze ha?",
-        "Il trasformismo è il modo di governare introdotto da Depretis intorno al 1882. Depretis non si appoggia a un partito con un programma. Cerca i voti dei singoli deputati, di sinistra e di destra, in cambio di favori per loro e per i loro collegi. Così la differenza tra Destra e Sinistra si cancella e nasce un grande centro. Il governo è più stabile. Ma manca una vera opposizione che possa sostituirlo, e crescono il clientelismo e la corruzione.",
+        "Il trasformismo è il modo di governare introdotto da Depretis intorno al 1882. Depretis non si appoggia a un partito con un programma: cerca i voti dei singoli deputati, di sinistra e di destra, in cambio di favori per loro e per i loro collegi. Così la differenza tra Destra e Sinistra si cancella e nasce un grande centro. Il governo è più stabile. Ma manca una vera opposizione che possa sostituirlo, e crescono il clientelismo e la corruzione.",
         [
           [
             "definizione",
@@ -543,11 +611,10 @@ export const premesse = [
     ],
     lesson: [
       "Nel marzo 1876 la Destra perde la maggioranza. Il re affida il governo ad Agostino Depretis, capo della Sinistra storica. Anche la Sinistra è liberale, ma è più aperta alle riforme. Rappresenta la borghesia delle città e delle professioni. Depretis guida quasi tutti i governi fino alla sua morte, nel 1887.",
-      "La prima riforma riguarda la scuola. La legge Coppino (1877) rende la scuola elementare obbligatoria e gratuita fino a 9 anni. Molti Comuni però non hanno soldi per le scuole, e l’analfabetismo cala lentamente.",
-      "La Sinistra abolisce per gradi anche la tassa sul macinato.",
+      "La prima riforma riguarda la scuola. La legge Coppino (1877) rende obbligatoria la scuola elementare, gratuita, fino a 9 anni. Molti Comuni però non hanno soldi per le scuole, e l’analfabetismo cala lentamente. La Sinistra abolisce anche la tassa sul macinato, per gradi: scompare del tutto nel 1884.",
       "Nel 1882 arriva la riforma elettorale. L’età per votare scende da 25 a 21 anni e si abbassa la somma di tasse richiesta. Può votare anche chi ha frequentato i primi anni di scuola elementare. Gli elettori passano da circa 600 000 a circa 2 milioni, cioè dal 2% al 7% circa della popolazione. Restano esclusi gli analfabeti e le donne.",
-      "Intorno al 1882 Depretis cambia anche il modo di governare. Invita i deputati della Destra a sostenere il suo governo, cioè a «trasformarsi». Nasce il trasformismo: la maggioranza non si fonda su un partito e un programma, ma su accordi con i singoli deputati. In cambio del voto, i deputati ottengono favori per sé e per i propri collegi.",
-      "Il trasformismo dà governi stabili. Ma cancella la differenza tra Destra e Sinistra e lascia il Parlamento senza una vera opposizione. Favorisce il clientelismo e la corruzione.",
+      "Intorno al 1882 Depretis cambia anche il modo di governare. Invita i deputati della Destra a sostenere il suo governo, cioè a «trasformarsi». Nasce il trasformismo: la maggioranza non si fonda su un partito e un programma, ma su accordi con i singoli deputati. In cambio del voto, i deputati ottengono favori per sé e per i propri collegi, cioè le zone che li eleggono.",
+      "Il trasformismo dà governi stabili. Ma cancella la differenza tra Destra e Sinistra e lascia il Parlamento senza una vera opposizione. Favorisce il clientelismo, cioè lo scambio di favori in cambio di voti, e la corruzione.",
     ],
     title: "La Sinistra storica e il trasformismo",
     unit,
@@ -587,14 +654,14 @@ export const premesse = [
       ),
       recall(
         "s00.protezionismo.crispi",
-        "Quale politico siciliano, ex garibaldino, guida il governo dopo Depretis dal 1887?",
+        "Quale politico siciliano, ex garibaldino, va alla guida del governo nel 1887, dopo la morte di Depretis?",
         "Francesco Crispi",
         ["Crispi"]
       ),
       explain(
         "s00.protezionismo.cosa",
         "Che cos’è il protezionismo e quali effetti ha in Italia la tariffa del 1887?",
-        "Il protezionismo è la politica che difende i prodotti nazionali con dazi alti sulle merci straniere. È il contrario del liberismo. L’Italia lo adotta con la tariffa del 1887, durante la crisi economica europea. I dazi proteggono l’industria del Nord, soprattutto siderurgica e tessile, e il grano dei grandi proprietari. L’industria cresce. Ma il pane costa di più. La Francia risponde con dazi sui prodotti italiani: è la guerra doganale. Ne soffre l’agricoltura del Sud, che esportava vino, olio e agrumi. Il divario tra Nord e Sud aumenta.",
+        "Il protezionismo è la politica che difende i prodotti nazionali con dazi alti sulle merci straniere. È il contrario del liberismo. L’Italia lo adotta con la tariffa del 1887, durante la crisi economica europea. I dazi proteggono l’industria del Nord, che cresce, e il grano dei grandi proprietari, ma fanno salire il prezzo del pane. La Francia risponde con dazi sui prodotti italiani: è la guerra doganale. Ne soffre l’agricoltura del Sud, che esportava vino, olio e agrumi, e il divario tra Nord e Sud aumenta.",
         [
           [
             "definizione",
@@ -618,7 +685,7 @@ export const premesse = [
       explain(
         "s00.protezionismo.estera",
         "Quali scelte fa l’Italia in politica estera negli anni della Sinistra storica?",
-        "Nel 1881 la Francia occupa la Tunisia, dove l’Italia aveva interessi. L’Italia si sente isolata e nel 1882 firma la Triplice alleanza con la Germania e l’Austria-Ungheria. È un’alleanza difensiva. Ha un prezzo: l’Italia deve mettere da parte la richiesta di Trento e Trieste, ancora austriache. Negli stessi anni comincia l’espansione coloniale in Africa orientale, lungo il mar Rosso. Con Crispi nasce la colonia Eritrea. Il tentativo di conquistare l’Etiopia finisce con la sconfitta di Adua nel 1896.",
+        "Nel 1881 la Francia occupa la Tunisia, dove l’Italia aveva interessi. L’Italia si sente isolata e nel 1882 firma la Triplice alleanza con la Germania e l’Austria-Ungheria. È un’alleanza difensiva, ma ha un prezzo: l’Italia deve mettere da parte la richiesta di Trento e Trieste, ancora austriache. Negli stessi anni comincia l’espansione coloniale in Africa orientale, lungo il mar Rosso. Con Crispi nasce la colonia Eritrea. Il tentativo di conquistare l’Etiopia finisce con la sconfitta di Adua nel 1896.",
         [
           [
             "triplice",
@@ -641,7 +708,7 @@ export const premesse = [
       explain(
         "s00.protezionismo.bilancio",
         "Fai un bilancio dei primi decenni dell’Italia unita: quali risultati e quali problemi restano aperti a fine Ottocento?",
-        "I risultati: l’unità è quasi completa, con il Veneto e Roma. Lo Stato ha leggi, moneta e mercato unici, ferrovie e conti in ordine. La scuola elementare è obbligatoria e il voto è più largo. Con il protezionismo nasce una prima industria al Nord. I problemi: il divario tra Nord e Sud cresce, i contadini restano poveri e molti emigrano. I cattolici sono fuori dalla politica per il non expedit. Vota ancora una minoranza. Il trasformismo porta clientele e corruzione. Operai e contadini cominciano a organizzarsi, ma lo Stato risponde spesso con la forza.",
+        "I risultati: l’unità è quasi completa, con il Veneto e Roma. Lo Stato ha leggi, moneta e mercato unici, ferrovie e il pareggio di bilancio. La scuola elementare è obbligatoria, il voto è più largo e con il protezionismo nasce una prima industria al Nord. I problemi: il divario tra Nord e Sud cresce, i contadini restano poveri e molti emigrano. I cattolici sono fuori dalla politica per il non expedit e vota ancora una minoranza. Il trasformismo porta clientelismo e corruzione. Così le masse restano lontane dallo Stato liberale, che alle proteste risponde spesso con la forza.",
         [
           [
             "risultati",
@@ -662,10 +729,10 @@ export const premesse = [
     lesson: [
       "Dal 1873 l’Europa vive una lunga crisi economica. I prezzi scendono. Il grano americano e russo arriva a basso costo e rovina molti agricoltori. Quasi tutti gli Stati abbandonano il liberismo.",
       "Anche l’Italia cambia strada. Nel 1887 una nuova tariffa doganale introduce il protezionismo. Lo Stato mette dazi alti sulle merci straniere per difendere quelle nazionali. Il dazio è la tassa che una merce paga quando entra nel paese.",
-      "I dazi proteggono l’industria del Nord, soprattutto siderurgica e tessile. Proteggono anche il grano dei grandi proprietari. Industriali del Nord e latifondisti del Sud si trovano così alleati. L’industria comincia a crescere, con l’aiuto delle commesse dello Stato.",
+      "I dazi proteggono l’industria del Nord, soprattutto siderurgica e tessile. Proteggono anche il grano dei grandi proprietari. Industriali del Nord e latifondisti del Sud si trovano così alleati. L’industria comincia a crescere, anche grazie agli acquisti dello Stato: rotaie, navi e armi.",
       "Ma ci sono costi. Il pane costa di più. La Francia risponde con dazi sui prodotti italiani: è la «guerra doganale». Ne soffre l’agricoltura del Sud, che esportava in Francia vino, olio e agrumi. Il divario tra Nord e Sud aumenta e cresce l’emigrazione.",
       "Cambia anche la politica estera. Nel 1881 la Francia occupa la Tunisia, dove vivevano molti italiani. L’Italia si sente isolata. Nel 1882 firma la Triplice alleanza con la Germania e l’Austria-Ungheria. È un patto difensivo. L’Italia deve però mettere da parte Trento e Trieste, ancora austriache.",
-      "Negli stessi anni l’Italia cerca colonie in Africa orientale, lungo il mar Rosso. Dal 1887 guida il governo Francesco Crispi, siciliano ed ex garibaldino. Crispi vuole uno Stato forte: reprime le proteste e punta sull’espansione coloniale. Nel 1890 nasce la colonia Eritrea. Il tentativo di conquistare l’Etiopia finisce con la sconfitta di Adua (1896).",
+      "Negli stessi anni l’Italia cerca colonie in Africa orientale, lungo il mar Rosso. Nel 1887 muore Depretis e il governo passa a Francesco Crispi, siciliano ed ex garibaldino. Crispi governa, con una pausa, fino al 1896. Vuole uno Stato forte: reprime le proteste e punta sull’espansione coloniale. Nel 1890 nasce la colonia Eritrea. Il tentativo di conquistare l’Etiopia finisce con la sconfitta di Adua (1896).",
     ],
     title: "Il protezionismo, la Triplice alleanza e Crispi",
     unit,

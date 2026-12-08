@@ -32,13 +32,16 @@ export const nazismo = [
           "gli spartachisti",
           "Lega spartachista",
           "la Lega spartachista",
+          "Lega degli spartachisti",
+          "la Lega degli spartachisti",
+          "Spartakusbund",
         ]
       ),
       recall(
         "s07.weimar.articolo",
         "Quale articolo della Costituzione di Weimar permetteva al presidente di governare per decreto in caso di emergenza?",
         "Articolo 48",
-        ["l’articolo 48", "48", "art. 48", "art 48", "il 48"]
+        ["l’articolo 48", "48", "art. 48", "il 48", "articolo quarantotto"]
       ),
       recall(
         "s07.weimar.soldati",
@@ -55,7 +58,15 @@ export const nazismo = [
           "100.000 uomini",
           "centomila uomini",
           "100 mila uomini",
+          "100 000 soldati",
+          "100000 soldati",
+          "centomila soldati",
         ]
+      ),
+      recall(
+        "s07.weimar.versailles",
+        "In che anno la Germania firma il trattato di Versailles?",
+        "1919"
       ),
       recall(
         "s07.weimar.diktat",
@@ -116,7 +127,7 @@ export const nazismo = [
       "L’Assemblea costituente si riunisce nella cittadina di Weimar: da qui il nome di Repubblica di Weimar. Ebert è il primo presidente. La Costituzione dell’agosto 1919 è molto avanzata: votano anche le donne e il governo risponde al Parlamento. Ma l’articolo 48 dà al presidente poteri speciali: in caso di emergenza può governare per decreto, senza il Parlamento.",
       "Nel giugno 1919 la repubblica deve firmare il trattato di Versailles. La Germania è dichiarata responsabile della guerra. Perde l’Alsazia e la Lorena, territori a est che vanno alla Polonia e tutte le colonie. L’esercito non può superare i 100 000 uomini e la Renania è smilitarizzata. Deve pagare ai vincitori riparazioni altissime.",
       "I tedeschi non hanno potuto discutere il trattato. Lo chiamano Diktat, cioè imposizione, e «pace infame». La destra diffonde una leggenda: l’esercito non sarebbe stato sconfitto, ma tradito in patria da socialisti ed ebrei. È la leggenda della «pugnalata alla schiena».",
-      "Così la repubblica nasce debole. Per i comunisti ha tradito la rivoluzione. Per militari, industriali e nazionalisti è il regime della sconfitta. I governi sono coalizioni instabili tra socialdemocratici, cattolici del Centro e liberali.",
+      "Così la repubblica nasce debole. Ha firmato il Diktat, quindi il risentimento dei tedeschi ricade su di lei. Ha nemici da due parti. Per i comunisti ha tradito la rivoluzione e represso gli spartachisti. Militari, industriali e nazionalisti rimpiangono l’impero e vogliono un governo autoritario. I governi sono coalizioni instabili tra socialdemocratici, cattolici del Centro e liberali.",
     ],
     title: "La «pace infame» e la Repubblica di Weimar",
     unit,
@@ -209,8 +220,8 @@ export const nazismo = [
       "Quando la Germania ritarda i pagamenti, Francia e Belgio reagiscono. Nel gennaio 1923 le loro truppe occupano la Ruhr, la regione delle miniere di carbone e delle acciaierie. Il governo tedesco ordina la resistenza passiva: operai e impiegati smettono di lavorare per gli occupanti.",
       "Lo Stato paga gli scioperanti stampando altra moneta. Il marco perde ogni valore: è l’iperinflazione del 1923. Un chilo di pane arriva a costare miliardi di marchi. Le banconote servono per accendere la stufa e si torna al baratto.",
       "I risparmi di una vita spariscono. Chi vive di stipendio o di pensione è alla fame. Il ceto medio, rovinato, perde fiducia nella repubblica. È la «Germania nella miseria» in cui crescono i movimenti estremisti.",
-      "Nell’agosto 1923 diventa cancelliere Gustav Stresemann. Mette fine alla resistenza passiva e introduce una nuova moneta stabile. Nel 1924 il piano Dawes, dal nome di un finanziere americano, porta prestiti dagli Stati Uniti e rate più leggere per le riparazioni.",
-      "Come ministro degli Esteri Stresemann riavvicina la Germania ai vincitori. Nel 1925 firma il trattato di Locarno, che riconosce i confini occidentali. Nel 1926 la Germania entra nella Società delle Nazioni. Dal 1924 al 1929 il paese vive anni di ripresa. Ma tutto dipende dai prestiti americani.",
+      "Nell’agosto 1923 diventa cancelliere Gustav Stresemann. Mette fine alla resistenza passiva e introduce una nuova moneta stabile, il Rentenmark. Nel 1924 il piano Dawes, dal nome di un finanziere americano, porta prestiti dagli Stati Uniti e rate più leggere per le riparazioni.",
+      "Come ministro degli Esteri Stresemann riavvicina la Germania ai vincitori. Nel 1925 firma il trattato di Locarno, che riconosce i confini occidentali. Nel 1926 la Germania entra nella Società delle Nazioni. Dal 1924 al 1929 il paese vive anni di ripresa. Ma la ripresa è fragile, perché dipende dai prestiti americani. Se i prestiti si fermano, l’economia tedesca crolla di nuovo.",
     ],
     title: "La Germania nella miseria: la Ruhr e l’iperinflazione",
     unit,
@@ -227,6 +238,7 @@ export const nazismo = [
           "in Austria",
           "l’Austria",
           "Impero austro-ungarico",
+          "Impero austroungarico",
           "Austria-Ungheria",
         ]
       ),
@@ -260,10 +272,16 @@ export const nazismo = [
         "Razza ariana",
         ["la razza ariana", "ariana", "ariani", "gli ariani"]
       ),
+      recall(
+        "s07.hitler.antisemitismo",
+        "Come si chiama l’odio contro gli ebrei, che è al centro del programma di Hitler?",
+        "Antisemitismo",
+        ["l’antisemitismo"]
+      ),
       explain(
         "s07.hitler.programma",
         "Qual è il programma politico che Hitler espone nel Mein Kampf?",
-        "Hitler vuole cancellare il trattato di Versailles, ricostruire un grande esercito e riunire in un solo Stato tutti i tedeschi. Sostiene che esiste una gerarchia delle razze: in alto la razza ariana, di cui i tedeschi sarebbero i più puri. Gli ebrei sono indicati come il nemico, colpevoli della sconfitta e della crisi. La Germania deve conquistare a est, a danno dei popoli slavi, il suo spazio vitale. La democrazia va sostituita con lo Stato di un capo unico.",
+        "Hitler vuole cancellare il trattato di Versailles, riarmare la Germania e riunire tutti i tedeschi in un solo Stato. Alla base c’è il razzismo: la razza ariana, a cui apparterrebbero i tedeschi, sarebbe superiore alle altre. Gli ebrei sono indicati come il nemico, colpevoli della sconfitta e della crisi: è l’antisemitismo. Altri nemici sono i comunisti e i popoli slavi. La Germania deve conquistare a est, a danno degli slavi, il suo spazio vitale. La democrazia va sostituita con lo Stato di un capo unico.",
         [
           [
             "razzismo",
@@ -292,7 +310,7 @@ export const nazismo = [
       explain(
         "s07.hitler.monaco",
         "Che cosa fu il putsch di Monaco e quale lezione ne trasse Hitler?",
-        "Nel novembre 1923, nel pieno della crisi della Ruhr e dell’iperinflazione, Hitler tenta a Monaco un colpo di Stato, sul modello della marcia su Roma. La polizia lo ferma e Hitler è arrestato. La condanna è leggera: cinque anni, ma ne sconta meno di uno. Il processo lo rende famoso in tutta la Germania. Hitler capisce che il potere va conquistato per via legale, con i voti, senza rinunciare alla violenza delle SA.",
+        "Nel novembre 1923, nel pieno della crisi della Ruhr e dell’iperinflazione, Hitler tenta a Monaco un colpo di Stato, sul modello della marcia su Roma. La polizia lo ferma e Hitler è arrestato. La condanna è leggera: cinque anni, ma ne sconta solo nove mesi, e in carcere scrive il Mein Kampf. Il processo lo rende famoso in tutta la Germania. Hitler capisce che il potere va conquistato per via legale, con i voti, senza rinunciare alla violenza delle SA.",
         [
           [
             "fallimento",
@@ -312,10 +330,10 @@ export const nazismo = [
     ],
     lesson: [
       "Adolf Hitler nasce in Austria nel 1889. Si trasferisce a Monaco di Baviera e combatte nella Grande Guerra come volontario nell’esercito tedesco. Vive la sconfitta del 1918 come un tradimento. Dopo la guerra entra in politica nei gruppi di estrema destra di Monaco.",
-      "Nel 1920 nasce a Monaco il Partito nazionalsocialista tedesco dei lavoratori, detto nazista. Hitler ne diventa presto il capo. Il simbolo è la svastica, o croce uncinata. Il partito ha squadre armate, le SA (Squadre d’assalto) o camicie brune, guidate da Ernst Röhm. Imitano le camicie nere di Mussolini.",
-      "L’8 e il 9 novembre 1923, in piena crisi, Hitler tenta a Monaco un putsch, cioè un colpo di Stato. Con lui c’è il generale Ludendorff. Vuole ripetere la marcia su Roma. La polizia lo ferma. Hitler è condannato a cinque anni, ma resta in carcere solo nove mesi.",
+      "Nel 1920 nasce a Monaco il Partito nazionalsocialista tedesco dei lavoratori, detto nazista. Hitler ne diventa il capo nel 1921. Il simbolo è la svastica, o croce uncinata. Il partito ha squadre armate, le SA (Squadre d’assalto) o camicie brune. Imitano le camicie nere di Mussolini. Tra i loro capi c’è Ernst Röhm.",
+      "L’8 e il 9 novembre 1923, in piena crisi, Hitler tenta a Monaco un putsch, cioè un colpo di Stato. Con lui c’è il generale Ludendorff. Vuole ripetere la marcia su Roma. La polizia lo ferma. Hitler è condannato a cinque anni, ma resta in carcere solo nove mesi. Il processo però lo rende famoso in tutta la Germania.",
       "In carcere scrive il Mein Kampf («La mia battaglia»), pubblicato nel 1925-1926. Il libro contiene il suo programma. La Germania deve stracciare il trattato di Versailles, riarmarsi e riunire tutti i tedeschi in un solo grande Stato.",
-      "Al centro c’è il razzismo. Per Hitler le razze non sono uguali. La razza superiore è quella ariana, e i tedeschi ne sono i più puri. Gli ebrei sono il nemico: Hitler li accusa della sconfitta e della miseria. Offre così un colpevole a chi ha perso tutto. Altri nemici sono i comunisti e i popoli slavi.",
+      "Al centro c’è il razzismo. Per Hitler le razze non sono uguali: la razza superiore è quella ariana, e i tedeschi ne sono i più puri. Gli ebrei sono il nemico: Hitler li accusa della sconfitta e della miseria. Questo odio per gli ebrei si chiama antisemitismo. Hitler offre così un colpevole a chi ha perso tutto. Altri nemici sono i comunisti e i popoli slavi.",
       "La Germania ha bisogno di uno «spazio vitale» (Lebensraum): terre da conquistare a est, a danno degli slavi. La democrazia va abolita: il popolo deve obbedire a un solo capo. Dopo il putsch fallito Hitler cambia metodo. Punta al potere per via legale, con i voti, senza rinunciare alla violenza delle SA.",
     ],
     title: "Hitler, il Partito nazista e il Mein Kampf",
@@ -334,7 +352,15 @@ export const nazismo = [
         "s07.cancelliere.hindenburg",
         "Quale presidente della Repubblica nominò Hitler cancelliere?",
         "Paul von Hindenburg",
-        ["Hindenburg", "von Hindenburg", "il maresciallo Hindenburg"]
+        [
+          "Hindenburg",
+          "von Hindenburg",
+          "Paul Hindenburg",
+          "il maresciallo Hindenburg",
+          "maresciallo Hindenburg",
+          "il maresciallo von Hindenburg",
+          "il presidente Hindenburg",
+        ]
       ),
       recall(
         "s07.cancelliere.disoccupati",
@@ -347,6 +373,10 @@ export const nazismo = [
           "circa 6 milioni",
           "circa sei milioni",
           "oltre 6 milioni",
+          "6 milioni di disoccupati",
+          "sei milioni di disoccupati",
+          "6 000 000",
+          "6000000",
         ]
       ),
       recall(
@@ -362,7 +392,7 @@ export const nazismo = [
       explain(
         "s07.cancelliere.ascesa",
         "Perché la crisi del 1929 portò Hitler al potere?",
-        "La ripresa tedesca dipendeva dai prestiti americani. Dopo il crollo di Wall Street i capitali vengono ritirati: le fabbriche chiudono e i disoccupati arrivano a 6 milioni. I governi tagliano spese e salari e non risolvono nulla. Operai senza lavoro e ceto medio impoverito si rivolgono ai partiti estremi. Hitler promette lavoro, ordine e la fine di Versailles, e indica dei colpevoli. I nazisti passano dal 2,6% del 1928 al 37% del 1932. Nel gennaio 1933 Hindenburg, spinto dai conservatori, nomina Hitler cancelliere.",
+        "La ripresa tedesca dipendeva dai prestiti americani. Dopo il crollo di Wall Street i capitali vengono ritirati: le fabbriche chiudono e i disoccupati arrivano a 6 milioni. I governi tagliano spese e salari e non risolvono nulla. Operai senza lavoro e ceto medio impoverito si rivolgono ai partiti estremi. Hitler promette lavoro, ordine e la fine di Versailles, e indica dei colpevoli. I nazisti passano dal 2,6% del 1928 al 37% del 1932 e nel gennaio 1933 Hindenburg, spinto dai conservatori, nomina Hitler cancelliere.",
         [
           [
             "disoccupazione",
@@ -441,6 +471,7 @@ export const nazismo = [
           "Partito comunista tedesco",
           "il Partito comunista tedesco",
           "KPD",
+          "la KPD",
         ]
       ),
       recall(
@@ -454,6 +485,18 @@ export const nazismo = [
           "la legge sui pieni poteri",
           "legge delega",
           "decreto dei pieni poteri",
+          "il decreto dei pieni poteri",
+        ]
+      ),
+      recall(
+        "s07.reichstag.termine",
+        "Con quale termine, accanto ad «allineamento», si indica il processo che dal 1933 rende nazista tutto lo Stato e la società tedesca?",
+        "Nazificazione",
+        [
+          "la nazificazione",
+          "nazificazione della Germania",
+          "la nazificazione della Germania",
+          "Gleichschaltung",
         ]
       ),
       recall(
@@ -464,6 +507,8 @@ export const nazismo = [
           "il Partito socialdemocratico",
           "socialdemocratici",
           "i socialdemocratici",
+          "Partito socialdemocratico tedesco",
+          "il Partito socialdemocratico tedesco",
           "SPD",
           "la SPD",
           "socialisti",
@@ -575,6 +620,12 @@ export const nazismo = [
         "Gestapo",
         ["la Gestapo"]
       ),
+      recall(
+        "s07.reich.nome",
+        "Con quale nome, che significa «terzo impero», è chiamata la Germania di Hitler?",
+        "Terzo Reich",
+        ["il Terzo Reich", "III Reich", "il III Reich", "3 Reich"]
+      ),
       explain(
         "s07.reich.coltelli",
         "Che cosa fu la notte dei lunghi coltelli e perché Hitler la volle?",
@@ -627,10 +678,10 @@ export const nazismo = [
     ],
     lesson: [
       "Nel 1934 a Hitler restano due ostacoli: le SA e il presidente Hindenburg. Le SA sono ormai milioni. Il loro capo, Ernst Röhm, vuole una «seconda rivoluzione» contro i ricchi. Vuole anche che le SA diventino il nuovo esercito tedesco. Generali e industriali sono allarmati.",
-      "Hitler sceglie l’esercito. Nella notte del 30 giugno 1934 fa uccidere Röhm e i capi delle SA, e con loro altri avversari. È la «notte dei lunghi coltelli». A eseguire gli omicidi sono le SS.",
+      "Hitler sceglie l’esercito, perché gli serve l’appoggio dei generali e degli industriali. Nella notte del 30 giugno 1934 fa uccidere Röhm e i capi delle SA, e con loro altri avversari. È la «notte dei lunghi coltelli». A eseguire gli omicidi sono le SS. Da allora nessuno, neppure nel partito, osa più opporsi a Hitler.",
       "Il 2 agosto 1934 muore Hindenburg. Hitler unisce le cariche di cancelliere e di capo dello Stato e comanda le forze armate. Prende il titolo di Führer, cioè «guida». I soldati giurano fedeltà a lui in persona. Nasce il Terzo Reich, il «terzo impero», dopo quello medievale e quello del 1871.",
       "Il Terzo Reich è uno Stato totalitario. C’è un solo partito e un solo capo, che decide tutto. Lo slogan è: «Un popolo, un impero, una guida». Il cittadino non ha diritti davanti allo Stato.",
-      "Hitler governa con il terrore. Le SS («squadre di protezione»), nate come sua guardia personale, sono guidate da Heinrich Himmler. La Gestapo è la polizia segreta di Stato: arresta, tortura e uccide senza rispondere ai giudici. Anche Himmler la controlla.",
+      "Hitler governa con il terrore. Le SS («squadre di protezione»), nate come sua guardia personale, sono guidate da Heinrich Himmler. La Gestapo è la polizia segreta di Stato, creata nel 1933. Arresta, tortura e uccide senza rispondere ai giudici. Dal 1934 anche la Gestapo è agli ordini di Himmler.",
       "Le SS gestiscono i campi di concentramento. Vi finiscono senza processo comunisti, socialisti e sindacalisti. Poi anche ebrei, zingari, omosessuali, testimoni di Geova. Basta una denuncia per essere arrestati. La paura fa tacere quasi tutti.",
     ],
     title: "Nasce il Terzo Reich: il Führer e il terrore",
@@ -655,11 +706,14 @@ export const nazismo = [
           "rete autostradale",
           "la rete autostradale",
           "autostrada",
+          "autostrade tedesche",
+          "le autostrade tedesche",
+          "Autobahn",
         ]
       ),
       recall(
         "s07.economia.volkswagen",
-        "Quale fabbrica di automobili, il cui nome significa «auto del popolo», nasce nel 1938 per volontà di Hitler?",
+        "Quale fabbrica di automobili, il cui nome significa «auto del popolo», nasce per volontà di Hitler?",
         "Volkswagen",
         ["la Volkswagen"]
       ),
@@ -667,13 +721,19 @@ export const nazismo = [
         "s07.economia.goebbels",
         "Chi era il ministro della Propaganda del Terzo Reich?",
         "Joseph Goebbels",
-        ["Goebbels"]
+        ["Goebbels", "Josef Goebbels", "Paul Joseph Goebbels"]
       ),
       recall(
         "s07.economia.gioventu",
         "Come si chiamava l’organizzazione nazista che inquadrava i ragazzi tedeschi?",
         "Gioventù hitleriana",
-        ["la Gioventù hitleriana", "Hitlerjugend", "la Hitlerjugend"]
+        [
+          "la Gioventù hitleriana",
+          "Hitlerjugend",
+          "la Hitlerjugend",
+          "Hitler-Jugend",
+          "la Hitler-Jugend",
+        ]
       ),
       recall(
         "s07.economia.olimpiadi",
@@ -733,11 +793,11 @@ export const nazismo = [
     ],
     lesson: [
       "Nel 1933 la Germania ha 6 milioni di disoccupati. Hitler ha promesso lavoro, e su questo si gioca il consenso. Lo Stato prende la guida dell’economia, ma lascia le fabbriche ai proprietari. Dal 1934 il piano è affidato al ministro dell’Economia Hjalmar Schacht.",
-      "La prima mossa sono i lavori pubblici: autostrade, piazze, grandi edifici, case. Milioni di uomini tornano a lavorare. Il regime protegge il mercato interno con i dazi. Compra materie prime dai paesi balcanici e vende loro prodotti finiti.",
+      "La prima mossa sono i lavori pubblici: autostrade, piazze, grandi edifici, case. Milioni di uomini tornano a lavorare. Il regime protegge il mercato interno con i dazi, perché vuole dipendere il meno possibile dall’estero. Compra materie prime dai paesi balcanici e vende loro prodotti finiti.",
       "La spinta più forte viene dal riarmo, vietato da Versailles. Dal 1936 le commesse di armi sono al centro della produzione. Ci guadagnano soprattutto i grandi gruppi industriali. Nel 1938 la disoccupazione è quasi scomparsa. Ma è un’economia costruita per la guerra.",
-      "I lavoratori pagano un prezzo. Non ci sono più sindacati né diritto di sciopero, e i salari sono bloccati. Operai e padroni sono riuniti nel Fronte tedesco del lavoro. Questo organizza anche il tempo libero: gite, sport, vacanze a basso costo. Nel 1938 nasce la Volkswagen, l’«auto del popolo».",
+      "I lavoratori pagano un prezzo. Non ci sono più sindacati né diritto di sciopero, e i salari sono bloccati. Operai e padroni sono riuniti nel Fronte tedesco del lavoro. Questo organizza anche il tempo libero: gite, sport, vacanze a basso costo. Alla fine degli anni Trenta Hitler fa nascere la Volkswagen, l’«auto del popolo»: una fabbrica di automobili a basso prezzo.",
       "Il consenso è costruito anche dalla propaganda. La dirige Joseph Goebbels, ministro della Propaganda. Controlla radio, cinema, giornali, arte. Le grandi adunate di Norimberga e le Olimpiadi di Berlino del 1936 mostrano una Germania forte e unita attorno al Führer.",
-      "I giovani sono inquadrati fin da bambini nella Gioventù hitleriana, dove imparano obbedienza e razzismo. Lavoro, orgoglio nazionale e propaganda danno a Hitler un consenso reale e largo. Chi non è d’accordo tace per paura.",
+      "I giovani sono inquadrati fin da bambini nella Gioventù hitleriana, dove imparano obbedienza e razzismo. Il riarmo dà ai tedeschi orgoglio nazionale: è la rivincita su Versailles. Lavoro, orgoglio e propaganda danno a Hitler un consenso reale e largo. Chi non è d’accordo tace per paura.",
     ],
     title: "La politica economica e il consenso",
     unit,
@@ -755,7 +815,7 @@ export const nazismo = [
         "s07.chiese.papa",
         "Quale papa condannò il nazismo con un’enciclica nel 1937?",
         "Pio XI",
-        ["papa Pio XI", "Pio undicesimo", "Pio 11"]
+        ["papa Pio XI", "Pio undicesimo", "papa Pio undicesimo", "Pio 11"]
       ),
       recall(
         "s07.chiese.enciclica",
@@ -765,6 +825,9 @@ export const nazismo = [
           "la Mit brennender Sorge",
           "Con viva preoccupazione",
           "Con bruciante preoccupazione",
+          "Con cocente preoccupazione",
+          "Con ardente preoccupazione",
+          "Con viva ansia",
         ]
       ),
       recall(
@@ -777,6 +840,10 @@ export const nazismo = [
           "lo Zentrum",
           "Partito del Centro",
           "il Partito del Centro",
+          "Partito di Centro",
+          "il Partito di Centro",
+          "Centro cattolico",
+          "il Centro cattolico",
         ]
       ),
       recall(
@@ -855,9 +922,9 @@ export const nazismo = [
       ),
       recall(
         "s07.ebrei.cristalli",
-        "Come è chiamata la notte tra il 9 e il 10 novembre 1938, in cui furono devastati negozi e sinagoghe degli ebrei?",
+        "Come è chiamata la notte tra il 9 e il 10 novembre in cui i nazisti devastarono negozi e sinagoghe degli ebrei in tutta la Germania?",
         "Notte dei cristalli",
-        ["la Notte dei cristalli"]
+        ["la Notte dei cristalli", "Kristallnacht", "la Kristallnacht"]
       ),
       recall(
         "s07.ebrei.anno",
@@ -904,7 +971,7 @@ export const nazismo = [
       explain(
         "s07.ebrei.tappe",
         "Descrivi le tappe della persecuzione degli ebrei in Germania dal 1933 al 1938.",
-        "La persecuzione cresce per gradi. Nel 1933 i nazisti boicottano i negozi degli ebrei e li cacciano dagli impieghi pubblici, dalle università e dai giornali. Nel 1935 le leggi di Norimberga tolgono loro la cittadinanza e vietano i matrimoni misti. Nel novembre 1938, con la Notte dei cristalli, si passa alla violenza aperta: sinagoghe incendiate, negozi distrutti, circa cento morti e decine di migliaia di ebrei deportati nei campi. Dopo, i loro beni sono confiscati. Si va dalla discriminazione all’esclusione e poi alla violenza.",
+        "La persecuzione cresce per gradi. Nel 1933 i nazisti boicottano i negozi degli ebrei e li cacciano dagli impieghi pubblici, dalle università e dai giornali. Nel 1935 le leggi di Norimberga tolgono loro la cittadinanza e vietano i matrimoni misti. Nel novembre 1938, con la Notte dei cristalli, si passa alla violenza aperta: sinagoghe incendiate, negozi distrutti, almeno cento morti e circa 30 000 ebrei deportati nei campi. Dopo, i loro beni sono confiscati. Si va dalla discriminazione all’esclusione e poi alla violenza.",
         [
           ["norimberga", "Nomina le leggi di Norimberga del 1935"],
           [
@@ -953,12 +1020,12 @@ export const nazismo = [
       ),
     ],
     lesson: [
-      "L’odio per gli ebrei è al centro del nazismo fin dal Mein Kampf. Per Hitler gli ebrei non sono una religione ma una razza, che rovina la purezza della razza ariana. Appena al potere, il regime passa dalle parole ai fatti.",
+      "L’odio per gli ebrei, cioè l’antisemitismo, è al centro del nazismo fin dal Mein Kampf. Per Hitler gli ebrei non sono una religione ma una razza, che rovina la purezza della razza ariana. Appena al potere, il regime passa dalle parole ai fatti.",
       "Nel 1933 le SA organizzano il boicottaggio dei negozi degli ebrei. Nello stesso anno una legge li esclude dagli impieghi pubblici. Non possono più insegnare nelle università né lavorare come giornalisti.",
-      "Il 15 settembre 1935 arrivano le leggi di Norimberga. Tolgono agli ebrei la cittadinanza tedesca: restano senza diritti politici. Vietano i matrimoni e le relazioni tra ebrei e «ariani». A decidere chi è ebreo è la discendenza, non la fede. Gli ebrei sono esclusi dalla vita del paese.",
+      "Il 15 settembre 1935 arrivano le leggi di Norimberga. Tolgono agli ebrei la cittadinanza tedesca: da cittadini diventano sudditi, senza diritti politici. Vietano i matrimoni e le relazioni tra ebrei e «ariani». A decidere chi è ebreo è la discendenza, non la fede. Gli ebrei sono esclusi dalla vita del paese.",
       "Molti ebrei, soprattutto i più ricchi, lasciano la Germania. Altri non possono o non vogliono partire: pensano che peggio di così non possa andare.",
-      "Nel novembre 1938 un giovane ebreo uccide a Parigi un diplomatico tedesco. È il pretesto. Nella notte tra il 9 e il 10 novembre, per ordine di Goebbels, i nazisti scatenano un pogrom in tutta la Germania. Un pogrom è un’aggressione di massa contro gli ebrei. Sinagoghe incendiate, negozi distrutti, case saccheggiate. Le vetrine in frantumi danno il nome alla «Notte dei cristalli».",
-      "I morti sono circa cento. Decine di migliaia di ebrei sono deportati nei campi di concentramento. Nei mesi seguenti gli ebrei perdono case e beni, confiscati dal regime. La discriminazione per legge è diventata violenza aperta.",
+      "Nel novembre 1938 un giovane ebreo uccide a Parigi un diplomatico tedesco. È il pretesto. Nella notte tra il 9 e il 10 novembre, per ordine del ministro della Propaganda Goebbels, i nazisti scatenano un pogrom in tutta la Germania. Un pogrom è un’aggressione di massa contro gli ebrei. Sinagoghe incendiate, negozi distrutti, case saccheggiate. Le vetrine in frantumi danno il nome alla «Notte dei cristalli».",
+      "I morti sono almeno cento. Circa 30 000 ebrei sono arrestati e deportati nei campi di concentramento. Nei mesi seguenti gli ebrei perdono case e beni, confiscati dal regime. La discriminazione per legge è diventata violenza aperta.",
     ],
     title: "Le leggi di Norimberga e la Notte dei cristalli",
     unit,

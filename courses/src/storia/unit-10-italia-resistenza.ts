@@ -75,7 +75,7 @@ export const italiaResistenza = [
       explain(
         "s10.parallela.flotta",
         "Perché la flotta italiana fu sconfitta nel Mediterraneo?",
-        "La marina italiana aveva navi moderne, ma aveva due grandi punti deboli. Non aveva portaerei, quindi le navi in mare restavano senza protezione dall’alto. Non aveva il radar, che gli inglesi usavano per trovare il nemico anche di notte. A Taranto, nel novembre 1940, gli aerei partiti da una portaerei inglese colpirono tre corazzate in porto. A Capo Matapan, nel marzo 1941, gli inglesi affondarono di notte tre incrociatori pesanti. Da allora la flotta uscì poco in mare e i rifornimenti per l’Africa divennero difficili.",
+        "La marina italiana aveva navi moderne, ma due grandi punti deboli. Non aveva portaerei, quindi le navi in mare restavano senza protezione aerea, e non aveva il radar, che gli inglesi usavano anche di notte. Gli inglesi avevano inoltre basi importanti nel Mediterraneo, come Malta. A Taranto, nel novembre 1940, aerei partiti da una portaerei inglese colpirono tre corazzate in porto. A Capo Matapan, nel marzo 1941, gli inglesi affondarono di notte tre incrociatori pesanti. Da allora gli inglesi controllarono il Mediterraneo e i rifornimenti per l’Africa divennero difficili.",
         [
           [
             "debolezze",
@@ -97,11 +97,12 @@ export const italiaResistenza = [
     ],
     lesson: [
       "Nel settembre 1939 scoppia la guerra. L’Italia è alleata della Germania, ma non è pronta a combattere. Mussolini dichiara la «non belligeranza»: l’Italia non combatte, ma resta dalla parte dei tedeschi. Nella primavera del 1940 la Germania travolge la Francia. Mussolini pensa che la guerra stia per finire e vuole sedersi al tavolo dei vincitori.",
-      "Il 10 giugno 1940, dal balcone di Palazzo Venezia a Roma, Mussolini annuncia l’entrata in guerra contro la Francia e la Gran Bretagna. La Francia è già sconfitta. L’esercito italiano attacca sulle Alpi e conquista solo una piccola striscia di territorio.",
-      "Mussolini vuole una «guerra parallela»: una guerra italiana accanto a quella tedesca, con obiettivi propri. Gli obiettivi sono il dominio sul Mediterraneo e sui Balcani. Ma l’Italia ha poche armi moderne, poche materie prime e pochi mezzi.",
-      "Sul mare la flotta italiana affronta quella inglese, che ha le basi di Gibilterra, Malta e Alessandria d’Egitto. L’Italia non ha portaerei e non ha il radar, lo strumento che individua navi e aerei a distanza. Nella notte tra l’11 e il 12 novembre 1940 aerei partiti da una portaerei inglese colpiscono tre corazzate nel porto di Taranto. Nel marzo 1941, a Capo Matapan, a sud della Grecia, gli inglesi affondano di notte tre incrociatori pesanti. Da allora il Mediterraneo è controllato dagli inglesi.",
-      "Il 28 ottobre 1940 l’Italia attacca la Grecia partendo dall’Albania, occupata dal 1939. Mussolini non avverte Hitler. Aveva promesso di «spezzare le reni» alla Grecia. Invece i greci resistono e respingono gli italiani dentro l’Albania.",
-      "Nell’aprile 1941 intervengono i tedeschi. In pochi giorni sconfiggono la Jugoslavia e la Grecia. La guerra parallela è finita: da questo momento l’Italia dipende dalla Germania e combatte una guerra subordinata.",
+      "Il 10 giugno 1940 Mussolini annuncia l’entrata in guerra contro la Francia e la Gran Bretagna. Parla dal balcone di Palazzo Venezia, a Roma. La Francia è già sconfitta. L’esercito italiano attacca sulle Alpi e conquista solo una piccola striscia di territorio.",
+      "Mussolini vuole una «guerra parallela»: una guerra italiana accanto a quella tedesca, con obiettivi propri. Gli obiettivi sono il dominio sul Mediterraneo e sui Balcani. Ma l’Italia non è preparata: ha poche armi moderne, poche materie prime e pochi mezzi.",
+      "Sul mare la flotta italiana affronta quella inglese, che ha le basi di Gibilterra, Malta e Alessandria d’Egitto. Le navi italiane sono moderne, ma la flotta ha due punti deboli. Non ha portaerei, quindi le navi in mare restano senza protezione aerea. Non ha nemmeno il radar, lo strumento che individua navi e aerei a distanza, anche di notte.",
+      "Nella notte tra l’11 e il 12 novembre 1940 gli inglesi attaccano il porto di Taranto. Aerei partiti da una portaerei colpiscono tre corazzate, le navi da guerra più grandi. Nel marzo 1941, a Capo Matapan, a sud della Grecia, gli inglesi affondano di notte tre incrociatori pesanti. Da allora la flotta italiana esce poco in mare e gli inglesi controllano il Mediterraneo. Per questo rifornire le truppe in Africa diventa difficile.",
+      "Il 28 ottobre 1940 l’Italia attacca la Grecia partendo dall’Albania, occupata dal 1939. Mussolini decide senza avvertire prima Hitler. Promette di «spezzare le reni» alla Grecia, cioè di schiacciarla. Invece i greci resistono e respingono gli italiani dentro l’Albania.",
+      "Nell’aprile 1941 intervengono i tedeschi. In poche settimane sconfiggono la Jugoslavia e la Grecia. La guerra parallela è finita: da questo momento l’Italia dipende dalla Germania e combatte una guerra subordinata.",
     ],
     title: "L’Italia entra in guerra: la flotta e la Grecia",
     unit,
@@ -118,9 +119,15 @@ export const italiaResistenza = [
       ),
       recall(
         "s10.africa-russia.amba",
-        "Dove si arrese nel maggio 1941 l’ultimo grande presidio italiano in Etiopia?",
+        "Su quale montagna dell’Etiopia si arrende agli inglesi, nel maggio 1941, il duca d’Aosta, viceré dell’Africa orientale italiana?",
         "Amba Alagi",
-        ["sull’Amba Alagi", "all’Amba Alagi", "l’Amba Alagi", "ad Amba Alagi"]
+        [
+          "sull’Amba Alagi",
+          "all’Amba Alagi",
+          "l’Amba Alagi",
+          "ad Amba Alagi",
+          "monte Amba Alagi",
+        ]
       ),
       recall(
         "s10.africa-russia.alamein",
@@ -156,12 +163,15 @@ export const italiaResistenza = [
           "la battaglia di Nikolaevka",
           "a Nikolaevka",
           "battaglia di Nikolajewka",
+          "Nikolaewka",
+          "Nikolayevka",
+          "Nicolaevka",
         ]
       ),
       explain(
         "s10.africa-russia.africa",
         "Come andò la guerra dell’Italia in Africa?",
-        "Fu una serie di sconfitte. Nel 1940 l’attacco all’Egitto dalla Libia fu fermato e gli inglesi contrattaccarono. Nel 1941 l’Italia perse l’Africa orientale: Etiopia, Eritrea e Somalia. In Libia arrivò l’Afrika Korps di Rommel, e italiani e tedeschi avanzarono fino a El Alamein, in Egitto. Lì, nell’autunno del 1942, furono sconfitti dagli inglesi di Montgomery. Nel maggio 1943 le ultime truppe dell’Asse si arresero in Tunisia. L’Italia aveva perso tutte le colonie e il nemico era ormai di fronte alla Sicilia.",
+        "Fu una serie di sconfitte. Nel 1940 l’attacco all’Egitto dalla Libia fu fermato e gli inglesi contrattaccarono. Nel 1941 l’Italia perse l’Africa orientale, cioè Etiopia, Eritrea e Somalia, mentre in Libia arrivava in aiuto l’Afrika Korps di Rommel. Italiani e tedeschi avanzarono fino a El Alamein, in Egitto, ma lì nell’autunno del 1942 furono sconfitti dagli inglesi di Montgomery. Nel maggio 1943 le ultime truppe dell’Asse si arresero in Tunisia. L’Italia aveva perso tutte le colonie africane e gli Alleati potevano ormai attaccare la Sicilia.",
         [
           [
             "alamein",
@@ -186,8 +196,8 @@ export const italiaResistenza = [
       ),
       explain(
         "s10.africa-russia.ritirata",
-        "Che cosa fu la disfatta dell’Armir in Russia?",
-        "Nel 1941 Mussolini mandò un corpo di spedizione a fianco dei tedeschi contro l’Unione Sovietica. Nel 1942 lo allargò fino a formare l’Armir, con circa 230.000 uomini, schierata sul fiume Don. I soldati erano male equipaggiati per l’inverno russo e avevano pochi mezzi. Tra dicembre 1942 e gennaio 1943 l’offensiva sovietica, legata alla battaglia di Stalingrado, sfondò il fronte. Gli italiani si ritirarono a piedi nella neve per centinaia di chilometri. Oltre 80.000 uomini morirono o non tornarono più.",
+        "Come avvenne la disfatta dell’Armir in Russia e quali conseguenze ebbe?",
+        "Nel 1941 Mussolini mandò un corpo di spedizione a fianco dei tedeschi contro l’Unione Sovietica. Nel 1942 lo allargò fino a formare l’Armir, con circa 230.000 uomini, schierata sul fiume Don. I soldati erano male equipaggiati per l’inverno russo e avevano pochi mezzi. Tra dicembre 1942 e gennaio 1943 l’offensiva sovietica, legata alla battaglia di Stalingrado, sfondò il fronte sul Don. Gli italiani si ritirarono a piedi nella neve e più di 80.000 uomini non tornarono. La disfatta fece crollare la fiducia degli italiani nel regime fascista.",
         [
           [
             "sfondamento",
@@ -212,12 +222,12 @@ export const italiaResistenza = [
       ),
     ],
     lesson: [
-      "In Africa l’Italia ha due gruppi di colonie: la Libia a nord e l’Africa orientale, cioè Etiopia, Eritrea e Somalia. Nel settembre 1940 il maresciallo Rodolfo Graziani attacca dalla Libia l’Egitto, controllato dagli inglesi. Avanza poco. A dicembre gli inglesi contrattaccano, entrano in Libia e catturano più di centomila soldati italiani.",
-      "Nel febbraio 1941 Hitler manda in Libia l’Afrika Korps, un corpo di spedizione guidato dal generale Erwin Rommel. Gli inglesi sono respinti verso l’Egitto. Intanto però l’Italia perde l’Africa orientale. Nel maggio 1941 si arrende il presidio dell’Amba Alagi, in Etiopia. L’impero proclamato da Mussolini nel 1936 non esiste più.",
-      "Nell’estate del 1942 italiani e tedeschi entrano in Egitto e arrivano a El Alamein, non lontano da Alessandria. Tra ottobre e novembre 1942 gli inglesi del generale Montgomery li sconfiggono. Comincia la ritirata. A novembre gli americani sbarcano in Marocco e in Algeria. Nel maggio 1943 le ultime truppe dell’Asse si arrendono in Tunisia. L’Africa è persa.",
-      "Nel giugno 1941 la Germania invade l’Unione Sovietica. Mussolini vuole partecipare e manda un corpo di spedizione. Nel 1942 lo allarga: nasce l’Armir, l’Armata italiana in Russia, con circa 230.000 uomini. È schierata lungo il fiume Don, a fianco dei tedeschi che combattono a Stalingrado.",
-      "I soldati hanno divise e scarpe inadatte al gelo, pochi carri armati e pochi camion. Tra dicembre 1942 e gennaio 1943 i sovietici attaccano e sfondano il fronte. Gli italiani si ritirano a piedi nella neve, a temperature molto sotto lo zero. Il 26 gennaio 1943 gli alpini rompono l’accerchiamento a Nikolaevka.",
-      "Oltre 80.000 uomini muoiono in combattimento, di freddo o in prigionia. I reduci raccontano la verità sulla guerra. Insieme alla perdita dell’Africa, la disfatta di Russia fa crollare la fiducia degli italiani nel fascismo.",
+      "In Africa l’Italia ha due gruppi di colonie. A nord c’è la Libia. A est c’è l’Africa orientale italiana, cioè Etiopia, Eritrea e Somalia. Nel settembre 1940 il maresciallo Rodolfo Graziani attacca dalla Libia l’Egitto, controllato dagli inglesi. Avanza poco. A dicembre gli inglesi contrattaccano, entrano in Libia e catturano più di centomila soldati italiani.",
+      "Nel febbraio 1941 Hitler manda in Libia l’Afrika Korps, un corpo di spedizione guidato dal generale Erwin Rommel. Gli inglesi sono respinti verso l’Egitto. Intanto però l’Italia perde l’Africa orientale. Nel maggio 1941 il viceré, il duca Amedeo d’Aosta, si arrende agli inglesi sull’Amba Alagi, una montagna dell’Etiopia. Le ultime truppe italiane cedono entro la fine dell’anno. L’impero proclamato da Mussolini nel 1936 non esiste più.",
+      "Nell’estate del 1942 italiani e tedeschi entrano in Egitto e arrivano a El Alamein, non lontano da Alessandria. Tra ottobre e novembre 1942 gli inglesi del generale Montgomery li sconfiggono. Comincia la ritirata. A novembre americani e inglesi sbarcano in Marocco e in Algeria. Nel maggio 1943 le ultime truppe dell’Asse, cioè di Germania e Italia, si arrendono in Tunisia. L’Africa è persa. Ora gli Alleati, cioè inglesi e americani, possono attaccare l’Italia dal mare.",
+      "Nel giugno 1941 la Germania invade l’Unione Sovietica. Mussolini vuole partecipare e manda un corpo di spedizione. Nel 1942 lo allarga: nasce l’Armir, l’Armata italiana in Russia, con circa 230.000 uomini. È schierata lungo il fiume Don. Più a est i tedeschi combattono a Stalingrado.",
+      "I soldati hanno divise e scarpe inadatte al gelo, pochi carri armati e pochi camion. Nell’inverno 1942-1943 i sovietici contrattaccano a Stalingrado. Tra dicembre e gennaio attaccano anche sul Don e sfondano il fronte italiano. Gli italiani si ritirano a piedi nella neve, a temperature molto sotto lo zero. Il 26 gennaio 1943, a Nikolaevka, gli alpini rompono l’accerchiamento sovietico.",
+      "Più di 80.000 uomini non tornano: muoiono in combattimento, di freddo o in prigionia. I reduci raccontano la verità sulla guerra. Insieme alla perdita dell’Africa, la disfatta di Russia fa crollare la fiducia degli italiani nel fascismo.",
     ],
     title: "La guerra d’Africa e la disfatta dell’Armir",
     unit,
@@ -240,17 +250,18 @@ export const italiaResistenza = [
       ),
       recall(
         "s10.caduta.organo",
-        "Quale organo del regime votò la sfiducia a Mussolini?",
+        "Quale organo del regime fascista vota la sfiducia a Mussolini nella notte tra il 24 e il 25 luglio 1943?",
         "Gran Consiglio del fascismo",
         [
           "il Gran Consiglio del fascismo",
           "Gran Consiglio",
           "il Gran Consiglio",
+          "Gran Consiglio fascista",
         ]
       ),
       recall(
         "s10.caduta.grandi",
-        "Quale gerarca presentò l’ordine del giorno contro Mussolini?",
+        "Quale gerarca presenta al Gran Consiglio l’ordine del giorno contro Mussolini?",
         "Dino Grandi",
         ["Grandi"]
       ),
@@ -262,12 +273,14 @@ export const italiaResistenza = [
       ),
       recall(
         "s10.caduta.re",
-        "Quale re fece arrestare Mussolini?",
+        "Quale re fa arrestare Mussolini il 25 luglio 1943?",
         "Vittorio Emanuele III",
         [
           "Vittorio Emanuele terzo",
           "Vittorio Emanuele 3",
           "re Vittorio Emanuele III",
+          "il re Vittorio Emanuele III",
+          "Vittorio Emanuele III di Savoia",
         ]
       ),
       explain(
@@ -297,8 +310,8 @@ export const italiaResistenza = [
     lesson: [
       "All’inizio del 1943 l’Italia è allo stremo. L’Africa è persa e l’Armir è distrutta. Le città sono bombardate. Il cibo è razionato: si compra con la tessera e non basta, e chi può ricorre al mercato nero. Nel marzo 1943 gli operai di Torino e di Milano scioperano. Sono i primi grandi scioperi dopo quasi vent’anni di dittatura.",
       "A Casablanca, nel gennaio 1943, americani e inglesi decidono di attaccare l’Italia, il più debole dei paesi dell’Asse. Nella notte tra il 9 e il 10 luglio 1943 gli Alleati sbarcano in Sicilia. In poche settimane occupano l’isola. Il 19 luglio Roma è bombardata per la prima volta.",
-      "Una parte dei capi fascisti e il re vogliono liberarsi di Mussolini per salvare se stessi e uscire dalla guerra. Nella notte tra il 24 e il 25 luglio si riunisce il Gran Consiglio del fascismo, l’organo più alto del regime. Dino Grandi presenta un ordine del giorno: chiede che il re riprenda il comando delle forze armate. La maggioranza vota a favore. Tra loro c’è Galeazzo Ciano, genero di Mussolini.",
-      "Il 25 luglio il re Vittorio Emanuele III riceve Mussolini e lo fa arrestare. Capo del governo diventa il maresciallo Pietro Badoglio. Il partito fascista è sciolto. Dopo più di vent’anni il regime cade senza che nessuno lo difenda.",
+      "Una parte dei capi fascisti e il re vogliono liberarsi di Mussolini. Sperano così di salvare se stessi e di uscire dalla guerra. Nella notte tra il 24 e il 25 luglio si riunisce il Gran Consiglio del fascismo. È l’organo più alto del regime. Dino Grandi, uno dei gerarchi, cioè dei capi fascisti, presenta un ordine del giorno, cioè una proposta da votare. Chiede che il re riprenda il comando delle forze armate. La maggioranza vota a favore: è un voto di sfiducia a Mussolini. Tra chi vota a favore c’è Galeazzo Ciano, genero di Mussolini.",
+      "Il 25 luglio il re Vittorio Emanuele III riceve Mussolini e lo fa arrestare. Capo del governo diventa il maresciallo Pietro Badoglio. Il partito fascista è sciolto. Dopo più di vent’anni il regime cade senza che nessuno lo difenda. Cade quindi per una manovra dall’alto, del re e di alcuni gerarchi. Non cade per una rivolta popolare.",
       "Nelle piazze la gente festeggia e abbatte i simboli del fascismo. Molti credono che la guerra sia finita. Ma Badoglio annuncia che la guerra continua a fianco della Germania. In segreto, invece, il governo tratta la resa con gli Alleati. Intanto i tedeschi, che non si fidano, fanno entrare altre truppe in Italia.",
     ],
     title: "Lo sbarco in Sicilia e la caduta del fascismo",
@@ -339,28 +352,34 @@ export const italiaResistenza = [
         ["a Cefalonia", "isola di Cefalonia", "l’isola di Cefalonia"]
       ),
       recall(
-        "s10.otto-settembre.internati",
-        "Circa quanti soldati italiani furono deportati nei lager tedeschi dopo l’8 settembre?",
-        "600.000",
+        "s10.otto-settembre.imi",
+        "Con quale nome sono ricordati i soldati italiani deportati nei lager tedeschi dopo l’8 settembre 1943?",
+        "Internati militari italiani",
         [
-          "600000",
-          "seicentomila",
-          "circa 600.000",
-          "circa 600000",
-          "600 mila",
-          "circa seicentomila",
+          "gli internati militari italiani",
+          "internati militari",
+          "gli internati militari",
+          "IMI",
+          "internati",
+          "gli internati",
         ]
       ),
       recall(
         "s10.otto-settembre.cobelligerante",
         "Con quale termine gli Alleati definirono l’Italia del re dopo la dichiarazione di guerra alla Germania?",
         "Cobelligerante",
-        ["paese cobelligerante", "cobelligeranza", "co-belligerante"]
+        [
+          "paese cobelligerante",
+          "cobelligeranza",
+          "co-belligerante",
+          "una cobelligerante",
+          "cobelligeranti",
+        ]
       ),
       explain(
         "s10.otto-settembre.cosa",
         "Che cosa accadde l’8 settembre 1943 e quali furono le conseguenze?",
-        "L’8 settembre 1943 fu annunciato l’armistizio con gli Alleati, firmato il 3 settembre a Cassibile. Il re e Badoglio fuggirono da Roma a Brindisi e lasciarono l’esercito senza ordini. I tedeschi occuparono il Centro e il Nord del paese e disarmarono i soldati italiani. Circa 600.000 furono deportati in Germania, e chi resistette, come a Cefalonia, fu ucciso. L’Italia si trovò divisa in due: a sud gli Alleati e il governo del re, a nord i tedeschi. Molti italiani dovettero scegliere da che parte stare, e da questa scelta nacque la Resistenza.",
+        "L’8 settembre 1943 fu annunciato l’armistizio con gli Alleati, firmato il 3 settembre a Cassibile. Il re e Badoglio fuggirono da Roma a Brindisi e lasciarono l’esercito senza ordini. I tedeschi occuparono il Centro e il Nord del paese e disarmarono i soldati italiani. Più di 600.000 furono deportati in Germania, e chi resistette, come a Cefalonia, fu ucciso. L’Italia si trovò divisa in due: a sud gli Alleati e il governo del re, a nord i tedeschi. Molti italiani dovettero scegliere da che parte stare, e da questa scelta nacque la Resistenza.",
         [
           [
             "armistizio",
@@ -383,11 +402,11 @@ export const italiaResistenza = [
       ),
     ],
     lesson: [
-      "Il governo Badoglio dura in bilico per quarantacinque giorni. Dice ai tedeschi di restare loro alleato e tratta in segreto con gli Alleati. Il 3 settembre 1943, a Cassibile, in Sicilia, l’Italia firma l’armistizio. È una resa senza condizioni. Per alcuni giorni resta segreta.",
-      "La sera dell’8 settembre 1943 l’armistizio viene annunciato alla radio. All’alba del 9 il re, Badoglio e i comandi militari lasciano Roma. Raggiungono Pescara e poi Brindisi, già in mano agli Alleati. Nasce così il «Regno del Sud». Nessuno dà ordini chiari all’esercito.",
+      "Il governo Badoglio dura in bilico per quarantacinque giorni. Dice ai tedeschi di restare loro alleato e tratta in segreto con gli Alleati. Il 3 settembre 1943, a Cassibile, in Sicilia, l’Italia firma l’armistizio, cioè l’accordo che ferma i combattimenti. È una resa senza condizioni. Per alcuni giorni resta segreta.",
+      "La sera dell’8 settembre 1943 l’armistizio viene annunciato alla radio. All’alba del 9 il re, Badoglio e i comandi militari lasciano Roma. Raggiungono Pescara e poi, per mare, Brindisi, in Puglia. Lì non ci sono tedeschi e stanno arrivando gli Alleati. Nasce così il «Regno del Sud», la parte d’Italia governata dal re. Nessuno dà ordini chiari all’esercito.",
       "I tedeschi avevano preparato da tempo un piano. In pochi giorni occupano il Centro e il Nord dell’Italia e disarmano i soldati italiani. A Roma soldati e civili combattono a Porta San Paolo, ma la città cade. Molti soldati gettano la divisa e cercano di tornare a casa.",
-      "Lo stesso accade ai reparti italiani in Francia, nei Balcani e in Grecia. Circa 600.000 soldati sono deportati nei lager tedeschi. Sono chiamati internati militari italiani. Quasi tutti rifiutano di combattere per Hitler e per Mussolini. Sull’isola greca di Cefalonia la divisione Acqui rifiuta di arrendersi. I tedeschi uccidono migliaia di soldati, anche dopo la resa.",
-      "Il 13 ottobre 1943 il governo del re dichiara guerra alla Germania. Gli Alleati non considerano l’Italia un’alleata ma una «cobelligerante»: combatte con loro, ma resta un paese sconfitto. L’8 settembre è una data decisiva. Lo Stato si sfascia e ogni italiano deve scegliere da solo da che parte stare.",
+      "Lo stesso accade ai reparti italiani in Francia, nei Balcani e in Grecia. Più di 600.000 soldati sono deportati nei lager tedeschi, cioè nei campi di prigionia. Sono chiamati internati militari italiani. Quasi tutti rifiutano di combattere per Hitler e per Mussolini. Sull’isola greca di Cefalonia la divisione Acqui rifiuta di arrendersi. I tedeschi uccidono migliaia di soldati, anche dopo la resa.",
+      "Il 13 ottobre 1943 il governo del re dichiara guerra alla Germania. Gli Alleati non considerano l’Italia un’alleata ma una «cobelligerante»: combatte con loro, ma resta un paese sconfitto. L’8 settembre è una data decisiva. Lo Stato si sfascia e ogni italiano deve scegliere da solo da che parte stare. Da questa scelta nasce la Resistenza.",
     ],
     title: "L’8 settembre 1943",
     unit,
@@ -445,7 +464,7 @@ export const italiaResistenza = [
       explain(
         "s10.salo.cosa",
         "Che cosa fu la Repubblica di Salò?",
-        "Fu lo Stato fascista nato nel settembre 1943 nell’Italia occupata dai tedeschi. Il nome ufficiale era Repubblica Sociale Italiana. La guidava Mussolini, liberato dai tedeschi sul Gran Sasso. I ministeri erano a Salò e in altri paesi del lago di Garda. In realtà era uno Stato fantoccio: le decisioni importanti le prendevano i tedeschi, che trattavano l’Italia come un paese occupato. La RSI arruolò i giovani con la forza, collaborò all’arresto degli ebrei e combatté contro i partigiani.",
+        "Fu lo Stato fascista nato nel settembre 1943 nell’Italia occupata dai tedeschi, con il nome ufficiale di Repubblica Sociale Italiana. La guidava Mussolini, liberato dai tedeschi sul Gran Sasso. I ministeri erano a Salò e in altri paesi del lago di Garda. In realtà era uno Stato fantoccio: le decisioni importanti le prendevano i tedeschi, che trattavano l’Italia come un paese occupato. La RSI arruolò i giovani con la forza, collaborò all’arresto degli ebrei e combatté contro i partigiani.",
         [
           [
             "stato",
@@ -492,8 +511,8 @@ export const italiaResistenza = [
       "Dopo l’arresto Mussolini è tenuto prigioniero sul Gran Sasso, in Abruzzo. Il 12 settembre 1943 un reparto di paracadutisti tedeschi lo libera e lo porta in Germania. Hitler lo mette a capo di un nuovo Stato fascista nell’Italia occupata.",
       "Il nuovo Stato si chiama Repubblica Sociale Italiana, in sigla RSI. È una repubblica perché Mussolini accusa il re di tradimento. È detta anche Repubblica di Salò, dal paese sul lago di Garda dove hanno sede alcuni ministeri. I suoi seguaci sono chiamati con disprezzo «repubblichini».",
       "La RSI è uno Stato fantoccio: sembra indipendente, ma comandano i tedeschi. La Germania tratta l’Italia come un paese occupato. Prende sotto il suo controllo diretto il Trentino, l’Alto Adige, il Friuli e la Venezia Giulia. Deporta in Germania lavoratori e macchinari.",
-      "La RSI chiama alle armi i giovani. Chi non si presenta rischia la fucilazione, e molti scappano in montagna. Milizie fasciste come le Brigate nere arrestano, torturano e uccidono gli antifascisti. Nel gennaio 1944, a Verona, un tribunale fascista condanna a morte i gerarchi che avevano votato contro Mussolini il 25 luglio. Tra i fucilati c’è Galeazzo Ciano.",
-      "L’Italia è ora divisa in due. A sud ci sono gli Alleati e il Regno del Sud. Gli Alleati sbarcano a Salerno nel settembre 1943. Alla fine di settembre Napoli insorge e caccia i tedeschi in quattro giorni di lotta. Nel Centro-Nord ci sono i tedeschi e la RSI. Il fronte si ferma sulla Linea Gustav, una linea di difese tedesche che va dal Tirreno all’Adriatico passando per Cassino.",
+      "La RSI chiama alle armi i giovani. Chi non si presenta rischia la fucilazione. Molti scappano in montagna e si uniscono ai partigiani, cioè a chi combatte contro tedeschi e fascisti. Milizie fasciste come le Brigate nere arrestano, torturano e uccidono gli antifascisti. La RSI collabora anche all’arresto degli ebrei. Nel gennaio 1944, a Verona, un tribunale fascista processa i gerarchi che il 25 luglio avevano votato contro Mussolini. Li condanna a morte. Tra i fucilati c’è Galeazzo Ciano.",
+      "L’Italia è ora divisa in due. A sud ci sono gli Alleati e il Regno del Sud. Gli Alleati sbarcano a Salerno nel settembre 1943. Alla fine di settembre Napoli insorge e caccia i tedeschi in quattro giorni di lotta. Nel Centro-Nord ci sono i tedeschi e la RSI. Il fronte si ferma sulla Linea Gustav, una linea di difese tedesche. Va dal Tirreno all’Adriatico e passa per Cassino.",
     ],
     title: "La Repubblica di Salò e l’Italia divisa",
     unit,
@@ -529,10 +548,13 @@ export const italiaResistenza = [
         "Come si chiamavano le formazioni partigiane legate al Partito d’Azione?",
         "Giustizia e Libertà",
         [
-          "Giustizia e Liberta",
           "le formazioni Giustizia e Libertà",
+          "formazioni Giustizia e Libertà",
           "brigate Giustizia e Libertà",
+          "le brigate Giustizia e Libertà",
           "GL",
+          "brigate GL",
+          "formazioni GL",
         ]
       ),
       recall(
@@ -561,7 +583,7 @@ export const italiaResistenza = [
       explain(
         "s10.resistenza.cosa",
         "Che cosa fu la Resistenza italiana e come era organizzata?",
-        "Fu la lotta armata e civile contro i tedeschi e i fascisti di Salò, tra l’8 settembre 1943 e l’aprile 1945. I partigiani erano ex soldati, antifascisti, operai, studenti e giovani che rifiutavano la leva di Salò. Combattevano in montagna con la guerriglia e in città con i GAP. La guida politica era il Comitato di Liberazione Nazionale, che univa i partiti antifascisti. Le formazioni erano legate ai partiti: Brigate Garibaldi comuniste, Giustizia e Libertà del Partito d’Azione, Brigate Matteotti socialiste, e poi gruppi cattolici e monarchici. Tutti avevano lo stesso scopo: liberare l’Italia.",
+        "Fu la lotta armata e civile contro i tedeschi e i fascisti di Salò, tra l’8 settembre 1943 e l’aprile 1945. I partigiani erano ex soldati, antifascisti, operai, studenti e giovani che rifiutavano la leva di Salò. Combattevano in montagna con la guerriglia e in città con i GAP, con l’aiuto di molte donne e della popolazione. La guida politica era il Comitato di Liberazione Nazionale, che univa i partiti antifascisti. Le formazioni erano legate ai partiti: Brigate Garibaldi comuniste, Giustizia e Libertà del Partito d’Azione, Brigate Matteotti socialiste, e poi gruppi cattolici e monarchici. Tutti avevano lo stesso scopo: liberare l’Italia.",
         [
           [
             "lotta",
@@ -588,7 +610,7 @@ export const italiaResistenza = [
       explain(
         "s10.resistenza.civile",
         "Perché si parla di guerra civile per gli anni 1943-1945?",
-        "Perché in quegli anni italiani combatterono contro altri italiani. Da una parte c’erano i partigiani, dall’altra i fascisti della Repubblica di Salò, alleati dei tedeschi. Lo storico Claudio Pavone ha spiegato che la Resistenza fu tre guerre insieme. Fu una guerra patriottica, contro l’occupante tedesco. Fu una guerra civile, tra antifascisti e fascisti. Fu anche una guerra di classe, perché una parte dei partigiani voleva cambiare la società. Parlare di guerra civile non mette le due parti sullo stesso piano: una lottava per la libertà, l’altra stava con il nazismo.",
+        "Perché in quegli anni italiani combatterono contro altri italiani: da una parte i partigiani, dall’altra i fascisti della Repubblica di Salò, alleati dei tedeschi. Lo storico Claudio Pavone ha spiegato che la Resistenza fu tre guerre insieme. Fu una guerra patriottica contro l’occupante tedesco e una guerra civile tra antifascisti e fascisti. Fu anche una guerra di classe, perché una parte dei partigiani voleva cambiare la società. Parlare di guerra civile non mette le due parti sullo stesso piano: una lottava per la libertà, l’altra stava con il nazismo.",
         [
           [
             "italiani",
@@ -611,17 +633,17 @@ export const italiaResistenza = [
     ],
     lesson: [
       "La Resistenza è la lotta contro i tedeschi e contro i fascisti di Salò. Comincia subito dopo l’8 settembre 1943, nell’Italia occupata. Chi combatte è chiamato partigiano. I primi gruppi nascono da soli: ex soldati, antifascisti perseguitati, operai, studenti. Poi arrivano molti giovani che rifiutano la leva della RSI.",
-      "Il 9 settembre 1943, a Roma, i partiti antifascisti formano il Comitato di Liberazione Nazionale (CLN). Ne fanno parte, tra gli altri, comunisti, socialisti, Partito d’Azione, Democrazia cristiana e liberali. Hanno idee molto diverse, ma un nemico comune. Il CLN guida la lotta. Nel 1944 le bande si uniscono nel Corpo Volontari della Libertà.",
+      "Il 9 settembre 1943, a Roma, i partiti antifascisti formano il Comitato di Liberazione Nazionale (CLN). Ne fanno parte, tra gli altri, comunisti, socialisti, Partito d’Azione, Democrazia cristiana e liberali. Hanno idee molto diverse, ma un nemico comune. Il CLN guida la lotta. Nel 1944 le bande partigiane si uniscono in un solo esercito, il Corpo Volontari della Libertà.",
       "Le formazioni restano legate ai partiti. Le Brigate Garibaldi sono comuniste e sono le più numerose. Giustizia e Libertà è del Partito d’Azione. Le Brigate Matteotti sono socialiste. Ci sono poi gruppi cattolici, come le Fiamme verdi, e reparti monarchici, detti «badogliani» o «azzurri».",
-      "In montagna i partigiani fanno la guerriglia: imboscate, sabotaggi, attacchi rapidi. In città agiscono i GAP, Gruppi di Azione Patriottica. Nelle fabbriche gli operai scioperano. Le donne combattono, portano messaggi e armi come «staffette», nascondono i ricercati. Nell’estate del 1944 in alcune valli nascono «repubbliche partigiane», zone libere che durano poche settimane, come l’Ossola.",
-      "Al Sud i partiti del CLN non vogliono collaborare con il re, che aveva appoggiato il fascismo. Nel marzo 1944 torna dall’esilio Palmiro Togliatti, capo dei comunisti. Propone di rinviare a dopo la guerra la scelta tra monarchia e repubblica. Prima bisogna cacciare i tedeschi. È la «svolta di Salerno». Nasce un governo di unità nazionale con tutti i partiti antifascisti.",
+      "In montagna i partigiani fanno la guerriglia: imboscate, sabotaggi, attacchi rapidi. In città agiscono i GAP, Gruppi di Azione Patriottica. Nelle fabbriche gli operai scioperano. Le donne combattono, portano messaggi e armi come «staffette», nascondono i ricercati. Anche molti civili aiutano i partigiani. Tra l’estate e l’autunno del 1944 in alcune valli nascono «repubbliche partigiane». Sono zone libere che durano poche settimane, come l’Ossola.",
+      "Al Sud i partiti del CLN non vogliono collaborare con il re, che aveva appoggiato il fascismo. Nel marzo 1944 torna dall’esilio Palmiro Togliatti, capo dei comunisti. Propone di rinviare a dopo la guerra la scelta tra monarchia e repubblica. Prima bisogna cacciare i tedeschi. È la «svolta di Salerno», dal nome della città dove ha sede il governo. Nell’aprile 1944 nasce un governo di unità nazionale con tutti i partiti antifascisti. Lo guida ancora Badoglio.",
       "In quegli anni italiani combattono contro italiani: partigiani contro fascisti di Salò. Per questo si parla anche di guerra civile. Lo storico Claudio Pavone ha descritto la Resistenza come tre guerre insieme. È una guerra patriottica contro i tedeschi. È una guerra civile contro i fascisti. È una guerra di classe per chi sogna una società nuova. Le due parti però non sono uguali: una combatte per la libertà, l’altra a fianco del nazismo.",
     ],
     title: "La Resistenza e la guerra civile",
     unit,
   }),
   topic({
-    after: ["s10.salo"],
+    after: ["s10.resistenza"],
     id: "s10.stragi",
     items: [
       recall(
@@ -640,7 +662,12 @@ export const italiaResistenza = [
         "s10.stragi.fossoli",
         "In quale campo di transito vicino a Modena passarono molti ebrei italiani prima della deportazione, tra cui Primo Levi?",
         "Fossoli",
-        ["campo di Fossoli", "il campo di Fossoli", "a Fossoli"]
+        [
+          "campo di Fossoli",
+          "il campo di Fossoli",
+          "a Fossoli",
+          "Fossoli di Carpi",
+        ]
       ),
       recall(
         "s10.stragi.ardeatine",
@@ -652,7 +679,7 @@ export const italiaResistenza = [
         "s10.stragi.rasella",
         "In quale via di Roma avvenne l’attentato partigiano che i tedeschi vendicarono con le Fosse Ardeatine?",
         "Via Rasella",
-        ["Rasella", "in via Rasella"]
+        ["Rasella", "in via Rasella", "a via Rasella"]
       ),
       recall(
         "s10.stragi.marzabotto",
@@ -660,10 +687,24 @@ export const italiaResistenza = [
         "Marzabotto",
         ["a Marzabotto", "Monte Sole"]
       ),
+      recall(
+        "s10.stragi.stazzema",
+        "In quale paese della Toscana le SS uccidono centinaia di abitanti e sfollati il 12 agosto 1944?",
+        "Sant’Anna di Stazzema",
+        [
+          "a Sant’Anna di Stazzema",
+          "Sant Anna di Stazzema",
+          "Santanna di Stazzema",
+          "S. Anna di Stazzema",
+          "Sant’Anna",
+          "Sant Anna",
+          "Stazzema",
+        ]
+      ),
       explain(
         "s10.stragi.ebrei",
         "Che cosa accadde agli ebrei italiani dopo l’8 settembre 1943?",
-        "Fino al 1943 gli ebrei italiani erano discriminati dalle leggi razziali del 1938, ma non deportati. Con l’occupazione tedesca cominciò la deportazione verso i campi di sterminio. Il 16 ottobre 1943 le SS rastrellarono il ghetto di Roma e arrestarono più di mille persone, mandate ad Auschwitz. Quasi nessuno tornò. Anche la Repubblica di Salò ordinò l’arresto di tutti gli ebrei e la sua polizia collaborò. I prigionieri passavano da campi come Fossoli e la Risiera di San Sabba. In tutta Italia le vittime furono oltre 7.000. Molti ebrei si salvarono grazie all’aiuto di altri italiani e di conventi.",
+        "Fino al 1943 gli ebrei italiani erano discriminati dalle leggi razziali del 1938, ma non deportati. Con l’occupazione tedesca cominciò la deportazione verso i campi di sterminio. Il 16 ottobre 1943 le SS rastrellarono il ghetto di Roma e mandarono ad Auschwitz più di mille persone: quasi nessuna tornò. Anche la Repubblica di Salò ordinò l’arresto di tutti gli ebrei e la sua polizia collaborò. I prigionieri passavano da campi come Fossoli e la Risiera di San Sabba, e in tutta Italia le vittime furono più di 7.000. Molti ebrei si salvarono grazie all’aiuto di altri italiani e di conventi.",
         [
           [
             "deportazione",
@@ -687,7 +728,7 @@ export const italiaResistenza = [
       explain(
         "s10.stragi.civili",
         "Che cosa furono le stragi nazifasciste in Italia? Fai degli esempi.",
-        "Furono uccisioni di massa di civili e prigionieri compiute dai tedeschi, spesso con l’aiuto dei fascisti di Salò, tra il 1943 e il 1945. Servivano a punire le azioni dei partigiani e a terrorizzare la popolazione che li aiutava. Alle Fosse Ardeatine, a Roma, il 24 marzo 1944 furono uccise 335 persone per vendicare l’attentato di via Rasella. A Sant’Anna di Stazzema, in Toscana, nell’agosto 1944 le SS uccisero centinaia di abitanti e sfollati. A Marzabotto, vicino a Bologna, nell’autunno 1944 le vittime furono molte centinaia. La maggior parte erano donne, vecchi e bambini.",
+        "Furono uccisioni di massa di civili e prigionieri compiute dai tedeschi, spesso con l’aiuto dei fascisti di Salò, tra il 1943 e il 1945. Servivano a punire le azioni dei partigiani e a terrorizzare la popolazione che li aiutava. Alle Fosse Ardeatine, a Roma, il 24 marzo 1944 furono uccise 335 persone per vendicare l’attentato di via Rasella. Molte stragi del 1944 avvennero lungo la ritirata tedesca verso la Linea gotica. A Sant’Anna di Stazzema, in Toscana, e a Marzabotto, vicino a Bologna, le SS uccisero centinaia di persone. La maggior parte erano donne, vecchi e bambini.",
         [
           [
             "cosa",
@@ -715,11 +756,11 @@ export const italiaResistenza = [
       ),
     ],
     lesson: [
-      "L’occupazione tedesca porta in Italia la Shoah. Fino al 1943 gli ebrei italiani sono colpiti dalle leggi razziali del 1938, ma non sono deportati. Dopo l’8 settembre cominciano gli arresti. All’alba del 16 ottobre 1943 le SS circondano il ghetto di Roma. Arrestano più di mille persone, tra cui molti bambini, e le mandano ad Auschwitz. Quasi nessuno torna.",
-      "Anche la Repubblica di Salò fa la sua parte. Alla fine del 1943 ordina l’arresto di tutti gli ebrei, e la polizia fascista collabora con i tedeschi. I prigionieri passano da campi di transito come Fossoli, vicino a Modena. Da lì parte per Auschwitz anche Primo Levi, che lo racconta in «Se questo è un uomo». A Trieste funziona la Risiera di San Sabba, l’unico lager in Italia con un forno crematorio. In tutta Italia le vittime sono oltre 7.000. Molti ebrei si salvano perché altri italiani, e molti conventi, li nascondono.",
+      "L’occupazione tedesca porta in Italia la Shoah, lo sterminio degli ebrei. Fino al 1943 gli ebrei italiani sono colpiti dalle leggi razziali del 1938, ma non sono deportati. Dopo l’8 settembre cominciano gli arresti. All’alba del 16 ottobre 1943 le SS circondano il ghetto di Roma, l’antico quartiere ebraico. È un rastrellamento, cioè una cattura in massa. Arrestano più di mille persone, tra cui molti bambini, e le mandano ad Auschwitz. Quasi nessuno torna.",
+      "Anche la Repubblica di Salò fa la sua parte. Alla fine del 1943 ordina l’arresto di tutti gli ebrei, e la polizia fascista collabora con i tedeschi. I prigionieri passano da campi di transito come Fossoli, vicino a Modena. Da lì parte per Auschwitz anche Primo Levi, che lo racconta in «Se questo è un uomo». A Trieste funziona la Risiera di San Sabba, l’unico lager in Italia con un forno crematorio. In tutta Italia le vittime ebree sono più di 7.000. Molti ebrei si salvano perché altri italiani, e molti conventi, li nascondono.",
       "I tedeschi colpiscono anche la popolazione civile. Vogliono punire le azioni dei partigiani e spaventare chi li aiuta. Usano la rappresaglia, cioè la vendetta su persone che non c’entrano. Spesso i fascisti di Salò li aiutano. Per questo si parla di stragi nazifasciste.",
-      "Il 23 marzo 1944, a Roma, i partigiani dei GAP fanno esplodere una bomba in via Rasella e uccidono più di trenta soldati tedeschi. Il comando tedesco ordina di uccidere dieci italiani per ogni tedesco morto. Il giorno dopo, il 24 marzo, alle Fosse Ardeatine, vecchie cave alle porte della città, sono uccise 335 persone. Sono prigionieri politici, ebrei, militari, civili.",
-      "Nell’estate e nell’autunno del 1944 i tedeschi si ritirano verso la Linea gotica. Lungo la strada massacrano interi paesi. Il 12 agosto 1944 a Sant’Anna di Stazzema, in Toscana, le SS uccidono centinaia di abitanti e sfollati. Tra la fine di settembre e l’inizio di ottobre, a Marzabotto e sul vicino Monte Sole, nell’Appennino bolognese, le vittime sono molte centinaia. Sono quasi tutti donne, vecchi e bambini.",
+      "Il 23 marzo 1944, a Roma, i partigiani dei GAP fanno esplodere una bomba in via Rasella. Muoiono più di trenta soldati tedeschi. Il comando tedesco ordina di uccidere dieci italiani per ogni tedesco morto. Il giorno dopo, il 24 marzo, alle Fosse Ardeatine sono uccise 335 persone. Le Fosse Ardeatine sono vecchie cave alle porte della città. Le vittime sono prigionieri politici, ebrei, militari, civili.",
+      "Nell’estate del 1944 i tedeschi si ritirano verso nord. Si fermano sulla Linea gotica, una nuova linea di difese sull’Appennino tra Toscana ed Emilia. Lungo la ritirata e vicino al fronte massacrano interi paesi. Il 12 agosto 1944 a Sant’Anna di Stazzema, in Toscana, le SS uccidono centinaia di abitanti e sfollati. Tra il 29 settembre e il 5 ottobre colpiscono Marzabotto e il vicino Monte Sole, nell’Appennino bolognese. Le vittime sono molte centinaia. Sono quasi tutti donne, vecchi e bambini.",
     ],
     title: "La deportazione degli ebrei e le stragi nazifasciste",
     unit,
@@ -756,7 +797,13 @@ export const italiaResistenza = [
         "s10.liberazione.loreto",
         "In quale piazza di Milano fu esposto il corpo di Mussolini?",
         "Piazzale Loreto",
-        ["a piazzale Loreto", "Loreto", "piazza Loreto"]
+        ["a piazzale Loreto", "in piazzale Loreto", "Loreto", "piazza Loreto"]
+      ),
+      recall(
+        "s10.liberazione.fucilazione",
+        "In quale giorno del 1945 Mussolini è fucilato dai partigiani?",
+        "28 aprile",
+        ["il 28 aprile", "28 aprile 1945", "il 28 aprile 1945", "28/4/1945"]
       ),
       recall(
         "s10.liberazione.bonomi",
@@ -767,7 +814,7 @@ export const italiaResistenza = [
       explain(
         "s10.liberazione.tappe",
         "Attraverso quali tappe si arrivò alla liberazione dell’Italia?",
-        "Gli Alleati risalirono la penisola lentamente. Per mesi furono fermati sulla Linea Gustav, a Cassino. Roma fu liberata il 4 giugno 1944 e Firenze in agosto. Poi i tedeschi resistettero sulla Linea gotica, sull’Appennino, per tutto l’inverno. Nell’aprile 1945 gli Alleati sfondarono il fronte. Il 25 aprile il CLN dell’Alta Italia ordinò l’insurrezione generale: i partigiani liberarono Milano, Torino e Genova. Mussolini fu catturato a Dongo e fucilato il 28 aprile. Pochi giorni dopo i tedeschi in Italia si arresero.",
+        "Gli Alleati risalirono la penisola lentamente, fermati per mesi sulla Linea Gustav, a Cassino. Roma fu liberata il 4 giugno 1944 e Firenze in agosto. Poi i tedeschi resistettero per tutto l’inverno sulla Linea gotica, sull’Appennino. Nell’aprile 1945 gli Alleati sfondarono il fronte e il 25 aprile il CLN dell’Alta Italia ordinò l’insurrezione generale: i partigiani liberarono Milano, Torino e Genova. Mussolini fu catturato a Dongo e fucilato il 28 aprile. Pochi giorni dopo i tedeschi in Italia si arresero.",
         [
           [
             "roma",
@@ -816,8 +863,8 @@ export const italiaResistenza = [
       "Gli Alleati risalgono l’Italia lentamente. Per mesi sono fermi davanti alla Linea Gustav. A Cassino si combatte dall’inizio del 1944 fino a maggio, e l’antica abbazia di Montecassino è distrutta dalle bombe. Nel gennaio 1944 gli Alleati sbarcano ad Anzio, ma restano bloccati. Roma è liberata il 4 giugno 1944.",
       "Dopo la liberazione di Roma il re lascia i poteri al figlio Umberto. Badoglio si dimette. Capo del governo diventa Ivanoe Bonomi, presidente del CLN. In agosto è liberata Firenze, dove i partigiani combattono in città. Poi i tedeschi si fermano sulla Linea gotica, sull’Appennino tra la Toscana e l’Emilia.",
       "L’inverno 1944-1945 è il più duro. Gli Alleati sono fermi. Al Nord ci sono fame, freddo, bombardamenti e rastrellamenti, cioè grandi operazioni per catturare i partigiani. Molte bande si sciolgono o si nascondono. Ma la Resistenza sopravvive.",
-      "Nell’aprile 1945 gli Alleati sfondano la Linea gotica. Bologna è liberata il 21 aprile. Il 25 aprile il CLN dell’Alta Italia ordina l’insurrezione generale. I partigiani e la popolazione liberano Milano, Torino e Genova prima dell’arrivo degli Alleati. Salvano anche fabbriche e centrali, che i tedeschi volevano distruggere.",
-      "Mussolini fugge verso la Svizzera, nascosto in una colonna tedesca. I partigiani lo riconoscono a Dongo, sul lago di Como. Il 28 aprile è fucilato. Il suo corpo è esposto a Milano in piazzale Loreto, dove nel 1944 i fascisti avevano lasciato in strada i corpi di quindici partigiani fucilati. Pochi giorni dopo le truppe tedesche in Italia si arrendono.",
+      "Nell’aprile 1945 gli Alleati sfondano la Linea gotica. Bologna è liberata il 21 aprile. Il 25 aprile il CLN dell’Alta Italia, che guida la Resistenza al Nord, ordina l’insurrezione generale. I partigiani e la popolazione liberano Milano, Torino e Genova prima dell’arrivo degli Alleati. Salvano anche fabbriche e centrali, che i tedeschi volevano distruggere.",
+      "Mussolini fugge verso la Svizzera, nascosto in una colonna tedesca. I partigiani lo riconoscono e lo catturano a Dongo, sul lago di Como. Il 28 aprile è fucilato a Giulino di Mezzegra, lì vicino. Il suo corpo è esposto a Milano, in piazzale Loreto. Nello stesso luogo, nel 1944, i fascisti avevano lasciato in strada i corpi di quindici partigiani fucilati. Pochi giorni dopo le truppe tedesche in Italia si arrendono.",
       "Il 25 aprile è oggi la Festa della Liberazione. Ricorda la fine dell’occupazione tedesca e del fascismo. Ricorda anche che gli italiani hanno contribuito a liberarsi da soli. Da questa esperienza nasceranno la Repubblica e la Costituzione.",
     ],
     title: "La liberazione",
@@ -842,7 +889,12 @@ export const italiaResistenza = [
         "s10.foibe.tito",
         "Chi era il capo dei partigiani comunisti jugoslavi?",
         "Tito",
-        ["Josip Broz Tito", "il maresciallo Tito", "Josip Broz"]
+        [
+          "Josip Broz Tito",
+          "il maresciallo Tito",
+          "maresciallo Tito",
+          "Josip Broz",
+        ]
       ),
       recall(
         "s10.foibe.trieste",
@@ -852,8 +904,13 @@ export const italiaResistenza = [
       ),
       recall(
         "s10.foibe.trattato",
-        "In che anno il trattato di pace di Parigi assegnò alla Jugoslavia l’Istria, Fiume e Zara?",
+        "In che anno il trattato di pace di Parigi assegna alla Jugoslavia quasi tutta l’Istria, Fiume e Zara?",
         "1947"
+      ),
+      recall(
+        "s10.foibe.ritorno",
+        "In che anno Trieste torna all’Italia, dopo gli anni di amministrazione alleata?",
+        "1954"
       ),
       recall(
         "s10.foibe.esodo",
@@ -867,6 +924,9 @@ export const italiaResistenza = [
           "esodo",
           "l’esodo",
           "esodo istriano-dalmata",
+          "esodo istriano dalmata",
+          "esodo giuliano",
+          "esodo giuliano-dalmata e istriano",
         ]
       ),
       recall(
@@ -878,7 +938,7 @@ export const italiaResistenza = [
       explain(
         "s10.foibe.cosa",
         "Che cosa furono le foibe e in quale contesto avvennero?",
-        "Le foibe sono cavità naturali profonde del Carso. Il nome indica le uccisioni di migliaia di italiani compiute dai partigiani jugoslavi di Tito in Istria, a Trieste e a Gorizia. Ci furono due ondate: nell’autunno 1943, dopo l’8 settembre, e nella primavera 1945, quando gli jugoslavi occuparono la Venezia Giulia. Molte vittime furono gettate nelle foibe, altre morirono nei campi di prigionia. Furono colpiti fascisti, ma anche civili e antifascisti contrari all’annessione alla Jugoslavia. Alle spalle c’erano vent’anni di oppressione fascista degli slavi e l’occupazione italiana della Jugoslavia. Questo spiega il contesto, ma non giustifica le uccisioni. Dopo la guerra circa 300.000 italiani lasciarono quelle terre.",
+        "Le foibe sono cavità naturali profonde del Carso. Il nome indica le uccisioni di migliaia di italiani compiute dai partigiani jugoslavi di Tito in Istria, a Trieste e a Gorizia. Ci furono due ondate: nell’autunno 1943, dopo l’8 settembre, e nella primavera 1945, quando gli jugoslavi occuparono la Venezia Giulia. Furono colpiti fascisti, ma anche civili e antifascisti contrari all’annessione alla Jugoslavia: molti furono gettati nelle foibe, altri morirono nei campi di prigionia. Alle spalle c’erano vent’anni di oppressione fascista degli slavi e l’occupazione italiana della Jugoslavia: questo spiega il contesto, ma non giustifica le uccisioni. Dopo la guerra circa 300.000 italiani lasciarono quelle terre: è l’esodo giuliano-dalmata.",
         [
           [
             "cosa",
@@ -905,7 +965,7 @@ export const italiaResistenza = [
       explain(
         "s10.foibe.bilancio",
         "Traccia un bilancio della guerra dell’Italia dal 1940 al 1945.",
-        "L’Italia entrò in guerra nel 1940 impreparata, per la scelta di Mussolini di affiancare Hitler. Le sconfitte in Grecia, in Africa, sul mare e in Russia distrussero il consenso al fascismo, che cadde il 25 luglio 1943. Con l’armistizio dell’8 settembre lo Stato si sfasciò e il paese fu diviso: a sud gli Alleati e il re, a nord i tedeschi e la Repubblica di Salò. Per venti mesi l’Italia fu campo di battaglia, con deportazioni, stragi di civili e guerra civile. La Resistenza permise agli italiani di contribuire alla liberazione del 25 aprile 1945 e di riscattarsi dal fascismo. Il prezzo fu altissimo: centinaia di migliaia di morti, città distrutte, la perdita delle colonie e dei territori del confine orientale, con le foibe e l’esodo. Dalla Resistenza nacquero però la Repubblica e la Costituzione.",
+        "L’Italia entrò in guerra nel 1940 impreparata, per la scelta di Mussolini di affiancare Hitler. Le sconfitte in Grecia, in Africa, sul mare e in Russia distrussero il consenso al fascismo, che cadde il 25 luglio 1943. Con l’armistizio dell’8 settembre lo Stato si sfasciò e il paese fu diviso: a sud gli Alleati e il re, a nord i tedeschi e la Repubblica di Salò. Per venti mesi l’Italia fu campo di battaglia, con deportazioni, stragi di civili e guerra civile. La Resistenza permise agli italiani di contribuire alla liberazione del 25 aprile 1945, e da essa nacquero la Repubblica e la Costituzione. Il prezzo della guerra fu altissimo: centinaia di migliaia di morti, città distrutte, la perdita delle colonie e dei territori del confine orientale, con le foibe e l’esodo.",
         [
           [
             "sconfitta",
@@ -934,12 +994,12 @@ export const italiaResistenza = [
       ),
     ],
     lesson: [
-      "Il confine orientale d’Italia è una terra mista. Nella Venezia Giulia, in Istria e in Dalmazia vivono da secoli italiani, sloveni e croati. Dopo la Prima guerra mondiale queste terre passano all’Italia. Il fascismo opprime gli slavi: vieta le loro lingue in pubblico, chiude le loro scuole, cambia i cognomi. Nel 1941 l’Italia occupa con la Germania una parte della Jugoslavia e reprime duramente i partigiani.",
-      "Le foibe sono cavità naturali del Carso, l’altopiano tra Trieste e l’Istria. Sono pozzi profondi nella roccia. Il nome è passato a indicare le uccisioni compiute dai partigiani comunisti jugoslavi, guidati da Tito.",
-      "Le ondate di violenza sono due. La prima è nell’autunno 1943, in Istria, dopo l’8 settembre. La seconda è nella primavera 1945. Il 1° maggio 1945 le truppe di Tito entrano a Trieste e la occupano per circa quaranta giorni. Migliaia di italiani sono arrestati. Molti sono uccisi e gettati nelle foibe. Altri muoiono nei campi di prigionia jugoslavi.",
-      "Le vittime sono alcune migliaia. Gli storici non concordano sul numero: le stime vanno da 5.000 a 10.000. Sono colpiti fascisti e collaboratori dei tedeschi, ma anche civili senza colpe. Sono colpiti anche antifascisti contrari al passaggio di quelle terre alla Jugoslavia. Le cause sono due: la vendetta per le violenze subite e il piano politico di eliminare chi si opponeva all’annessione.",
-      "Nel 1947 il trattato di pace di Parigi assegna alla Jugoslavia l’Istria, Fiume e Zara. Circa 300.000 italiani lasciano le loro case e si rifugiano in Italia. È l’esodo giuliano-dalmata. Trieste torna all’Italia solo nel 1954.",
-      "Per decenni di questi fatti si è parlato poco. Dal 2004 una legge ha istituito il Giorno del ricordo, il 10 febbraio. Capire il contesto, cioè le violenze fasciste di prima, non significa giustificare le foibe. Significa ricordare tutte le vittime di quel confine.",
+      "Il confine orientale d’Italia è una terra mista. La Venezia Giulia è la zona di Trieste e Gorizia. Lì, in Istria e in Dalmazia vivono da secoli italiani, sloveni e croati. Dopo la Prima guerra mondiale Trieste, Gorizia, l’Istria e la città di Zara passano all’Italia. Nel 1924 si aggiunge Fiume. Il fascismo opprime sloveni e croati, che sono popoli slavi. Vieta le loro lingue in pubblico, chiude le loro scuole, cambia i cognomi. Nel 1941 l’Italia occupa con la Germania una parte della Jugoslavia e reprime duramente i partigiani jugoslavi.",
+      "Le foibe sono cavità naturali del Carso, l’altopiano tra Trieste e l’Istria. Sono pozzi profondi nella roccia. Il nome è passato a indicare le uccisioni di italiani compiute dai partigiani comunisti jugoslavi, guidati da Tito.",
+      "Le ondate di violenza sono due. La prima è nell’autunno 1943, in Istria, dopo l’8 settembre: le vittime sono alcune centinaia. La seconda, più grave, è nella primavera 1945, quando l’esercito jugoslavo occupa la Venezia Giulia. Il 1° maggio 1945 le truppe di Tito entrano a Trieste e la occupano per circa quaranta giorni. Migliaia di italiani sono arrestati. Molti sono uccisi e gettati nelle foibe. Altri muoiono nei campi di prigionia jugoslavi.",
+      "Le vittime sono in tutto alcune migliaia. Il numero è ancora discusso: secondo molti storici sono tra 5.000 e 10.000, contando anche i morti nei campi. Sono colpiti fascisti e collaboratori dei tedeschi, ma anche civili senza colpe. Sono colpiti anche antifascisti contrari all’annessione, cioè al passaggio di quelle terre alla Jugoslavia. Le cause sono due. La prima è la vendetta per le violenze subite. La seconda è un piano politico: eliminare chi si oppone all’annessione.",
+      "Il 10 febbraio 1947 il trattato di pace di Parigi assegna alla Jugoslavia quasi tutta l’Istria, Fiume e Zara. Nel dopoguerra, in più ondate, circa 300.000 italiani lasciano le loro case e si rifugiano in Italia. È l’esodo giuliano-dalmata. Trieste resta per anni sotto l’amministrazione degli Alleati. Torna all’Italia solo nel 1954.",
+      "Per decenni di questi fatti si è parlato poco. Dal 2004 una legge ha istituito il Giorno del ricordo. Si celebra il 10 febbraio, data del trattato di Parigi. Capire il contesto, cioè le violenze fasciste di prima, non significa giustificare le foibe. Significa ricordare tutte le vittime di quel confine.",
     ],
     title: "Le foibe e l’esodo giuliano-dalmata",
     unit,

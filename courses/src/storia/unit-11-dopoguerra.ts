@@ -20,9 +20,16 @@ export const dopoguerra = [
       ),
       recall(
         "s11.macerie.morti-urss",
-        "Quale paese vincitore ebbe più di venti milioni di morti nella Seconda guerra mondiale?",
+        "Quale paese vincitore ha il numero più alto di morti nella Seconda guerra mondiale, oltre venti milioni?",
         "Unione Sovietica",
-        ["l’Unione Sovietica", "URSS", "l’URSS", "Russia", "la Russia"]
+        [
+          "l’Unione Sovietica",
+          "URSS",
+          "l’URSS",
+          "Russia",
+          "la Russia",
+          "Unione Sovietica (URSS)",
+        ]
       ),
       recall(
         "s11.macerie.mercato-nero",
@@ -91,7 +98,7 @@ export const dopoguerra = [
     lesson: [
       "Nel 1945 la guerra finisce e lascia un mondo in rovina. I morti sono più di cinquanta milioni, e in gran parte sono civili. La sola Unione Sovietica ne conta più di venti milioni.",
       "In Europa e in Giappone molte città sono cumuli di macerie. I bombardamenti hanno distrutto case, fabbriche, ponti, ferrovie e porti. I campi sono stati abbandonati o devastati. La produzione è molto più bassa di prima della guerra.",
-      "Il livello di vita crolla. Mancano il cibo, le case, il carbone per scaldarsi. Il cibo è razionato: ogni persona può comprarne solo una piccola quantità fissa. Chi ha denaro compra al mercato nero, cioè di nascosto e a prezzi altissimi. I prezzi salgono e la moneta perde valore.",
+      "Il livello di vita crolla. Mancano il cibo, le case, il carbone per scaldarsi. Il cibo è razionato: ogni persona può comprarne solo una piccola quantità fissa. Chi ha denaro compra al mercato nero, cioè di nascosto e a prezzi altissimi. I prezzi salgono e la moneta perde valore: è l’inflazione.",
       "Milioni di persone sono in viaggio: soldati che tornano, prigionieri, sopravvissuti ai lager, profughi cacciati dalle loro terre. Tra questi ci sono milioni di tedeschi espulsi dall’Europa orientale.",
       "La guerra cambia anche i rapporti di forza. L’Europa perde il primato che aveva da secoli. Gran Bretagna e Francia hanno vinto, ma sono indebolite. Restano due superpotenze, cioè due Stati molto più forti di tutti gli altri: Stati Uniti e Unione Sovietica. Il mondo diventa bipolare.",
       "Le due superpotenze hanno modelli opposti. Gli Stati Uniti sono una democrazia con un’economia capitalista, fondata sul mercato. L’Unione Sovietica è uno Stato comunista: un solo partito e un’economia diretta dallo Stato. Non sono forti allo stesso modo. Gli Stati Uniti non hanno subito distruzioni, producono moltissimo e il dollaro è la moneta degli scambi mondiali. L’URSS ha vinto, ma è devastata.",
@@ -105,7 +112,7 @@ export const dopoguerra = [
     items: [
       recall(
         "s11.conferenze.yalta-anno",
-        "In che anno si tennero le conferenze di Yalta e di Potsdam?",
+        "In che anno si tengono le conferenze di Yalta e di Potsdam?",
         "1945"
       ),
       recall(
@@ -138,6 +145,32 @@ export const dopoguerra = [
         "Diritto di veto",
         ["veto", "il veto", "il diritto di veto"]
       ),
+      recall("s11.conferenze.onu-anno", "In che anno nasce l’ONU?", "1945"),
+      recall(
+        "s11.conferenze.societa-nazioni",
+        "Quale organizzazione internazionale, nata dopo la Prima guerra mondiale, viene sostituita dall’ONU?",
+        "Società delle Nazioni",
+        [
+          "la Società delle Nazioni",
+          "SdN",
+          "Lega delle Nazioni",
+          "la Lega delle Nazioni",
+        ]
+      ),
+      recall(
+        "s11.conferenze.oder-neisse",
+        "Lungo quali due fiumi passa dal 1945 il nuovo confine tra Germania e Polonia?",
+        "Oder e Neisse",
+        [
+          "Oder-Neisse",
+          "l’Oder e il Neisse",
+          "l’Oder e la Neisse",
+          "Oder Neisse",
+          "Neisse e Oder",
+          "linea Oder-Neisse",
+          "la linea Oder-Neisse",
+        ]
+      ),
       explain(
         "s11.conferenze.decisioni",
         "Che cosa decidono i vincitori nelle conferenze di Yalta e di Potsdam?",
@@ -168,7 +201,7 @@ export const dopoguerra = [
       explain(
         "s11.conferenze.onu",
         "Che cos’è l’ONU, quando nasce e come funziona?",
-        "L’ONU, Organizzazione delle Nazioni Unite, nasce nel 1945 con lo Statuto firmato a San Francisco e ha sede a New York. Prende il posto della Società delle Nazioni, che non aveva saputo impedire la guerra. Il suo scopo è mantenere la pace e difendere i diritti umani. Nell’Assemblea generale siedono tutti gli Stati membri, ciascuno con un voto. Le decisioni più importanti spettano al Consiglio di sicurezza, che può anche autorizzare l’uso della forza. Ne fanno parte cinque membri permanenti con diritto di veto: Stati Uniti, Unione Sovietica, Gran Bretagna, Francia e Cina. Durante la guerra fredda i veti delle due superpotenze bloccano spesso l’ONU.",
+        "L’ONU, Organizzazione delle Nazioni Unite, nasce nel 1945 con lo Statuto firmato a San Francisco e ha sede a New York. Prende il posto della Società delle Nazioni, che non aveva saputo impedire la guerra. Il suo scopo è mantenere la pace e la sicurezza nel mondo. Nell’Assemblea generale siedono tutti gli Stati membri, ciascuno con un voto. Le decisioni più importanti spettano al Consiglio di sicurezza, che può anche autorizzare l’uso della forza. Ne fanno parte cinque membri permanenti con diritto di veto: Stati Uniti, Unione Sovietica, Gran Bretagna, Francia e Cina. Quando le due superpotenze diventano nemiche, i loro veti bloccano spesso l’ONU. Nel 1948 l’ONU approva la Dichiarazione universale dei diritti umani.",
         [
           ["scopo", "Dice che l’ONU nasce nel 1945 per mantenere la pace"],
           [
@@ -192,8 +225,8 @@ export const dopoguerra = [
       "A Yalta si decide che la Germania sarà divisa in zone di occupazione. I paesi liberati potranno scegliere il loro governo con elezioni libere. Stalin promette di entrare in guerra contro il Giappone. I tre si accordano anche per creare una nuova organizzazione mondiale per la pace.",
       "Tra luglio e agosto 1945 i vincitori si ritrovano a Potsdam, vicino a Berlino. Roosevelt è morto e al suo posto c’è Harry Truman. La Germania è divisa in quattro zone: americana, britannica, francese e sovietica. Anche Berlino, che sta dentro la zona sovietica, è divisa in quattro settori. Il paese deve essere disarmato e liberato dal nazismo: è la denazificazione. I capi nazisti saranno processati.",
       "Cambiano anche i confini. L’URSS si allarga a ovest e tiene i paesi baltici e la Polonia orientale. La Polonia in cambio riceve territori tedeschi fino ai fiumi Oder e Neisse. Milioni di tedeschi devono lasciare quelle terre. I trattati di pace con gli alleati della Germania, tra cui l’Italia, sono firmati a Parigi nel 1947.",
-      "Nel giugno 1945 a San Francisco i delegati di 50 Stati firmano lo Statuto dell’ONU, l’Organizzazione delle Nazioni Unite. La sede è a New York. L’ONU sostituisce la Società delle Nazioni, che non aveva impedito la guerra. Il suo scopo è mantenere la pace e la sicurezza nel mondo.",
-      "Nell’Assemblea generale ogni Stato ha un voto, ma l’Assemblea può solo dare raccomandazioni. Le decisioni che contano spettano al Consiglio di sicurezza. Cinque suoi membri sono permanenti: Stati Uniti, Unione Sovietica, Gran Bretagna, Francia e Cina. Ognuno ha il diritto di veto, cioè può bloccare da solo una decisione. Quando le superpotenze diventano nemiche, i veti fermano spesso l’ONU. Nel 1948 l’ONU approva la Dichiarazione universale dei diritti umani.",
+      "Nel giugno 1945 a San Francisco i delegati di 50 Stati firmano lo Statuto dell’ONU, l’Organizzazione delle Nazioni Unite. Lo Statuto entra in vigore il 24 ottobre 1945: quel giorno nasce l’ONU. La sede è a New York. L’ONU sostituisce la Società delle Nazioni, che non aveva impedito la guerra. Il suo scopo è mantenere la pace e la sicurezza nel mondo.",
+      "Nell’Assemblea generale ogni Stato ha un voto, ma l’Assemblea può solo dare raccomandazioni. Le decisioni che contano spettano al Consiglio di sicurezza, che può anche autorizzare l’uso della forza. Cinque suoi membri sono permanenti: Stati Uniti, Unione Sovietica, Gran Bretagna, Francia e Cina. Ognuno ha il diritto di veto, cioè può bloccare da solo una decisione. Quando le superpotenze diventano nemiche, i veti fermano spesso l’ONU. Nel 1948 l’ONU approva la Dichiarazione universale dei diritti umani.",
     ],
     title: "Yalta, Potsdam e la nascita dell’ONU",
     unit,
@@ -228,6 +261,8 @@ export const dopoguerra = [
           "il crimine contro l’umanità",
           "crimini contro l'umanità",
           "crimine contro l'umanità",
+          "contro l’umanità",
+          "crimini contro la umanità",
         ]
       ),
       recall(
@@ -245,7 +280,7 @@ export const dopoguerra = [
       explain(
         "s11.norimberga.cosa",
         "Che cosa fu il processo di Norimberga e come si concluse?",
-        "Fu il processo ai principali capi della Germania nazista, tenuto a Norimberga tra il novembre 1945 e l’ottobre 1946. I giudici appartenevano alle quattro potenze vincitrici: Stati Uniti, Unione Sovietica, Gran Bretagna e Francia. Le accuse erano crimini contro la pace, crimini di guerra e crimini contro l’umanità. Gli imputati si difesero dicendo di avere solo obbedito agli ordini, ma il tribunale non accettò questa scusa. Dodici furono condannati a morte, altri al carcere, tre furono assolti. Durante il processo il mondo conobbe le prove dello sterminio degli ebrei.",
+        "Fu il processo ai principali capi della Germania nazista, tenuto a Norimberga tra il novembre 1945 e l’ottobre 1946. I giudici appartenevano alle quattro potenze vincitrici: Stati Uniti, Unione Sovietica, Gran Bretagna e Francia. Le accuse principali erano crimini contro la pace, crimini di guerra e crimini contro l’umanità. Gli imputati si difesero dicendo di avere solo obbedito agli ordini, ma il tribunale non accettò questa scusa. Dodici furono condannati a morte, altri al carcere, tre furono assolti. Durante il processo il mondo conobbe le prove dello sterminio degli ebrei.",
         [
           [
             "imputati",
@@ -293,10 +328,10 @@ export const dopoguerra = [
     ],
     lesson: [
       "Già durante la guerra gli alleati avevano deciso di processare i capi nazisti. Il processo si apre nel novembre 1945 a Norimberga, la città dove il partito nazista teneva i suoi grandi raduni. Dura quasi un anno e si chiude nell’ottobre 1946.",
-      "Il tribunale è internazionale. I giudici vengono dalle quattro potenze vincitrici: Stati Uniti, Unione Sovietica, Gran Bretagna e Francia. Hitler, Himmler e Goebbels si sono uccisi. Sono giudicati ventidue tra i massimi capi del regime. Il più importante è Hermann Göring, capo dell’aviazione e numero due del nazismo.",
-      "Le accuse sono tre. I crimini contro la pace: avere preparato e scatenato una guerra di aggressione. I crimini di guerra: uccisioni di prigionieri, rappresaglie, deportazioni. I crimini contro l’umanità: lo sterminio e la persecuzione di intere popolazioni civili. Quest’ultima accusa è nuova.",
+      "Il tribunale è internazionale. I giudici vengono dalle quattro potenze vincitrici: Stati Uniti, Unione Sovietica, Gran Bretagna e Francia. Hitler, Himmler e Goebbels si sono uccisi. Sono giudicati ventidue tra i massimi capi del regime; uno di loro è assente, perché non è stato trovato. Il più importante è Hermann Göring, capo dell’aviazione e numero due del nazismo.",
+      "Le accuse principali sono tre. I crimini contro la pace: avere preparato e scatenato una guerra di aggressione. I crimini di guerra: uccisioni di prigionieri, rappresaglie, deportazioni. I crimini contro l’umanità: lo sterminio e la persecuzione di intere popolazioni civili. Quest’ultima accusa è nuova.",
       "Molti imputati dicono di avere solo obbedito agli ordini. Il tribunale non accetta questa difesa: ognuno risponde di ciò che ha fatto. Dodici imputati sono condannati a morte, sette al carcere, tre sono assolti. Göring si uccide prima dell’esecuzione.",
-      "Al processo vengono mostrati documenti, filmati e testimonianze sui lager. Qui si parla per la prima volta di circa sei milioni di ebrei uccisi. L’orrore dello sterminio diventa noto a tutto il mondo. Un processo simile si tiene a Tokyo contro i capi giapponesi.",
+      "Al processo vengono mostrati documenti, filmati e testimonianze sui lager. Qui viene indicata la cifra di circa sei milioni di ebrei uccisi. L’orrore dello sterminio diventa noto a tutto il mondo. Un processo simile si tiene a Tokyo contro i capi giapponesi.",
       "Alcuni criticano il processo: sono i vincitori a giudicare i vinti. Ma Norimberga afferma principi nuovi. La guerra di aggressione è un crimine. Chi governa risponde di persona. Certi diritti valgono per tutti gli esseri umani. Su questi principi si fonda la giustizia internazionale di oggi.",
     ],
     title: "Il processo di Norimberga",
@@ -308,24 +343,24 @@ export const dopoguerra = [
     items: [
       recall(
         "s11.blocchi.cortina",
-        "Con quale espressione Churchill descrisse nel 1946 la linea che divideva l’Europa in due?",
+        "Con quale espressione Churchill descrive nel 1946 il confine chiuso che divide l’Europa in due?",
         "Cortina di ferro",
         ["la cortina di ferro", "una cortina di ferro"]
       ),
       recall(
         "s11.blocchi.churchill",
-        "Quale statista britannico parlò per primo di «cortina di ferro»?",
+        "Quale statista britannico dice nel 1946 che sull’Europa è scesa una «cortina di ferro»?",
         "Winston Churchill",
         ["Churchill"]
       ),
       recall(
         "s11.blocchi.fulton",
-        "In che anno Churchill tenne il discorso di Fulton sulla cortina di ferro?",
+        "In che anno Churchill tiene il discorso di Fulton sulla cortina di ferro?",
         "1946"
       ),
       recall(
         "s11.blocchi.democrazie",
-        "Come si chiamavano i regimi comunisti dell’Europa orientale, controllati dall’Unione Sovietica?",
+        "Come si chiamano i regimi comunisti dell’Europa orientale, controllati dall’Unione Sovietica?",
         "Democrazie popolari",
         ["le democrazie popolari", "democrazia popolare"]
       ),
@@ -334,6 +369,12 @@ export const dopoguerra = [
         "Come si chiama il lungo scontro tra Stati Uniti e Unione Sovietica, mai combattuto direttamente con le armi?",
         "Guerra fredda",
         ["la guerra fredda"]
+      ),
+      recall(
+        "s11.blocchi.armata-rossa",
+        "Come si chiama l’esercito sovietico, che nel 1945 occupa l’Europa orientale?",
+        "Armata Rossa",
+        ["l’Armata Rossa"]
       ),
       explain(
         "s11.blocchi.divisione",
@@ -392,9 +433,8 @@ export const dopoguerra = [
       "Stati Uniti e Unione Sovietica hanno vinto insieme contro Hitler. Ma finita la guerra l’alleanza si rompe. Ciascuna superpotenza teme l’altra e vuole allargare la propria influenza.",
       "La divisione dell’Europa segue la posizione degli eserciti nel 1945. L’Armata Rossa, l’esercito sovietico, occupa l’Europa orientale. Americani e britannici occupano quella occidentale. Ognuno porta il proprio sistema nella zona che controlla.",
       "A est Stalin vuole una fascia di paesi amici che protegga l’URSS da nuove invasioni. A Yalta aveva promesso elezioni libere, ma non mantiene la promessa. Tra il 1945 e il 1948 i partiti comunisti, sostenuti da Mosca, prendono tutto il potere in Polonia, Cecoslovacchia, Ungheria, Romania e Bulgaria. Questi regimi si chiamano democrazie popolari. In realtà c’è un solo partito e l’economia è diretta dallo Stato.",
-      "A ovest rinascono le democrazie parlamentari, con più partiti, elezioni libere ed economia di mercato. Questi paesi si legano agli Stati Uniti.",
-      "Nel marzo 1946 Winston Churchill parla a Fulton, negli Stati Uniti. Dice che sull’Europa è scesa una «cortina di ferro», da Stettino sul Baltico a Trieste sull’Adriatico. L’espressione indica il confine chiuso tra i due blocchi.",
-      "Comincia così la guerra fredda. Si chiama «fredda» perché le due superpotenze non si combattono mai direttamente. Si combattono con la corsa agli armamenti, la propaganda, lo spionaggio e la gara economica. A volte si affrontano in guerre locali, sostenendo ciascuna una parte. Lo scontro durerà più di quarant’anni.",
+      "A ovest rinascono le democrazie parlamentari, con più partiti, elezioni libere ed economia di mercato. Questi paesi si legano agli Stati Uniti. Nel marzo 1946 l’ex primo ministro britannico Winston Churchill parla a Fulton, negli Stati Uniti. Dice che sull’Europa è scesa una «cortina di ferro», da Stettino sul Baltico a Trieste sull’Adriatico. L’espressione indica il confine chiuso tra i due blocchi.",
+      "Comincia così, intorno al 1947, la guerra fredda. È uno scontro di potenza e di idee: capitalismo e democrazia contro comunismo. Si chiama «fredda» perché le due superpotenze non si combattono mai direttamente. Una guerra tra loro, con le armi atomiche, distruggerebbe entrambe. Si combattono quindi in altri modi: la corsa agli armamenti, la propaganda, lo spionaggio e la gara economica. A volte si affrontano in guerre locali, sostenendo ciascuna una parte. Lo scontro dura più di quarant’anni, fino al 1989-1991.",
     ],
     title: "L’Europa divisa in due blocchi e la guerra fredda",
     unit,
@@ -412,11 +452,17 @@ export const dopoguerra = [
         "s11.marshall.contenimento",
         "Con quale parola si indica la politica americana di fermare l’espansione del comunismo?",
         "Contenimento",
-        ["il contenimento", "politica del contenimento", "containment"]
+        [
+          "il contenimento",
+          "politica del contenimento",
+          "politica di contenimento",
+          "la politica del contenimento",
+          "containment",
+        ]
       ),
       recall(
         "s11.marshall.grecia",
-        "Oltre alla Turchia, quale paese del Mediterraneo ricevette i primi aiuti della dottrina Truman?",
+        "Oltre alla Turchia, quale paese del Mediterraneo riceve i primi aiuti della dottrina Truman?",
         "Grecia",
         ["la Grecia"]
       ),
@@ -433,9 +479,15 @@ export const dopoguerra = [
       ),
       recall(
         "s11.marshall.chi",
-        "Quale segretario di Stato americano diede il nome al piano di aiuti all’Europa?",
+        "Quale segretario di Stato americano propone nel 1947 il piano di aiuti economici all’Europa?",
         "George Marshall",
-        ["Marshall", "George C. Marshall"]
+        [
+          "Marshall",
+          "George C. Marshall",
+          "generale Marshall",
+          "il generale Marshall",
+          "George Catlett Marshall",
+        ]
       ),
       explain(
         "s11.marshall.dottrina",
@@ -463,7 +515,7 @@ export const dopoguerra = [
       explain(
         "s11.marshall.piano",
         "Che cos’è il piano Marshall e quali scopi ha?",
-        "È il programma di aiuti economici degli Stati Uniti all’Europa, proposto nel 1947 dal segretario di Stato George Marshall e attuato dal 1948 al 1952. Gli Stati Uniti mandano materie prime, macchinari, cibo e prestiti per miliardi di dollari. Lo scopo economico è far ripartire la produzione europea e avere di nuovo un mercato per le merci americane. Lo scopo politico è togliere forza ai partiti comunisti: dove c’è benessere il comunismo attira meno. Gli aiuti sono offerti anche all’Est, ma Stalin obbliga i paesi del suo blocco a rifiutare. Il piano accelera la ricostruzione dell’Europa occidentale e la lega agli Stati Uniti.",
+        "È il programma di aiuti economici degli Stati Uniti all’Europa, proposto nel 1947 dal segretario di Stato George Marshall e attuato dal 1948 al 1952. Gli Stati Uniti mandano materie prime, macchinari, cibo e prestiti per miliardi di dollari. Lo scopo economico è far ripartire la produzione europea e avere di nuovo un mercato per le merci americane. Lo scopo politico è togliere forza ai partiti comunisti: dove c’è benessere il comunismo attira meno. Gli aiuti sono offerti anche all’Est, ma Stalin obbliga i paesi del suo blocco a rifiutare. Il piano accelera la ricostruzione dell’Europa occidentale e la lega agli Stati Uniti. Così rende più netta la divisione dell’Europa.",
         [
           [
             "aiuti",
@@ -507,7 +559,7 @@ export const dopoguerra = [
       ),
       recall(
         "s11.berlino.ponte",
-        "Come si chiama il sistema di voli con cui gli occidentali rifornirono Berlino Ovest durante il blocco?",
+        "Come si chiama il sistema di voli con cui gli occidentali riforniscono Berlino Ovest durante il blocco?",
         "Ponte aereo",
         ["il ponte aereo", "un ponte aereo"]
       ),
@@ -518,14 +570,20 @@ export const dopoguerra = [
       ),
       recall(
         "s11.berlino.bonn",
-        "Qual era la capitale della Germania Ovest?",
+        "Qual è la capitale della Germania Ovest, nata nel 1949?",
         "Bonn"
       ),
       recall(
         "s11.berlino.nato",
         "Come si chiama l’organizzazione militare del blocco occidentale, nata dal Patto Atlantico del 1949?",
         "NATO",
-        ["la NATO", "Alleanza atlantica", "l’Alleanza atlantica"]
+        [
+          "la NATO",
+          "Alleanza atlantica",
+          "l’Alleanza atlantica",
+          "North Atlantic Treaty Organization",
+          "Organizzazione del Trattato dell’Atlantico del Nord",
+        ]
       ),
       recall(
         "s11.berlino.varsavia",
@@ -533,10 +591,20 @@ export const dopoguerra = [
         "Patto di Varsavia",
         ["il Patto di Varsavia"]
       ),
+      recall(
+        "s11.berlino.atlantico-anno",
+        "In che anno viene firmato il Patto Atlantico?",
+        "1949"
+      ),
+      recall(
+        "s11.berlino.varsavia-anno",
+        "In che anno nasce il Patto di Varsavia?",
+        "1955"
+      ),
       explain(
         "s11.berlino.crisi",
         "Che cosa fu la crisi di Berlino del 1948-1949 e come si concluse?",
-        "Nel 1948 americani, britannici e francesi uniscono le loro zone di occupazione in Germania e vi introducono una nuova moneta. Stalin teme una Germania occidentale forte e legata agli Stati Uniti. Nel giugno 1948 blocca strade e ferrovie che portano a Berlino Ovest, per costringere gli occidentali ad andarsene. Gli occidentali rispondono con un ponte aereo: per quasi un anno gli aerei portano cibo, carbone e medicine a oltre due milioni di berlinesi. Nel maggio 1949 Stalin toglie il blocco. La crisi porta alla nascita di due Stati tedeschi.",
+        "Nel 1948 americani, britannici e francesi decidono di unire le loro zone di occupazione in Germania e vi introducono una nuova moneta. Stalin teme una Germania occidentale forte e legata agli Stati Uniti. Nel giugno 1948 blocca strade e ferrovie che portano a Berlino Ovest, per costringere gli occidentali ad andarsene. Gli occidentali rispondono con un ponte aereo: per quasi un anno gli aerei portano cibo, carbone e medicine a oltre due milioni di berlinesi. Nel maggio 1949 Stalin toglie il blocco. La crisi porta alla nascita di due Stati tedeschi.",
         [
           [
             "blocco",
@@ -588,9 +656,9 @@ export const dopoguerra = [
     ],
     lesson: [
       "Dopo il 1945 la Germania è divisa in quattro zone di occupazione. Berlino si trova dentro la zona sovietica, ma è divisa anch’essa: tre settori occidentali e uno sovietico. I vincitori non trovano un accordo sul futuro del paese.",
-      "Nel 1948 americani, britannici e francesi uniscono le loro zone e vi introducono una nuova moneta. Queste zone ricevono anche gli aiuti del piano Marshall. Stalin teme una Germania occidentale forte e alleata degli Stati Uniti.",
+      "Nel 1948 americani, britannici e francesi decidono di unire le loro zone e vi introducono una nuova moneta. Queste zone ricevono anche gli aiuti del piano Marshall. Stalin teme una Germania occidentale forte e alleata degli Stati Uniti.",
       "Nel giugno 1948 i sovietici chiudono strade, ferrovie e canali che portano a Berlino Ovest. È il blocco di Berlino. Stalin vuole costringere gli occidentali a lasciare la città. Gli occidentali non cedono e organizzano un ponte aereo. Per quasi un anno migliaia di voli portano cibo, carbone e medicine a più di due milioni di abitanti.",
-      "Nel maggio 1949 Stalin toglie il blocco: ha perso. Subito dopo nascono due Stati tedeschi. A ovest la Repubblica federale tedesca, democratica, con capitale Bonn. A est la Repubblica democratica tedesca, comunista, con capitale Berlino Est. Berlino Ovest resta un’isola occidentale in mezzo alla Germania Est.",
+      "Nel maggio 1949 Stalin toglie il blocco: ha perso. Nello stesso anno nascono due Stati tedeschi. A ovest la Repubblica federale tedesca, democratica, con capitale Bonn. A est la Repubblica democratica tedesca, comunista, con capitale Berlino Est. Berlino Ovest resta un’isola occidentale in mezzo alla Germania Est.",
       "La crisi spinge l’Occidente a unirsi anche sul piano militare. Nell’aprile 1949 Stati Uniti, Canada e paesi dell’Europa occidentale firmano il Patto Atlantico. L’Italia è tra i fondatori. È un’alleanza difensiva: chi attacca un membro li attacca tutti. La sua organizzazione militare è la NATO.",
       "Nel 1955 la Germania Ovest entra nella NATO. L’Unione Sovietica risponde con il Patto di Varsavia, l’alleanza militare dei paesi comunisti dell’Europa orientale. Ora i due blocchi sono completi: due economie, due sistemi politici, due alleanze armate.",
     ],
@@ -614,7 +682,7 @@ export const dopoguerra = [
       ),
       recall(
         "s11.terrore.parallelo",
-        "Lungo quale parallelo era divisa la Corea?",
+        "Lungo quale parallelo è divisa la Corea prima della guerra del 1950?",
         "38° parallelo",
         [
           "38",
@@ -639,9 +707,21 @@ export const dopoguerra = [
       ),
       recall(
         "s11.terrore.kennedy",
-        "Quale presidente americano affrontò la crisi dei missili di Cuba?",
+        "Quale presidente americano affronta la crisi dei missili di Cuba?",
         "John Kennedy",
         ["Kennedy", "John F. Kennedy", "John Fitzgerald Kennedy", "JFK"]
+      ),
+      recall(
+        "s11.terrore.nome",
+        "Con quale espressione si indica la pace tra le due superpotenze, fondata sulla paura reciproca delle armi atomiche?",
+        "Equilibrio del terrore",
+        ["l’equilibrio del terrore", "equilibrio del terrore nucleare"]
+      ),
+      recall(
+        "s11.terrore.distensione",
+        "Come si chiama il periodo di rapporti meno tesi tra Stati Uniti e Unione Sovietica, negli anni Settanta?",
+        "Distensione",
+        ["la distensione"]
       ),
       explain(
         "s11.terrore.equilibrio",
@@ -669,7 +749,7 @@ export const dopoguerra = [
       explain(
         "s11.terrore.crisi",
         "Quali sono i momenti principali della guerra fredda tra gli anni Cinquanta e gli anni Settanta?",
-        "Il primo è la guerra di Corea (1950-1953): il Nord comunista invade il Sud, intervengono gli Stati Uniti con l’ONU e poi la Cina, e la guerra finisce con il confine di prima. Nel 1961 a Berlino viene costruito il muro. Il momento più pericoloso è la crisi di Cuba del 1962: l’URSS installa missili sull’isola, Kennedy la blocca con le navi e il mondo rischia la guerra atomica, finché Chruščëv ritira i missili. Poi gli Stati Uniti combattono in Vietnam contro i comunisti e nel 1973 si ritirano sconfitti. Negli anni Settanta arriva la distensione, con i primi accordi per limitare le armi nucleari.",
+        "Il primo è la guerra di Corea (1950-1953): il Nord comunista invade il Sud, intervengono gli Stati Uniti con l’ONU e poi la Cina, e la guerra finisce con il confine di prima. Il momento più pericoloso è la crisi di Cuba del 1962: l’URSS installa missili sull’isola, Kennedy la blocca con le navi e il mondo rischia la guerra atomica, finché Chruščëv ritira i missili. Poi gli Stati Uniti combattono in Vietnam contro i comunisti e nel 1973 si ritirano sconfitti. Negli anni Settanta arriva la distensione, con i primi accordi per limitare le armi nucleari.",
         [
           ["corea", "Nomina la guerra di Corea"],
           [
@@ -695,8 +775,8 @@ export const dopoguerra = [
       "Ogni superpotenza può distruggere l’altra. Ma chi attacca per primo sa che sarà distrutto subito dopo. Per questo nessuno attacca: è la deterrenza. La pace si regge sulla paura reciproca. Questa situazione si chiama equilibrio del terrore.",
       "Lo scontro si sposta allora in guerre locali, lontane dall’Europa. La prima è la guerra di Corea. Il paese è diviso lungo il 38° parallelo: Nord comunista, Sud alleato degli Stati Uniti. Nel 1950 il Nord invade il Sud. Intervengono gli Stati Uniti, sotto la bandiera dell’ONU, e poi la Cina comunista a fianco del Nord. Nel 1953 un armistizio lascia il confine dov’era.",
       "Il momento più pericoloso è la crisi di Cuba. Nel 1959 Fidel Castro ha preso il potere sull’isola e si è poi legato all’URSS. Nell’ottobre 1962 gli americani scoprono che i sovietici vi stanno installando missili nucleari, a poca distanza dalle loro coste. Il presidente John Kennedy circonda l’isola con le navi. Per alcuni giorni il mondo teme la guerra atomica. Poi il capo sovietico Nikita Chruščëv ritira i missili, e Kennedy promette di non invadere Cuba.",
-      "Dopo Cuba le due superpotenze cercano di parlarsi. Nasce la «linea rossa», un collegamento diretto tra Washington e Mosca. Ma gli scontri locali continuano. In Vietnam gli Stati Uniti combattono dal 1965 contro il Nord comunista e i guerriglieri del Sud. Non riescono a vincere e si ritirano nel 1973.",
-      "Negli anni Settanta si apre la distensione, cioè un periodo di rapporti meno tesi. Nel 1972 Stati Uniti e URSS firmano il primo accordo per limitare le armi nucleari, detto SALT. Nel 1975 gli accordi di Helsinki riconoscono i confini europei e il rispetto dei diritti umani. Alla fine del decennio la tensione torna a salire.",
+      "Dopo Cuba le due superpotenze cercano di parlarsi. Nasce la «linea rossa», un collegamento diretto tra i governi di Washington e di Mosca. Ma gli scontri locali continuano. In Vietnam gli Stati Uniti combattono dal 1965 contro il Nord comunista e i guerriglieri del Sud. Non riescono a vincere e si ritirano nel 1973.",
+      "Negli anni Settanta si apre la distensione, cioè un periodo di rapporti meno tesi. Nel 1972 Stati Uniti e URSS firmano il primo accordo per limitare le armi nucleari, detto SALT. Nel 1975, con gli accordi di Helsinki, i due blocchi riconoscono i confini europei e si impegnano a rispettare i diritti umani. Alla fine del decennio la tensione torna a salire.",
     ],
     title: "L’equilibrio del terrore e le crisi della guerra fredda",
     unit,
@@ -718,7 +798,7 @@ export const dopoguerra = [
       ),
       recall(
         "s11.muro.stato",
-        "Quale Stato costruì il muro di Berlino?",
+        "Quale Stato costruisce il muro di Berlino?",
         "Germania Est",
         [
           "la Germania Est",
@@ -733,14 +813,14 @@ export const dopoguerra = [
         ]
       ),
       recall(
-        "s11.muro.frase",
-        "Quale frase in tedesco pronunciò Kennedy a Berlino Ovest nel 1963?",
-        "Ich bin ein Berliner",
-        ["«Ich bin ein Berliner»", "Io sono un berlinese", "sono un berlinese"]
+        "s11.muro.kennedy",
+        "Quale presidente americano dice nel 1963 a Berlino Ovest «Ich bin ein Berliner»?",
+        "John Kennedy",
+        ["Kennedy", "John F. Kennedy", "John Fitzgerald Kennedy", "JFK"]
       ),
       recall(
         "s11.muro.durata",
-        "Per quanti anni il muro divise Berlino?",
+        "Per quanti anni il muro divide Berlino?",
         "28",
         ["ventotto", "28 anni", "ventotto anni"]
       ),
@@ -767,7 +847,7 @@ export const dopoguerra = [
       explain(
         "s11.muro.simbolo",
         "Perché il muro di Berlino è considerato il simbolo della guerra fredda?",
-        "Il muro rende visibile la cortina di ferro: una barriera di cemento taglia in due una città, separando famiglie, amici e posti di lavoro. Mostra la divisione della Germania, dell’Europa e del mondo in due blocchi nemici. Mostra anche la debolezza del blocco comunista, che deve chiudere dentro i propri cittadini per non perderli. Chi tenta di passare rischia la vita: più di cento persone vengono uccise. Nel 1963 Kennedy, a Berlino Ovest, dice «Ich bin ein Berliner» per mostrare che l’Occidente non abbandona la città.",
+        "Il muro rende visibile la cortina di ferro: una barriera di cemento taglia in due una città, separando famiglie, amici e posti di lavoro. Mostra la divisione della Germania, dell’Europa e del mondo in due blocchi nemici. Mostra anche la debolezza del blocco comunista, che deve chiudere dentro i propri cittadini per non perderli. Chi tenta di passare rischia la vita: più di cento persone vengono uccise. Nel 1963 il presidente americano Kennedy, a Berlino Ovest, dice «Ich bin ein Berliner» per mostrare che l’Occidente non abbandona la città.",
         [
           [
             "divisione",
@@ -793,7 +873,7 @@ export const dopoguerra = [
       "Molti tedeschi dell’Est la usano per andarsene. Cercano la libertà e una vita migliore. Tra il 1949 e il 1961 fuggono più di due milioni di persone. Spesso sono giovani, operai specializzati, medici, ingegneri. La Germania Est perde le sue forze migliori e fa una pessima figura davanti al mondo.",
       "Nella notte tra il 12 e il 13 agosto 1961 il governo della Germania Est, d’accordo con i sovietici, chiude il confine attorno a Berlino Ovest. Prima stende il filo spinato. Poi alza un muro di cemento, con torri di guardia e soldati che hanno l’ordine di sparare.",
       "Da un giorno all’altro famiglie e amici restano separati. Chi lavorava dall’altra parte perde il lavoro. Molti tentano la fuga: scavalcano, scavano gallerie, si nascondono nelle auto. Più di cento persone vengono uccise.",
-      "Gli Stati Uniti protestano, ma non usano la forza: nessuno vuole una guerra per Berlino. Nel giugno 1963 il presidente Kennedy visita Berlino Ovest. Davanti alla folla dice in tedesco «Ich bin ein Berliner», «Io sono un berlinese». Vuol dire che l’Occidente difenderà la città.",
+      "Gli Stati Uniti protestano, ma non usano la forza: nessuno vuole una guerra per Berlino. Nel giugno 1963 il presidente americano John Kennedy visita Berlino Ovest. Davanti alla folla dice in tedesco «Ich bin ein Berliner», «Io sono un berlinese». Vuol dire che l’Occidente difenderà la città.",
       "Il muro resta in piedi 28 anni. Diventa il simbolo della guerra fredda. Mostra a tutti la divisione dell’Europa. Mostra anche che il blocco comunista può trattenere i suoi cittadini solo con la forza.",
     ],
     title: "Il muro di Berlino",
@@ -808,11 +888,18 @@ export const dopoguerra = [
         "s11.caduta.giorno",
         "In quale giorno del 1989 viene aperto il muro di Berlino?",
         "9 novembre",
-        ["9 novembre 1989", "il 9 novembre", "nove novembre", "9/11/1989"]
+        [
+          "9 novembre 1989",
+          "il 9 novembre",
+          "il 9 novembre 1989",
+          "nove novembre",
+          "9/11/1989",
+          "9/11",
+        ]
       ),
       recall(
         "s11.caduta.gorbaciov",
-        "Quale capo sovietico, al potere dal 1985, avviò le riforme che portarono alla fine della guerra fredda?",
+        "Quale capo sovietico, al potere dal 1985, avvia le riforme che portano alla fine della guerra fredda?",
         "Michail Gorbačëv",
         [
           "Gorbačëv",
@@ -822,6 +909,11 @@ export const dopoguerra = [
           "Gorbachev",
           "Mikhail Gorbachev",
           "Michail Gorbachev",
+          "Gorbacev",
+          "Michail Gorbacev",
+          "Mikhail Gorbacev",
+          "Gorbachov",
+          "Gorbaciof",
         ]
       ),
       recall(
@@ -829,6 +921,12 @@ export const dopoguerra = [
         "Con quale parola russa, che significa «ristrutturazione», si indicano le riforme economiche e politiche di Gorbačëv?",
         "Perestrojka",
         ["la perestrojka", "perestroika", "la perestroika"]
+      ),
+      recall(
+        "s11.caduta.glasnost",
+        "Con quale parola russa, che significa «trasparenza», si indica la maggiore libertà di parola e di informazione voluta da Gorbačëv?",
+        "Glasnost",
+        ["la glasnost", "glasnost’", "glasnost'"]
       ),
       recall(
         "s11.caduta.riunificazione",
@@ -920,7 +1018,7 @@ export const dopoguerra = [
       "Gorbačëv cambia anche la politica estera. Firma con gli Stati Uniti accordi per ridurre le armi nucleari. Fa capire che l’esercito sovietico non interverrà più nei paesi dell’Est, come aveva fatto in Ungheria nel 1956 e in Cecoslovacchia nel 1968.",
       "Nel 1989 l’opposizione prende coraggio. In Polonia il sindacato libero Solidarność vince le elezioni e nasce un governo non comunista. L’Ungheria apre il confine con l’Austria: migliaia di tedeschi dell’Est passano da lì per raggiungere l’Ovest. In Germania Est grandi folle manifestano nelle piazze.",
       "La sera del 9 novembre 1989 il governo della Germania Est annuncia che i confini sono aperti. Migliaia di berlinesi corrono ai varchi e le guardie li lasciano passare. La gente sale sul muro e comincia ad abbatterlo. Dopo 28 anni Berlino non è più divisa.",
-      "In pochi mesi cadono tutti i regimi comunisti dell’Europa orientale, quasi ovunque senza violenza. Il 3 ottobre 1990 la Germania torna unita. Nel 1991 si sciolgono il Patto di Varsavia e, a dicembre, la stessa Unione Sovietica. La guerra fredda è finita e gli Stati Uniti restano l’unica superpotenza.",
+      "In pochi mesi cadono tutti i regimi comunisti dell’Europa orientale, quasi ovunque senza violenza. Il 3 ottobre 1990 la Germania torna unita. Nel 1991 si sciolgono il Patto di Varsavia e, a dicembre, la stessa Unione Sovietica. Al suo posto nascono quindici Stati indipendenti. La guerra fredda è finita e gli Stati Uniti restano l’unica superpotenza.",
     ],
     title: "1989: la caduta del muro di Berlino",
     unit,

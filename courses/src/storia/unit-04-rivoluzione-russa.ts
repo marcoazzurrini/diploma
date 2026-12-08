@@ -20,7 +20,13 @@ export const rivoluzioneRussa = [
         "s04.febbraio.citta",
         "In quale città, allora capitale dell’Impero russo, scoppia la rivoluzione di febbraio?",
         "Pietrogrado",
-        ["a Pietrogrado", "San Pietroburgo", "a San Pietroburgo", "Pietroburgo"]
+        [
+          "a Pietrogrado",
+          "Petrogrado",
+          "San Pietroburgo",
+          "a San Pietroburgo",
+          "Pietroburgo",
+        ]
       ),
       recall(
         "s04.febbraio.zar",
@@ -30,7 +36,7 @@ export const rivoluzioneRussa = [
       ),
       recall(
         "s04.febbraio.soviet",
-        "Come si chiamano i consigli eletti da operai, soldati e contadini?",
+        "Come si chiamano in Russia i consigli eletti da operai, soldati e contadini?",
         "Soviet",
         ["i soviet", "il soviet"]
       ),
@@ -39,6 +45,12 @@ export const rivoluzioneRussa = [
         "Con quale espressione si indica la convivenza tra governo provvisorio e soviet nel 1917?",
         "Doppio potere",
         ["il doppio potere", "dualismo di poteri", "dualismo dei poteri"]
+      ),
+      recall(
+        "s04.febbraio.calendario",
+        "Quale calendario usa la Russia nel 1917, indietro di tredici giorni rispetto al nostro?",
+        "Calendario giuliano",
+        ["il calendario giuliano", "giuliano", "il giuliano"]
       ),
       explain(
         "s04.febbraio.cause",
@@ -79,9 +91,10 @@ export const rivoluzioneRussa = [
     ],
     lesson: [
       "All’inizio del 1917 la Russia zarista, già scossa dalla rivoluzione del 1905, è in ginocchio per la Prima guerra mondiale. L’esercito ha subito sconfitte pesanti e i tedeschi avanzano. Nelle città mancano il pane e il combustibile.",
-      "Il 23 febbraio (8 marzo per il nostro calendario) a Pietrogrado, la capitale, scoppia una protesta spontanea. La Russia usa ancora il calendario giuliano, che è indietro di tredici giorni. In piazza ci sono moltissime donne e gli operai delle fabbriche. Dopo pochi giorni i soldati rifiutano di sparare e si uniscono alla folla.",
+      "Nel 1917 la Russia usa ancora il calendario giuliano, che è indietro di tredici giorni rispetto al nostro. Per questo le date russe di quell’anno sono diverse dalle nostre. La rivoluzione «di febbraio» per noi cade in marzo, quella «d’ottobre» in novembre. Dal 1918 anche la Russia adotta il nostro calendario.",
+      "Il 23 febbraio (8 marzo per il nostro calendario) a Pietrogrado, la capitale, scoppia una protesta spontanea. In piazza ci sono moltissime donne e gli operai delle fabbriche. Dopo pochi giorni i soldati rifiutano di sparare e si uniscono alla folla.",
       "Lo zar Nicola II è costretto ad abdicare. Finisce così la dinastia dei Romanov, al potere da tre secoli. È la rivoluzione di febbraio.",
-      "La Duma, il parlamento russo, nomina un governo provvisorio guidato dal principe L’vov. È formato soprattutto da liberali ed è sostenuto dalla borghesia. Nello stesso tempo rinascono i soviet: consigli eletti da operai, soldati e contadini. All’inizio li guidano i menscevichi e i socialrivoluzionari, cioè i socialisti moderati e il partito dei contadini.",
+      "La Duma, il parlamento russo, nomina un governo provvisorio guidato dal principe L’vov. È formato soprattutto da liberali ed è sostenuto dalla borghesia. Nello stesso tempo rinascono i soviet, già comparsi nella rivoluzione del 1905. Sono consigli eletti da operai, soldati e contadini. All’inizio li guidano i menscevichi e i socialrivoluzionari, cioè i socialisti moderati e il partito dei contadini.",
       "La Russia ha quindi due poteri: il governo provvisorio, che ha l’autorità ufficiale, e i soviet, che hanno il seguito delle masse. Si parla di «doppio potere». Il problema più grave è la guerra. Il governo decide di continuarla, per rispettare gli accordi con gli alleati. Ma i soldati e il popolo vogliono la pace.",
     ],
     title: "La rivoluzione di febbraio",
@@ -114,7 +127,14 @@ export const rivoluzioneRussa = [
         "s04.ottobre.kerenskij",
         "Chi guida il governo provvisorio dall’estate del 1917 fino alla rivoluzione d’ottobre?",
         "Aleksandr Kerenskij",
-        ["Kerenskij", "Kerensky", "Aleksandr Kerensky", "Alexander Kerensky"]
+        [
+          "Kerenskij",
+          "Kerensky",
+          "Kerenski",
+          "Aleksandr Kerensky",
+          "Alexander Kerensky",
+          "Alexander Kerenskij",
+        ]
       ),
       recall(
         "s04.ottobre.kornilov",
@@ -127,6 +147,12 @@ export const rivoluzioneRussa = [
         "Quale palazzo di Pietrogrado, sede del governo provvisorio, viene occupato dai bolscevichi nell’ottobre 1917?",
         "Palazzo d’Inverno",
         ["il Palazzo d’Inverno", "Palazzo di Inverno", "il Palazzo di Inverno"]
+      ),
+      recall(
+        "s04.ottobre.mese",
+        "In quale mese del nostro calendario cade la rivoluzione russa detta «d’ottobre»?",
+        "Novembre",
+        ["a novembre", "in novembre", "novembre 1917"]
       ),
       explain(
         "s04.ottobre.tesi-contenuto",
@@ -151,7 +177,7 @@ export const rivoluzioneRussa = [
       explain(
         "s04.ottobre.come",
         "Come arrivano i bolscevichi al potere nell’ottobre 1917?",
-        "Nell’estate del 1917 il governo provvisorio perde credito: continua la guerra e una nuova offensiva fallisce. In agosto il generale Kornilov tenta un colpo di Stato, e sono i bolscevichi a mobilitare le masse per fermarlo. Così ottengono la maggioranza nei soviet di Pietrogrado e di Mosca. Lenin convince il partito a insorgere. Tra il 24 e il 25 ottobre (6 e 7 novembre) i bolscevichi occupano i punti chiave della capitale e il Palazzo d’Inverno. Kerenskij fugge.",
+        "Nell’estate del 1917 il governo provvisorio perde credito: continua la guerra e una nuova offensiva fallisce. In agosto il generale Kornilov tenta un colpo di Stato, e sono i bolscevichi a mobilitare le masse per fermarlo. Così ottengono la maggioranza nei soviet di Pietrogrado e di Mosca. Lenin convince il partito a insorgere. Tra il 24 e il 25 ottobre (6 e 7 novembre per il nostro calendario) i bolscevichi occupano i punti chiave della capitale e poi il Palazzo d’Inverno. Kerenskij fugge.",
         [
           [
             "insurrezione",
@@ -171,10 +197,11 @@ export const rivoluzioneRussa = [
     ],
     lesson: [
       "I socialdemocratici russi, di idee marxiste, sono divisi dal 1903 in due correnti. I menscevichi vogliono un partito aperto e riforme graduali. I bolscevichi, guidati da Lenin, vogliono un partito piccolo e disciplinato di rivoluzionari di professione.",
-      "Nel febbraio 1917 Lenin è in esilio in Svizzera. Torna in Russia in aprile, attraversando la Germania in treno. I tedeschi lo lasciano passare perché sperano che indebolisca il nemico. A Pietrogrado presenta le «tesi di aprile»: pace subito, terra ai contadini, nessun appoggio al governo provvisorio, tutto il potere ai soviet.",
-      "In estate la crisi peggiora. In luglio una rivolta di soldati e operai a Pietrogrado viene repressa e Lenin fugge in Finlandia. Il governo passa ad Aleksandr Kerenskij, che lancia una nuova offensiva militare. È un disastro. I soldati disertano e i contadini occupano le terre.",
+      "Nel febbraio 1917 Lenin è in esilio in Svizzera. Torna in Russia in aprile, attraversando la Germania in treno. I tedeschi lo lasciano passare perché sperano che indebolisca il nemico. A Pietrogrado presenta le «tesi di aprile»: pace subito, terra ai contadini, nessun appoggio al governo provvisorio, tutto il potere ai soviet. Per Lenin la Russia può fare subito la rivoluzione socialista, senza passare prima per una lunga fase di governo borghese.",
+      "In estate la crisi peggiora. In giugno il ministro della Guerra, il socialista moderato Aleksandr Kerenskij, lancia una nuova offensiva militare. È un disastro. I soldati disertano e i contadini occupano le terre.",
+      "In luglio una rivolta di soldati e operai a Pietrogrado viene repressa e Lenin fugge in Finlandia. Subito dopo Kerenskij diventa capo del governo provvisorio.",
       "In agosto il generale Kornilov, capo dell’esercito, marcia sulla capitale per imporre l’ordine con la forza. Per fermarlo Kerenskij deve chiedere aiuto ai bolscevichi, che mobilitano operai e soldati. Il colpo di Stato fallisce. I bolscevichi appaiono come i salvatori della rivoluzione e ottengono la maggioranza nei soviet di Pietrogrado e di Mosca.",
-      "Lenin decide che è il momento di prendere il potere con le armi. Tra il 24 e il 25 ottobre 1917 (6 e 7 novembre per il nostro calendario) i bolscevichi occupano ponti, stazioni e poste di Pietrogrado. Poi prendono il Palazzo d’Inverno, sede del governo. Kerenskij fugge. È la rivoluzione d’ottobre.",
+      "Lenin decide che è il momento di prendere il potere con le armi. Tra il 24 e il 25 ottobre 1917 (6 e 7 novembre per il nostro calendario) i bolscevichi occupano ponti, stazioni e poste di Pietrogrado. Poi prendono il Palazzo d’Inverno, sede del governo. Kerenskij fugge. È la rivoluzione d’ottobre: per il calendario russo, infatti, è ancora ottobre.",
     ],
     title: "Lenin e la rivoluzione d’ottobre",
     unit,
@@ -220,6 +247,18 @@ export const rivoluzioneRussa = [
         "In che anno viene firmata la pace di Brest-Litovsk?",
         "1918"
       ),
+      recall(
+        "s04.lenin.proletariato",
+        "Con quale espressione Lenin indica il potere degli operai esercitato attraverso i soviet?",
+        "Dittatura del proletariato",
+        ["la dittatura del proletariato"]
+      ),
+      recall(
+        "s04.lenin.capitale",
+        "In quale città i bolscevichi spostano la capitale della Russia nel 1918?",
+        "Mosca",
+        ["a Mosca"]
+      ),
       explain(
         "s04.lenin.provvedimenti",
         "Quali sono i primi provvedimenti di Lenin al potere?",
@@ -256,11 +295,12 @@ export const rivoluzioneRussa = [
       ),
     ],
     lesson: [
-      "Dopo l’insurrezione nasce un nuovo governo, il Consiglio dei commissari del popolo. Lo guida Lenin. Ne fanno parte anche Lev Trotskij, agli Esteri, e Stalin, incaricato dei rapporti con le nazionalità.",
+      "Dopo l’insurrezione nasce un nuovo governo, il Consiglio dei commissari del popolo. Lo guida Lenin. Ne fanno parte anche Lev Trotskij, agli Esteri, e Iosif Stalin, incaricato dei rapporti con le nazionalità.",
       "I primi atti sono due decreti. Il decreto sulla pace chiede a tutti i paesi in guerra di trattare subito. Il decreto sulla terra abolisce la grande proprietà terriera senza indennizzo: le terre passano ai soviet dei contadini. Poi il governo nazionalizza le banche e le industrie, cioè le fa passare allo Stato, e fissa la giornata di lavoro a otto ore.",
       "Ma i bolscevichi limitano subito le libertà. Chiudono i giornali di opposizione. Alla fine del 1917 creano la Čeka, una polizia politica, e i tribunali rivoluzionari per colpire i «nemici della rivoluzione».",
-      "Nel novembre 1917 si vota a suffragio universale per l’Assemblea costituente. I bolscevichi ottengono solo circa un quarto dei voti. Vincono i socialrivoluzionari, forti nelle campagne. Nel gennaio 1918 l’Assemblea si riunisce e i bolscevichi la sciolgono con la forza. Lenin parla di «dittatura del proletariato»: il potere agli operai attraverso i soviet. In pratica comanda un solo partito, che nel 1918 prende il nome di Partito comunista.",
-      "Resta la guerra. Nel marzo 1918 la Russia firma con la Germania la pace di Brest-Litovsk. Le condizioni sono durissime: la Russia perde la Polonia, i paesi baltici, la Finlandia e l’Ucraina. Lenin accetta per salvare la rivoluzione. La capitale viene spostata a Mosca.",
+      "Nel novembre 1917 si vota a suffragio universale per l’Assemblea costituente, che deve scrivere la nuova Costituzione. I bolscevichi ottengono solo circa un quarto dei voti. Vincono i socialrivoluzionari, forti nelle campagne. Nel gennaio 1918 l’Assemblea si riunisce e i bolscevichi la sciolgono con la forza.",
+      "Lenin parla di «dittatura del proletariato»: il potere agli operai attraverso i soviet. In pratica comanda un solo partito, che nel 1918 prende il nome di Partito comunista.",
+      "Resta la guerra. Nel marzo 1918 la Russia firma con la Germania e i suoi alleati la pace di Brest-Litovsk. È una pace separata: la Russia esce così dalla Prima guerra mondiale. Le condizioni sono durissime: la Russia perde la Polonia, i paesi baltici, la Finlandia e l’Ucraina. Lenin accetta per salvare la rivoluzione. Nello stesso mese la capitale viene spostata a Mosca.",
     ],
     title: "Lenin al potere",
     unit,
@@ -273,7 +313,15 @@ export const rivoluzioneRussa = [
         "s04.guerra-civile.bianchi",
         "Come vengono chiamati gli eserciti controrivoluzionari che combattono contro i bolscevichi?",
         "Bianchi",
-        ["i bianchi", "armate bianche", "le armate bianche", "Armata bianca"]
+        [
+          "i bianchi",
+          "armate bianche",
+          "le armate bianche",
+          "Armata bianca",
+          "l’Armata bianca",
+          "russi bianchi",
+          "i russi bianchi",
+        ]
       ),
       recall(
         "s04.guerra-civile.armata",
@@ -291,6 +339,10 @@ export const rivoluzioneRussa = [
           "Trockij",
           "Lev Trotsky",
           "Leone Trotsky",
+          "Leone Trotskij",
+          "Leon Trotsky",
+          "Lev Trockij",
+          "Trotski",
           "Trotzkij",
         ]
       ),
@@ -304,6 +356,12 @@ export const rivoluzioneRussa = [
         "Con quale espressione si indicano le fucilazioni di massa compiute dai bolscevichi durante la guerra civile?",
         "Terrore rosso",
         ["il terrore rosso"]
+      ),
+      recall(
+        "s04.guerra-civile.terrore-bianco",
+        "Con quale espressione si indicano i massacri compiuti dagli eserciti controrivoluzionari durante la guerra civile russa?",
+        "Terrore bianco",
+        ["il terrore bianco"]
       ),
       explain(
         "s04.guerra-civile.terrori",
@@ -353,7 +411,7 @@ export const rivoluzioneRussa = [
       "La pace di Brest-Litovsk non porta la pace in Russia. Dal 1918 al 1920 il paese è sconvolto da una guerra civile. Da una parte ci sono i «rossi», cioè i bolscevichi. Dall’altra i «bianchi»: generali fedeli allo zar e tutti quelli che vogliono abbattere il nuovo governo.",
       "I bianchi sono aiutati dalle potenze dell’Intesa. Gran Bretagna, Francia, Stati Uniti e Giappone mandano truppe e denaro. Accusano i bolscevichi di aver tradito gli alleati con la pace separata. Soprattutto temono che la rivoluzione si diffonda in Europa.",
       "Per difendersi i bolscevichi creano l’Armata rossa. La organizza Lev Trotskij, che introduce il servizio militare obbligatorio e una dura disciplina. In pochi anni conta milioni di soldati.",
-      "La guerra è feroce da entrambe le parti. Nei territori che controllano, i bianchi massacrano chi è sospettato di aiutare i bolscevichi e scatenano pogrom, cioè violenze di massa, contro gli ebrei: è il terrore bianco. I bolscevichi rispondono con il terrore rosso. La Čeka fucila avversari politici, nobili, preti e ricchi borghesi, considerati nemici del popolo. Nel luglio 1918 vengono fucilati anche lo zar Nicola II e la sua famiglia.",
+      "La guerra è feroce da entrambe le parti. Nei territori che controllano, i bianchi massacrano chi è sospettato di aiutare i bolscevichi. Scatenano anche pogrom, cioè violenze di massa, contro gli ebrei. È il terrore bianco. I bolscevichi rispondono con il terrore rosso. La Čeka fucila avversari politici, nobili, preti e ricchi borghesi, considerati nemici del popolo. Nel luglio 1918 vengono fucilati anche lo zar Nicola II e la sua famiglia.",
       "Entro la fine del 1920 i rossi hanno vinto. L’Armata rossa è unita e motivata. I bianchi invece sono divisi e non hanno un programma comune. Dove arrivano restituiscono le terre ai vecchi proprietari, e così perdono l’appoggio dei contadini. Inoltre i bolscevichi si presentano come difensori della Russia contro gli stranieri.",
     ],
     title: "La guerra civile: terrore bianco e terrore rosso",
@@ -386,12 +444,12 @@ export const rivoluzioneRussa = [
         "s04.nep.kulaki",
         "Come sono chiamati in Russia i contadini benestanti?",
         "Kulaki",
-        ["i kulaki", "kulak", "culachi"]
+        ["i kulaki", "kulak", "i kulak", "kulaks", "culachi"]
       ),
       explain(
         "s04.nep.guerra",
         "Che cos’è il comunismo di guerra e perché fallisce?",
-        "È la politica economica dei bolscevichi negli anni della guerra civile, dal 1918 al 1921. Serve a rifornire l’Armata rossa e le città. Lo Stato requisisce ai contadini il grano prodotto in più, controlla tutte le industrie, vieta il commercio privato e impone il lavoro obbligatorio. I contadini, però, non hanno più interesse a produrre. Il risultato è il crollo della produzione, il mercato nero, la carestia e una serie di rivolte, fino a quella dei marinai di Kronštadt nel 1921.",
+        "È la politica economica dei bolscevichi durante la guerra civile, dal 1918 all’inizio del 1921. Serve a rifornire l’Armata rossa e le città. Lo Stato requisisce ai contadini il grano prodotto in più, controlla tutte le industrie, vieta il commercio privato e impone il lavoro obbligatorio. I contadini, però, non hanno più interesse a produrre. Il risultato è il crollo della produzione, il mercato nero, la carestia e una serie di rivolte, fino a quella dei marinai di Kronštadt nel 1921.",
         [
           [
             "requisizioni",
@@ -437,7 +495,7 @@ export const rivoluzioneRussa = [
       "Le industrie sono nazionalizzate e il commercio privato è vietato. Squadre armate requisiscono ai contadini il grano che supera il loro bisogno. Dal 1920 anche il lavoro diventa obbligatorio, con una disciplina militare.",
       "Il sistema non regge. I contadini non hanno interesse a produrre più del necessario, perché il resto viene sequestrato. La produzione crolla, nasce il mercato nero e scoppia una carestia che uccide milioni di persone. Nelle campagne ci sono rivolte. All’inizio del 1921 si ribellano i marinai della base di Kronštadt, che erano stati un simbolo della rivoluzione. La rivolta è repressa nel sangue.",
       "Lenin capisce che bisogna cambiare strada. Nel marzo 1921 fa approvare la NEP, la Nuova politica economica. Le requisizioni finiscono: i contadini consegnano allo Stato una quota fissa del raccolto e vendono liberamente il resto. Tornano il commercio privato e le piccole imprese private. Lo Stato tiene le grandi industrie e le banche.",
-      "La NEP funziona: negli anni Venti la produzione torna ai livelli di prima della guerra. Ma ha molti nemici. Ne approfittano i commercianti e i kulaki, i contadini benestanti. Per molti comunisti è un ritorno al capitalismo. La NEP dura fino al 1928.",
+      "La NEP funziona: negli anni Venti la produzione torna ai livelli di prima della guerra. Ma ha molti nemici. Ne traggono vantaggio i commercianti e i kulaki, i contadini benestanti. Per questo molti comunisti la considerano un ritorno al capitalismo. La NEP dura fino al 1928.",
     ],
     title: "Dal comunismo di guerra alla NEP",
     unit,
@@ -511,7 +569,7 @@ export const rivoluzioneRussa = [
       explain(
         "s04.urss.teorie",
         "Su che cosa si scontrano Trotskij e Stalin?",
-        "Lo scontro riguarda il futuro della rivoluzione. Trotskij sostiene la rivoluzione permanente: il socialismo può sopravvivere in Russia solo se la rivoluzione si estende agli altri paesi. Stalin risponde con il socialismo in un solo paese: l’URSS è isolata e deve prima di tutto rafforzare il socialismo al proprio interno. I due sono divisi anche sulla NEP, che Trotskij vuole chiudere per industrializzare in fretta, mentre Stalin all’inizio la difende. Prevale la linea di Stalin.",
+        "Lo scontro riguarda il futuro della rivoluzione. Trotskij sostiene la rivoluzione permanente: il socialismo può sopravvivere in Russia solo se la rivoluzione si estende agli altri paesi. Stalin risponde con il socialismo in un solo paese: l’URSS è isolata e deve prima di tutto rafforzare il socialismo al proprio interno. I due sono divisi anche sull’economia: Trotskij chiede di industrializzare in fretta, mentre Stalin all’inizio difende la NEP. Prevale la linea di Stalin.",
         [
           [
             "permanente",
@@ -523,7 +581,10 @@ export const rivoluzioneRussa = [
           ],
         ],
         [
-          ["nep", "Ricorda il disaccordo sulla NEP"],
+          [
+            "nep",
+            "Ricorda il disaccordo sull’economia: industrializzazione rapida o NEP",
+          ],
           ["esito", "Dice che prevale Stalin"],
         ]
       ),
@@ -531,9 +592,10 @@ export const rivoluzioneRussa = [
     lesson: [
       "Alla fine della guerra civile i bolscevichi controllano la Russia e altre repubbliche nate dal vecchio impero. Il 30 dicembre 1922 queste si uniscono nell’URSS, l’Unione delle Repubbliche Socialiste Sovietiche. All’inizio ne fanno parte Russia, Ucraina, Bielorussia e Transcaucasia.",
       "Sulla carta l’URSS è uno Stato federale, con repubbliche autonome. In realtà il potere è tutto nel Partito comunista, l’unico ammesso, che decide da Mosca. Al vertice del partito c’è il Politburo, l’ufficio politico, un gruppo ristretto di dirigenti.",
-      "Lenin muore nel gennaio 1924. Si apre la lotta per la successione. I due rivali sono Lev Trotskij, il capo dell’Armata rossa, e Stalin, che dal 1922 è segretario generale del partito. Nel suo testamento politico Lenin aveva consigliato di togliere quella carica a Stalin, perché lo riteneva troppo brutale. Non viene ascoltato.",
-      "I due hanno idee opposte. Trotskij sostiene la «rivoluzione permanente»: il socialismo sopravvive solo se la rivoluzione si estende a tutto il mondo. Stalin sostiene il «socialismo in un solo paese»: l’URSS è isolata e deve prima rafforzarsi al proprio interno.",
-      "Stalin vince perché controlla il partito: come segretario decide le nomine e mette ovunque uomini fedeli. Prima si allea con Kamenev e Zinov’ev contro Trotskij. Nel 1927 Trotskij è espulso dal partito e nel 1929 dall’URSS. Sarà ucciso in Messico nel 1940 da un sicario di Stalin. Poi Stalin si libera anche di Bucharin, che difendeva la NEP. Alla fine degli anni Venti è il padrone assoluto del paese.",
+      "Lenin muore nel gennaio 1924. In suo onore Pietrogrado prende il nome di Leningrado. Si apre la lotta per la successione. I due rivali sono Lev Trotskij, il capo dell’Armata rossa, e Stalin, che dal 1922 è segretario generale del partito. Nel suo testamento politico Lenin aveva consigliato di togliere quella carica a Stalin: lo giudicava troppo rude e temeva il potere che aveva accumulato. Non viene ascoltato.",
+      "I due hanno idee opposte. Trotskij sostiene la «rivoluzione permanente»: il socialismo sopravvive solo se la rivoluzione si estende a tutto il mondo. Stalin sostiene il «socialismo in un solo paese»: l’URSS è isolata e deve prima rafforzarsi al proprio interno. Sono divisi anche sull’economia. Trotskij chiede di industrializzare in fretta, mentre Stalin all’inizio difende la NEP.",
+      "Stalin vince perché controlla il partito: come segretario decide le nomine e mette ovunque uomini fedeli. Prima si allea con Kamenev e Zinov’ev, due vecchi dirigenti bolscevichi, contro Trotskij. Nel 1927 Trotskij è espulso dal partito e nel 1929 dall’URSS. Sarà ucciso in Messico nel 1940 da un sicario di Stalin.",
+      "Poi Stalin si libera anche degli alleati di ieri e di Bucharin, il dirigente che difendeva la NEP. Alla fine degli anni Venti è il padrone assoluto del paese.",
     ],
     title: "Nasce l’URSS e Stalin prende il potere",
     unit,
@@ -569,7 +631,13 @@ export const rivoluzioneRussa = [
         "s04.piani.stachanov",
         "Quale minatore diventa negli anni Trenta il modello del lavoratore sovietico instancabile?",
         "Stachanov",
-        ["Aleksej Stachanov", "Stakhanov", "Stacanov", "Aleksej Stakhanov"]
+        [
+          "Aleksej Stachanov",
+          "Stakhanov",
+          "Stacanov",
+          "Stakanov",
+          "Aleksej Stakhanov",
+        ]
       ),
       recall(
         "s04.piani.holodomor",
@@ -603,7 +671,7 @@ export const rivoluzioneRussa = [
       explain(
         "s04.piani.campagne",
         "Che cos’è la collettivizzazione delle campagne e quali conseguenze ha?",
-        "Per finanziare l’industria e nutrire le città, Stalin toglie la terra ai contadini e li obbliga a entrare in aziende collettive, i kolchoz, o statali, i sovchoz. I kulaki, i contadini benestanti, resistono: Stalin decide di eliminarli come classe. Milioni di persone sono uccise o deportate in Siberia e in Asia centrale. La produzione agricola crolla. Nel 1932-1933 una terribile carestia fa milioni di morti, soprattutto in Ucraina, dove è ricordata come Holodomor.",
+        "Per finanziare l’industria e nutrire le città, Stalin toglie la terra ai contadini e li obbliga a entrare in aziende collettive, i kolchoz, o statali, i sovchoz. I kulaki, i contadini benestanti, resistono: Stalin decide di eliminarli come classe. Milioni di persone sono deportate in Siberia e in Asia centrale, e moltissime muoiono. La produzione agricola crolla. Nel 1932-1933 una terribile carestia fa milioni di morti, soprattutto in Ucraina, dove è ricordata come Holodomor.",
         [
           [
             "collettive",
@@ -625,8 +693,8 @@ export const rivoluzioneRussa = [
       "Stalin è convinto che l’URSS, circondata da paesi nemici, debba diventare in fretta una grande potenza industriale. Nel 1928 chiude la NEP. Ogni attività privata è abolita: fabbriche, negozi e botteghe appartengono allo Stato.",
       "L’economia è guidata dai piani quinquennali, cioè programmi di cinque anni. Li prepara un ufficio dello Stato, il Gosplan. Il piano stabilisce che cosa produrre, quanto e dove. Il primo va dal 1928 al 1932, il secondo dal 1933 al 1937. Si punta sull’industria pesante: acciaio, macchine, centrali elettriche, dighe, ferrovie.",
       "I risultati sono enormi. In dieci anni l’URSS diventa una potenza industriale, mentre l’Occidente è colpito dalla crisi del 1929. Milioni di contadini si trasferiscono nelle città. Ma il costo umano è alto. Gli operai sono sottoposti a una disciplina militare e non possono scioperare. Mancano cibo, vestiti e alloggi. La propaganda esalta il minatore Stachanov, capace di produrre molto più degli altri: da lui viene la parola «stacanovista».",
-      "Il denaro e il cibo per l’industria devono venire dalle campagne. Tra il 1929 e il 1930 Stalin impone la collettivizzazione forzata. I contadini perdono la terra e devono entrare nei kolchoz, aziende collettive che vendono tutto allo Stato a prezzi bassissimi. Più rari sono i sovchoz, aziende statali dove i contadini sono stipendiati.",
-      "I kulaki, i contadini benestanti, si oppongono: bruciano i raccolti e uccidono il bestiame. Stalin ordina di eliminarli «come classe». Milioni di persone sono fucilate o deportate in Siberia e in Asia centrale. La produzione agricola crolla. Tra il 1932 e il 1933 una grande carestia fa milioni di morti, soprattutto in Ucraina. Gli ucraini la ricordano come Holodomor, «morte per fame».",
+      "Il denaro e il cibo per l’industria devono venire dalle campagne: il grano serve a nutrire le città e a pagare le macchine comprate all’estero. Per questo, tra il 1929 e il 1930, Stalin impone la collettivizzazione forzata. I contadini perdono la terra e devono entrare nei kolchoz. Sono aziende collettive: i contadini lavorano insieme la terra e consegnano il raccolto allo Stato a prezzi bassissimi. Più rari sono i sovchoz, aziende statali dove i contadini sono stipendiati come operai.",
+      "I kulaki, i contadini benestanti, si oppongono: bruciano i raccolti e uccidono il bestiame. Stalin ordina di eliminarli «come classe». Milioni di persone sono deportate in Siberia e in Asia centrale, e moltissime muoiono o sono fucilate. La produzione agricola crolla. Tra il 1932 e il 1933 una grande carestia fa milioni di morti, soprattutto in Ucraina. Gli ucraini la ricordano come Holodomor, «morte per fame».",
     ],
     title: "I piani quinquennali e la collettivizzazione",
     unit,
@@ -730,10 +798,11 @@ export const rivoluzioneRussa = [
     ],
     lesson: [
       "«Purga» significa epurazione: eliminare gli avversari. Nel Partito comunista le purghe sono all’inizio espulsioni dei membri ritenuti poco affidabili. Con Stalin diventano arresti, torture, fucilazioni e deportazioni.",
-      "La svolta è il 1° dicembre 1934. A Leningrado viene ucciso Kirov, un dirigente molto popolare che poteva diventare un rivale di Stalin. Stalin usa il delitto come pretesto per una legge eccezionale contro i «nemici del popolo».",
-      "Tra il 1936 e il 1938 a Mosca si tengono grandi processi pubblici. Sul banco degli imputati ci sono i vecchi capi bolscevichi, i compagni di Lenin: Zinov’ev, Kamenev, Bucharin. Sotto tortura confessano complotti mai esistiti. Sono condannati a morte. Viene eliminato anche il maresciallo Tuchačevskij, capo dell’Armata rossa, con gran parte degli alti ufficiali.",
-      "Questi anni sono chiamati il Grande terrore. La polizia politica, che ora si chiama NKVD, arresta più di un milione di persone e ne fucila quasi 700 000. Sono colpiti dirigenti, militari, scienziati, scrittori e gente comune. Basta una denuncia.",
-      "Chi sfugge alla fucilazione finisce nei gulag, campi di lavoro forzato in Siberia e in altre regioni inospitali. I prigionieri costruiscono strade, canali e ferrovie, al freddo e alla fame. Molti muoiono. Lo scrittore Solženicyn, che vi fu rinchiuso, li ha raccontati in «Arcipelago Gulag». Le purghe danno a Stalin un potere senza limiti, ma privano il paese dei suoi uomini migliori. L’esercito senza comandanti esperti lo pagherà nel 1941, davanti all’invasione nazista.",
+      "La svolta è il 1° dicembre 1934. A Leningrado, l’ex Pietrogrado, viene ucciso Kirov, un dirigente molto popolare che poteva diventare un rivale di Stalin. Stalin usa il delitto come pretesto per una legge eccezionale contro i «nemici del popolo».",
+      "Tra il 1936 e il 1938 a Mosca si tengono grandi processi pubblici. Sul banco degli imputati ci sono i vecchi capi bolscevichi, i compagni di Lenin: Zinov’ev, Kamenev, Bucharin. Sotto tortura confessano complotti mai esistiti. Sono condannati a morte. Nel 1937 viene fucilato anche il maresciallo Tuchačevskij, uno dei massimi capi dell’Armata rossa, con gran parte degli alti ufficiali.",
+      "Questi anni sono chiamati il Grande terrore. La polizia politica, che ora si chiama NKVD, arresta più di un milione di persone e ne fucila circa 700 000. Sono colpiti dirigenti, militari, scienziati, scrittori e gente comune. Basta una denuncia: tutti vivono nella paura e nel sospetto.",
+      "Chi sfugge alla fucilazione finisce nei gulag, campi di lavoro forzato in Siberia e in altre regioni inospitali. I prigionieri costruiscono strade, canali e ferrovie, al freddo e alla fame. Molti muoiono. Lo scrittore Solženicyn, che vi fu rinchiuso, li ha raccontati in «Arcipelago Gulag».",
+      "Le conseguenze sono pesanti. Stalin elimina quasi tutta la vecchia guardia bolscevica e la sostituisce con uomini fedeli a lui: il suo potere non ha più limiti. Ma il paese perde molti dei suoi tecnici, scienziati, scrittori e ufficiali migliori. L’esercito, rimasto senza comandanti esperti, lo pagherà nel 1941, davanti all’invasione nazista.",
     ],
     title: "Le purghe e il Grande terrore",
     unit,

@@ -49,7 +49,7 @@ export const fascismo = [
       explain(
         "s05.biennio.cosa",
         "Che cosa fu il Biennio rosso e quali conseguenze ebbe?",
-        "Il Biennio rosso è l’ondata di scioperi e occupazioni che attraversa l’Italia nel 1919 e nel 1920. Nasce dalla crisi del dopoguerra: prezzi alti, disoccupazione, promesse di terra non mantenute, e l’esempio della rivoluzione russa. Gli operai chiedono salari più alti e le otto ore, i braccianti occupano le terre. Nel settembre 1920 gli operai occupano le fabbriche; Giolitti non usa la forza e media, e gli operai ottengono aumenti di salario. La rivoluzione non avviene, ma industriali, agrari e ceto medio si spaventano e cominciano ad appoggiare il fascismo.",
+        "Il Biennio rosso è l’ondata di scioperi e occupazioni che attraversa l’Italia nel 1919 e nel 1920. Nasce dalla crisi del dopoguerra: prezzi alti, disoccupazione, promesse di terra non mantenute, e l’esempio della rivoluzione russa. Gli operai chiedono salari più alti e ottengono le otto ore, i braccianti occupano le terre. Nel settembre 1920 gli operai occupano le fabbriche; Giolitti non usa la forza e media, e gli operai ottengono aumenti di salario. La rivoluzione non avviene, ma industriali, agrari e ceto medio si spaventano e cominciano ad appoggiare il fascismo.",
         [
           [
             "lotte",
@@ -105,15 +105,16 @@ export const fascismo = [
     lesson: [
       "L’Italia esce vincitrice dalla Prima guerra mondiale, ma è in crisi. Le fabbriche devono tornare a produrre per il tempo di pace. Lo Stato è pieno di debiti e i prezzi salgono in fretta: è l’inflazione. I reduci faticano a trovare lavoro. Ai contadini soldati era stata promessa la terra, ma la riforma agraria non arriva.",
       "Cambia anche la politica. Nel gennaio 1919 don Luigi Sturzo fonda il Partito popolare italiano (PPI), il partito dei cattolici. Nel novembre 1919 si vota con il sistema proporzionale: ogni partito ha seggi in proporzione ai voti. Vincono i due partiti di massa, socialisti e popolari. I liberali perdono la maggioranza. I governi diventano deboli e durano poco.",
-      "Tra il 1919 e il 1920 scioperi e proteste attraversano il paese: è il Biennio rosso. Rosso è il colore del socialismo. Gli operai chiedono salari più alti e la giornata di otto ore. I braccianti occupano le terre non coltivate, soprattutto al Sud. Molti guardano alla Russia dei soviet e sperano nella rivoluzione.",
+      "Tra il 1919 e il 1920 scioperi e proteste attraversano il paese: è il Biennio rosso. Rosso è il colore del socialismo. Gli operai chiedono salari più alti e la giornata di otto ore, che ottengono già nel 1919. I braccianti occupano le terre non coltivate, soprattutto al Sud. Molti guardano alla Russia dei soviet e sperano nella rivoluzione.",
       "Il momento più teso è il settembre 1920. Alcuni industriali chiudono gli stabilimenti: è la serrata. Gli operai metalmeccanici rispondono occupando le fabbriche, che difendono con le armi. Il capo del governo è di nuovo Giolitti. Non manda l’esercito e fa da mediatore. Gli operai ottengono aumenti di salario e lasciano le fabbriche.",
       "La rivoluzione non c’è stata, ma la paura resta. Industriali e grandi proprietari terrieri, detti agrari, non si fidano più dello Stato liberale. Anche il ceto medio, impoverito dall’inflazione, teme il «pericolo rosso». Molti di loro cominceranno ad appoggiare il fascismo.",
-      "Il Partito socialista intanto si divide. I riformisti di Turati vogliono riforme graduali, i massimalisti vogliono la rivoluzione. Lenin chiede ai partiti della Terza Internazionale di espellere i riformisti e di chiamarsi comunisti. Al congresso di Livorno, nel gennaio 1921, la maggioranza rifiuta. La minoranza esce e fonda il Partito comunista d’Italia, con Amadeo Bordiga, Antonio Gramsci e Palmiro Togliatti. La sinistra è più debole proprio mentre cresce il fascismo.",
+      "Il Partito socialista intanto si divide. I riformisti di Filippo Turati vogliono riforme graduali, i massimalisti vogliono la rivoluzione. Lenin guida la Terza Internazionale, l’organizzazione che riunisce i partiti rivoluzionari. Chiede ai partiti che ne fanno parte di espellere i riformisti e di chiamarsi comunisti. Al congresso di Livorno, nel gennaio 1921, la maggioranza dei socialisti rifiuta. La minoranza esce e fonda il Partito comunista d’Italia, con Amadeo Bordiga, Antonio Gramsci e Palmiro Togliatti. La sinistra è più debole proprio mentre cresce il fascismo.",
     ],
     title: "Il Biennio rosso e la nascita del Partito comunista",
     unit,
   }),
   topic({
+    after: ["s05.biennio"],
     id: "s05.fiume",
     items: [
       recall(
@@ -126,7 +127,7 @@ export const fascismo = [
         "s05.fiume.capo",
         "Quale poeta guida l’occupazione di Fiume?",
         "Gabriele D’Annunzio",
-        ["D’Annunzio", "Dannunzio", "Gabriele Dannunzio"]
+        ["D’Annunzio", "Dannunzio", "Gabriele Dannunzio", "il poeta D’Annunzio"]
       ),
       recall("s05.fiume.anno", "In che anno D’Annunzio occupa Fiume?", "1919"),
       recall(
@@ -144,7 +145,7 @@ export const fascismo = [
       explain(
         "s05.fiume.mutilata",
         "Che cosa si intende per «vittoria mutilata» e che cosa volevano le destre nel dopoguerra?",
-        "L’Italia ha vinto la guerra e ha ottenuto Trento, Trieste e l’Alto Adige. I nazionalisti però vogliono anche la Dalmazia, promessa dal patto di Londra, e la città di Fiume, abitata in maggioranza da italiani. Alla conferenza di Parigi il presidente americano Wilson si oppone, e la delegazione italiana non ottiene nulla. D’Annunzio parla allora di «vittoria mutilata». Le destre, cioè nazionalisti, reduci e parte dell’esercito, vogliono un’Italia grande potenza e uno Stato forte, e disprezzano il Parlamento e i socialisti.",
+        "L’Italia ha vinto la guerra e ha ottenuto Trento, Trieste e l’Alto Adige. I nazionalisti però vogliono anche la Dalmazia, promessa dal patto di Londra del 1915, e la città di Fiume, abitata in maggioranza da italiani. Alla conferenza di Parigi il presidente americano Wilson si oppone, e la delegazione italiana non ottiene nulla. D’Annunzio parla allora di «vittoria mutilata». Le destre, cioè nazionalisti, reduci e parte dell’esercito, vogliono un’Italia grande potenza e uno Stato forte, e disprezzano il Parlamento e i socialisti.",
         [
           [
             "terre",
@@ -167,7 +168,7 @@ export const fascismo = [
       explain(
         "s05.fiume.impresa",
         "Come si svolge l’occupazione di Fiume e perché è importante?",
-        "Il 12 settembre 1919 D’Annunzio, alla testa di soldati ribelli e volontari, occupa Fiume e la dichiara annessa all’Italia. Il governo Nitti non usa la forza e l’occupazione dura più di un anno. Nel novembre 1920 il trattato di Rapallo fa di Fiume una città libera; D’Annunzio non lo accetta e a Natale Giolitti lo fa cacciare dall’esercito. L’impresa è importante perché mostra la debolezza dello Stato liberale: una parte dell’esercito disobbedisce e resta impunita. Inoltre a Fiume nascono riti politici, come i discorsi alla folla, che il fascismo riprenderà.",
+        "Il 12 settembre 1919 D’Annunzio, alla testa di soldati ribelli e volontari, occupa Fiume e la dichiara annessa all’Italia. Il governo Nitti non usa la forza e l’occupazione dura più di un anno. Nel novembre 1920 il trattato di Rapallo fa di Fiume una città libera; D’Annunzio non lo accetta e a Natale Giolitti lo fa cacciare dall’esercito: è il «Natale di sangue». L’impresa è importante perché mostra la debolezza dello Stato liberale: una parte dell’esercito disobbedisce e resta impunita. Inoltre a Fiume nascono riti politici, come i discorsi alla folla, che il fascismo riprenderà.",
         [
           [
             "fatti",
@@ -230,9 +231,9 @@ export const fascismo = [
       ),
       recall(
         "s05.fasci.giornale",
-        "Quale giornale fonda Mussolini nel 1914, dopo l’espulsione dal Partito socialista?",
+        "Quale giornale fonda Mussolini nel novembre 1914, dopo aver lasciato l’«Avanti!»?",
         "Il Popolo d’Italia",
-        ["Popolo d’Italia", "Il Popolo d Italia", "Popolo d Italia"]
+        ["Popolo d’Italia", "Il Popolo dItalia", "Popolo dItalia"]
       ),
       recall(
         "s05.fasci.camicie",
@@ -254,7 +255,7 @@ export const fascismo = [
       explain(
         "s05.fasci.svolta",
         "Come cambia il fascismo tra il 1919 e il 1921?",
-        "Nel marzo 1919 Mussolini fonda a Milano i Fasci di combattimento, un piccolo movimento di reduci, Arditi e nazionalisti. Il programma di San Sepolcro mescola richieste di sinistra, come le otto ore e la repubblica, e idee nazionaliste. Alle elezioni del 1919 i Fasci non eleggono nessuno. Dalla fine del 1920 Mussolini abbandona le idee di sinistra e si presenta come difensore della proprietà e della nazione contro i socialisti. Con le squadre d’azione e i soldi degli agrari il movimento cresce: nel 1921 entra in Parlamento con 35 deputati e diventa il Partito nazionale fascista.",
+        "Nel marzo 1919 Mussolini fonda a Milano i Fasci di combattimento, un piccolo movimento di reduci, Arditi e nazionalisti. Il programma di San Sepolcro mescola richieste di sinistra, come le otto ore e la repubblica, e idee nazionaliste. Alle elezioni del 1919 i Fasci non eleggono nessuno. Dalla fine del 1920 Mussolini abbandona le idee di sinistra e si presenta come difensore della proprietà e della nazione contro i socialisti. Con le squadre d’azione e i soldi degli agrari il movimento cresce: nel 1921 entra in Parlamento con 35 deputati, eletti nei blocchi nazionali di Giolitti, e diventa il Partito nazionale fascista.",
         [
           [
             "origini",
@@ -302,12 +303,12 @@ export const fascismo = [
       ),
     ],
     lesson: [
-      "Benito Mussolini viene dal socialismo. Nel 1912 dirige l’«Avanti!», il giornale del partito. Nel 1914 vuole l’entrata in guerra dell’Italia e il partito lo espelle. Fonda allora un suo giornale, «Il Popolo d’Italia».",
+      "Benito Mussolini viene dal socialismo. Nel 1912 dirige l’«Avanti!», il giornale del partito. Nel 1914 vuole l’entrata in guerra dell’Italia e lascia l’«Avanti!». Fonda allora un suo giornale, «Il Popolo d’Italia», e il partito lo espelle.",
       "Il 23 marzo 1919, a Milano, Mussolini fonda i Fasci di combattimento. La riunione si tiene in piazza San Sepolcro. Aderiscono reduci, nazionalisti e Arditi, gli ex soldati dei reparti d’assalto. Il programma di San Sepolcro è confuso: chiede le otto ore e la repubblica, come la sinistra, ma è anche nazionalista. Alle elezioni del 1919 i Fasci non eleggono nessun deputato.",
       "Dalla fine del 1920 Mussolini cambia strada. Lascia cadere le idee di sinistra. Si presenta come il difensore della proprietà privata e della nazione contro i socialisti. Trova così l’appoggio di chi ha avuto paura durante il Biennio rosso.",
       "Lo strumento sono le squadre d’azione, formate da uomini armati in camicia nera. Fanno «spedizioni punitive»: bruciano Camere del lavoro, cooperative, sedi di leghe contadine e di giornali. Picchiano con il manganello e uccidono. Colpiscono i socialisti e anche le leghe cattoliche. È lo squadrismo. Nasce nella Pianura Padana, dove gli agrari lo finanziano: per questo si parla di fascismo agrario. I capi locali sono detti ras: Italo Balbo a Ferrara, Dino Grandi a Bologna, Roberto Farinacci a Cremona.",
       "Lo squadrismo ha successo per più motivi. Polizia e magistratura spesso lasciano fare. I socialisti sono divisi e non organizzano una difesa. I liberali pensano di usare i fascisti contro la sinistra e di controllarli dopo. Nelle elezioni del maggio 1921 Giolitti li accoglie nelle sue liste, i «blocchi nazionali». Entrano alla Camera 35 fascisti, tra cui Mussolini.",
-      "Nel novembre 1921 il movimento diventa un partito: il Partito nazionale fascista (PNF). Mussolini ne è il capo. Il partito rinuncia alla repubblica, per non avere contro il re. Non rinuncia alle squadre.",
+      "Nel novembre 1921 il movimento diventa un partito: il Partito nazionale fascista (PNF). Mussolini ne è il capo. Mussolini mette da parte l’idea della repubblica, per non avere contro il re. Non rinuncia però alle squadre.",
     ],
     title: "I Fasci di combattimento e lo squadrismo",
     unit,
@@ -335,13 +336,23 @@ export const fascismo = [
           "Vittorio Emanuele terzo",
           "Vittorio Emanuele 3",
           "re Vittorio Emanuele III",
+          "il re Vittorio Emanuele III",
+          "Vittorio Emanuele III di Savoia",
+          "re Vittorio Emanuele terzo",
+          "Vittorio Emanuele",
+          "re Vittorio Emanuele",
         ]
       ),
       recall(
         "s05.marcia.assedio",
         "Come si chiama il provvedimento di emergenza, chiesto da Facta, che dà i poteri all’esercito?",
         "Stato d’assedio",
-        ["lo stato d’assedio", "stato di assedio", "lo stato di assedio"]
+        [
+          "lo stato d’assedio",
+          "stato di assedio",
+          "lo stato di assedio",
+          "stato dassedio",
+        ]
       ),
       recall(
         "s05.marcia.quadrumviri",
@@ -354,6 +365,17 @@ export const fascismo = [
         "Con quale nome è noto il discorso con cui Mussolini presenta il suo governo alla Camera, il 16 novembre 1922?",
         "Discorso del bivacco",
         ["il discorso del bivacco", "bivacco"]
+      ),
+      recall(
+        "s05.marcia.granconsiglio",
+        "Come si chiama l’organo del partito fascista, creato nel dicembre 1922, che decide la linea del governo?",
+        "Gran Consiglio del fascismo",
+        [
+          "il Gran Consiglio del fascismo",
+          "Gran Consiglio",
+          "il Gran Consiglio",
+          "Gran Consiglio fascista",
+        ]
       ),
       explain(
         "s05.marcia.come",
@@ -407,7 +429,7 @@ export const fascismo = [
     ],
     lesson: [
       "Nel 1922 lo Stato liberale è molto debole. I governi cambiano in fretta. Da febbraio il presidente del Consiglio è Luigi Facta, un uomo vicino a Giolitti con poca autorità. In estate uno sciopero generale contro le violenze fasciste fallisce. Mussolini segue due strade insieme: tratta con i politici liberali e minaccia con le squadre.",
-      "Alla fine di ottobre organizza la marcia su Roma. La guidano quattro capi, i quadrumviri: Italo Balbo, Emilio De Bono, Cesare Maria De Vecchi e Michele Bianchi. Tra il 27 e il 28 ottobre le camicie nere occupano poste, stazioni e prefetture in molte città. Poi si dirigono verso la capitale. Mussolini resta a Milano.",
+      "Alla fine di ottobre organizza la marcia su Roma. La guidano quattro capi, i quadrumviri: Italo Balbo, Emilio De Bono, Cesare Maria De Vecchi e Michele Bianchi. Tra il 27 e il 28 ottobre le camicie nere occupano poste, stazioni e prefetture in molte città. Poi si dirigono verso la capitale. Per questo la marcia su Roma si ricorda con la data del 28 ottobre 1922. Mussolini resta a Milano.",
       "La marcia è una pressione, non una vera battaglia. L’esercito potrebbe fermare le squadre senza difficoltà. Facta chiede al re di firmare lo stato d’assedio, che dà i poteri all’esercito. Il re Vittorio Emanuele III rifiuta. Facta si dimette. Il 30 ottobre 1922 il re dà a Mussolini l’incarico di formare il governo.",
       "Il primo governo Mussolini è una coalizione. I ministri fascisti sono pochi. Ci sono anche liberali, popolari e nazionalisti. Il 16 novembre Mussolini si presenta alla Camera con il «discorso del bivacco». Dice che avrebbe potuto trasformare l’aula in un accampamento per le sue squadre. La Camera gli dà lo stesso la fiducia e poi i pieni poteri.",
       "Nei mesi seguenti Mussolini crea due organi nuovi. Il Gran Consiglio del fascismo (dicembre 1922) è un organo del partito, ma decide la linea del governo. La Milizia volontaria per la sicurezza nazionale (1923) trasforma le squadre in un corpo armato dello Stato, agli ordini di Mussolini. Gli storici parlano di «doppio binario»: rispetto apparente delle regole e minaccia continua della violenza.",
@@ -451,6 +473,8 @@ export const fascismo = [
           "Aventino",
           "l’Aventino",
           "secessione aventiniana",
+          "la secessione aventiniana",
+          "secessione sull’Aventino",
         ]
       ),
       recall(
@@ -507,7 +531,7 @@ export const fascismo = [
     ],
     lesson: [
       "Mussolini vuole una maggioranza sicura in Parlamento. Nel novembre 1923 fa approvare una nuova legge elettorale, la legge Acerbo. La lista più votata, se supera il 25% dei voti, ottiene due terzi dei seggi. Nell’aprile 1924 si vota. I fascisti si presentano con liberali e altri alleati in una lista unica, il «listone». Il listone vince con circa il 65% dei voti, tra violenze e brogli. I brogli sono imbrogli nel voto e nel conteggio.",
-      "Il 30 maggio 1924 il deputato Giacomo Matteotti parla alla Camera. È il segretario del Partito socialista unitario, il partito dei riformisti. Denuncia le violenze e i brogli e chiede di annullare le elezioni. Il 10 giugno viene rapito a Roma da una squadra fascista e ucciso. Il suo corpo è ritrovato in agosto.",
+      "Il 30 maggio 1924 il deputato Giacomo Matteotti parla alla Camera. È il segretario del Partito socialista unitario, il partito dei riformisti usciti dal Partito socialista nel 1922. Denuncia le violenze e i brogli e chiede di annullare le elezioni. Il 10 giugno viene rapito a Roma da una squadra fascista e ucciso. Il suo corpo è ritrovato in agosto.",
       "Il paese è scosso. I grandi giornali accusano il governo. Anche molti alleati liberali prendono le distanze. Per la prima volta Mussolini rischia di cadere.",
       "I deputati dell’opposizione decidono di non partecipare più ai lavori del Parlamento. È la secessione dell’Aventino. Il nome ricorda il colle su cui la plebe dell’antica Roma si ritirava per protesta. Sperano che il re tolga l’incarico a Mussolini. Ma la protesta resta solo morale. Le opposizioni sono divise e non chiamano il paese alla lotta. Il re non interviene.",
       "I fascisti più duri chiedono a Mussolini di farla finita con le opposizioni. Il 3 gennaio 1925 Mussolini parla alla Camera. Dichiara di assumersi da solo «la responsabilità politica, morale, storica» di quanto è avvenuto. Minaccia di usare la forza. Nessuno reagisce. Da questo discorso comincia la dittatura.",
@@ -535,7 +559,7 @@ export const fascismo = [
         "s05.fascistissime.ovra",
         "Con quale sigla è nota la polizia politica del regime fascista?",
         "OVRA",
-        ["l’OVRA"]
+        ["l’OVRA", "lOVRA", "O.V.R.A."]
       ),
       recall(
         "s05.fascistissime.tribunale",
@@ -604,7 +628,8 @@ export const fascismo = [
       "Dopo il discorso del 3 gennaio 1925 Mussolini costruisce la dittatura. Lo fa con una serie di leggi approvate tra il 1925 e il 1926: le leggi fascistissime. Le prepara il giurista Alfredo Rocco. Lo Statuto albertino, la costituzione del regno, non viene abolito. Resta però una forma vuota.",
       "Cambiano i poteri dello Stato. Il capo del governo risponde solo al re, non più al Parlamento. Il governo può fare le leggi da solo. Nei Comuni il sindaco eletto è sostituito dal podestà, nominato dal governo.",
       "Scompaiono le libertà. Sono ammessi solo i sindacati fascisti e lo sciopero è vietato. Nell’autunno 1926, dopo un attentato a Mussolini, vengono sciolti tutti i partiti tranne il Partito nazionale fascista. I giornali di opposizione sono chiusi. I deputati dell’Aventino perdono il seggio.",
-      "Nasce un apparato di repressione. L’OVRA è la polizia politica. Il Tribunale speciale per la difesa dello Stato giudica gli oppositori. Torna la pena di morte. Molti antifascisti sono mandati al confino: devono vivere sorvegliati in isole o paesi sperduti. Antonio Gramsci, capo dei comunisti, è arrestato nel 1926 e muore nel 1937 dopo anni di carcere. Altri fuggono all’estero, soprattutto in Francia: sono i fuoriusciti.",
+      "Dal 1926 nasce anche un apparato di repressione. Il Tribunale speciale per la difesa dello Stato giudica gli oppositori. Torna la pena di morte per i reati contro lo Stato. Dal 1927 la polizia politica, l’OVRA, sorveglia e arresta gli antifascisti.",
+      "Molti antifascisti sono mandati al confino: devono vivere sorvegliati in isole o paesi sperduti. Antonio Gramsci, capo dei comunisti, è arrestato nel 1926 e muore nel 1937 dopo anni di carcere. Altri fuggono all’estero, soprattutto in Francia: sono i fuoriusciti.",
       "Nel 1928 il Gran Consiglio del fascismo diventa un organo dello Stato. Una nuova legge elettorale prevede una sola lista: si può votare solo «sì» o «no». Nel 1929 il «sì» vince con quasi tutti i voti. L’Italia è uno Stato a partito unico. Restano però il re e la Chiesa, due poteri che Mussolini non può eliminare.",
     ],
     title: "Le leggi fascistissime e la dittatura",
@@ -623,7 +648,13 @@ export const fascismo = [
         "s05.consenso.papa",
         "Quale papa regna quando vengono firmati i Patti lateranensi?",
         "Pio XI",
-        ["papa Pio XI", "Pio undicesimo", "Pio 11"]
+        [
+          "papa Pio XI",
+          "Pio undicesimo",
+          "Pio 11",
+          "papa Pio undicesimo",
+          "papa Pio 11",
+        ]
       ),
       recall(
         "s05.consenso.vaticano",
@@ -641,7 +672,7 @@ export const fascismo = [
       ),
       recall(
         "s05.consenso.concordato",
-        "Come si chiama la parte dei Patti lateranensi che fa del cattolicesimo la religione dello Stato?",
+        "Come si chiama la parte dei Patti lateranensi che regola i rapporti tra Stato e Chiesa in Italia, come il matrimonio e l’insegnamento della religione?",
         "Concordato",
         ["il Concordato"]
       ),
@@ -655,12 +686,25 @@ export const fascismo = [
         "s05.consenso.luce",
         "Quale istituto produceva i cinegiornali proiettati nei cinema prima dei film?",
         "Istituto Luce",
-        ["l’Istituto Luce", "Luce"]
+        ["l’Istituto Luce", "Luce", "Istituto nazionale Luce"]
+      ),
+      recall(
+        "s05.consenso.dopolavoro",
+        "Quale organizzazione fascista si occupa del tempo libero dei lavoratori, con gite, sport e spettacoli?",
+        "Opera nazionale Dopolavoro",
+        [
+          "l’Opera nazionale Dopolavoro",
+          "Dopolavoro",
+          "il Dopolavoro",
+          "OND",
+          "Opera nazionale del Dopolavoro",
+          "l’Opera nazionale del Dopolavoro",
+        ]
       ),
       explain(
         "s05.consenso.patti",
         "Che cosa stabiliscono i Patti lateranensi e perché convengono a Mussolini?",
-        "I Patti lateranensi sono firmati l’11 febbraio 1929 da Mussolini e dal cardinale Gasparri, per conto di papa Pio XI. Chiudono il conflitto tra Stato e Chiesa aperto dalla presa di Roma del 1870. Con il trattato la Chiesa riconosce il Regno d’Italia con Roma capitale e l’Italia riconosce lo Stato della Città del Vaticano. Una convenzione finanziaria risarcisce la Chiesa. Con il concordato il cattolicesimo diventa religione di Stato, il matrimonio in chiesa vale anche per lo Stato e la religione si insegna nelle scuole. Mussolini ottiene così l’appoggio della Chiesa e il consenso dei cattolici.",
+        "I Patti lateranensi sono firmati l’11 febbraio 1929 da Mussolini e dal cardinale Gasparri, per conto di papa Pio XI. Chiudono il conflitto tra Stato e Chiesa aperto dalla presa di Roma del 1870. Con il trattato la Chiesa riconosce il Regno d’Italia con Roma capitale e l’Italia riconosce lo Stato della Città del Vaticano. Una convenzione finanziaria risarcisce la Chiesa. Il concordato regola i rapporti tra Stato e Chiesa in Italia: il cattolicesimo è la sola religione dello Stato, il matrimonio in chiesa vale anche per lo Stato e la religione si insegna nelle scuole. Mussolini ottiene così l’appoggio della Chiesa e il consenso dei cattolici.",
         [
           [
             "riconoscimento",
@@ -675,7 +719,7 @@ export const fascismo = [
           ["anno", "Colloca i Patti nel 1929"],
           [
             "concordato",
-            "Indica un contenuto del concordato: religione di Stato, matrimonio religioso o religione a scuola",
+            "Indica un contenuto che riguarda la religione: cattolicesimo religione di Stato, matrimonio in chiesa valido per lo Stato o religione a scuola",
           ],
           ["conflitto", "Ricorda che il conflitto durava dal 1870"],
           ["denaro", "Ricorda il risarcimento in denaro alla Chiesa"],
@@ -711,8 +755,9 @@ export const fascismo = [
     lesson: [
       "Il fascismo non governa solo con la paura. Cerca il consenso, cioè l’approvazione della gente. Mussolini si fa chiamare duce, che significa capo e guida. Parla alla folla dal balcone di Palazzo Venezia, a Roma. Il suo ritratto e le sue frasi sono dappertutto. Il regime si richiama alla Roma antica: da lì vengono il fascio littorio e il saluto romano.",
       "Un passo decisivo è la pace con la Chiesa. Stato e Chiesa sono in conflitto dalla presa di Roma del 1870. L’11 febbraio 1929 Mussolini e il cardinale Pietro Gasparri, per conto di papa Pio XI, firmano i Patti lateranensi. Il nome viene dal palazzo del Laterano.",
-      "I Patti hanno tre parti. Con il trattato la Chiesa riconosce il Regno d’Italia con Roma capitale, e l’Italia riconosce lo Stato della Città del Vaticano. Con la convenzione finanziaria l’Italia paga un risarcimento per la perdita dello Stato pontificio. Con il concordato il cattolicesimo diventa religione di Stato. Il matrimonio in chiesa vale anche per lo Stato e la religione si insegna nelle scuole. Mussolini ottiene l’appoggio della Chiesa e di milioni di cattolici.",
-      "Il regime vuole formare i giovani. La scuola è controllata e dal 1930 le elementari usano un libro unico di Stato. Bambini e ragazzi entrano nell’Opera nazionale Balilla. Tra gli otto e i quattordici anni i maschi sono Balilla, poi Avanguardisti. Le bambine sono Piccole italiane. Portano la divisa, fanno ginnastica ed esercizi militari. Il motto è «credere, obbedire, combattere». Nel 1931 i professori universitari devono giurare fedeltà al regime: solo dodici rifiutano.",
+      "I Patti hanno tre parti. Con il trattato la Chiesa riconosce il Regno d’Italia con Roma capitale, e l’Italia riconosce lo Stato della Città del Vaticano. Con la convenzione finanziaria l’Italia paga un risarcimento per la perdita dello Stato pontificio.",
+      "La terza parte è il concordato, che regola i rapporti tra Stato e Chiesa in Italia. Il cattolicesimo è confermato come sola religione dello Stato. Il matrimonio in chiesa vale anche per lo Stato e la religione si insegna nelle scuole. Mussolini ottiene così l’appoggio della Chiesa e di milioni di cattolici.",
+      "Il regime vuole formare i giovani. La scuola è controllata e dal 1930 le elementari usano un libro unico di Stato. Bambini e ragazzi entrano nell’Opera nazionale Balilla, nata nel 1926. Tra gli otto e i quattordici anni i maschi sono Balilla, poi Avanguardisti. Le bambine sono Piccole italiane. Portano la divisa, fanno ginnastica ed esercizi militari. Imparano il motto fascista «credere, obbedire, combattere». Nel 1931 i professori universitari devono giurare fedeltà al regime: su più di mille, solo una dozzina rifiuta.",
       "Il regime usa i nuovi mezzi di comunicazione di massa. La radio di Stato trasmette i discorsi del duce. Nei cinema, prima del film, passano i cinegiornali dell’Istituto Luce. I giornali ricevono ordini su che cosa scrivere. L’Opera nazionale Dopolavoro organizza il tempo libero dei lavoratori: gite, sport, spettacoli.",
       "Anche la famiglia è coinvolta. Mussolini vuole più nascite: è la battaglia demografica. Le famiglie numerose ricevono premi. La donna deve essere soprattutto moglie e madre. Negli anni Trenta il consenso è largo. Ma è un consenso costruito senza libertà: chi non è d’accordo non può dirlo.",
     ],
@@ -766,7 +811,13 @@ export const fascismo = [
         "s05.economia.autarchia",
         "Come si chiama la politica che punta a produrre tutto in Italia, senza importare dall’estero?",
         "Autarchia",
-        ["l’autarchia"]
+        ["l’autarchia", "autarchia economica"]
+      ),
+      recall(
+        "s05.economia.carta",
+        "Come si chiama il documento del 1927 che fissa i principi del corporativismo fascista?",
+        "Carta del lavoro",
+        ["la Carta del lavoro"]
       ),
       explain(
         "s05.economia.fasi",
@@ -844,7 +895,11 @@ export const fascismo = [
           "Haile Selassie I",
           "Selassié",
           "il negus Hailé Selassié",
+          "negus Hailé Selassié",
+          "Hailé Selassié I",
           "Ailé Selassié",
+          "Hailé Sellassié",
+          "Haile Sellassie I",
         ]
       ),
       recall(
@@ -862,7 +917,12 @@ export const fascismo = [
         "s05.etiopia.societa",
         "Quale organizzazione internazionale condanna l’Italia per l’aggressione all’Etiopia?",
         "Società delle Nazioni",
-        ["la Società delle Nazioni", "SdN", "Lega delle Nazioni"]
+        [
+          "la Società delle Nazioni",
+          "SdN",
+          "Lega delle Nazioni",
+          "la Lega delle Nazioni",
+        ]
       ),
       recall(
         "s05.etiopia.sanzioni",
@@ -893,7 +953,7 @@ export const fascismo = [
       explain(
         "s05.etiopia.conseguenze",
         "Quali conseguenze ha la guerra d’Etiopia per l’Italia?",
-        "La Società delle Nazioni condanna l’aggressione e decide sanzioni economiche contro l’Italia. Le sanzioni sono poco efficaci, perché non riguardano il petrolio e molti Stati non le applicano. La propaganda le usa per unire il paese attorno al duce: è il momento di massimo consenso. In economia il regime risponde con l’autarchia. In politica estera l’Italia si allontana da Francia e Gran Bretagna e si avvicina alla Germania di Hitler, che non aveva applicato le sanzioni.",
+        "La Società delle Nazioni condanna l’aggressione e decide sanzioni economiche contro l’Italia. Le sanzioni sono poco efficaci, perché non riguardano il petrolio e paesi come la Germania e gli Stati Uniti non le applicano. La propaganda le usa per unire il paese attorno al duce: è il momento di massimo consenso. In economia il regime risponde con l’autarchia. In politica estera l’Italia si allontana da Francia e Gran Bretagna e si avvicina alla Germania di Hitler, che non aveva applicato le sanzioni.",
         [
           [
             "sanzioni",
@@ -943,9 +1003,9 @@ export const fascismo = [
     ],
     lesson: [
       "Negli anni Venti la politica estera di Mussolini è prudente. Negli anni Trenta cambia. Mussolini vuole un impero. Cerca prestigio per il regime e la rivincita della sconfitta di Adua del 1896. Promette terra ai contadini italiani. Una guerra vittoriosa serve anche a far dimenticare le difficoltà economiche.",
-      "L’obiettivo è l’Etiopia, uno Stato africano indipendente e membro della Società delle Nazioni. Il suo imperatore, detto negus, è Hailé Selassié. Il 3 ottobre 1935 l’Italia attacca partendo dalle sue colonie, Eritrea e Somalia. I comandanti sono Pietro Badoglio e Rodolfo Graziani. L’esercito italiano è molto più forte. Usa gli aerei e anche i gas, vietati dagli accordi internazionali. Colpisce anche la popolazione civile.",
+      "L’obiettivo è l’Etiopia, uno Stato africano indipendente e membro della Società delle Nazioni. Il suo imperatore, detto negus, è Hailé Selassié. Il 3 ottobre 1935 l’Italia attacca partendo dalle sue colonie, Eritrea e Somalia. I comandanti principali sono Pietro Badoglio, a nord, e Rodolfo Graziani, a sud. L’esercito italiano è molto più forte. Usa gli aerei e anche i gas, vietati dagli accordi internazionali. Colpisce anche la popolazione civile.",
       "Il 5 maggio 1936 le truppe italiane entrano nella capitale, Addis Abeba. Il negus va in esilio. Il 9 maggio Mussolini proclama l’Impero. Il re Vittorio Emanuele III prende il titolo di imperatore d’Etiopia. La resistenza etiope però continua, e gli italiani la reprimono con durezza.",
-      "La Società delle Nazioni condanna l’aggressione. Decide contro l’Italia le sanzioni economiche: gli Stati membri non devono venderle alcune merci. Le sanzioni non riguardano però il petrolio, e paesi come la Germania e gli Stati Uniti non le applicano. Hanno poco effetto. La propaganda le usa per unire gli italiani attorno al duce. È il momento di massimo consenso. Il regime risponde con l’autarchia.",
+      "La Società delle Nazioni condanna l’aggressione. Decide contro l’Italia le sanzioni economiche: gli Stati membri non devono venderle alcune merci. Le sanzioni non riguardano però il petrolio. Inoltre la Germania e gli Stati Uniti non fanno parte della Società e continuano a commerciare con l’Italia. Le sanzioni hanno quindi poco effetto. La propaganda le usa per unire gli italiani attorno al duce. È il momento di massimo consenso. Il regime risponde con l’autarchia.",
       "La guerra cambia le alleanze. L’Italia si allontana da Francia e Gran Bretagna e si avvicina alla Germania di Hitler. Da questa strada verranno l’alleanza con il nazismo, le leggi razziali del 1938 e la guerra.",
     ],
     title: "La conquista dell’Etiopia",

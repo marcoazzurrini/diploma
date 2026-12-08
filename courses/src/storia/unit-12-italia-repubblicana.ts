@@ -27,13 +27,22 @@ export const italiaRepubblicana = [
         "s12.dopoguerra.cln",
         "Che cosa significa la sigla CLN?",
         "Comitato di liberazione nazionale",
-        ["il Comitato di liberazione nazionale"]
+        [
+          "il Comitato di liberazione nazionale",
+          "Comitati di liberazione nazionale",
+        ]
       ),
       recall(
         "s12.dopoguerra.dc",
         "Quale partito di massa raccoglieva il mondo cattolico?",
         "Democrazia cristiana",
-        ["la Democrazia cristiana", "DC", "la DC"]
+        [
+          "la Democrazia cristiana",
+          "DC",
+          "la DC",
+          "Democrazia cristiana (DC)",
+          "la Democrazia cristiana (DC)",
+        ]
       ),
       recall(
         "s12.dopoguerra.togliatti",
@@ -43,7 +52,7 @@ export const italiaRepubblicana = [
       ),
       recall(
         "s12.dopoguerra.nenni",
-        "Chi era il capo dei socialisti nel dopoguerra?",
+        "Chi guidava il Partito socialista nel dopoguerra?",
         "Pietro Nenni",
         ["Nenni"]
       ),
@@ -93,8 +102,8 @@ export const italiaRepubblicana = [
       "Ci sono anche ferite morali. Il paese esce da vent’anni di dittatura. Nel Centro-Nord la lotta contro i nazifascisti è stata anche una guerra civile tra italiani.",
       "A governare sono i partiti antifascisti, uniti nel CLN, il Comitato di liberazione nazionale. Si parla di governi di unità nazionale, perché questi partiti governano tutti insieme. Il primo, dal giugno 1945, è guidato da Ferruccio Parri, capo partigiano del Partito d’Azione. Parri vuole allontanare i fascisti dagli uffici pubblici, ma i partiti moderati lo giudicano troppo di sinistra. A novembre si dimette.",
       "Nel dicembre 1945 diventa presidente del Consiglio Alcide De Gasperi, capo della Democrazia cristiana. Guiderà i governi italiani fino al 1953. Comincia la ricostruzione del paese.",
-      "La politica è ormai dominata da tre partiti di massa, cioè partiti con moltissimi iscritti e sedi ovunque. La Democrazia cristiana (DC) raccoglie i cattolici ed è l’erede del Partito popolare di don Sturzo. Il Partito comunista (PCI), guidato da Palmiro Togliatti, e il Partito socialista (PSI), guidato da Pietro Nenni, rappresentano il movimento operaio.",
-      "Ci sono poi partiti più piccoli: i liberali, i repubblicani, il Partito d’Azione. A destra nasce nel 1946 il Movimento sociale italiano, formato da nostalgici del fascismo.",
+      "La politica è ormai dominata da tre partiti di massa, cioè partiti con moltissimi iscritti e sedi ovunque. La Democrazia cristiana (DC) raccoglie i cattolici ed è sostenuta dalla Chiesa. È l’erede del Partito popolare di don Sturzo. Il Partito comunista (PCI), guidato da Palmiro Togliatti, e il Partito socialista (PSI), guidato da Pietro Nenni, rappresentano il movimento operaio.",
+      "Ci sono poi partiti più piccoli: i liberali, i repubblicani, il Partito d’Azione. A destra nasce nel 1946 il Movimento sociale italiano, formato da nostalgici del fascismo. Per riportare la pace nel paese, nel giugno 1946 il ministro della Giustizia Togliatti firma un’amnistia: molti fascisti sotto processo o condannati tornano liberi.",
     ],
     title: "L’Italia nel 1945 e i governi di unità nazionale",
     unit,
@@ -110,9 +119,25 @@ export const italiaRepubblicana = [
       ),
       recall(
         "s12.referendum.giorno",
-        "In quale giorno dell’anno si celebra la festa della Repubblica, in ricordo del referendum?",
+        "In quale giorno e mese del 1946 si votò il referendum tra monarchia e repubblica? Oggi quel giorno è la festa della Repubblica.",
         "2 giugno",
-        ["il 2 giugno", "due giugno", "il due giugno"]
+        [
+          "il 2 giugno",
+          "due giugno",
+          "il due giugno",
+          "2 giugno 1946",
+          "il 2 giugno 1946",
+          "2 giugno del 1946",
+          "il 2 giugno del 1946",
+          "due giugno 1946",
+          "il due giugno 1946",
+          "due giugno del 1946",
+          "il due giugno del 1946",
+          "2/6",
+          "2/6/1946",
+          "02/06",
+          "02/06/1946",
+        ]
       ),
       recall(
         "s12.referendum.re",
@@ -122,7 +147,9 @@ export const italiaRepubblicana = [
           "Umberto secondo",
           "Umberto 2",
           "re Umberto II",
+          "il re Umberto II",
           "Umberto II di Savoia",
+          "Umberto di Savoia",
         ]
       ),
       recall(
@@ -137,6 +164,11 @@ export const italiaRepubblicana = [
           "Meridione",
           "l’Italia meridionale",
           "Italia meridionale",
+          "il Sud Italia",
+          "Sud Italia",
+          "al Sud",
+          "il Centro-Sud",
+          "Centro-Sud",
         ]
       ),
       recall(
@@ -144,6 +176,12 @@ export const italiaRepubblicana = [
         "Come si chiama l’assemblea, eletta lo stesso giorno del referendum, che doveva scrivere la Costituzione?",
         "Assemblea costituente",
         ["l’Assemblea costituente", "Costituente", "la Costituente"]
+      ),
+      recall(
+        "s12.referendum.denicola",
+        "Chi fu eletto dall’Assemblea costituente capo provvisorio dello Stato nel 1946?",
+        "Enrico De Nicola",
+        ["De Nicola", "Denicola", "Enrico Denicola"]
       ),
       recall(
         "s12.referendum.donne",
@@ -154,7 +192,7 @@ export const italiaRepubblicana = [
       explain(
         "s12.referendum.cosa",
         "Che cosa accadde il 2 giugno 1946 e perché è una data importante?",
-        "Il 2 giugno 1946 gli italiani votarono due volte. Con il referendum istituzionale scelsero tra monarchia e repubblica: vinse la repubblica con circa il 54% dei voti. Nello stesso giorno elessero l’Assemblea costituente, che doveva scrivere la nuova Costituzione. Erano le prime elezioni libere dopo vent’anni di fascismo. Per la prima volta in un voto nazionale votarono anche le donne. Il re Umberto II lasciò l’Italia.",
+        "Il 2 giugno 1946 gli italiani votarono due volte. Con il referendum istituzionale scelsero tra monarchia e repubblica: vinse la repubblica con circa il 54% dei voti. Nello stesso giorno elessero l’Assemblea costituente, che doveva scrivere la nuova Costituzione. Erano le prime elezioni politiche libere dopo vent’anni di fascismo. Per la prima volta in un voto nazionale votarono anche le donne. Il re Umberto II lasciò l’Italia.",
         [
           [
             "repubblica",
@@ -169,7 +207,7 @@ export const italiaRepubblicana = [
           ["costituente", "Ricorda l’elezione dell’Assemblea costituente"],
           [
             "libere",
-            "Dice che erano le prime elezioni libere dopo il fascismo",
+            "Dice che erano le prime elezioni politiche libere dopo il fascismo",
           ],
           [
             "esilio",
@@ -181,7 +219,7 @@ export const italiaRepubblicana = [
       explain(
         "s12.referendum.perche",
         "Perché nel 1946 la monarchia era messa in discussione e come si divise il paese nel voto?",
-        "Per i partiti di sinistra la monarchia era colpevole quanto Mussolini. Vittorio Emanuele III aveva dato il governo a Mussolini, accettato la dittatura e voluto la guerra. Liberali e parte dei cattolici pensavano invece che la monarchia meritasse ancora fiducia. Per salvarla il re abdicò poco prima del voto in favore del figlio Umberto II. Il paese si divise: il Centro-Nord votò in maggioranza per la repubblica, il Sud per il re.",
+        "Per i partiti di sinistra la monarchia era colpevole quanto Mussolini. Vittorio Emanuele III aveva chiamato Mussolini al governo nel 1922 e poi aveva accettato la dittatura e l’entrata in guerra. Liberali e parte dei cattolici pensavano invece che la monarchia meritasse ancora fiducia. Per salvarla il re abdicò poco prima del voto in favore del figlio Umberto II. Il paese si divise: il Centro-Nord votò in maggioranza per la repubblica, il Sud per il re.",
         [
           [
             "colpe",
@@ -202,11 +240,11 @@ export const italiaRepubblicana = [
       ),
     ],
     lesson: [
-      "Finita la guerra, bisogna decidere la forma dello Stato. Per i partiti di sinistra la monarchia è colpevole quanto Mussolini: ha accettato la dittatura e la guerra. Liberali e parte dei cattolici pensano invece che meriti ancora fiducia.",
-      "Decidono i cittadini con un referendum istituzionale, cioè un voto diretto sulla forma dello Stato. Poco prima del voto Vittorio Emanuele III abdica, cioè rinuncia al trono, in favore del figlio Umberto II. Spera così di salvare la monarchia.",
-      "Si vota il 2 giugno 1946. Votano tutti i maggiorenni, e per la prima volta in un voto nazionale votano anche le donne. Il diritto di voto era stato riconosciuto alle donne nel 1945.",
-      "Vince la repubblica, ma non di molto: circa il 54% contro il 46%. Il Centro-Nord vota in maggioranza per la repubblica, il Sud per il re. Umberto II parte per l’esilio. Il 2 giugno è oggi la festa della Repubblica.",
-      "Nello stesso giorno gli italiani eleggono l’Assemblea costituente, che deve scrivere la nuova Costituzione. Sono le prime elezioni libere dopo vent’anni. La DC ottiene circa il 35% dei voti, i socialisti il 20%, i comunisti il 19%. Tra gli eletti ci sono 21 donne.",
+      "Finita la guerra, bisogna decidere la forma dello Stato. Per i partiti di sinistra la monarchia è colpevole quanto Mussolini. Il re Vittorio Emanuele III ha chiamato Mussolini al governo nel 1922. Poi ha accettato la dittatura e l’entrata in guerra. Liberali e parte dei cattolici pensano invece che la monarchia meriti ancora fiducia.",
+      "Decidono i cittadini con un referendum istituzionale, cioè un voto diretto sulla forma dello Stato. Nel maggio 1946, poco prima del voto, Vittorio Emanuele III abdica, cioè rinuncia al trono, in favore del figlio Umberto II. Spera così di salvare la monarchia.",
+      "Si vota il 2 giugno 1946. Votano tutti i maggiorenni, e per la prima volta in un voto nazionale votano anche le donne. Il diritto di voto è stato riconosciuto alle donne con un decreto del febbraio 1945. Nella primavera del 1946 le donne hanno già votato nelle elezioni comunali.",
+      "Vince la repubblica, ma non di molto: circa il 54% contro il 46%, cioè circa 12,7 milioni di voti contro 10,7. Il Centro-Nord vota in maggioranza per la repubblica, il Sud per il re. Pochi giorni dopo, il 13 giugno, Umberto II parte per l’esilio: è l’ultimo re d’Italia. Il 2 giugno è oggi la festa della Repubblica.",
+      "Nello stesso giorno gli italiani eleggono l’Assemblea costituente, che deve scrivere la nuova Costituzione. Sono le prime elezioni politiche libere dopo vent’anni di fascismo. La DC ottiene circa il 35% dei voti, i socialisti poco più del 20%, i comunisti circa il 19%. Tra gli eletti ci sono 21 donne.",
       "La Costituente elegge Enrico De Nicola capo provvisorio dello Stato. I partiti antifascisti continuano a governare insieme mentre scrivono la Costituzione.",
     ],
     title: "Il referendum del 2 giugno 1946 e l’Assemblea costituente",
@@ -250,13 +288,24 @@ export const italiaRepubblicana = [
         "s12.costituzione.statuto",
         "Come si chiamava la carta concessa da Carlo Alberto nel 1848, in vigore in Italia prima della Costituzione?",
         "Statuto albertino",
-        ["lo Statuto albertino", "Statuto"]
+        ["lo Statuto albertino", "Statuto", "lo Statuto"]
       ),
       recall(
         "s12.costituzione.rigida",
         "Con quale aggettivo si indica una costituzione che si può cambiare solo con una procedura speciale, più difficile di quella delle leggi?",
         "Rigida",
-        ["costituzione rigida", "è rigida"]
+        ["costituzione rigida", "una costituzione rigida", "è rigida", "rigido"]
+      ),
+      recall(
+        "s12.costituzione.flessibile",
+        "Con quale aggettivo si indica una carta, come lo Statuto albertino, che si può cambiare con una legge ordinaria?",
+        "Flessibile",
+        [
+          "costituzione flessibile",
+          "una costituzione flessibile",
+          "è flessibile",
+          "carta flessibile",
+        ]
       ),
       explain(
         "s12.costituzione.principi",
@@ -285,7 +334,7 @@ export const italiaRepubblicana = [
       explain(
         "s12.costituzione.struttura",
         "Come è nata e come è organizzata la Costituzione italiana?",
-        "La Costituzione fu scritta dall’Assemblea costituente, eletta il 2 giugno 1946, in circa un anno e mezzo di lavoro. Fu approvata nel dicembre 1947 ed entrò in vigore il 1° gennaio 1948. Ha 139 articoli. Si apre con i principi fondamentali, gli articoli da 1 a 12. La prima parte riguarda i diritti e i doveri dei cittadini. La seconda parte riguarda l’ordinamento della Repubblica: Parlamento, presidente della Repubblica, governo, magistratura, Regioni e Corte costituzionale.",
+        "La Costituzione fu scritta dall’Assemblea costituente, eletta il 2 giugno 1946, in circa un anno e mezzo di lavoro. Fu approvata il 22 dicembre 1947 ed entrò in vigore il 1° gennaio 1948. Ha 139 articoli. Si apre con i principi fondamentali, gli articoli da 1 a 12. La prima parte riguarda i diritti e i doveri dei cittadini. La seconda parte riguarda l’ordinamento della Repubblica: Parlamento, presidente della Repubblica, governo, magistratura, Regioni e Corte costituzionale.",
         [
           [
             "costituente",
@@ -330,17 +379,19 @@ export const italiaRepubblicana = [
       ),
     ],
     lesson: [
-      "L’Assemblea costituente lavora per circa un anno e mezzo. Approva la Costituzione nel dicembre 1947. La Costituzione entra in vigore il 1° gennaio 1948. È la legge fondamentale dello Stato: tutte le altre leggi devono rispettarla.",
-      "La Costituzione nasce dall’antifascismo e rifiuta ogni dittatura. È un compromesso alto tra tre culture politiche. I liberali portano le libertà e la divisione dei poteri. I cattolici portano la centralità della persona. Socialisti e comunisti portano l’uguaglianza e i diritti sociali, come istruzione, lavoro e salute.",
-      "Gli articoli sono 139. I primi dodici sono i principi fondamentali. L’articolo 1 dice che l’Italia è una repubblica democratica fondata sul lavoro e che la sovranità appartiene al popolo. L’articolo 2 riconosce i diritti inviolabili della persona. L’articolo 3 afferma l’uguaglianza dei cittadini e impegna la Repubblica a renderla reale. L’articolo 11 ripudia la guerra.",
-      "Uno dei punti più discussi è il rapporto con la Chiesa. L’articolo 7 conferma i Patti lateranensi del 1929. Passa anche con il voto dei comunisti.",
+      "L’Assemblea costituente lavora per circa un anno e mezzo. Approva la Costituzione il 22 dicembre 1947. La Costituzione entra in vigore il 1° gennaio 1948. È la legge fondamentale dello Stato: tutte le altre leggi devono rispettarla.",
+      "La Costituzione nasce dall’antifascismo e rifiuta ogni dittatura. È un compromesso tra tre culture politiche. I liberali portano le libertà e la divisione dei poteri. I cattolici portano la centralità della persona. Socialisti e comunisti portano l’uguaglianza e i diritti sociali, come istruzione, lavoro e salute.",
+      "La Costituzione ha 139 articoli. I primi dodici sono i principi fondamentali. L’articolo 1 dice che l’Italia è una repubblica democratica fondata sul lavoro e che la sovranità appartiene al popolo. L’articolo 2 riconosce i diritti inviolabili della persona. L’articolo 3 afferma l’uguaglianza dei cittadini e impegna la Repubblica a renderla reale. L’articolo 11 ripudia la guerra.",
+      "Uno dei punti più discussi è il rapporto con la Chiesa. L’articolo 7 conferma i Patti lateranensi, l’accordo del 1929 tra lo Stato fascista e la Chiesa. Passa anche con il voto dei comunisti, mentre i socialisti votano contro.",
       "Dopo i principi vengono due parti. La prima parte tratta i diritti e i doveri dei cittadini. La seconda tratta l’ordinamento della Repubblica: Parlamento, presidente della Repubblica, governo, magistratura, Regioni e Corte costituzionale.",
-      "Prima valeva lo Statuto albertino, concesso dal re Carlo Alberto nel 1848. Lo Statuto era un dono del sovrano; la Costituzione è votata da un’assemblea eletta dal popolo. Lo Statuto era flessibile: si cambiava con una legge qualsiasi, e così il fascismo lo svuotò senza abolirlo. La Costituzione è rigida: si cambia solo con una procedura speciale, e la Corte costituzionale controlla le leggi.",
+      "Prima valeva lo Statuto albertino, concesso dal re Carlo Alberto nel 1848. Lo Statuto era un dono del sovrano e lasciava al re gran parte del potere. La Costituzione è invece scritta e votata da un’assemblea eletta dal popolo, e la sovranità appartiene al popolo. Inoltre aggiunge l’uguaglianza di tutti i cittadini e i diritti sociali, che lo Statuto non prevedeva.",
+      "C’è un’altra differenza importante. Lo Statuto era flessibile: si poteva cambiare con una legge ordinaria, cioè una legge normale. Così il fascismo lo svuotò senza abolirlo. La Costituzione è rigida: si cambia solo con una procedura speciale, più lunga e difficile. Inoltre la Corte costituzionale controlla le leggi e cancella quelle contrarie alla Costituzione.",
     ],
     title: "La Costituzione della Repubblica",
     unit,
   }),
   topic({
+    after: ["s12.dopoguerra"],
     id: "s12.pace",
     items: [
       recall(
@@ -358,7 +409,13 @@ export const italiaRepubblicana = [
         "s12.pace.istria",
         "A quale Stato l’Italia dovette cedere l’Istria?",
         "Jugoslavia",
-        ["la Jugoslavia", "Iugoslavia", "la Iugoslavia", "alla Jugoslavia"]
+        [
+          "la Jugoslavia",
+          "Iugoslavia",
+          "la Iugoslavia",
+          "alla Jugoslavia",
+          "alla Iugoslavia",
+        ]
       ),
       recall(
         "s12.pace.francia",
@@ -371,10 +428,16 @@ export const italiaRepubblicana = [
         "In che anno Trieste tornò sotto l’amministrazione italiana?",
         "1954"
       ),
+      recall(
+        "s12.pace.zonaa",
+        "Come si chiamava la parte del territorio di Trieste controllata dagli Alleati, che comprendeva la città?",
+        "Zona A",
+        ["la zona A", "A"]
+      ),
       explain(
         "s12.pace.condizioni",
         "Che cosa stabilì per l’Italia il trattato di pace del 1947?",
-        "Il trattato fu firmato a Parigi il 10 febbraio 1947. L’Italia fu trattata come un paese sconfitto, anche se la Resistenza aveva combattuto contro i nazifascisti. Perse tutte le colonie. Cedette alla Francia Briga e Tenda e alla Jugoslavia l’Istria, Fiume e Zara. Trieste e la zona vicina furono divise in una zona A, controllata dagli Alleati, e una zona B, controllata dalla Jugoslavia. Trieste tornò all’Italia solo nel 1954. L’Italia dovette anche pagare riparazioni.",
+        "Il trattato fu firmato a Parigi il 10 febbraio 1947. L’Italia fu trattata come un paese sconfitto, anche se la Resistenza aveva combattuto contro i nazifascisti. Perse tutte le colonie. Cedette alla Francia Briga e Tenda, alla Grecia il Dodecaneso e alla Jugoslavia l’Istria, Fiume e Zara. Trieste e la zona vicina furono divise in una zona A, controllata dagli Alleati, e una zona B, controllata dalla Jugoslavia. Trieste tornò all’Italia solo nel 1954. L’Italia dovette anche pagare riparazioni.",
         [
           [
             "perdite",
@@ -389,12 +452,37 @@ export const italiaRepubblicana = [
           ["francia", "Ricorda Briga e Tenda cedute alla Francia"],
         ]
       ),
+      explain(
+        "s12.pace.perche",
+        "Perché l’Italia fu trattata come un paese sconfitto, anche se dal 1943 aveva combattuto contro i nazifascisti?",
+        "Per i vincitori contava soprattutto che l’Italia fascista aveva voluto la guerra. Nel 1940 era entrata in guerra accanto alla Germania e aveva attaccato Francia, Grecia e Jugoslavia. Dopo il 1943 il governo del re e la Resistenza avevano combattuto contro i nazifascisti, ma questo non bastò a cancellare le colpe. Inoltre Francia e Jugoslavia erano tra i vincitori, confinavano con l’Italia e chiedevano territori. A Parigi De Gasperi riconobbe le colpe del fascismo, ma ricordò che molti italiani avevano lottato per la libertà.",
+        [
+          [
+            "aggressione",
+            "Dice che l’Italia fascista era entrata in guerra accanto alla Germania o aveva aggredito altri paesi",
+          ],
+          [
+            "nonbasta",
+            "Dice che la lotta contro i nazifascisti dopo il 1943 non bastò a cancellare questa colpa",
+          ],
+        ],
+        [
+          [
+            "confini",
+            "Ricorda che Francia e Jugoslavia, paesi vincitori, chiedevano territori italiani",
+          ],
+          [
+            "degasperi",
+            "Ricorda la difesa dell’Italia fatta da De Gasperi a Parigi",
+          ],
+        ]
+      ),
     ],
     lesson: [
-      "L’Italia fascista aveva voluto la guerra accanto alla Germania. Dopo il 1943 il governo del re e la Resistenza avevano combattuto contro i nazifascisti. Ma per i vincitori l’Italia resta un paese sconfitto.",
-      "Le trattative si svolgono a Parigi nel 1946. De Gasperi difende l’Italia. Non nasconde le colpe del fascismo, ma ricorda che molti italiani hanno lottato per la libertà.",
-      "Il trattato di pace è firmato a Parigi il 10 febbraio 1947. L’Italia perde tutte le colonie. Cede alla Francia i paesi di Briga e Tenda, sulle Alpi. Deve pagare riparazioni, cioè somme per i danni di guerra, e ridurre le forze armate.",
-      "Le perdite più dolorose sono al confine orientale. L’Istria, Fiume e Zara passano alla Jugoslavia. Moltissimi italiani di quelle terre le lasciano e vanno a vivere in Italia: è l’esodo istriano.",
+      "Nel 1940 l’Italia fascista è entrata in guerra accanto alla Germania e ha attaccato Francia, Grecia e Jugoslavia. Dopo il 1943 il governo del re e la Resistenza hanno combattuto contro i nazifascisti. Ma per i vincitori questo non basta: l’Italia resta un paese sconfitto. Inoltre Francia e Jugoslavia sono tra i vincitori, confinano con l’Italia e chiedono territori.",
+      "Le trattative si svolgono a Parigi nel 1946. Il presidente del Consiglio De Gasperi difende l’Italia. Non nasconde le colpe del fascismo, ma ricorda che molti italiani hanno lottato per la libertà.",
+      "Il trattato di pace è firmato a Parigi il 10 febbraio 1947. L’Italia perde tutte le colonie. Cede alla Francia i paesi di Briga e Tenda, sulle Alpi, e alla Grecia le isole del Dodecaneso. Deve pagare riparazioni, cioè somme per i danni di guerra, e ridurre le forze armate.",
+      "Le perdite più dolorose sono al confine orientale. L’Istria, Fiume e Zara passano alla Jugoslavia. Moltissimi italiani di quelle terre le lasciano e vanno a vivere in Italia: è l’esodo giuliano-dalmata, detto anche esodo istriano.",
       "Trieste resta contesa. Con la zona vicina è divisa in due parti: la zona A, controllata dagli Alleati, e la zona B, controllata dalla Jugoslavia. Nel 1954 la zona A, con Trieste, torna all’Italia. La zona B resta alla Jugoslavia.",
     ],
     title: "Il trattato di pace del 1947",
@@ -420,8 +508,32 @@ export const italiaRepubblicana = [
         ]
       ),
       recall(
+        "s12.elezioni48.giorno",
+        "In quale giorno e mese del 1948 si votò per il primo Parlamento della Repubblica?",
+        "18 aprile",
+        [
+          "il 18 aprile",
+          "18 aprile 1948",
+          "il 18 aprile 1948",
+          "18 aprile del 1948",
+          "il 18 aprile del 1948",
+          "diciotto aprile",
+          "il diciotto aprile",
+          "diciotto aprile 1948",
+          "18/4",
+          "18/4/1948",
+          "18/04",
+          "18/04/1948",
+        ]
+      ),
+      recall(
+        "s12.elezioni48.governo47",
+        "In che anno De Gasperi formò il primo governo senza comunisti e socialisti?",
+        "1947"
+      ),
+      recall(
         "s12.elezioni48.saragat",
-        "Quale socialista riformista lasciò il partito nel 1947 e fondò il partito socialdemocratico?",
+        "Quale socialista riformista lasciò il Partito socialista nel gennaio 1947 e fondò il partito socialdemocratico?",
         "Giuseppe Saragat",
         ["Saragat"]
       ),
@@ -433,9 +545,9 @@ export const italiaRepubblicana = [
       ),
       recall(
         "s12.elezioni48.attentato",
-        "Quale capo politico fu ferito a colpi di pistola il 14 luglio 1948?",
+        "Quale capo politico fu ferito a colpi di pistola in un attentato il 14 luglio 1948?",
         "Palmiro Togliatti",
-        ["Togliatti"]
+        ["Togliatti", "il segretario del PCI Palmiro Togliatti"]
       ),
       explain(
         "s12.elezioni48.rottura",
@@ -460,7 +572,7 @@ export const italiaRepubblicana = [
       explain(
         "s12.elezioni48.voto",
         "Spiega come si svolsero e che cosa decisero le elezioni del 18 aprile 1948.",
-        "Furono le prime elezioni del Parlamento repubblicano. Si scontrarono la DC di De Gasperi e il Fronte popolare, che univa comunisti e socialisti. La campagna elettorale fu durissima: era presentata come una scelta tra Occidente e comunismo. La DC ebbe l’appoggio della Chiesa e degli Stati Uniti. Vinse con il 48,5% dei voti e la maggioranza assoluta dei seggi alla Camera, mentre il Fronte si fermò al 31%. Il voto fissò la collocazione dell’Italia nel blocco occidentale.",
+        "Furono le prime elezioni del Parlamento repubblicano. Si scontrarono la DC di De Gasperi e il Fronte popolare, che univa comunisti e socialisti. La campagna elettorale fu durissima: era presentata come una scelta tra Occidente e comunismo. La DC ebbe l’appoggio della Chiesa e degli Stati Uniti. Vinse con circa il 48,5% dei voti e la maggioranza assoluta dei seggi alla Camera, mentre il Fronte si fermò a circa il 31%. Il voto fissò la collocazione dell’Italia nel blocco occidentale.",
         [
           [
             "vittoria",
@@ -485,12 +597,12 @@ export const italiaRepubblicana = [
       ),
     ],
     lesson: [
-      "Scrivere la Costituzione è l’ultimo lavoro comune dei partiti antifascisti. Dal 1947 pesa anche in Italia la Guerra fredda, lo scontro tra Stati Uniti e Unione Sovietica. La DC guarda agli Stati Uniti. Comunisti e socialisti guardano all’Unione Sovietica.",
+      "Scrivere la Costituzione è l’ultimo lavoro comune dei partiti antifascisti. Dal 1947 pesa anche in Italia la Guerra fredda, lo scontro tra Stati Uniti e Unione Sovietica. La DC guarda agli Stati Uniti. Comunisti e socialisti guardano all’Unione Sovietica. Quindi governare insieme diventa impossibile.",
       "I partiti sono divisi anche sull’economia. La DC vuole lasciare spazio al mercato. Le sinistre chiedono un ruolo forte dello Stato. Nel gennaio 1947 De Gasperi va negli Stati Uniti a chiedere aiuti per la ricostruzione.",
-      "Nello stesso periodo i socialisti si dividono. Giuseppe Saragat, contrario all’alleanza con i comunisti, fonda il partito socialdemocratico. Nel maggio 1947 De Gasperi forma un nuovo governo senza comunisti e socialisti. Finisce l’unità antifascista.",
+      "Nello stesso mese i socialisti si dividono. Giuseppe Saragat, riformista e contrario all’alleanza con i comunisti, lascia il Partito socialista. Fonda il partito socialdemocratico. Le sinistre sono così più deboli. Nel maggio 1947 De Gasperi forma un nuovo governo senza comunisti e socialisti. Finisce l’unità antifascista.",
       "Il 18 aprile 1948 si vota per il primo Parlamento della Repubblica. Da una parte c’è la DC. Dall’altra c’è il Fronte popolare, che unisce comunisti e socialisti. La campagna elettorale è durissima. La Chiesa e le parrocchie sostengono la DC, e così gli Stati Uniti.",
-      "La DC vince con il 48,5% dei voti e la maggioranza assoluta dei seggi alla Camera. Il Fronte popolare si ferma al 31%. Il voto conferma la scelta dell’Italia per il blocco occidentale. A maggio il liberale Luigi Einaudi è eletto presidente della Repubblica.",
-      "La tensione resta alta. Il 14 luglio 1948 un giovane di estrema destra spara a Togliatti e lo ferisce gravemente. Scoppiano scioperi e proteste, e si teme una guerra civile. I capi comunisti, e Togliatti stesso, invitano alla calma.",
+      "La DC vince con circa il 48,5% dei voti e la maggioranza assoluta dei seggi alla Camera. Il Fronte popolare si ferma a circa il 31%. Il voto conferma la scelta dell’Italia per il blocco occidentale, cioè per i paesi alleati degli Stati Uniti. A maggio il liberale Luigi Einaudi è eletto presidente della Repubblica.",
+      "La tensione resta alta. Il 14 luglio 1948 uno studente di destra, Antonio Pallante, spara a Togliatti e lo ferisce gravemente. Scoppiano scioperi e proteste, e si teme una guerra civile. I capi comunisti, e Togliatti stesso, invitano alla calma.",
     ],
     title: "La fine dell’unità antifascista e le elezioni del 18 aprile 1948",
     unit,
@@ -520,13 +632,18 @@ export const italiaRepubblicana = [
         "s12.centrismo.cassa",
         "Quale ente nacque nel 1950 per finanziare lo sviluppo del Sud?",
         "Cassa per il Mezzogiorno",
-        ["la Cassa per il Mezzogiorno", "Cassa del Mezzogiorno", "Casmez"]
+        [
+          "la Cassa per il Mezzogiorno",
+          "Cassa del Mezzogiorno",
+          "la Cassa del Mezzogiorno",
+          "Casmez",
+        ]
       ),
       recall(
         "s12.centrismo.truffa",
         "Con quale nome le opposizioni chiamarono la legge elettorale del 1953?",
         "Legge truffa",
-        ["la legge truffa"]
+        ["la legge truffa", "truffa"]
       ),
       recall(
         "s12.centrismo.cee",
@@ -536,7 +653,7 @@ export const italiaRepubblicana = [
       explain(
         "s12.centrismo.occidente",
         "In che modo l’Italia scelse il campo occidentale dopo la guerra?",
-        "La scelta avvenne in più passi. Nel 1947 De Gasperi escluse le sinistre dal governo e cercò l’appoggio degli Stati Uniti. Dal 1948 l’Italia ricevette gli aiuti del piano Marshall, usati per macchinari, materie prime, cibo e infrastrutture. Le elezioni del 18 aprile 1948 confermarono questa linea. Nel 1949 l’Italia aderì al Patto atlantico, l’alleanza militare guidata dagli Stati Uniti da cui nasce la NATO. Comunisti e socialisti erano contrari. L’Italia sostenne anche l’unità europea: entrò nella CECA nel 1951 e nella CEE nel 1957.",
+        "La scelta avvenne in più passi. Nel 1947 De Gasperi escluse le sinistre dal governo e cercò l’appoggio degli Stati Uniti. Dal 1948 l’Italia ricevette gli aiuti del piano Marshall, usati per macchinari, materie prime, cibo e infrastrutture. Le elezioni del 18 aprile 1948 confermarono questa linea. Nel 1949 l’Italia aderì al Patto atlantico, l’alleanza militare guidata dagli Stati Uniti da cui nasce la NATO. Comunisti e socialisti erano contrari. L’Italia sostenne anche l’unità europea: entrò nella CECA nel 1951 e fu tra i fondatori della CEE nel 1957.",
         [
           ["marshall", "Nomina il piano Marshall come aiuto americano"],
           [
@@ -572,17 +689,18 @@ export const italiaRepubblicana = [
       ),
     ],
     lesson: [
-      "Dopo la vittoria del 1948 la DC potrebbe quasi governare da sola. De Gasperi preferisce allearsi con i piccoli partiti di centro: liberali, repubblicani e socialdemocratici. Restano fuori le sinistre e l’estrema destra. Questa formula si chiama centrismo e dura fino al 1953.",
+      "Dopo la vittoria del 1948 la DC potrebbe quasi governare da sola. De Gasperi preferisce allearsi con i piccoli partiti di centro: liberali, repubblicani e socialdemocratici. Restano fuori le sinistre e l’estrema destra. Questa formula si chiama centrismo. Con De Gasperi dura fino al 1953.",
       "In politica estera l’Italia sceglie l’Occidente. Riceve gli aiuti del piano Marshall, il programma americano per la ripresa dell’Europa. Tra il 1948 e il 1952 questi aiuti servono per macchinari, materie prime, cibo e infrastrutture.",
-      "Nel 1949 l’Italia aderisce al Patto atlantico, l’alleanza militare guidata dagli Stati Uniti da cui nasce la NATO. Comunisti e socialisti sono contrari: temono una nuova guerra. De Gasperi sostiene anche l’unità europea. L’Italia entra nella CECA nel 1951 e fonda la CEE con altri cinque paesi nel 1957.",
-      "In economia i governi vogliono prezzi stabili e conti in ordine. Questa linea frena l’inflazione ma provoca licenziamenti e scioperi. La polizia li reprime spesso con durezza. Il piano INA-Casa del 1949 costruisce case popolari e dà lavoro.",
-      "Al Sud i contadini occupano le terre incolte dei grandi proprietari. Nel 1950 il governo vara la riforma agraria, che distribuisce una parte dei latifondi. La terra data è però poca e poco fertile. Nello stesso anno nasce la Cassa per il Mezzogiorno, un ente che finanzia agricoltura e opere pubbliche nel Sud.",
-      "Nel 1953 De Gasperi fa approvare una nuova legge elettorale. Chi supera la metà dei voti ottiene i due terzi dei seggi. Le opposizioni la chiamano «legge truffa». Alle elezioni l’alleanza di governo si ferma poco sotto il 50% e il premio non scatta. De Gasperi lascia il governo e muore nel 1954.",
+      "Nel 1949 l’Italia aderisce al Patto atlantico, l’alleanza militare guidata dagli Stati Uniti da cui nasce la NATO. Comunisti e socialisti sono contrari: temono una nuova guerra. De Gasperi sostiene anche l’unità europea. L’Italia entra nella CECA, la Comunità del carbone e dell’acciaio, nel 1951. Nel 1957, con i trattati di Roma, fonda con altri cinque paesi la CEE, la Comunità economica europea.",
+      "In economia i governi vogliono prezzi stabili e conti in ordine. Questa linea frena l’inflazione, cioè l’aumento dei prezzi, ma provoca licenziamenti e scioperi. La polizia reprime spesso gli scioperi con durezza. Il piano INA-Casa del 1949 costruisce case popolari e dà lavoro.",
+      "Al Sud i contadini occupano le terre incolte dei grandi proprietari. Quindi nel 1950 il governo vara la riforma agraria. La riforma distribuisce ai contadini una parte dei latifondi, cioè delle grandissime proprietà terriere. La terra data è però poca e poco fertile. Nello stesso anno nasce la Cassa per il Mezzogiorno, un ente che finanzia agricoltura e opere pubbliche nel Sud.",
+      "Nel 1953 De Gasperi fa approvare una nuova legge elettorale. L’alleanza che supera la metà dei voti ottiene circa i due terzi dei seggi alla Camera. Le opposizioni la chiamano «legge truffa». Alle elezioni l’alleanza di governo si ferma poco sotto il 50% e il premio non scatta. De Gasperi lascia il governo e muore nel 1954.",
     ],
     title: "La scelta occidentale e il centrismo",
     unit,
   }),
   topic({
+    after: ["s12.centrismo"],
     id: "s12.boom",
     items: [
       recall(
@@ -595,13 +713,13 @@ export const italiaRepubblicana = [
         "s12.boom.triangolo",
         "Come si chiama l’area tra Milano, Torino e Genova, cuore dell’industria italiana?",
         "Triangolo industriale",
-        ["il triangolo industriale"]
+        ["il triangolo industriale", "triangolo"]
       ),
       recall(
         "s12.boom.fiat",
         "Quale azienda automobilistica di Torino diventò il simbolo del boom?",
         "FIAT",
-        ["la FIAT", "F.I.A.T."]
+        ["la FIAT", "F.I.A.T.", "FIAT di Torino", "la FIAT di Torino"]
       ),
       recall(
         "s12.boom.tv",
@@ -609,10 +727,28 @@ export const italiaRepubblicana = [
         "1954"
       ),
       recall(
+        "s12.boom.centrosinistra",
+        "Con quale nome si indicano i governi nati dal 1962, in cui la DC collabora con i socialisti?",
+        "Centro-sinistra",
+        [
+          "centrosinistra",
+          "il centro-sinistra",
+          "il centrosinistra",
+          "governi di centro-sinistra",
+          "governi di centrosinistra",
+          "centro sinistra",
+          "il centro sinistra",
+        ]
+      ),
+      recall(
         "s12.boom.cattedrali",
         "Con quale espressione furono chiamate le grandi industrie costruite al Sud, isolate dall’economia locale?",
         "Cattedrali nel deserto",
-        ["le cattedrali nel deserto", "cattedrale nel deserto"]
+        [
+          "le cattedrali nel deserto",
+          "cattedrale nel deserto",
+          "cattedrali del deserto",
+        ]
       ),
       recall(
         "s12.boom.cee",
@@ -711,11 +847,12 @@ export const italiaRepubblicana = [
     ],
     lesson: [
       "Tra il 1958 e il 1963 l’economia italiana cresce a una velocità mai vista: oltre il 6% l’anno. Si parla di boom o di miracolo economico. In pochi anni l’Italia, ancora in gran parte agricola, diventa un paese industriale.",
-      "Le cause sono diverse. In quegli anni cresce tutta l’economia occidentale. La CEE, nata nel 1957, apre ai prodotti italiani un grande mercato senza dazi. I salari italiani sono bassi, quindi le merci costano poco. Lo Stato aiuta le imprese e costruisce strade e autostrade. Il denaro in prestito costa poco.",
-      "Crescono soprattutto le industrie meccanica, chimica e petrolchimica. Il cuore dello sviluppo è il triangolo industriale tra Milano, Torino e Genova. La FIAT di Torino produce automobili per tutti e diventa un’azienda di importanza mondiale.",
+      "Le cause sono diverse. In quegli anni cresce tutta l’economia occidentale. La CEE, nata nel 1957, apre ai prodotti italiani un grande mercato senza dazi, cioè senza tasse sulle merci importate. I salari italiani sono bassi, quindi le merci costano poco e si vendono bene all’estero. Lo Stato aiuta le imprese e costruisce strade e autostrade. Il denaro in prestito costa poco.",
+      "Crescono soprattutto le industrie meccanica, chimica e petrolchimica. L’industria meccanica produce automobili ed elettrodomestici. Il cuore dello sviluppo è il triangolo industriale tra Milano, Torino e Genova. La FIAT di Torino produce automobili piccole e poco costose, come la 600 e la 500. Diventa il simbolo del boom e un’azienda di importanza mondiale.",
       "Cambia la vita quotidiana. Nelle case entrano il frigorifero, la lavatrice e il televisore; la RAI trasmette dal 1954. Molte famiglie comprano l’automobile e vanno in vacanza. Nasce anche in Italia la società dei consumi.",
-      "Milioni di persone si spostano. Lasciano le campagne e il Sud per le città del Nord, soprattutto Milano e Torino. Altri emigrano in Svizzera, Germania e Belgio. Gli immigrati trovano lavoro, ma spesso anche alloggi poveri e diffidenza.",
-      "Lo sviluppo è diseguale. Il Nord si arricchisce molto più del Sud. Le grandi industrie costruite nel Mezzogiorno restano isolate: sono chiamate «cattedrali nel deserto». Le città crescono in disordine, con la speculazione edilizia. Mancano case, scuole, ospedali e trasporti pubblici.",
+      "Milioni di persone si spostano, perché al Nord le fabbriche cercano operai e al Sud manca il lavoro. Lasciano le campagne e il Sud per le città del Nord, soprattutto Milano e Torino. Così i lavoratori dell’agricoltura diminuiscono e quelli dell’industria aumentano. Altri emigrano in Svizzera, Germania e Belgio. Gli immigrati trovano lavoro, ma spesso anche alloggi poveri e diffidenza.",
+      "Lo sviluppo è diseguale. Il Nord si arricchisce molto più del Sud. Le grandi industrie costruite nel Mezzogiorno restano isolate: sono chiamate «cattedrali nel deserto». Le città crescono in disordine, con la speculazione edilizia: si costruisce in fretta e senza regole, per guadagnare. Mancano case, scuole, ospedali e trasporti pubblici.",
+      "Per affrontare questi problemi servono riforme. La DC cerca allora l’accordo con i socialisti di Nenni. Nel 1962 nasce il primo governo di centro-sinistra, guidato dal democristiano Amintore Fanfani con l’appoggio esterno dei socialisti. Dal dicembre 1963 i socialisti entrano nel governo, guidato da Aldo Moro.",
     ],
     title: "Il boom economico",
     unit,

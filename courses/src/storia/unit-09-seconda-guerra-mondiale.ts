@@ -24,6 +24,36 @@ export const secondaGuerraMondiale = [
         "1939"
       ),
       recall(
+        "s09.polonia.giorno",
+        "In quale giorno del 1939 la Germania invase la Polonia?",
+        "1° settembre",
+        [
+          "il 1° settembre",
+          "primo settembre",
+          "il primo settembre",
+          "1° settembre 1939",
+          "il 1° settembre 1939",
+          "primo settembre 1939",
+        ]
+      ),
+      recall(
+        "s09.polonia.molotov",
+        "Con i nomi di quali due ministri è noto il patto di non aggressione tra Germania e Unione Sovietica?",
+        "Molotov-Ribbentrop",
+        [
+          "patto Molotov-Ribbentrop",
+          "il patto Molotov-Ribbentrop",
+          "Molotov e Ribbentrop",
+          "Ribbentrop-Molotov",
+          "patto Ribbentrop-Molotov",
+          "Ribbentrop e Molotov",
+          "Molotov-von Ribbentrop",
+          "patto Molotov-von Ribbentrop",
+          "Molotov e von Ribbentrop",
+          "von Ribbentrop e Molotov",
+        ]
+      ),
+      recall(
         "s09.polonia.blitzkrieg",
         "Con quale parola tedesca si indica la guerra lampo?",
         "Blitzkrieg",
@@ -33,7 +63,14 @@ export const secondaGuerraMondiale = [
         "s09.polonia.patto",
         "Con quale Stato la Germania aveva firmato un patto di non aggressione nell’agosto 1939?",
         "Unione Sovietica",
-        ["l’Unione Sovietica", "URSS", "l’URSS", "Russia", "la Russia"]
+        [
+          "l’Unione Sovietica",
+          "con l’Unione Sovietica",
+          "URSS",
+          "l’URSS",
+          "Russia",
+          "la Russia",
+        ]
       ),
       recall(
         "s09.polonia.strana",
@@ -44,6 +81,9 @@ export const secondaGuerraMondiale = [
           "drôle de guerre",
           "la drôle de guerre",
           "guerra farsa",
+          "la guerra farsa",
+          "finta guerra",
+          "la finta guerra",
         ]
       ),
       explain(
@@ -74,7 +114,7 @@ export const secondaGuerraMondiale = [
       explain(
         "s09.polonia.lampo",
         "Spiega che cos’è la guerra lampo.",
-        "La guerra lampo, in tedesco Blitzkrieg, è il modo di combattere usato dalla Germania all’inizio della guerra. Le forze sono concentrate in pochi punti del fronte. Prima bombardano gli aerei, poi i carri armati sfondano le linee e avanzano in fretta. Il nemico è circondato e costretto ad arrendersi in poco tempo. È il contrario della guerra di trincea del 1914-1918.",
+        "La guerra lampo, in tedesco Blitzkrieg, è il modo di combattere usato dalla Germania all’inizio della guerra. Le forze sono concentrate in pochi punti del fronte. Prima bombardano gli aerei, poi i carri armati sfondano le linee e avanzano in fretta. Il nemico è circondato e costretto ad arrendersi in poco tempo, come accade alla Polonia nel 1939. È il contrario della guerra di trincea del 1914-1918.",
         [
           [
             "mezzi",
@@ -94,9 +134,9 @@ export const secondaGuerraMondiale = [
     ],
     lesson: [
       "La Seconda guerra mondiale comincia il 1° settembre 1939. Quel giorno l’esercito tedesco invade la Polonia. Pochi giorni prima Hitler ha firmato con l’Unione Sovietica un patto di non aggressione, il patto Molotov-Ribbentrop. Così non deve temere un attacco da est.",
-      "Francia e Gran Bretagna sono alleate della Polonia. Negli anni precedenti avevano sempre ceduto a Hitler. Questa volta no: il 3 settembre 1939 dichiarano guerra alla Germania.",
-      "In Polonia i tedeschi usano un modo nuovo di combattere: la guerra lampo, in tedesco Blitzkrieg. Le forze sono concentrate in pochi punti. Gli aerei bombardano, poi i carri armati sfondano e avanzano veloci. Il nemico è circondato e deve arrendersi.",
-      "La Polonia crolla in poche settimane. Anche i sovietici entrano nel paese da est, come previsto dalla parte segreta del patto. La Polonia è divisa tra Germania e Unione Sovietica. Poi Stalin occupa Estonia, Lettonia e Lituania e attacca la Finlandia.",
+      "Francia e Gran Bretagna sono alleate della Polonia. Negli anni precedenti hanno sempre ceduto a Hitler. Questa volta no: il 3 settembre 1939 dichiarano guerra alla Germania.",
+      "In Polonia i tedeschi usano un modo nuovo di combattere: la guerra lampo, in tedesco Blitzkrieg. Le forze sono concentrate in pochi punti. Gli aerei bombardano, poi i carri armati sfondano e avanzano veloci. Il nemico è circondato e deve arrendersi in poco tempo. È il contrario della lenta guerra di trincea del 1914-1918.",
+      "La Polonia crolla in poche settimane. Il 17 settembre anche i sovietici entrano nel paese da est, come previsto dalla parte segreta del patto. La Polonia è divisa tra Germania e Unione Sovietica. Poi Stalin occupa Estonia, Lettonia e Lituania e attacca la Finlandia.",
       "Sul fronte occidentale invece non succede quasi nulla. Francesi e inglesi restano fermi sul confine per tutto l’inverno. I francesi chiamano questo periodo «strana guerra». Nell’aprile 1940 Hitler si muove di nuovo: occupa la Danimarca e la Norvegia.",
     ],
     title: "Lo scoppio della guerra e la guerra lampo",
@@ -116,13 +156,24 @@ export const secondaGuerraMondiale = [
         "s09.francia.dunkerque",
         "Da quale porto sulla Manica furono portati in salvo i soldati britannici nel 1940?",
         "Dunkerque",
-        ["Dunkirk", "da Dunkerque", "porto di Dunkerque"]
+        [
+          "Dunkirk",
+          "da Dunkerque",
+          "porto di Dunkerque",
+          "il porto di Dunkerque",
+          "dal porto di Dunkerque",
+        ]
       ),
       recall(
         "s09.francia.petain",
         "Quale maresciallo guidò il governo francese che collaborava con i tedeschi?",
         "Philippe Pétain",
-        ["Pétain", "il maresciallo Pétain", "maresciallo Pétain"]
+        [
+          "Pétain",
+          "il maresciallo Pétain",
+          "maresciallo Pétain",
+          "maresciallo Philippe Pétain",
+        ]
       ),
       recall(
         "s09.francia.vichy",
@@ -137,6 +188,12 @@ export const secondaGuerraMondiale = [
         ["De Gaulle", "il generale De Gaulle", "generale De Gaulle"]
       ),
       recall(
+        "s09.francia.belligeranza",
+        "Con quale espressione Mussolini indicò nel 1939 la posizione dell’Italia, che non combatteva ma restava dalla parte della Germania?",
+        "Non belligeranza",
+        ["la non belligeranza", "non belligerante"]
+      ),
+      recall(
         "s09.francia.italia",
         "In quale giorno del 1940 Mussolini annunciò l’entrata in guerra dell’Italia?",
         "10 giugno",
@@ -145,7 +202,7 @@ export const secondaGuerraMondiale = [
       explain(
         "s09.francia.crollo",
         "Come fu sconfitta la Francia nel 1940 e che cosa accadde dopo la resa?",
-        "Il 10 maggio 1940 i tedeschi attaccano Belgio e Paesi Bassi. Poi i loro carri armati passano dalle Ardenne, aggirano la Linea Maginot e chiudono in una sacca le truppe francesi e inglesi. Gli inglesi si salvano per mare da Dunkerque. Il 14 giugno i tedeschi entrano a Parigi e il 22 giugno la Francia firma l’armistizio. Il Nord è occupato dai tedeschi. Nel Centro-Sud nasce il governo di Vichy del maresciallo Pétain, che collabora con la Germania. Da Londra il generale De Gaulle invita i francesi a resistere.",
+        "Nel maggio 1940 i tedeschi attaccano Belgio e Paesi Bassi. I loro carri armati passano dalle Ardenne, aggirano la Linea Maginot e tagliano fuori le truppe francesi e inglesi. Gli inglesi si salvano per mare da Dunkerque. In poche settimane la Francia è sconfitta: il 14 giugno i tedeschi entrano a Parigi e il 22 giugno la Francia firma l’armistizio. Il Nord è occupato dai tedeschi, mentre nel Centro-Sud nasce il governo di Vichy del maresciallo Pétain, che collabora con la Germania. Da Londra il generale De Gaulle organizza la Francia Libera e invita i francesi a resistere.",
         [
           [
             "sconfitta",
@@ -165,7 +222,7 @@ export const secondaGuerraMondiale = [
       explain(
         "s09.francia.intervento",
         "Perché l’Italia entrò in guerra solo nel giugno 1940?",
-        "Nel 1939 l’Italia non era pronta a combattere. Mussolini dichiarò la «non belligeranza»: l’Italia non combatteva, ma restava dalla parte della Germania. Nella primavera del 1940 le vittorie tedesche in Francia lo convinsero che la guerra stava per finire. Voleva sedere tra i vincitori con poco sforzo. Il 10 giugno 1940 dichiarò guerra alla Francia e alla Gran Bretagna.",
+        "Nel 1939 l’Italia non è pronta a combattere. Mussolini dichiara la «non belligeranza»: l’Italia non combatte, ma resta dalla parte della Germania. Nella primavera del 1940 le vittorie tedesche in Francia lo convincono che la guerra sta per finire. Vuole sedere tra i vincitori con poco sforzo. Il 10 giugno 1940 dichiara guerra alla Francia e alla Gran Bretagna.",
         [
           [
             "impreparazione",
@@ -187,10 +244,10 @@ export const secondaGuerraMondiale = [
     ],
     lesson: [
       "Nella primavera del 1940 Hitler attacca a ovest. L’esercito francese aspetta dietro la Linea Maginot, una catena di fortificazioni lungo il confine con la Germania. Il 10 maggio 1940 i tedeschi invadono il Belgio e i Paesi Bassi.",
-      "Il colpo più forte arriva però più a sud. I carri armati tedeschi attraversano la foresta delle Ardenne, che i francesi credevano impossibile da passare. Le truppe francesi e inglesi avanzate in Belgio restano tagliate fuori. Gli inglesi si ritirano nel porto di Dunkerque, sulla Manica. Da lì le navi portano in salvo più di 300.000 soldati.",
-      "Il 14 giugno 1940 i tedeschi entrano a Parigi. Il 22 giugno la Francia firma l’armistizio, cioè l’accordo che ferma i combattimenti. La Germania occupa il Nord del paese, con Parigi. Nel Centro-Sud nasce un governo con sede a Vichy, guidato dal maresciallo Philippe Pétain. È un governo collaborazionista: collabora con l’occupante tedesco.",
+      "Il colpo più forte arriva però più a sud. I carri armati tedeschi attraversano la foresta delle Ardenne, che i francesi credono impossibile da passare. Così aggirano la Linea Maginot. Le truppe francesi e inglesi avanzate in Belgio restano tagliate fuori. Gli inglesi si ritirano nel porto di Dunkerque, sulla Manica. Da lì le navi portano in salvo più di 300.000 soldati inglesi e francesi.",
+      "La Francia è sconfitta in poche settimane. Il 14 giugno 1940 i tedeschi entrano a Parigi. Il 22 giugno la Francia firma l’armistizio, cioè l’accordo che ferma i combattimenti. La Germania occupa il Nord del paese, con Parigi. Nel Centro-Sud nasce un governo con sede a Vichy, guidato dal maresciallo Philippe Pétain. È un governo collaborazionista: collabora con l’occupante tedesco.",
       "Non tutti i francesi accettano la resa. Il generale Charles De Gaulle fugge a Londra. Lì organizza la Francia Libera e invita i francesi a resistere.",
-      "Intanto anche l’Italia entra in guerra. Nel 1939 Mussolini aveva dichiarato la «non belligeranza»: l’Italia non combatteva, perché non era pronta, ma restava dalla parte della Germania. Le vittorie tedesche lo convincono che la guerra sta per finire. Il 10 giugno 1940 dichiara guerra alla Francia e alla Gran Bretagna.",
+      "Intanto anche l’Italia entra in guerra. Nel 1939 Mussolini ha dichiarato la «non belligeranza»: l’Italia non combatte, perché non è pronta, ma resta dalla parte della Germania. Nel 1940 le vittorie tedesche lo convincono che la guerra sta per finire. Vuole sedere tra i vincitori con poco sforzo. Così il 10 giugno 1940 dichiara guerra alla Francia e alla Gran Bretagna.",
     ],
     title: "La caduta della Francia e l’Italia in guerra",
     unit,
@@ -217,6 +274,7 @@ export const secondaGuerraMondiale = [
         [
           "Leone marino",
           "l’operazione Leone marino",
+          "operazione Leone marino",
           "Seelöwe",
           "operazione Seelöwe",
         ]
@@ -265,10 +323,10 @@ export const secondaGuerraMondiale = [
       ),
     ],
     lesson: [
-      "Nell’estate del 1940 la Gran Bretagna è rimasta sola contro la Germania. Hitler spera che accetti di trattare la pace. Ma dal maggio 1940 il Primo ministro è Winston Churchill, deciso a combattere fino alla vittoria. Agli inglesi promette solo fatica e sacrifici.",
+      "Nell’estate del 1940 la Gran Bretagna resta sola contro la Germania. Hitler spera che accetti di trattare la pace. Ma dal maggio 1940 il Primo ministro è Winston Churchill, deciso a combattere fino alla vittoria. Agli inglesi promette solo fatica e sacrifici.",
       "Hitler prepara allora l’invasione dell’isola. Il piano si chiama operazione Leone marino. Per sbarcare, però, i tedeschi devono prima avere il controllo del cielo. Devono distruggere l’aviazione britannica, la RAF (Royal Air Force).",
       "Comincia così la battaglia d’Inghilterra, combattuta nel cielo tra l’estate e l’autunno del 1940. L’aviazione tedesca, la Luftwaffe, bombarda aeroporti, fabbriche e città. Londra è colpita per settimane. La città di Coventry è quasi rasa al suolo.",
-      "Gli inglesi resistono. Hanno uno strumento nuovo, il radar, che scopre in anticipo gli aerei in arrivo. I piloti della RAF abbattono molti più aerei di quanti ne perdono. In autunno Hitler rinuncia all’invasione.",
+      "Gli inglesi resistono. Hanno uno strumento nuovo, il radar, che scopre in anticipo gli aerei in arrivo. I piloti della RAF abbattono più aerei di quanti ne perdono. In autunno Hitler rinuncia all’invasione.",
       "È il primo insuccesso di Hitler. La Gran Bretagna resta in guerra e la guerra lampo non ha chiuso il conflitto. La lotta continua sull’Atlantico: i sommergibili tedeschi cercano di affondare le navi che portano rifornimenti all’isola.",
     ],
     title: "La battaglia d’Inghilterra",
@@ -282,7 +340,7 @@ export const secondaGuerraMondiale = [
         "s09.barbarossa.nome",
         "Come si chiamava in codice l’invasione tedesca dell’Unione Sovietica?",
         "Operazione Barbarossa",
-        ["Barbarossa", "l’operazione Barbarossa"]
+        ["Barbarossa", "l’operazione Barbarossa", "piano Barbarossa"]
       ),
       recall(
         "s09.barbarossa.anno",
@@ -305,12 +363,16 @@ export const secondaGuerraMondiale = [
         "s09.barbarossa.patriottica",
         "Con quale nome Stalin chiamò la guerra contro l’invasore tedesco?",
         "Grande guerra patriottica",
-        ["la Grande guerra patriottica", "guerra patriottica"]
+        [
+          "la Grande guerra patriottica",
+          "guerra patriottica",
+          "la guerra patriottica",
+        ]
       ),
       explain(
         "s09.barbarossa.perche",
         "Perché Hitler attaccò l’Unione Sovietica?",
-        "Per Hitler il patto del 1939 con Stalin era solo una mossa utile per il momento. L’Unione Sovietica comunista era il nemico principale del nazismo. Hitler voleva conquistare a est lo «spazio vitale» per i tedeschi. Voleva anche le risorse del paese: grano, petrolio, materie prime per l’industria di guerra. Considerava gli slavi una razza inferiore da sottomettere. Così il 22 giugno 1941 fece partire l’operazione Barbarossa.",
+        "Per Hitler il patto del 1939 con Stalin è solo una mossa utile per il momento. L’Unione Sovietica comunista è il nemico principale del nazismo. Hitler vuole conquistare a est lo «spazio vitale» per i tedeschi. Vuole anche le risorse del paese: grano, petrolio, materie prime per l’industria di guerra. Considera gli slavi una razza inferiore da sottomettere. Così il 22 giugno 1941 fa partire l’operazione Barbarossa.",
         [
           [
             "ideologia",
@@ -352,12 +414,12 @@ export const secondaGuerraMondiale = [
       ),
     ],
     lesson: [
-      "Nel 1941 la Germania controlla gran parte dell’Europa. Hitler decide di attaccare l’Unione Sovietica. Per lui il patto del 1939 era solo una mossa utile per il momento. Il comunismo sovietico è il grande nemico del nazismo.",
+      "Nel 1941 la Germania controlla gran parte dell’Europa. Hitler decide di attaccare l’Unione Sovietica. Per lui il patto del 1939 è solo una mossa utile per il momento. Il comunismo sovietico è il grande nemico del nazismo.",
       "Hitler vuole conquistare a est lo «spazio vitale», cioè nuove terre per il popolo tedesco. Vuole anche il grano, il petrolio e le materie prime sovietiche. Considera gli slavi una razza inferiore, da sottomettere e sfruttare.",
       "L’attacco parte il 22 giugno 1941. Il nome in codice è operazione Barbarossa. L’Armata rossa, l’esercito sovietico, è colta di sorpresa. I tedeschi fanno milioni di prigionieri. In autunno sono vicini a Mosca e assediano Leningrado.",
       "Poi l’avanzata si ferma. Il paese è immenso e i rifornimenti non arrivano. I sovietici, ritirandosi, distruggono tutto ciò che può servire al nemico: è la tattica della terra bruciata. Le piogge riempiono le strade di fango, poi arriva il gelo.",
       "Stalin fa spostare le fabbriche a est, oltre i monti Urali. Chiama tutto il popolo alla «Grande guerra patriottica». Nell’inverno del 1941 l’Armata rossa contrattacca e allontana i tedeschi da Mosca. Per la prima volta la guerra lampo fallisce.",
-      "A est la guerra è una guerra di sterminio. Reparti speciali delle SS fucilano ebrei e civili. I prigionieri sovietici sono lasciati morire di fame. L’Unione Sovietica avrà più di 20 milioni di morti.",
+      "A est la guerra è una guerra di sterminio. Reparti speciali delle SS fucilano ebrei e civili. I prigionieri sovietici sono lasciati morire di fame. Alla fine della guerra l’Unione Sovietica conta più di 20 milioni di morti, tra soldati e civili.",
     ],
     title: "L’attacco all’Unione Sovietica",
     unit,
@@ -370,7 +432,12 @@ export const secondaGuerraMondiale = [
         "s09.pearl-harbor.presidente",
         "Chi era il presidente degli Stati Uniti quando il paese entrò in guerra?",
         "Franklin Delano Roosevelt",
-        ["Roosevelt", "Franklin Roosevelt", "Franklin D. Roosevelt"]
+        [
+          "Roosevelt",
+          "Franklin Roosevelt",
+          "Franklin D. Roosevelt",
+          "F. D. Roosevelt",
+        ]
       ),
       recall(
         "s09.pearl-harbor.legge",
@@ -380,32 +447,44 @@ export const secondaGuerraMondiale = [
           "Affitti e prestiti",
           "la legge Affitti e prestiti",
           "legge affitti e prestiti",
+          "legge degli affitti e prestiti",
+          "la legge degli affitti e prestiti",
           "Lend-Lease",
-          "Lend Lease Act",
+          "Lend-Lease Act",
+          "legge Lend-Lease",
         ]
       ),
       recall(
         "s09.pearl-harbor.carta",
         "Quale documento firmarono Roosevelt e Churchill nell’agosto 1941?",
         "Carta atlantica",
-        ["la Carta atlantica"]
+        [
+          "la Carta atlantica",
+          "Carta dell’Atlantico",
+          "la Carta dell’Atlantico",
+        ]
       ),
       recall(
         "s09.pearl-harbor.base",
         "Quale base navale americana fu attaccata dai giapponesi il 7 dicembre 1941?",
         "Pearl Harbor",
-        ["la base di Pearl Harbor"]
+        [
+          "la base di Pearl Harbor",
+          "base di Pearl Harbor",
+          "a Pearl Harbor",
+          "Pearl Harbour",
+        ]
       ),
       recall(
         "s09.pearl-harbor.anno",
-        "In che anno gli Stati Uniti entrarono in guerra?",
+        "In che anno gli Stati Uniti entrarono nella Seconda guerra mondiale?",
         "1941"
       ),
       recall(
         "s09.pearl-harbor.tripartito",
         "Come si chiama il patto firmato nel 1940 da Germania, Italia e Giappone?",
         "Patto tripartito",
-        ["il Patto tripartito", "Tripartito"]
+        ["il Patto tripartito", "Tripartito", "il Tripartito"]
       ),
       explain(
         "s09.pearl-harbor.principi",
@@ -437,7 +516,7 @@ export const secondaGuerraMondiale = [
       explain(
         "s09.pearl-harbor.conseguenze",
         "Perché il Giappone attaccò Pearl Harbor e quali furono le conseguenze?",
-        "Il Giappone voleva costruire un grande impero in Asia e nel Pacifico, per avere materie prime. Gli Stati Uniti erano il principale ostacolo. I capi militari giapponesi pensarono di distruggere di sorpresa la flotta americana del Pacifico. Il 7 dicembre 1941 i loro aerei colpirono la base di Pearl Harbor, nelle Hawaii. Il giorno dopo gli Stati Uniti dichiararono guerra al Giappone. Poco dopo Germania e Italia dichiararono guerra agli Stati Uniti. La guerra diventò davvero mondiale.",
+        "Il Giappone vuole costruire un grande impero in Asia e nel Pacifico, per avere materie prime. Gli Stati Uniti sono il principale ostacolo. I capi militari giapponesi decidono di distruggere di sorpresa la flotta americana del Pacifico. Il 7 dicembre 1941 i loro aerei colpiscono la base di Pearl Harbor, nelle Hawaii. Il giorno dopo gli Stati Uniti dichiarano guerra al Giappone, e poco dopo Germania e Italia dichiarano guerra agli Stati Uniti. La guerra in Europa e quella in Asia diventano così un solo conflitto mondiale.",
         [
           [
             "espansione",
@@ -457,11 +536,11 @@ export const secondaGuerraMondiale = [
     ],
     lesson: [
       "Fino al 1941 gli Stati Uniti restano fuori dalla guerra. Molti americani sono isolazionisti: non vogliono occuparsi dei problemi dell’Europa. Il presidente Franklin Delano Roosevelt pensa invece che il nazismo vada fermato.",
-      "Nel 1941 Roosevelt fa approvare la legge Affitti e prestiti. Con questa legge gli Stati Uniti danno alla Gran Bretagna navi, armi e rifornimenti, da pagare più tardi.",
-      "Nell’agosto 1941 Roosevelt e Churchill si incontrano su una nave al largo dell’isola di Terranova. Firmano la Carta atlantica. Il documento dice come dovrà essere il mondo dopo la sconfitta del nazismo. Nessuna conquista di territori. Ogni popolo sceglie liberamente il proprio governo. Libertà di commercio e accesso alle materie prime per tutti. Rinuncia all’uso della forza.",
-      "A portare in guerra gli Stati Uniti è però il Giappone. Dal 1940 il Giappone è legato a Germania e Italia dal Patto tripartito. Vuole un grande impero in Asia e nel Pacifico, ricco di materie prime. Gli Stati Uniti sono l’ostacolo principale.",
-      "Il 7 dicembre 1941 gli aerei giapponesi attaccano di sorpresa la flotta americana a Pearl Harbor, nelle isole Hawaii. Molte navi sono affondate o danneggiate. Si salvano le portaerei, che quel giorno non sono in porto.",
-      "Il giorno dopo gli Stati Uniti dichiarano guerra al Giappone. Poco dopo Germania e Italia dichiarano guerra agli Stati Uniti. Ora la guerra è davvero mondiale. Nei primi mesi il Giappone conquista gran parte dell’Asia sud-orientale.",
+      "Nel marzo 1941 Roosevelt fa approvare la legge Affitti e prestiti. Con questa legge gli Stati Uniti danno alla Gran Bretagna navi, armi e rifornimenti, in prestito o da pagare più tardi. Così aiutano gli inglesi senza entrare in guerra.",
+      "Nell’agosto 1941 Roosevelt e Churchill si incontrano su una nave al largo dell’isola di Terranova. Firmano la Carta atlantica. Il documento dice come dovrà essere il mondo dopo la sconfitta del nazismo. Nessuna conquista di territori. Ogni popolo sceglie liberamente il proprio governo. Libertà di commercio e accesso alle materie prime per tutti. Rinuncia all’uso della forza. Così la guerra è presentata come uno scontro tra democrazie e dittature.",
+      "A portare in guerra gli Stati Uniti è però il Giappone, che dal 1937 combatte per conquistare la Cina. Dal settembre 1940 il Giappone è legato a Germania e Italia dal Patto tripartito. Vuole un grande impero in Asia e nel Pacifico, ricco di materie prime. Gli Stati Uniti sono l’ostacolo principale: nel 1941 smettono di vendere petrolio al Giappone.",
+      "I capi militari giapponesi decidono allora di distruggere la flotta americana del Pacifico. Il 7 dicembre 1941 i loro aerei attaccano di sorpresa la base di Pearl Harbor, nelle isole Hawaii. Molte navi sono affondate o danneggiate. Si salvano le portaerei, che quel giorno non sono in porto.",
+      "Il giorno dopo gli Stati Uniti dichiarano guerra al Giappone. Poco dopo Germania e Italia dichiarano guerra agli Stati Uniti. La guerra in Europa e quella in Asia diventano un solo conflitto: ora la guerra è davvero mondiale. Nei primi mesi il Giappone conquista gran parte dell’Asia sud-orientale.",
     ],
     title: "La Carta atlantica e Pearl Harbor",
     unit,
@@ -486,7 +565,13 @@ export const secondaGuerraMondiale = [
         "s09.olocausto.auschwitz",
         "Qual era il più grande campo di sterminio nazista?",
         "Auschwitz",
-        ["Auschwitz-Birkenau", "Auschwitz Birkenau", "il campo di Auschwitz"]
+        [
+          "Auschwitz-Birkenau",
+          "il campo di Auschwitz",
+          "campo di Auschwitz",
+          "ad Auschwitz",
+          "Birkenau",
+        ]
       ),
       recall(
         "s09.olocausto.vittime",
@@ -498,13 +583,30 @@ export const secondaGuerraMondiale = [
         "s09.olocausto.varsavia",
         "In quale città polacca si trovava il ghetto più grande, che si ribellò nel 1943?",
         "Varsavia",
-        ["a Varsavia", "ghetto di Varsavia"]
+        ["a Varsavia", "ghetto di Varsavia", "il ghetto di Varsavia"]
       ),
       recall(
         "s09.olocausto.himmler",
-        "Chi era il capo delle SS, massimo responsabile dello sterminio?",
+        "Chi era il capo delle SS, che diresse lo sterminio degli ebrei?",
         "Heinrich Himmler",
         ["Himmler"]
+      ),
+      recall(
+        "s09.olocausto.liberazione",
+        "In quale giorno del 1945 i soldati sovietici liberarono Auschwitz? Oggi in quella data si celebra il Giorno della Memoria.",
+        "27 gennaio",
+        [
+          "il 27 gennaio",
+          "27 gennaio 1945",
+          "il 27 gennaio 1945",
+          "ventisette gennaio",
+        ]
+      ),
+      recall(
+        "s09.olocausto.levi",
+        "Quale scrittore italiano, deportato ad Auschwitz, scrisse «Se questo è un uomo»?",
+        "Primo Levi",
+        ["Levi"]
       ),
       explain(
         "s09.olocausto.fasi",
@@ -529,7 +631,7 @@ export const secondaGuerraMondiale = [
       explain(
         "s09.olocausto.campi",
         "Che differenza c’è tra campo di concentramento e campo di sterminio?",
-        "Nel campo di concentramento i prigionieri sono rinchiusi e costretti al lavoro forzato. Molti muoiono di fame, fatica e violenze. Il campo di sterminio è costruito apposta per uccidere: chi arriva e non è giudicato adatto al lavoro è mandato subito nelle camere a gas. I campi di sterminio si trovano soprattutto nella Polonia occupata. Il più grande è Auschwitz, che era insieme campo di lavoro e di sterminio.",
+        "Nel campo di concentramento i prigionieri sono rinchiusi e costretti al lavoro forzato. Molti muoiono di fame, fatica e violenze. Il campo di sterminio è costruito apposta per uccidere: chi arriva e non è giudicato adatto al lavoro è mandato subito nelle camere a gas. I campi di sterminio si trovano soprattutto nella Polonia occupata. Il più grande è Auschwitz, che è insieme campo di lavoro e di sterminio.",
         [
           [
             "concentramento",
@@ -551,12 +653,12 @@ export const secondaGuerraMondiale = [
       ),
     ],
     lesson: [
-      "Durante la guerra i nazisti cercano di uccidere tutti gli ebrei d’Europa. Questo sterminio si chiama Olocausto o Shoah, parola ebraica che significa «distruzione». È un genocidio: la distruzione voluta di un intero popolo. Il massimo responsabile è Heinrich Himmler, capo delle SS.",
-      "Prima della guerra i nazisti colpiscono gli ebrei tedeschi con leggi e violenze. Con la conquista della Polonia cambiano metodo. Gli ebrei sono chiusi nei ghetti: quartieri recintati e sovraffollati, dove si muore di fame e di malattie. Devono portare sugli abiti una stella gialla. Il ghetto più grande è quello di Varsavia.",
+      "Durante la guerra i nazisti cercano di uccidere tutti gli ebrei d’Europa. Questo sterminio si chiama Olocausto o Shoah, parola ebraica che significa «distruzione». È un genocidio: la distruzione voluta di un intero popolo. A dirigerlo è Heinrich Himmler, capo delle SS.",
+      "Prima della guerra i nazisti colpiscono gli ebrei tedeschi con leggi e violenze, per spingerli a lasciare il paese. Con la conquista della Polonia cambiano metodo. Gli ebrei sono chiusi nei ghetti: quartieri recintati e sovraffollati, dove si muore di fame e di malattie. Devono portare sugli abiti un segno che li fa riconoscere, come la stella gialla. Il ghetto più grande è quello di Varsavia.",
       "Nel 1941, con l’attacco all’Unione Sovietica, cominciano le uccisioni di massa. Reparti speciali delle SS seguono l’esercito e fucilano gli ebrei dei villaggi e delle città. I corpi finiscono in fosse comuni.",
       "Nel gennaio 1942 alcuni capi nazisti si riuniscono a Wannsee, vicino a Berlino. Organizzano la «soluzione finale»: lo sterminio sistematico degli ebrei europei. Gli ebrei sono deportati in treno, chiusi in vagoni merci, verso i campi.",
-      "Nei campi di concentramento i prigionieri fanno lavori forzati. I campi di sterminio servono invece a uccidere. All’arrivo c’è la selezione: chi non può lavorare va subito nelle camere a gas. I corpi sono bruciati nei forni crematori. Il campo più grande è Auschwitz, in Polonia. Nei campi muoiono anche rom e sinti, oppositori politici, omosessuali, disabili e prigionieri di guerra.",
-      "Alcuni ebrei si ribellano: nel 1943 il ghetto di Varsavia resiste per quasi un mese. Il 27 gennaio 1945 i soldati sovietici liberano Auschwitz. Gli ebrei uccisi sono circa sei milioni. Primo Levi, deportato ad Auschwitz, racconta il campo nel libro «Se questo è un uomo».",
+      "Nei campi di concentramento i prigionieri sono rinchiusi e fanno lavori forzati. Molti muoiono di fame, fatica e violenze. I campi di sterminio sono invece costruiti apposta per uccidere. Si trovano soprattutto nella Polonia occupata. All’arrivo c’è la selezione: chi non può lavorare va subito nelle camere a gas. I corpi sono bruciati nei forni crematori. Il campo più grande è Auschwitz, in Polonia: è insieme campo di lavoro e di sterminio.",
+      "Alcuni ebrei si ribellano: nel 1943 il ghetto di Varsavia resiste per quasi un mese. Il 27 gennaio 1945 i soldati sovietici liberano Auschwitz: oggi il 27 gennaio è il Giorno della Memoria. Gli ebrei uccisi sono circa sei milioni. Nei campi muoiono anche rom e sinti, oppositori politici, omosessuali, disabili e prigionieri di guerra. Lo scrittore Primo Levi, deportato ad Auschwitz, racconta il campo nel libro «Se questo è un uomo».",
     ],
     title: "L’Olocausto",
     unit,
@@ -572,8 +674,12 @@ export const secondaGuerraMondiale = [
         [
           "battaglia delle Midway",
           "la battaglia delle Midway",
+          "battaglia di Midway",
+          "la battaglia di Midway",
           "isole Midway",
+          "delle Midway",
           "le Midway",
+          "alle Midway",
         ]
       ),
       recall(
@@ -584,13 +690,16 @@ export const secondaGuerraMondiale = [
           "battaglia di El Alamein",
           "la battaglia di El Alamein",
           "a El Alamein",
+          "ad El Alamein",
+          "Alamein",
+          "seconda battaglia di El Alamein",
         ]
       ),
       recall(
         "s09.svolta.stalingrado",
         "In quale città sul Volga un’intera armata tedesca fu circondata e costretta alla resa?",
         "Stalingrado",
-        ["a Stalingrado"]
+        ["a Stalingrado", "battaglia di Stalingrado"]
       ),
       recall(
         "s09.svolta.anno",
@@ -602,6 +711,12 @@ export const secondaGuerraMondiale = [
         "In quale città si incontrarono per la prima volta insieme Roosevelt, Churchill e Stalin, alla fine del 1943?",
         "Teheran",
         ["a Teheran", "Tehran"]
+      ),
+      recall(
+        "s09.svolta.casablanca",
+        "In quale città del Marocco, nel gennaio 1943, Roosevelt e Churchill decisero di accettare solo una resa senza condizioni?",
+        "Casablanca",
+        ["a Casablanca"]
       ),
       recall(
         "s09.svolta.sicilia",
@@ -641,7 +756,7 @@ export const secondaGuerraMondiale = [
       explain(
         "s09.svolta.conferenze",
         "Che cosa decisero gli Alleati nelle conferenze di Casablanca e di Teheran?",
-        "A Casablanca, nel gennaio 1943, Roosevelt e Churchill decidono che la guerra finirà solo con la resa senza condizioni dei nemici. Decidono anche di attaccare l’Italia. A Teheran, alla fine del 1943, si incontrano per la prima volta i «tre grandi»: Roosevelt, Churchill e Stalin. Stalin chiede un secondo fronte in Europa per alleggerire il peso sull’Armata rossa. Si decide lo sbarco in Francia per il 1944. Si comincia anche a parlare del dopoguerra e di una nuova organizzazione internazionale per la pace.",
+        "A Casablanca, nel gennaio 1943, Roosevelt e Churchill decidono che la guerra finirà solo con la resa senza condizioni dei nemici. Decidono anche di attaccare l’Italia. A Teheran, alla fine del 1943, si incontrano per la prima volta i «tre grandi»: Roosevelt, Churchill e Stalin. Stalin chiede un secondo fronte in Europa per alleggerire il peso sull’Armata rossa. Si decide lo sbarco in Francia per il 1944. Si comincia anche a discutere del dopoguerra.",
         [
           [
             "resa",
@@ -660,12 +775,12 @@ export const secondaGuerraMondiale = [
       ),
     ],
     lesson: [
-      "Nella prima metà del 1942 le potenze dell’Asse, cioè Germania, Italia e Giappone, sono al massimo della loro espansione. Poi la guerra cambia direzione. Stati Uniti e Unione Sovietica hanno più uomini e più industrie. Le fabbriche americane producono enormi quantità di navi, aerei e carri armati.",
-      "Nel Pacifico la svolta è la battaglia delle Midway, nel giugno 1942. Il Giappone perde quasi tutte le sue portaerei. Poi gli americani conquistano l’isola di Guadalcanal. Da allora sono i giapponesi a doversi difendere.",
-      "In Africa tedeschi e italiani sono arrivati in Egitto. Nell’autunno 1942 gli inglesi li sconfiggono a El Alamein. Poco dopo truppe americane sbarcano in Marocco e in Algeria. Nella primavera del 1943 gli Alleati controllano tutto il Nordafrica.",
+      "Nella prima metà del 1942 le potenze dell’Asse, cioè Germania, Italia e Giappone, sono al massimo della loro espansione. I loro nemici sono chiamati Alleati: Gran Bretagna, Stati Uniti e Unione Sovietica. Poi la guerra cambia direzione. Stati Uniti e Unione Sovietica hanno più uomini e più industrie. Le fabbriche americane producono enormi quantità di navi, aerei e carri armati.",
+      "Nel Pacifico la svolta è la battaglia delle Midway, nel giugno 1942. Il Giappone perde quattro grandi portaerei, il cuore della sua flotta. Poi gli americani conquistano l’isola di Guadalcanal. Da allora sono i giapponesi a doversi difendere.",
+      "In Nordafrica italiani e tedeschi combattono contro gli inglesi dal 1940. Nell’estate del 1942 arrivano fino in Egitto. Nell’autunno 1942 gli inglesi li sconfiggono a El Alamein. Poco dopo truppe americane e inglesi sbarcano in Marocco e in Algeria. Nella primavera del 1943 gli Alleati controllano tutto il Nordafrica.",
       "La battaglia decisiva è Stalingrado, città sovietica sul fiume Volga. Nell’estate del 1942 i tedeschi attaccano verso sud, per arrivare al petrolio del Caucaso. A Stalingrado si combatte casa per casa per mesi. Poi l’Armata rossa circonda l’armata tedesca. Il 2 febbraio 1943 i tedeschi si arrendono. La Germania non sembra più invincibile.",
-      "Nel 1943 la guerra arriva in Italia. A luglio gli Alleati sbarcano in Sicilia. A settembre l’Italia firma l’armistizio con gli Alleati.",
-      "Gli Alleati preparano insieme le mosse successive. A Casablanca, nel gennaio 1943, Roosevelt e Churchill decidono che accetteranno solo una resa senza condizioni. A Teheran, alla fine del 1943, si incontrano per la prima volta i «tre grandi»: Roosevelt, Churchill e Stalin. Decidono di aprire un secondo fronte con uno sbarco in Francia nel 1944.",
+      "Nel 1943 la guerra arriva in Italia. A luglio gli Alleati sbarcano in Sicilia. A settembre l’Italia firma l’armistizio con gli Alleati. Da questo momento l’Asse può solo difendersi: l’iniziativa è passata agli Alleati.",
+      "Gli Alleati preparano insieme le mosse successive. A Casablanca, in Marocco, nel gennaio 1943, Roosevelt e Churchill decidono che accetteranno solo una resa senza condizioni. Decidono anche di attaccare l’Italia. A Teheran, alla fine del 1943, si incontrano per la prima volta i «tre grandi»: Roosevelt, Churchill e Stalin. Stalin chiede un secondo fronte in Europa, perché il peso della guerra è quasi tutto sull’Armata rossa. Si decide quindi uno sbarco in Francia per il 1944. Si comincia anche a discutere del dopoguerra.",
     ],
     title: "1942-1943: la svolta nelle sorti della guerra",
     unit,
@@ -690,7 +805,19 @@ export const secondaGuerraMondiale = [
         "s09.reich.eisenhower",
         "Quale generale americano comandò lo sbarco in Normandia?",
         "Dwight Eisenhower",
-        ["Eisenhower", "Dwight D. Eisenhower", "il generale Eisenhower"]
+        [
+          "Eisenhower",
+          "Dwight D. Eisenhower",
+          "Dwight David Eisenhower",
+          "il generale Eisenhower",
+          "generale Eisenhower",
+        ]
+      ),
+      recall(
+        "s09.reich.overlord",
+        "Qual era il nome in codice dello sbarco in Normandia?",
+        "Operazione Overlord",
+        ["Overlord", "l’operazione Overlord"]
       ),
       recall(
         "s09.reich.berlino",
@@ -714,12 +841,18 @@ export const secondaGuerraMondiale = [
           "l’esercito sovietico",
           "i sovietici",
           "sovietici",
+          "quello sovietico",
+          "sovietico",
+          "esercito russo",
+          "l’esercito russo",
+          "i russi",
+          "russi",
         ]
       ),
       explain(
         "s09.reich.sbarco",
         "Che cosa fu lo sbarco in Normandia e quale importanza ebbe?",
-        "Il 6 giugno 1944 gli Alleati sbarcano sulle spiagge della Normandia, nel Nord della Francia. L’operazione, chiamata Overlord, è guidata dal generale Eisenhower. È il più grande sbarco della storia, con migliaia di navi e di aerei. Apre in Europa il secondo fronte deciso a Teheran. In agosto Parigi è liberata. La Germania è ora stretta tra gli anglo-americani a ovest e i sovietici a est. Va ricordato però che la maggior parte dell’esercito tedesco combatteva sul fronte orientale.",
+        "Il 6 giugno 1944 gli Alleati sbarcano sulle spiagge della Normandia, nel Nord della Francia. L’operazione, chiamata Overlord, è guidata dal generale Eisenhower. È il più grande sbarco della storia. Apre in Europa il secondo fronte deciso a Teheran. In agosto Parigi è liberata. La Germania è ora stretta tra gli anglo-americani a ovest e i sovietici a est. Va ricordato però che la maggior parte dell’esercito tedesco combatteva sul fronte orientale.",
         [
           [
             "dove",
@@ -761,7 +894,7 @@ export const secondaGuerraMondiale = [
       ),
     ],
     lesson: [
-      "Tra il 1943 e il 1944 è soprattutto l’Armata rossa a logorare l’esercito tedesco. Nel 1944 tutto il territorio sovietico è liberato. Finisce anche l’assedio di Leningrado, durato più di due anni. I sovietici entrano in Polonia, Romania, Ungheria, Bulgaria e Cecoslovacchia.",
+      "Dopo Stalingrado è soprattutto l’Armata rossa a logorare l’esercito tedesco: la maggior parte dei soldati tedeschi combatte a est. Nell’estate del 1943 i sovietici vincono a Kursk una grande battaglia di carri armati. Nel 1944 tutto il territorio sovietico è liberato. Finisce anche l’assedio di Leningrado, durato più di due anni. I sovietici entrano in Polonia, Romania, Ungheria, Bulgaria e Cecoslovacchia.",
       "Il 6 giugno 1944 gli Alleati aprono il secondo fronte. Sbarcano in Normandia, nel Nord della Francia. L’operazione si chiama Overlord e la comanda il generale americano Dwight Eisenhower. È il più grande sbarco della storia. Il 25 agosto Parigi è liberata.",
       "La Germania è ormai stretta tra due fronti. Il 20 luglio 1944 alcuni ufficiali tedeschi cercano di uccidere Hitler con una bomba, ma l’attentato fallisce. Hitler ordina di combattere fino all’ultimo. Spera nelle nuove armi, come i missili V2 lanciati su Londra.",
       "Gli Alleati bombardano senza sosta le città tedesche. Nel febbraio 1945 Dresda è distrutta. Nell’inverno 1944-1945 fallisce l’ultimo attacco tedesco a ovest, nelle Ardenne.",
@@ -778,7 +911,7 @@ export const secondaGuerraMondiale = [
         "s09.giappone.truman",
         "Quale presidente americano decise di usare la bomba atomica?",
         "Harry Truman",
-        ["Truman", "Harry S. Truman"]
+        ["Truman", "Harry S. Truman", "il presidente Truman"]
       ),
       recall(
         "s09.giappone.hiroshima",
@@ -793,6 +926,23 @@ export const secondaGuerraMondiale = [
         ["su Nagasaki"]
       ),
       recall(
+        "s09.giappone.giorno",
+        "In quale giorno del 1945 fu sganciata la bomba atomica su Hiroshima?",
+        "6 agosto",
+        ["il 6 agosto", "6 agosto 1945", "il 6 agosto 1945", "sei agosto"]
+      ),
+      recall(
+        "s09.giappone.firma",
+        "In quale giorno del 1945 il Giappone firmò la resa, che chiuse la Seconda guerra mondiale?",
+        "2 settembre",
+        [
+          "il 2 settembre",
+          "2 settembre 1945",
+          "il 2 settembre 1945",
+          "due settembre",
+        ]
+      ),
+      recall(
         "s09.giappone.manhattan",
         "Come si chiamava il progetto segreto americano per costruire la bomba atomica?",
         "Progetto Manhattan",
@@ -802,7 +952,7 @@ export const secondaGuerraMondiale = [
         "s09.giappone.kamikaze",
         "Come si chiamavano i piloti giapponesi che si lanciavano con l’aereo contro le navi nemiche?",
         "Kamikaze",
-        ["i kamikaze"]
+        ["i kamikaze", "piloti kamikaze"]
       ),
       recall(
         "s09.giappone.anno",
@@ -836,7 +986,7 @@ export const secondaGuerraMondiale = [
       explain(
         "s09.giappone.bilancio",
         "Fai un bilancio della Seconda guerra mondiale: perché è diversa da tutte le guerre precedenti e che cosa lascia?",
-        "È la guerra più distruttiva della storia: i morti sono più di 50 milioni e in maggioranza sono civili. Si combatte in tutti i continenti e colpisce le città con i bombardamenti. È anche una guerra tra idee opposte, democrazie e comunismo sovietico contro nazismo e fascismo. Dentro la guerra avviene la Shoah, con sei milioni di ebrei uccisi. Finisce con la bomba atomica, un’arma che può distruggere l’umanità. Dopo la guerra l’Europa non è più il centro del mondo: le nuove superpotenze sono Stati Uniti e Unione Sovietica. Nasce l’ONU per difendere la pace e i capi nazisti sono processati a Norimberga.",
+        "È la guerra più distruttiva della storia: i morti sono più di 50 milioni e in maggioranza sono civili. Si combatte in Europa, in Asia, in Africa e sugli oceani, e i bombardamenti colpiscono le città. È anche una guerra tra idee opposte: le democrazie, alleate dell’Unione Sovietica, contro le dittature nazista e fascista. Dentro la guerra avviene la Shoah, con sei milioni di ebrei uccisi. Finisce con la bomba atomica, un’arma che può distruggere l’umanità. Dopo la guerra l’Europa non è più il centro del mondo: le nuove superpotenze sono Stati Uniti e Unione Sovietica. Nasce l’ONU per difendere la pace e i capi nazisti sono processati a Norimberga.",
         [
           [
             "civili",
@@ -861,10 +1011,10 @@ export const secondaGuerraMondiale = [
     lesson: [
       "Dopo la resa della Germania la guerra continua nel Pacifico. Gli americani riconquistano un’isola dopo l’altra e si avvicinano al Giappone. I giapponesi usano i kamikaze: piloti che si lanciano con l’aereo contro le navi nemiche e muoiono nell’attacco.",
       "Nel 1945 gli americani conquistano le isole di Iwo Jima e di Okinawa. Le battaglie sono durissime: i soldati giapponesi preferiscono morire piuttosto che arrendersi. I comandi americani temono che uno sbarco in Giappone costi moltissime vite.",
-      "Intanto gli Stati Uniti hanno costruito un’arma nuova. Dal 1942 un gruppo di scienziati lavora in segreto al progetto Manhattan, guidato dal fisico Robert Oppenheimer. Ne fa parte anche l’italiano Enrico Fermi. Il risultato è la bomba atomica. Nell’aprile 1945 Roosevelt muore. Il nuovo presidente, Harry Truman, decide di usare la bomba per costringere il Giappone alla resa.",
+      "Intanto gli Stati Uniti hanno costruito un’arma nuova. Dal 1942 un gruppo di scienziati lavora in segreto al progetto Manhattan, guidato dal fisico Robert Oppenheimer. Ne fa parte anche l’italiano Enrico Fermi. Il risultato è la bomba atomica, molto più potente di ogni altra arma. Nell’aprile 1945 Roosevelt muore. Il nuovo presidente, Harry Truman, decide di usare la bomba per costringere il Giappone alla resa senza uno sbarco.",
       "Il 6 agosto 1945 la prima bomba atomica distrugge Hiroshima. Il 9 agosto la seconda colpisce Nagasaki. Muoiono subito decine di migliaia di persone in ciascuna città. Molte altre muoiono in seguito per le ustioni e le radiazioni. L’8 agosto anche l’Unione Sovietica dichiara guerra al Giappone.",
-      "Il 15 agosto 1945 l’imperatore annuncia la resa. La firma arriva il 2 settembre 1945. La Seconda guerra mondiale è finita. I morti sono più di 50 milioni, in maggioranza civili.",
-      "Dalla guerra esce un mondo nuovo. L’Europa è in rovina e le superpotenze sono Stati Uniti e Unione Sovietica. Nel 1945 i vincitori discutono il dopoguerra nelle conferenze di Yalta e di Potsdam. Nasce l’ONU, per difendere la pace. I capi nazisti sono processati a Norimberga per crimini contro l’umanità.",
+      "Il 15 agosto 1945 l’imperatore annuncia la resa. La firma arriva il 2 settembre 1945. La Seconda guerra mondiale è finita. È la guerra più distruttiva della storia: i morti sono più di 50 milioni, in maggioranza civili. Tra loro ci sono i sei milioni di ebrei uccisi nella Shoah.",
+      "È stata anche una guerra tra idee opposte: le democrazie, alleate dell’Unione Sovietica, contro le dittature nazista e fascista. Ne esce un mondo nuovo. L’Europa è in rovina e non è più il centro del mondo: le nuove superpotenze sono Stati Uniti e Unione Sovietica. La bomba atomica è un’arma che può distruggere l’umanità. Nel 1945 i vincitori discutono il dopoguerra nelle conferenze di Yalta e di Potsdam. Nasce l’ONU, per difendere la pace. I capi nazisti sono processati a Norimberga per crimini contro l’umanità.",
     ],
     title: "La resa del Giappone e la fine della guerra",
     unit,
