@@ -228,34 +228,6 @@ export const premesse = [
         "Statuto albertino",
         ["lo Statuto albertino", "Statuto"]
       ),
-      recall(
-        "s00.destra.prefetto",
-        "Come si chiama il funzionario che rappresenta il governo in ogni provincia?",
-        "Prefetto",
-        ["il prefetto", "prefetti", "i prefetti"]
-      ),
-      recall(
-        "s00.destra.macinato",
-        "Quale tassa, introdotta dalla Destra storica, colpiva la macinazione del grano e faceva salire il prezzo del pane?",
-        "Tassa sul macinato",
-        ["la tassa sul macinato", "macinato", "imposta sul macinato"]
-      ),
-      recall(
-        "s00.destra.fine",
-        "In che anno cade l’ultimo governo della Destra storica?",
-        "1876"
-      ),
-      recall(
-        "s00.destra.veneto",
-        "In che anno il Veneto entra nel Regno d’Italia, dopo la terza guerra d’indipendenza?",
-        "1866"
-      ),
-      recall(
-        "s00.destra.sella",
-        "Quale ministro delle Finanze è il simbolo della politica di rigore della Destra storica?",
-        "Quintino Sella",
-        ["Sella"]
-      ),
       explain(
         "s00.destra.problemi",
         "Quali problemi ha l’Italia appena unita?",
@@ -275,6 +247,47 @@ export const premesse = [
           ["voto", "Ricorda che vota solo il 2% circa della popolazione"],
           ["incompleta", "Ricorda che mancano ancora il Veneto e Roma"],
         ]
+      ),
+    ],
+    lesson: [
+      "Il 17 marzo 1861 nasce il Regno d’Italia. Il re è Vittorio Emanuele II di Savoia e la prima capitale è Torino. La costituzione è lo Statuto albertino, già in vigore nel Regno di Sardegna. Pochi mesi dopo muore Cavour, che aveva guidato l’unificazione.",
+      "Il nuovo Stato ha molti problemi. È povero e agricolo, e il Sud è molto più arretrato del Nord. Circa tre italiani su quattro sono analfabeti e quasi tutti parlano solo il dialetto. Gli antichi Stati avevano leggi, monete e dogane diverse, e le ferrovie sono poche. Le guerre d’indipendenza hanno lasciato un forte debito.",
+      "La politica riguarda pochi. Vota solo il 2% circa della popolazione: uomini di almeno 25 anni che sanno leggere e pagano una certa somma di tasse. Inoltre l’unità non è completa: mancano ancora il Veneto e Roma.",
+    ],
+    title: "I problemi dell’Italia appena unita",
+    unit,
+  }),
+  topic({
+    after: ["s00.destra"],
+    id: "s00.destra-governo",
+    items: [
+      recall(
+        "s00.destra.prefetto",
+        "Come si chiama il funzionario che rappresenta il governo in ogni provincia?",
+        "Prefetto",
+        ["il prefetto", "prefetti", "i prefetti"]
+      ),
+      recall(
+        "s00.destra.macinato",
+        "Quale tassa, introdotta dalla Destra storica, colpiva la macinazione del grano e faceva salire il prezzo del pane?",
+        "Tassa sul macinato",
+        ["la tassa sul macinato", "macinato", "imposta sul macinato"]
+      ),
+      recall(
+        "s00.destra.sella",
+        "Quale ministro delle Finanze è il simbolo della politica di rigore della Destra storica?",
+        "Quintino Sella",
+        ["Sella"]
+      ),
+      recall(
+        "s00.destra.veneto",
+        "In che anno il Veneto entra nel Regno d’Italia, dopo la terza guerra d’indipendenza?",
+        "1866"
+      ),
+      recall(
+        "s00.destra.fine",
+        "In che anno cade l’ultimo governo della Destra storica?",
+        "1876"
       ),
       explain(
         "s00.destra.politica",
@@ -299,15 +312,13 @@ export const premesse = [
       ),
     ],
     lesson: [
-      "Il 17 marzo 1861 nasce il Regno d’Italia. Il re è Vittorio Emanuele II di Savoia e la prima capitale è Torino. La costituzione è lo Statuto albertino, già in vigore nel Regno di Sardegna. Pochi mesi dopo muore Cavour, che aveva guidato l’unificazione.",
-      "Il nuovo Stato ha molti problemi. È povero e agricolo, e il Sud è molto più arretrato del Nord. Circa tre italiani su quattro sono analfabeti e quasi tutti parlano solo il dialetto. Gli antichi Stati avevano leggi, monete e dogane diverse, e le ferrovie sono poche. Le guerre d’indipendenza hanno lasciato un forte debito.",
-      "La politica riguarda pochi. Vota solo il 2% circa della popolazione: uomini di almeno 25 anni che sanno leggere e pagano una certa somma di tasse. Inoltre l’unità non è completa: mancano ancora il Veneto e Roma.",
-      "Dal 1861 al 1876 governa la Destra storica. È formata da liberali moderati, eredi di Cavour, in gran parte proprietari terrieri del Centro-Nord. Si chiama «storica» per distinguerla dalle destre del Novecento.",
+      "Dal 1861 al 1876 governa la Destra storica. È formata da liberali moderati, eredi di Cavour, lo statista che aveva guidato l’unificazione. Sono in gran parte proprietari terrieri del Centro-Nord. Si chiama «storica» per distinguerla dalle destre del Novecento.",
       "La Destra sceglie uno Stato accentrato, cioè guidato dal centro. Le leggi piemontesi sono estese a tutta l’Italia. In ogni provincia il governo è rappresentato da un prefetto. La leva militare, cioè il servizio militare, diventa obbligatoria in tutto il paese.",
-      "In economia la Destra è liberista: abolisce le dogane interne e tiene bassi i dazi, cioè le tasse sulle merci straniere. Costruisce ferrovie e strade. Per pagare il debito aumenta le tasse. La più odiata è la tassa sul macinato, approvata nel 1868 e in vigore dal 1869. Si paga quando si macina il grano, quindi fa salire il prezzo del pane, pesa sui più poveri e provoca rivolte. Il ministro delle Finanze Quintino Sella è il simbolo di questo rigore. Nel 1876 il governo annuncia il pareggio di bilancio: le entrate dello Stato coprono le uscite.",
-      "La Destra completa quasi del tutto l’unità. Il Veneto arriva nel 1866, dopo la terza guerra d’indipendenza contro l’Austria. Roma arriva nel 1870. Ma la Destra resta lontana dalla popolazione. Nel 1876 perde la maggioranza in Parlamento e lascia il governo alla Sinistra.",
+      "In economia la Destra è liberista: abolisce le dogane interne e tiene bassi i dazi, cioè le tasse sulle merci straniere. Costruisce ferrovie e strade. Per pagare il forte debito lasciato dalle guerre d’indipendenza aumenta le tasse.",
+      "La più odiata è la tassa sul macinato, approvata nel 1868 e in vigore dal 1869. Si paga quando si macina il grano, quindi fa salire il prezzo del pane, pesa sui più poveri e provoca rivolte. Il ministro delle Finanze Quintino Sella è il simbolo di questo rigore. Nel 1876 il governo annuncia il pareggio di bilancio: le entrate dello Stato coprono le uscite.",
+      "Nel 1861 mancavano ancora il Veneto e Roma. La Destra completa quasi del tutto l’unità. Il Veneto arriva nel 1866, dopo la terza guerra d’indipendenza contro l’Austria. Roma arriva nel 1870. Ma la Destra resta lontana dalla popolazione. Nel 1876 perde la maggioranza in Parlamento e lascia il governo alla Sinistra.",
     ],
-    title: "L’Italia unita e la Destra storica",
+    title: "La Destra storica al governo",
     unit,
   }),
   topic({
@@ -411,7 +422,7 @@ export const premesse = [
     unit,
   }),
   topic({
-    after: ["s00.destra"],
+    after: ["s00.destra-governo"],
     id: "s00.meridionale",
     items: [
       recall(
@@ -522,7 +533,7 @@ export const premesse = [
     unit,
   }),
   topic({
-    after: ["s00.destra"],
+    after: ["s00.destra-governo"],
     id: "s00.sinistra",
     items: [
       recall(
@@ -640,24 +651,6 @@ export const premesse = [
         "Francia",
         ["la Francia", "con la Francia"]
       ),
-      recall(
-        "s00.protezionismo.triplice",
-        "Come si chiama l’alleanza firmata nel 1882 dall’Italia con la Germania e l’Austria-Ungheria?",
-        "Triplice alleanza",
-        ["la Triplice alleanza", "Triplice", "la Triplice"]
-      ),
-      recall(
-        "s00.protezionismo.tunisia",
-        "Quale paese del Nord Africa fu occupato dalla Francia nel 1881, spingendo l’Italia verso la Germania e l’Austria?",
-        "Tunisia",
-        ["la Tunisia"]
-      ),
-      recall(
-        "s00.protezionismo.crispi",
-        "Quale politico siciliano, ex garibaldino, va alla guida del governo nel 1887, dopo la morte di Depretis?",
-        "Francesco Crispi",
-        ["Crispi"]
-      ),
       explain(
         "s00.protezionismo.cosa",
         "Che cos’è il protezionismo e quali effetti ha in Italia la tariffa del 1887?",
@@ -681,6 +674,38 @@ export const premesse = [
           ],
           ["liberismo", "Contrappone il protezionismo al liberismo"],
         ]
+      ),
+    ],
+    lesson: [
+      "Dal 1873 l’Europa vive una lunga crisi economica. I prezzi scendono. Il grano americano e russo arriva a basso costo e rovina molti agricoltori. Quasi tutti gli Stati abbandonano il liberismo.",
+      "Anche l’Italia cambia strada. Nel 1887 una nuova tariffa doganale introduce il protezionismo. Lo Stato mette dazi alti sulle merci straniere per difendere quelle nazionali. Il dazio è la tassa che una merce paga quando entra nel paese.",
+      "I dazi proteggono l’industria del Nord, soprattutto siderurgica e tessile. Proteggono anche il grano dei grandi proprietari. Industriali del Nord e latifondisti del Sud si trovano così alleati. L’industria comincia a crescere, anche grazie agli acquisti dello Stato: rotaie, navi e armi.",
+      "Ma ci sono costi. Il pane costa di più. La Francia risponde con dazi sui prodotti italiani: è la «guerra doganale». Ne soffre l’agricoltura del Sud, che esportava in Francia vino, olio e agrumi. Il divario tra Nord e Sud aumenta e cresce l’emigrazione.",
+    ],
+    title: "La svolta protezionista del 1887",
+    unit,
+  }),
+  topic({
+    after: ["s00.sinistra", "s00.protezionismo"],
+    id: "s00.estera",
+    items: [
+      recall(
+        "s00.protezionismo.triplice",
+        "Come si chiama l’alleanza firmata nel 1882 dall’Italia con la Germania e l’Austria-Ungheria?",
+        "Triplice alleanza",
+        ["la Triplice alleanza", "Triplice", "la Triplice"]
+      ),
+      recall(
+        "s00.protezionismo.tunisia",
+        "Quale paese del Nord Africa fu occupato dalla Francia nel 1881, spingendo l’Italia verso la Germania e l’Austria?",
+        "Tunisia",
+        ["la Tunisia"]
+      ),
+      recall(
+        "s00.protezionismo.crispi",
+        "Quale politico siciliano, ex garibaldino, va alla guida del governo nel 1887, dopo la morte di Depretis?",
+        "Francesco Crispi",
+        ["Crispi"]
       ),
       explain(
         "s00.protezionismo.estera",
@@ -727,14 +752,11 @@ export const premesse = [
       ),
     ],
     lesson: [
-      "Dal 1873 l’Europa vive una lunga crisi economica. I prezzi scendono. Il grano americano e russo arriva a basso costo e rovina molti agricoltori. Quasi tutti gli Stati abbandonano il liberismo.",
-      "Anche l’Italia cambia strada. Nel 1887 una nuova tariffa doganale introduce il protezionismo. Lo Stato mette dazi alti sulle merci straniere per difendere quelle nazionali. Il dazio è la tassa che una merce paga quando entra nel paese.",
-      "I dazi proteggono l’industria del Nord, soprattutto siderurgica e tessile. Proteggono anche il grano dei grandi proprietari. Industriali del Nord e latifondisti del Sud si trovano così alleati. L’industria comincia a crescere, anche grazie agli acquisti dello Stato: rotaie, navi e armi.",
-      "Ma ci sono costi. Il pane costa di più. La Francia risponde con dazi sui prodotti italiani: è la «guerra doganale». Ne soffre l’agricoltura del Sud, che esportava in Francia vino, olio e agrumi. Il divario tra Nord e Sud aumenta e cresce l’emigrazione.",
-      "Cambia anche la politica estera. Nel 1881 la Francia occupa la Tunisia, dove vivevano molti italiani. L’Italia si sente isolata. Nel 1882 firma la Triplice alleanza con la Germania e l’Austria-Ungheria. È un patto difensivo. L’Italia deve però mettere da parte Trento e Trieste, ancora austriache.",
-      "Negli stessi anni l’Italia cerca colonie in Africa orientale, lungo il mar Rosso. Nel 1887 muore Depretis e il governo passa a Francesco Crispi, siciliano ed ex garibaldino. Crispi governa, con una pausa, fino al 1896. Vuole uno Stato forte: reprime le proteste e punta sull’espansione coloniale. Nel 1890 nasce la colonia Eritrea. Il tentativo di conquistare l’Etiopia finisce con la sconfitta di Adua (1896).",
+      "Negli anni della Sinistra storica cambia anche la politica estera. Nel 1881 la Francia occupa la Tunisia, dove vivevano molti italiani. L’Italia si sente isolata. Nel 1882 firma la Triplice alleanza con la Germania e l’Austria-Ungheria. È un patto difensivo. L’Italia deve però mettere da parte Trento e Trieste, ancora austriache.",
+      "Nel 1887 muore Depretis, il capo della Sinistra storica, e il governo passa a Francesco Crispi, siciliano ed ex garibaldino. Crispi governa, con una pausa, fino al 1896. Vuole uno Stato forte: reprime le proteste e punta sull’espansione coloniale.",
+      "Già da alcuni anni l’Italia cerca colonie in Africa orientale, lungo il mar Rosso. Nel 1890 nasce la colonia Eritrea. Il tentativo di conquistare l’Etiopia finisce con la sconfitta di Adua (1896).",
     ],
-    title: "Il protezionismo, la Triplice alleanza e Crispi",
+    title: "La Triplice alleanza, Crispi e le colonie",
     unit,
   }),
 ];

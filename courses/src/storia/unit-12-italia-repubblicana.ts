@@ -278,6 +278,44 @@ export const italiaRepubblicana = [
           "articolo undici",
         ]
       ),
+      explain(
+        "s12.costituzione.principi",
+        "Quali sono i principi fondamentali della Costituzione italiana e da quali culture politiche nascono?",
+        "La Costituzione nasce dall’antifascismo e rifiuta ogni forma di dittatura. L’Italia è una repubblica democratica fondata sul lavoro e la sovranità appartiene al popolo. La Repubblica riconosce i diritti inviolabili della persona e l’uguaglianza di tutti i cittadini, e si impegna a renderla reale. L’articolo 11 ripudia la guerra. Nel testo si incontrano tre culture: quella liberale, con le libertà e la divisione dei poteri; quella cattolica, con la centralità della persona; quella socialista e comunista, con l’uguaglianza e i diritti sociali.",
+        [
+          [
+            "democrazia",
+            "Dice che l’Italia è una repubblica democratica in cui la sovranità appartiene al popolo",
+          ],
+          [
+            "diritti",
+            "Nomina almeno un principio tra diritti inviolabili della persona, uguaglianza, lavoro e ripudio della guerra",
+          ],
+        ],
+        [
+          ["antifascismo", "Dice che la Costituzione nasce dall’antifascismo"],
+          [
+            "culture",
+            "Dice che vi contribuiscono culture diverse: liberale, cattolica, socialista e comunista",
+          ],
+          ["poteri", "Ricorda la divisione dei poteri"],
+          ["sociali", "Ricorda i diritti sociali: istruzione, lavoro o salute"],
+        ]
+      ),
+    ],
+    lesson: [
+      "L’Assemblea costituente lavora per circa un anno e mezzo. Approva la Costituzione il 22 dicembre 1947. La Costituzione entra in vigore il 1° gennaio 1948. È la legge fondamentale dello Stato: tutte le altre leggi devono rispettarla.",
+      "La Costituzione nasce dall’antifascismo e rifiuta ogni dittatura. È un compromesso tra tre culture politiche. I liberali portano le libertà e la divisione dei poteri. I cattolici portano la centralità della persona. Socialisti e comunisti portano l’uguaglianza e i diritti sociali, come istruzione, lavoro e salute.",
+      "La Costituzione si apre con dodici principi fondamentali. L’articolo 1 dice che l’Italia è una repubblica democratica fondata sul lavoro e che la sovranità appartiene al popolo. L’articolo 2 riconosce i diritti inviolabili della persona. L’articolo 3 afferma l’uguaglianza dei cittadini e impegna la Repubblica a renderla reale. L’articolo 11 ripudia la guerra.",
+      "Uno dei punti più discussi è il rapporto con la Chiesa. L’articolo 7 conferma i Patti lateranensi, l’accordo del 1929 tra lo Stato fascista e la Chiesa. Passa anche con il voto dei comunisti, mentre i socialisti votano contro.",
+    ],
+    title: "La Costituzione: nascita e principi",
+    unit,
+  }),
+  topic({
+    after: ["s12.costituzione"],
+    id: "s12.statuto",
+    items: [
       recall(
         "s12.costituzione.articoli",
         "Quanti articoli ha la Costituzione italiana?",
@@ -305,30 +343,6 @@ export const italiaRepubblicana = [
           "una costituzione flessibile",
           "è flessibile",
           "carta flessibile",
-        ]
-      ),
-      explain(
-        "s12.costituzione.principi",
-        "Quali sono i principi fondamentali della Costituzione italiana e da quali culture politiche nascono?",
-        "La Costituzione nasce dall’antifascismo e rifiuta ogni forma di dittatura. L’Italia è una repubblica democratica fondata sul lavoro e la sovranità appartiene al popolo. La Repubblica riconosce i diritti inviolabili della persona e l’uguaglianza di tutti i cittadini, e si impegna a renderla reale. L’articolo 11 ripudia la guerra. Nel testo si incontrano tre culture: quella liberale, con le libertà e la divisione dei poteri; quella cattolica, con la centralità della persona; quella socialista e comunista, con l’uguaglianza e i diritti sociali.",
-        [
-          [
-            "democrazia",
-            "Dice che l’Italia è una repubblica democratica in cui la sovranità appartiene al popolo",
-          ],
-          [
-            "diritti",
-            "Nomina almeno un principio tra diritti inviolabili della persona, uguaglianza, lavoro e ripudio della guerra",
-          ],
-        ],
-        [
-          ["antifascismo", "Dice che la Costituzione nasce dall’antifascismo"],
-          [
-            "culture",
-            "Dice che vi contribuiscono culture diverse: liberale, cattolica, socialista e comunista",
-          ],
-          ["poteri", "Ricorda la divisione dei poteri"],
-          ["sociali", "Ricorda i diritti sociali: istruzione, lavoro o salute"],
         ]
       ),
       explain(
@@ -379,15 +393,13 @@ export const italiaRepubblicana = [
       ),
     ],
     lesson: [
-      "L’Assemblea costituente lavora per circa un anno e mezzo. Approva la Costituzione il 22 dicembre 1947. La Costituzione entra in vigore il 1° gennaio 1948. È la legge fondamentale dello Stato: tutte le altre leggi devono rispettarla.",
-      "La Costituzione nasce dall’antifascismo e rifiuta ogni dittatura. È un compromesso tra tre culture politiche. I liberali portano le libertà e la divisione dei poteri. I cattolici portano la centralità della persona. Socialisti e comunisti portano l’uguaglianza e i diritti sociali, come istruzione, lavoro e salute.",
-      "La Costituzione ha 139 articoli. I primi dodici sono i principi fondamentali. L’articolo 1 dice che l’Italia è una repubblica democratica fondata sul lavoro e che la sovranità appartiene al popolo. L’articolo 2 riconosce i diritti inviolabili della persona. L’articolo 3 afferma l’uguaglianza dei cittadini e impegna la Repubblica a renderla reale. L’articolo 11 ripudia la guerra.",
-      "Uno dei punti più discussi è il rapporto con la Chiesa. L’articolo 7 conferma i Patti lateranensi, l’accordo del 1929 tra lo Stato fascista e la Chiesa. Passa anche con il voto dei comunisti, mentre i socialisti votano contro.",
-      "Dopo i principi vengono due parti. La prima parte tratta i diritti e i doveri dei cittadini. La seconda tratta l’ordinamento della Repubblica: Parlamento, presidente della Repubblica, governo, magistratura, Regioni e Corte costituzionale.",
+      "La Costituzione è scritta dall’Assemblea costituente, eletta dal popolo il 2 giugno 1946. Il lavoro dura circa un anno e mezzo. Il testo è approvato il 22 dicembre 1947 ed entra in vigore il 1° gennaio 1948.",
+      "La Costituzione ha 139 articoli. I primi dodici sono i principi fondamentali. Dopo i principi vengono due parti. La prima parte tratta i diritti e i doveri dei cittadini. La seconda tratta l’ordinamento della Repubblica: Parlamento, presidente della Repubblica, governo, magistratura, Regioni e Corte costituzionale.",
       "Prima valeva lo Statuto albertino, concesso dal re Carlo Alberto nel 1848. Lo Statuto era un dono del sovrano e lasciava al re gran parte del potere. La Costituzione è invece scritta e votata da un’assemblea eletta dal popolo, e la sovranità appartiene al popolo. Inoltre aggiunge l’uguaglianza di tutti i cittadini e i diritti sociali, che lo Statuto non prevedeva.",
       "C’è un’altra differenza importante. Lo Statuto era flessibile: si poteva cambiare con una legge ordinaria, cioè una legge normale. Così il fascismo lo svuotò senza abolirlo. La Costituzione è rigida: si cambia solo con una procedura speciale, più lunga e difficile. Inoltre la Corte costituzionale controlla le leggi e cancella quelle contrarie alla Costituzione.",
     ],
-    title: "La Costituzione della Repubblica",
+    title:
+      "La struttura della Costituzione e il confronto con lo Statuto albertino",
     unit,
   }),
   topic({
@@ -722,35 +734,6 @@ export const italiaRepubblicana = [
         ["la FIAT", "F.I.A.T.", "FIAT di Torino", "la FIAT di Torino"]
       ),
       recall(
-        "s12.boom.tv",
-        "In che anno la RAI cominciò le trasmissioni televisive?",
-        "1954"
-      ),
-      recall(
-        "s12.boom.centrosinistra",
-        "Con quale nome si indicano i governi nati dal 1962, in cui la DC collabora con i socialisti?",
-        "Centro-sinistra",
-        [
-          "centrosinistra",
-          "il centro-sinistra",
-          "il centrosinistra",
-          "governi di centro-sinistra",
-          "governi di centrosinistra",
-          "centro sinistra",
-          "il centro sinistra",
-        ]
-      ),
-      recall(
-        "s12.boom.cattedrali",
-        "Con quale espressione furono chiamate le grandi industrie costruite al Sud, isolate dall’economia locale?",
-        "Cattedrali nel deserto",
-        [
-          "le cattedrali nel deserto",
-          "cattedrale nel deserto",
-          "cattedrali del deserto",
-        ]
-      ),
-      recall(
         "s12.boom.cee",
         "Quale organizzazione europea, fondata nel 1957, aprì ai prodotti italiani un grande mercato senza dazi?",
         "CEE",
@@ -785,6 +768,48 @@ export const italiaRepubblicana = [
             "Nomina un settore trainante: automobile, chimica o elettrodomestici",
           ],
           ["cee", "Nomina la CEE o il Mercato comune"],
+        ]
+      ),
+    ],
+    lesson: [
+      "Tra il 1958 e il 1963 l’economia italiana cresce a una velocità mai vista: oltre il 6% l’anno. Si parla di boom o di miracolo economico. In pochi anni l’Italia, ancora in gran parte agricola, diventa un paese industriale.",
+      "Le cause sono diverse. In quegli anni cresce tutta l’economia occidentale. La CEE, nata nel 1957, apre ai prodotti italiani un grande mercato senza dazi, cioè senza tasse sulle merci importate. I salari italiani sono bassi, quindi le merci costano poco e si vendono bene all’estero. Lo Stato aiuta le imprese e costruisce strade e autostrade. Il denaro in prestito costa poco.",
+      "Crescono soprattutto le industrie meccanica, chimica e petrolchimica. L’industria meccanica produce automobili ed elettrodomestici. Il cuore dello sviluppo è il triangolo industriale tra Milano, Torino e Genova. La FIAT di Torino produce automobili piccole e poco costose, come la 600 e la 500. Diventa il simbolo del boom e un’azienda di importanza mondiale.",
+    ],
+    title: "Il boom economico: crescita e cause",
+    unit,
+  }),
+  topic({
+    after: ["s12.boom"],
+    id: "s12.societa",
+    items: [
+      recall(
+        "s12.boom.tv",
+        "In che anno la RAI cominciò le trasmissioni televisive?",
+        "1954"
+      ),
+      recall(
+        "s12.boom.centrosinistra",
+        "Con quale nome si indicano i governi nati dal 1962, in cui la DC collabora con i socialisti?",
+        "Centro-sinistra",
+        [
+          "centrosinistra",
+          "il centro-sinistra",
+          "il centrosinistra",
+          "governi di centro-sinistra",
+          "governi di centrosinistra",
+          "centro sinistra",
+          "il centro sinistra",
+        ]
+      ),
+      recall(
+        "s12.boom.cattedrali",
+        "Con quale espressione furono chiamate le grandi industrie costruite al Sud, isolate dall’economia locale?",
+        "Cattedrali nel deserto",
+        [
+          "le cattedrali nel deserto",
+          "cattedrale nel deserto",
+          "cattedrali del deserto",
         ]
       ),
       explain(
@@ -846,15 +871,12 @@ export const italiaRepubblicana = [
       ),
     ],
     lesson: [
-      "Tra il 1958 e il 1963 l’economia italiana cresce a una velocità mai vista: oltre il 6% l’anno. Si parla di boom o di miracolo economico. In pochi anni l’Italia, ancora in gran parte agricola, diventa un paese industriale.",
-      "Le cause sono diverse. In quegli anni cresce tutta l’economia occidentale. La CEE, nata nel 1957, apre ai prodotti italiani un grande mercato senza dazi, cioè senza tasse sulle merci importate. I salari italiani sono bassi, quindi le merci costano poco e si vendono bene all’estero. Lo Stato aiuta le imprese e costruisce strade e autostrade. Il denaro in prestito costa poco.",
-      "Crescono soprattutto le industrie meccanica, chimica e petrolchimica. L’industria meccanica produce automobili ed elettrodomestici. Il cuore dello sviluppo è il triangolo industriale tra Milano, Torino e Genova. La FIAT di Torino produce automobili piccole e poco costose, come la 600 e la 500. Diventa il simbolo del boom e un’azienda di importanza mondiale.",
-      "Cambia la vita quotidiana. Nelle case entrano il frigorifero, la lavatrice e il televisore; la RAI trasmette dal 1954. Molte famiglie comprano l’automobile e vanno in vacanza. Nasce anche in Italia la società dei consumi.",
+      "Tra il 1958 e il 1963 il boom economico trasforma l’Italia in un paese industriale. Cambia così anche la vita quotidiana. Nelle case entrano il frigorifero, la lavatrice e il televisore; la RAI trasmette dal 1954. Molte famiglie comprano l’automobile e vanno in vacanza. Nasce anche in Italia la società dei consumi.",
       "Milioni di persone si spostano, perché al Nord le fabbriche cercano operai e al Sud manca il lavoro. Lasciano le campagne e il Sud per le città del Nord, soprattutto Milano e Torino. Così i lavoratori dell’agricoltura diminuiscono e quelli dell’industria aumentano. Altri emigrano in Svizzera, Germania e Belgio. Gli immigrati trovano lavoro, ma spesso anche alloggi poveri e diffidenza.",
       "Lo sviluppo è diseguale. Il Nord si arricchisce molto più del Sud. Le grandi industrie costruite nel Mezzogiorno restano isolate: sono chiamate «cattedrali nel deserto». Le città crescono in disordine, con la speculazione edilizia: si costruisce in fretta e senza regole, per guadagnare. Mancano case, scuole, ospedali e trasporti pubblici.",
       "Per affrontare questi problemi servono riforme. La DC cerca allora l’accordo con i socialisti di Nenni. Nel 1962 nasce il primo governo di centro-sinistra, guidato dal democristiano Amintore Fanfani con l’appoggio esterno dei socialisti. Dal dicembre 1963 i socialisti entrano nel governo, guidato da Aldo Moro.",
     ],
-    title: "Il boom economico",
+    title: "La società del boom e il primo centro-sinistra",
     unit,
   }),
 ];

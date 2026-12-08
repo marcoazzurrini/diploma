@@ -319,21 +319,10 @@ export const crisiDel29 = [
         ["le Hooverville", "Hoovervilles"]
       ),
       recall(
-        "s06.depressione.protezionismo",
-        "Come si chiama la politica che difende i prodotti nazionali con dazi sulle merci straniere?",
-        "Protezionismo",
-        ["il protezionismo", "politica protezionistica", "protezionista"]
-      ),
-      recall(
         "s06.depressione.dust",
         "Con quale nome inglese è ricordata la zona degli Stati centrali rovinata dalla siccità e dalle tempeste di polvere negli anni Trenta?",
         "Dust Bowl",
         ["le Dust Bowl", "la Dust Bowl", "il Dust Bowl", "Dustbowl"]
-      ),
-      recall(
-        "s06.depressione.sterlina",
-        "In che anno la Gran Bretagna svaluta la sterlina?",
-        "1931"
       ),
       explain(
         "s06.depressione.catena",
@@ -361,6 +350,43 @@ export const crisiDel29 = [
           ],
         ]
       ),
+    ],
+    lesson: [
+      "Il crollo della Borsa colpisce subito le banche. Chi ha perso tutto non restituisce i prestiti. I risparmiatori, spaventati, corrono a ritirare i depositi. Molte banche falliscono e quelle rimaste non prestano più denaro.",
+      "Senza credito e senza clienti, le imprese riducono la produzione, licenziano o chiudono. I disoccupati non comprano, e così altre fabbriche chiudono. In pochi anni la produzione industriale cala di quasi la metà. Nel momento peggiore circa un lavoratore su quattro è senza lavoro. È la Grande depressione, che dura per gran parte degli anni Trenta.",
+      "Milioni di persone cadono in miseria. Intorno alle città nascono baraccopoli di senzatetto. La gente le chiama «Hooverville», dal nome del presidente Herbert Hoover, accusato di non fare nulla.",
+      "Anche i contadini sono rovinati dai debiti e dal crollo dei prezzi. Negli Stati centrali si aggiungono la siccità e le tempeste di polvere. La zona colpita è ricordata come Dust Bowl, cioè «conca di polvere». Molti contadini lasciano le terre.",
+    ],
+    title: "La Grande depressione negli Stati Uniti",
+    unit,
+  }),
+  topic({
+    after: ["s06.depressione"],
+    id: "s06.mondo",
+    items: [
+      recall(
+        "s06.mondo.germania",
+        "Quale paese europeo è il più colpito dalla crisi del 1929, perché la sua ripresa dipendeva dai prestiti americani?",
+        "Germania",
+        ["la Germania"]
+      ),
+      recall(
+        "s06.mondo.liberismo",
+        "Come si chiama la dottrina economica, seguita da Hoover, per cui lo Stato non deve intervenire nell’economia?",
+        "Liberismo",
+        ["il liberismo", "liberismo economico", "il liberismo economico"]
+      ),
+      recall(
+        "s06.depressione.protezionismo",
+        "Come si chiama la politica che difende i prodotti nazionali con dazi sulle merci straniere?",
+        "Protezionismo",
+        ["il protezionismo", "politica protezionistica", "protezionista"]
+      ),
+      recall(
+        "s06.depressione.sterlina",
+        "In che anno la Gran Bretagna svaluta la sterlina?",
+        "1931"
+      ),
       explain(
         "s06.depressione.mondo",
         "Perché la crisi del 1929 diventa mondiale e perché dura così a lungo?",
@@ -383,19 +409,16 @@ export const crisiDel29 = [
       ),
     ],
     lesson: [
-      "Il crollo della Borsa colpisce subito le banche. Chi ha perso tutto non restituisce i prestiti. I risparmiatori, spaventati, corrono a ritirare i depositi. Molte banche falliscono e quelle rimaste non prestano più denaro.",
-      "Senza credito e senza clienti, le imprese riducono la produzione, licenziano o chiudono. I disoccupati non comprano, e così altre fabbriche chiudono. In pochi anni la produzione industriale cala di quasi la metà. Nel momento peggiore circa un lavoratore su quattro è senza lavoro. È la Grande depressione, che dura per gran parte degli anni Trenta.",
-      "Milioni di persone cadono in miseria. Intorno alle città nascono baraccopoli di senzatetto. La gente le chiama «Hooverville», dal nome del presidente Herbert Hoover, accusato di non fare nulla.",
-      "Anche i contadini sono rovinati dai debiti e dal crollo dei prezzi. Negli Stati centrali si aggiungono la siccità e le tempeste di polvere. La zona colpita è ricordata come Dust Bowl, cioè «conca di polvere». Molti contadini lasciano le terre.",
-      "Hoover è repubblicano e crede nel liberismo: lo Stato non deve intervenire, perché il mercato ritrova da solo il suo equilibrio. Pensa soprattutto a tenere in ordine i conti pubblici. I suoi interventi arrivano tardi e sono troppo deboli.",
-      "La crisi diventa mondiale, perché le economie sono legate tra loro. Gli Stati Uniti ritirano i capitali prestati all’Europa e comprano meno merci dall’estero. Sono colpite l’Europa, l’America latina e le colonie, che vendevano materie prime. La Germania è il paese europeo più colpito, perché la sua ripresa dipendeva dai prestiti americani. Qui la disoccupazione di massa aprirà la strada al nazismo.",
+      "La Grande depressione non resta negli Stati Uniti. La crisi diventa mondiale, perché le economie sono legate tra loro. Gli Stati Uniti ritirano i capitali prestati all’Europa e comprano meno merci dall’estero. Sono colpite l’Europa, l’America latina e le colonie, che vendevano materie prime.",
+      "La Germania è il paese europeo più colpito, perché la sua ripresa dipendeva dai prestiti americani. Qui la disoccupazione di massa aprirà la strada al nazismo.",
+      "La crisi dura a lungo anche perché i governi rispondono male. Negli Stati Uniti il presidente Herbert Hoover è repubblicano e crede nel liberismo. Per il liberismo lo Stato non deve intervenire, perché il mercato ritrova da solo il suo equilibrio. Hoover pensa soprattutto a tenere in ordine i conti pubblici. I suoi interventi arrivano tardi e sono troppo deboli.",
       "Ogni Stato cerca di salvarsi da solo. Gli Stati Uniti e poi gli altri paesi scelgono il protezionismo: alzano i dazi sulle merci straniere. Molti svalutano la moneta per vendere di più all’estero: la Gran Bretagna svaluta la sterlina nel 1931. Il risultato è opposto a quello sperato: tra il 1929 e il 1933 il commercio mondiale si riduce di più della metà.",
     ],
-    title: "La Grande depressione negli Stati Uniti e nel mondo",
+    title: "La crisi diventa mondiale e le risposte sbagliate",
     unit,
   }),
   topic({
-    after: ["s06.depressione"],
+    after: ["s06.mondo"],
     id: "s06.newdeal",
     items: [
       recall(
@@ -443,18 +466,6 @@ export const crisiDel29 = [
         ]
       ),
       recall(
-        "s06.newdeal.keynes",
-        "Quale economista inglese sostiene che nelle crisi lo Stato deve aumentare la spesa pubblica?",
-        "John Maynard Keynes",
-        [
-          "Keynes",
-          "John Keynes",
-          "J. M. Keynes",
-          "John M. Keynes",
-          "Maynard Keynes",
-        ]
-      ),
-      recall(
         "s06.newdeal.social",
         "In che anno il Social Security Act introduce negli Stati Uniti pensioni e sussidi di disoccupazione?",
         "1935",
@@ -498,6 +509,57 @@ export const crisiDel29 = [
             "Ricorda pensioni, sussidi di disoccupazione o Social Security Act",
           ],
           ["sindacati", "Ricorda il salario minimo o i diritti dei sindacati"],
+        ]
+      ),
+    ],
+    lesson: [
+      "Nel novembre 1932 gli americani eleggono presidente Franklin Delano Roosevelt, del Partito democratico. Batte Hoover promettendo un New Deal, cioè un «nuovo patto» tra lo Stato e i cittadini. Entra in carica nel marzo 1933. Spiega le sue scelte alla radio, con un linguaggio semplice, nei «discorsi del caminetto». La sua idea di fondo è nuova: lo Stato deve intervenire nell’economia.",
+      "Le prime leggi arrivano nel 1933, nei primi «cento giorni». Le banche sono riordinate e messe sotto controllo. Un’altra legge sostiene i prezzi agricoli, limitando la produzione. Nell’industria si fissano regole comuni, il salario minimo e il diritto dei sindacati di firmare i contratti. Il dollaro è svalutato per favorire le esportazioni.",
+      "Lo Stato finanzia grandi lavori pubblici per dare lavoro ai disoccupati: strade, case, dighe. L’esempio più noto è la Tennessee Valley Authority. È un ente pubblico che costruisce dighe e centrali elettriche nella valle del fiume Tennessee, una zona molto povera.",
+      "Nel 1935 arrivano le riforme sociali. Il Social Security Act crea pensioni di vecchiaia e sussidi per disoccupati e invalidi: è l’inizio dello Stato sociale americano. Nello stesso anno la legge Wagner difende la presenza dei sindacati nelle fabbriche. Molti imprenditori accusano Roosevelt di socialismo. Ma gli elettori lo confermano nel 1936 e ancora nel 1940.",
+    ],
+    title: "Roosevelt e le misure del New Deal",
+    unit,
+  }),
+  topic({
+    after: ["s06.newdeal"],
+    id: "s06.keynes",
+    items: [
+      recall(
+        "s06.newdeal.keynes",
+        "Quale economista inglese sostiene che nelle crisi lo Stato deve aumentare la spesa pubblica?",
+        "John Maynard Keynes",
+        [
+          "Keynes",
+          "John Keynes",
+          "J. M. Keynes",
+          "John M. Keynes",
+          "Maynard Keynes",
+        ]
+      ),
+      recall(
+        "s06.keynes.pareggio",
+        "Come si chiama la regola per cui lo Stato spende solo quanto incassa, a cui Keynes chiede di rinunciare nelle crisi?",
+        "Pareggio di bilancio",
+        [
+          "il pareggio di bilancio",
+          "pareggio del bilancio",
+          "il pareggio del bilancio",
+          "bilancio in pareggio",
+          "il bilancio in pareggio",
+        ]
+      ),
+      recall(
+        "s06.keynes.ripresa",
+        "Quale evento, con la sua enorme produzione, fa uscire davvero gli Stati Uniti dalla crisi dopo il New Deal?",
+        "Seconda guerra mondiale",
+        [
+          "la Seconda guerra mondiale",
+          "II guerra mondiale",
+          "la II guerra mondiale",
+          "2 guerra mondiale",
+          "la guerra mondiale",
+          "la guerra",
         ]
       ),
       explain(
@@ -558,14 +620,13 @@ export const crisiDel29 = [
       ),
     ],
     lesson: [
-      "Nel novembre 1932 gli americani eleggono presidente Franklin Delano Roosevelt, del Partito democratico. Batte Hoover promettendo un New Deal, cioè un «nuovo patto» tra lo Stato e i cittadini. Entra in carica nel marzo 1933. Spiega le sue scelte alla radio, con un linguaggio semplice, nei «discorsi del caminetto». La sua idea di fondo è nuova: lo Stato deve intervenire nell’economia.",
-      "Questa idea è vicina al pensiero dell’economista inglese John Maynard Keynes, che critica il liberismo. Per Keynes il mercato, lasciato a sé stesso, non esce da solo da una crisi. Il problema è la domanda: chi non ha soldi non compra, e le fabbriche restano ferme. Perciò lo Stato deve aumentare la spesa pubblica, anche facendo debiti. Rinuncia così al pareggio di bilancio, cioè a spendere solo quanto incassa. In questo modo crea lavoro e redditi, la gente torna a comprare e le fabbriche a produrre.",
-      "Le prime leggi arrivano nel 1933, nei primi «cento giorni». Le banche sono riordinate e messe sotto controllo. Un’altra legge sostiene i prezzi agricoli, limitando la produzione. Nell’industria si fissano regole comuni, il salario minimo e il diritto dei sindacati di firmare i contratti. Il dollaro è svalutato per favorire le esportazioni.",
-      "Lo Stato finanzia grandi lavori pubblici per dare lavoro ai disoccupati: strade, case, dighe. L’esempio più noto è la Tennessee Valley Authority. È un ente pubblico che costruisce dighe e centrali elettriche nella valle del fiume Tennessee, una zona molto povera.",
-      "Nel 1935 arrivano le riforme sociali. Il Social Security Act crea pensioni di vecchiaia e sussidi per disoccupati e invalidi: è l’inizio dello Stato sociale americano. Nello stesso anno la legge Wagner difende la presenza dei sindacati nelle fabbriche. Molti imprenditori accusano Roosevelt di socialismo. Ma gli elettori lo confermano nel 1936 e ancora nel 1940.",
+      "Con il New Deal, dal 1933, il presidente Roosevelt fa intervenire lo Stato nell’economia per uscire dalla Grande depressione. Questa idea è vicina al pensiero dell’economista inglese John Maynard Keynes, che critica il liberismo. Il liberismo sostiene che lo Stato non deve intervenire, perché il mercato ritrova da solo il suo equilibrio. Per Keynes, invece, il mercato, lasciato a sé stesso, non esce da solo da una crisi.",
+      "Il problema è la domanda: chi non ha soldi non compra, e le fabbriche restano ferme. Perciò lo Stato deve aumentare la spesa pubblica, anche facendo debiti. Rinuncia così al pareggio di bilancio, cioè a spendere solo quanto incassa. In questo modo crea lavoro e redditi, la gente torna a comprare e le fabbriche a produrre.",
+      "Il New Deal mette in pratica idee molto simili. Lo Stato finanzia grandi lavori pubblici e dà sussidi ai disoccupati. Chi riceve un salario o un sussidio torna a comprare, e l’economia riparte.",
+      "Si può ora riassumere tutta la crisi. Nasce negli Stati Uniti dalla sovrapproduzione e dalla speculazione in Borsa. Il crollo di Wall Street del 1929 porta alla Grande depressione, che diventa mondiale. All’inizio i governi non intervengono o scelgono il protezionismo, e la crisi peggiora. Il New Deal risponde con l’intervento dello Stato e fa nascere lo Stato sociale americano.",
       "Il bilancio ha luci e ombre: l’economia riparte, ma la disoccupazione resta alta. La crisi finisce davvero solo con la produzione per la Seconda guerra mondiale. Il New Deal dimostra però che il capitalismo si può riformare. Dimostra anche che dalla crisi si può uscire restando una democrazia. In Europa, negli stessi anni, la crisi favorisce invece le dittature.",
     ],
-    title: "Roosevelt, il New Deal e le idee di Keynes",
+    title: "Keynes e il bilancio del New Deal",
     unit,
   }),
 ];

@@ -636,29 +636,6 @@ export const belleEpoque = [
         "Banche miste",
         ["le banche miste", "banca mista", "la banca mista", "miste"]
       ),
-      recall(
-        "st.industria-sud.scambio",
-        "Come si chiama il voto dato a un candidato in cambio di un favore personale?",
-        "Voto di scambio",
-        ["il voto di scambio"]
-      ),
-      recall(
-        "st.industria-sud.salvemini",
-        "Quale storico e politico meridionale definì Giolitti «ministro della malavita»?",
-        "Gaetano Salvemini",
-        ["Salvemini"]
-      ),
-      recall(
-        "st.industria-sud.latifondo",
-        "Come si chiama la grande proprietà terriera, spesso mal coltivata, tipica del Mezzogiorno?",
-        "Latifondo",
-        ["il latifondo", "latifondi", "i latifondi"]
-      ),
-      recall(
-        "st.industria-sud.messina",
-        "Quale città siciliana fu distrutta dal terremoto del 1908?",
-        "Messina"
-      ),
       explain(
         "st.industria-sud.decollo",
         "Che cos’è il decollo industriale italiano e quali fattori lo rendono possibile?",
@@ -681,6 +658,43 @@ export const belleEpoque = [
             "Dice che lo sviluppo riguarda il Nord, il triangolo industriale",
           ],
         ]
+      ),
+    ],
+    lesson: [
+      "Negli anni di Giolitti l’Italia vive il suo decollo industriale. Inizia intorno al 1896 e dura fino alla guerra. L’Italia resta lontana da Gran Bretagna e Germania, ma diventa un paese in parte industriale.",
+      "Crescono tre settori. La siderurgia, cioè la produzione di acciaio: le acciaierie di Terni, l’Ansaldo di Genova, l’Ilva (1905). La meccanica: nel 1899 nasce a Torino la FIAT. L’elettricità: le centrali idroelettriche sostituiscono in parte il carbone, che l’Italia non ha. Cresce anche l’industria della gomma, con la Pirelli di Milano.",
+      "Lo sviluppo ha due motori. Il primo è lo Stato: ordina ferrovie, navi e armi e protegge le industrie con i dazi sulle merci straniere (protezionismo). Il secondo sono le banche miste, come la Banca Commerciale e il Credito Italiano. Sono banche che raccolgono i risparmi e finanziano le imprese.",
+      "Ma l’industria si concentra al Nord, nel triangolo industriale Torino-Milano-Genova. Il Sud resta agricolo e povero. Così il decollo industriale allarga la distanza tra le due parti del paese.",
+    ],
+    title: "Il decollo industriale",
+    unit,
+  }),
+  topic({
+    after: ["st.industria-sud"],
+    id: "st.mezzogiorno",
+    items: [
+      recall(
+        "st.industria-sud.scambio",
+        "Come si chiama il voto dato a un candidato in cambio di un favore personale?",
+        "Voto di scambio",
+        ["il voto di scambio"]
+      ),
+      recall(
+        "st.industria-sud.salvemini",
+        "Quale storico e politico meridionale definì Giolitti «ministro della malavita»?",
+        "Gaetano Salvemini",
+        ["Salvemini"]
+      ),
+      recall(
+        "st.industria-sud.latifondo",
+        "Come si chiama la grande proprietà terriera, spesso mal coltivata, tipica del Mezzogiorno?",
+        "Latifondo",
+        ["il latifondo", "latifondi", "i latifondi"]
+      ),
+      recall(
+        "st.industria-sud.messina",
+        "Quale città siciliana fu distrutta dal terremoto del 1908?",
+        "Messina"
       ),
       explain(
         "st.industria-sud.contraddizioni",
@@ -725,14 +739,12 @@ export const belleEpoque = [
       ),
     ],
     lesson: [
-      "Negli anni di Giolitti l’Italia vive il suo decollo industriale. Inizia intorno al 1896 e dura fino alla guerra. L’Italia resta lontana da Gran Bretagna e Germania, ma diventa un paese in parte industriale.",
-      "Crescono tre settori. La siderurgia, cioè la produzione di acciaio: le acciaierie di Terni, l’Ansaldo di Genova, l’Ilva (1905). La meccanica: nel 1899 nasce a Torino la FIAT. L’elettricità: le centrali idroelettriche sostituiscono in parte il carbone, che l’Italia non ha. Cresce anche l’industria della gomma, con la Pirelli di Milano.",
-      "Lo sviluppo ha due motori. Il primo è lo Stato: ordina ferrovie, navi e armi e protegge le industrie con i dazi sulle merci straniere (protezionismo). Il secondo sono le banche miste, come la Banca Commerciale e il Credito Italiano. Sono banche che raccolgono i risparmi e finanziano le imprese.",
-      "Ma l’industria si concentra al Nord, nel triangolo industriale Torino-Milano-Genova. Il Sud resta agricolo e povero. La terra è in mano a pochi grandi proprietari, che spesso la coltivano male: è il latifondo. Molti contadini sono analfabeti e milioni di meridionali emigrano, soprattutto verso le Americhe. Nel 1908 un terremoto distrugge Messina e Reggio Calabria e peggiora la situazione. Questo ritardo del Sud è la questione meridionale.",
+      "Il decollo industriale riguarda quasi solo il Nord. Il Sud, detto anche Mezzogiorno, resta agricolo e povero. La terra è in mano a pochi grandi proprietari, che spesso la coltivano male: è il latifondo. Molti contadini sono analfabeti e milioni di meridionali emigrano, soprattutto verso le Americhe. Nel 1908 un terremoto distrugge Messina e Reggio Calabria e peggiora la situazione. Questo ritardo del Sud è la questione meridionale.",
       "Qui si vede la contraddizione della politica di Giolitti. Al Nord resta neutrale negli scioperi, dialoga con i socialisti riformisti e fa riforme. Al Sud invece non tocca il latifondo, perché ha bisogno dell’appoggio dei grandi proprietari. Contro le proteste dei contadini manda la forza pubblica. Così il divario tra Nord e Sud cresce.",
-      "Nel Sud Giolitti si assicura deputati fedeli con il voto di scambio: l’elettore dà il voto in cambio di un favore, come un posto di lavoro, denaro o una protezione. I candidati del governo vincono grazie ai prefetti, che rappresentano il governo nelle province, e alle clientele dei notabili, le persone più potenti del luogo. Si usano anche la corruzione e le intimidazioni, a volte con l’aiuto della criminalità. Il prezzo è alto: per non perdere questi voti Giolitti rinuncia a riformare il Sud. Per questo lo storico pugliese Gaetano Salvemini lo chiama «ministro della malavita».",
+      "Nel Sud Giolitti si assicura deputati fedeli con il voto di scambio: l’elettore dà il voto in cambio di un favore, come un posto di lavoro, denaro o una protezione. I candidati del governo vincono grazie ai prefetti, che rappresentano il governo nelle province, e alle clientele dei notabili, le persone più potenti del luogo. Si usano anche la corruzione e le intimidazioni, a volte con l’aiuto della criminalità.",
+      "Il prezzo è alto: per non perdere questi voti Giolitti rinuncia a riformare il Sud. Per questo lo storico pugliese Gaetano Salvemini lo chiama «ministro della malavita».",
     ],
-    title: "Il decollo industriale e la questione meridionale",
+    title: "La questione meridionale e il voto di scambio",
     unit,
   }),
   topic({
@@ -838,7 +850,7 @@ export const belleEpoque = [
     unit,
   }),
   topic({
-    after: ["st.libia", "st.rerum", "st.industria-sud"],
+    after: ["st.libia", "st.rerum", "st.mezzogiorno"],
     id: "st.gentiloni",
     items: [
       recall(

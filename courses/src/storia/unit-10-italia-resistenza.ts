@@ -643,8 +643,8 @@ export const italiaResistenza = [
     unit,
   }),
   topic({
-    after: ["s10.resistenza"],
-    id: "s10.stragi",
+    after: ["s10.salo"],
+    id: "s10.deportazione",
     items: [
       recall(
         "s10.stragi.ghetto",
@@ -669,6 +669,44 @@ export const italiaResistenza = [
           "Fossoli di Carpi",
         ]
       ),
+      explain(
+        "s10.stragi.ebrei",
+        "Che cosa accadde agli ebrei italiani dopo l’8 settembre 1943?",
+        "Fino al 1943 gli ebrei italiani erano discriminati dalle leggi razziali del 1938, ma non deportati. Con l’occupazione tedesca cominciò la deportazione verso i campi di sterminio. Il 16 ottobre 1943 le SS rastrellarono il ghetto di Roma e mandarono ad Auschwitz più di mille persone: quasi nessuna tornò. Anche la Repubblica di Salò ordinò l’arresto di tutti gli ebrei e la sua polizia collaborò. I prigionieri passavano da campi come Fossoli e la Risiera di San Sabba, e in tutta Italia le vittime furono più di 7.000. Molti ebrei si salvarono grazie all’aiuto di altri italiani e di conventi.",
+        [
+          [
+            "deportazione",
+            "Dice che con l’occupazione tedesca gli ebrei furono arrestati e deportati nei campi di sterminio",
+          ],
+          [
+            "roma",
+            "Ricorda il rastrellamento del ghetto di Roma del 16 ottobre 1943",
+          ],
+        ],
+        [
+          [
+            "rsi",
+            "Dice che anche la Repubblica di Salò collaborò agli arresti",
+          ],
+          ["campi", "Nomina Fossoli o la Risiera di San Sabba"],
+          ["aiuto", "Ricorda chi nascose e aiutò gli ebrei"],
+          ["leggi", "Ricorda le leggi razziali del 1938 come premessa"],
+        ]
+      ),
+    ],
+    lesson: [
+      "L’occupazione tedesca porta in Italia la Shoah, lo sterminio degli ebrei. Fino al 1943 gli ebrei italiani sono colpiti dalle leggi razziali del 1938, ma non sono deportati. Dopo l’8 settembre cominciano gli arresti e le deportazioni verso i campi di sterminio.",
+      "All’alba del 16 ottobre 1943 le SS circondano il ghetto di Roma, l’antico quartiere ebraico. È un rastrellamento, cioè una cattura in massa. Arrestano più di mille persone, tra cui molti bambini, e le mandano ad Auschwitz. Quasi nessuno torna.",
+      "Anche la Repubblica di Salò fa la sua parte. Alla fine del 1943 ordina l’arresto di tutti gli ebrei, e la polizia fascista collabora con i tedeschi. I prigionieri passano da campi di transito come Fossoli, vicino a Modena. Da lì parte per Auschwitz anche Primo Levi, che lo racconta in «Se questo è un uomo». A Trieste funziona la Risiera di San Sabba, l’unico lager in Italia con un forno crematorio.",
+      "In tutta Italia le vittime ebree sono più di 7.000. Molti ebrei si salvano perché altri italiani, e molti conventi, li nascondono.",
+    ],
+    title: "La deportazione degli ebrei italiani",
+    unit,
+  }),
+  topic({
+    after: ["s10.resistenza"],
+    id: "s10.stragi",
+    items: [
       recall(
         "s10.stragi.ardeatine",
         "Quante persone furono uccise dai tedeschi alle Fosse Ardeatine il 24 marzo 1944?",
@@ -702,30 +740,6 @@ export const italiaResistenza = [
         ]
       ),
       explain(
-        "s10.stragi.ebrei",
-        "Che cosa accadde agli ebrei italiani dopo l’8 settembre 1943?",
-        "Fino al 1943 gli ebrei italiani erano discriminati dalle leggi razziali del 1938, ma non deportati. Con l’occupazione tedesca cominciò la deportazione verso i campi di sterminio. Il 16 ottobre 1943 le SS rastrellarono il ghetto di Roma e mandarono ad Auschwitz più di mille persone: quasi nessuna tornò. Anche la Repubblica di Salò ordinò l’arresto di tutti gli ebrei e la sua polizia collaborò. I prigionieri passavano da campi come Fossoli e la Risiera di San Sabba, e in tutta Italia le vittime furono più di 7.000. Molti ebrei si salvarono grazie all’aiuto di altri italiani e di conventi.",
-        [
-          [
-            "deportazione",
-            "Dice che con l’occupazione tedesca gli ebrei furono arrestati e deportati nei campi di sterminio",
-          ],
-          [
-            "roma",
-            "Ricorda il rastrellamento del ghetto di Roma del 16 ottobre 1943",
-          ],
-        ],
-        [
-          [
-            "rsi",
-            "Dice che anche la Repubblica di Salò collaborò agli arresti",
-          ],
-          ["campi", "Nomina Fossoli o la Risiera di San Sabba"],
-          ["aiuto", "Ricorda chi nascose e aiutò gli ebrei"],
-          ["leggi", "Ricorda le leggi razziali del 1938 come premessa"],
-        ]
-      ),
-      explain(
         "s10.stragi.civili",
         "Che cosa furono le stragi nazifasciste in Italia? Fai degli esempi.",
         "Furono uccisioni di massa di civili e prigionieri compiute dai tedeschi, spesso con l’aiuto dei fascisti di Salò, tra il 1943 e il 1945. Servivano a punire le azioni dei partigiani e a terrorizzare la popolazione che li aiutava. Alle Fosse Ardeatine, a Roma, il 24 marzo 1944 furono uccise 335 persone per vendicare l’attentato di via Rasella. Molte stragi del 1944 avvennero lungo la ritirata tedesca verso la Linea gotica. A Sant’Anna di Stazzema, in Toscana, e a Marzabotto, vicino a Bologna, le SS uccisero centinaia di persone. La maggior parte erano donne, vecchi e bambini.",
@@ -756,13 +770,11 @@ export const italiaResistenza = [
       ),
     ],
     lesson: [
-      "L’occupazione tedesca porta in Italia la Shoah, lo sterminio degli ebrei. Fino al 1943 gli ebrei italiani sono colpiti dalle leggi razziali del 1938, ma non sono deportati. Dopo l’8 settembre cominciano gli arresti. All’alba del 16 ottobre 1943 le SS circondano il ghetto di Roma, l’antico quartiere ebraico. È un rastrellamento, cioè una cattura in massa. Arrestano più di mille persone, tra cui molti bambini, e le mandano ad Auschwitz. Quasi nessuno torna.",
-      "Anche la Repubblica di Salò fa la sua parte. Alla fine del 1943 ordina l’arresto di tutti gli ebrei, e la polizia fascista collabora con i tedeschi. I prigionieri passano da campi di transito come Fossoli, vicino a Modena. Da lì parte per Auschwitz anche Primo Levi, che lo racconta in «Se questo è un uomo». A Trieste funziona la Risiera di San Sabba, l’unico lager in Italia con un forno crematorio. In tutta Italia le vittime ebree sono più di 7.000. Molti ebrei si salvano perché altri italiani, e molti conventi, li nascondono.",
-      "I tedeschi colpiscono anche la popolazione civile. Vogliono punire le azioni dei partigiani e spaventare chi li aiuta. Usano la rappresaglia, cioè la vendetta su persone che non c’entrano. Spesso i fascisti di Salò li aiutano. Per questo si parla di stragi nazifasciste.",
+      "Nell’Italia occupata i tedeschi colpiscono anche la popolazione civile. Vogliono punire le azioni dei partigiani e spaventare chi li aiuta. Usano la rappresaglia, cioè la vendetta su persone che non c’entrano. Spesso i fascisti di Salò li aiutano. Per questo si parla di stragi nazifasciste.",
       "Il 23 marzo 1944, a Roma, i partigiani dei GAP fanno esplodere una bomba in via Rasella. Muoiono più di trenta soldati tedeschi. Il comando tedesco ordina di uccidere dieci italiani per ogni tedesco morto. Il giorno dopo, il 24 marzo, alle Fosse Ardeatine sono uccise 335 persone. Le Fosse Ardeatine sono vecchie cave alle porte della città. Le vittime sono prigionieri politici, ebrei, militari, civili.",
       "Nell’estate del 1944 i tedeschi si ritirano verso nord. Si fermano sulla Linea gotica, una nuova linea di difese sull’Appennino tra Toscana ed Emilia. Lungo la ritirata e vicino al fronte massacrano interi paesi. Il 12 agosto 1944 a Sant’Anna di Stazzema, in Toscana, le SS uccidono centinaia di abitanti e sfollati. Tra il 29 settembre e il 5 ottobre colpiscono Marzabotto e il vicino Monte Sole, nell’Appennino bolognese. Le vittime sono molte centinaia. Sono quasi tutti donne, vecchi e bambini.",
     ],
-    title: "La deportazione degli ebrei e le stragi nazifasciste",
+    title: "Le stragi nazifasciste",
     unit,
   }),
   topic({

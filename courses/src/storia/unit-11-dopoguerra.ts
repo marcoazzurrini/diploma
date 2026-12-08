@@ -134,30 +134,6 @@ export const dopoguerra = [
         ["quattro", "in quattro", "in 4", "quattro zone", "4 zone"]
       ),
       recall(
-        "s11.conferenze.san-francisco",
-        "In quale città americana fu firmato nel giugno 1945 lo Statuto dell’ONU?",
-        "San Francisco",
-        ["a San Francisco"]
-      ),
-      recall(
-        "s11.conferenze.veto",
-        "Come si chiama il diritto dei cinque membri permanenti del Consiglio di sicurezza di bloccare una decisione?",
-        "Diritto di veto",
-        ["veto", "il veto", "il diritto di veto"]
-      ),
-      recall("s11.conferenze.onu-anno", "In che anno nasce l’ONU?", "1945"),
-      recall(
-        "s11.conferenze.societa-nazioni",
-        "Quale organizzazione internazionale, nata dopo la Prima guerra mondiale, viene sostituita dall’ONU?",
-        "Società delle Nazioni",
-        [
-          "la Società delle Nazioni",
-          "SdN",
-          "Lega delle Nazioni",
-          "la Lega delle Nazioni",
-        ]
-      ),
-      recall(
         "s11.conferenze.oder-neisse",
         "Lungo quali due fiumi passa dal 1945 il nuovo confine tra Germania e Polonia?",
         "Oder e Neisse",
@@ -198,6 +174,44 @@ export const dopoguerra = [
           ["berlino", "Ricorda che anche Berlino è divisa in quattro settori"],
         ]
       ),
+    ],
+    lesson: [
+      "Nel febbraio 1945 la Germania è quasi sconfitta. I capi dei tre grandi paesi alleati si incontrano a Yalta, in Crimea: Roosevelt per gli Stati Uniti, Churchill per la Gran Bretagna, Stalin per l’Unione Sovietica. Devono decidere come sarà l’Europa dopo la guerra.",
+      "A Yalta si decide che la Germania sarà divisa in zone di occupazione. I paesi liberati potranno scegliere il loro governo con elezioni libere. Stalin promette di entrare in guerra contro il Giappone. I tre si accordano anche per creare una nuova organizzazione mondiale per la pace: sarà l’ONU.",
+      "Tra luglio e agosto 1945 i vincitori si ritrovano a Potsdam, vicino a Berlino. Roosevelt è morto e al suo posto c’è Harry Truman. La Germania è divisa in quattro zone: americana, britannica, francese e sovietica. Anche Berlino, che sta dentro la zona sovietica, è divisa in quattro settori. Il paese deve essere disarmato e liberato dal nazismo: è la denazificazione. I capi nazisti saranno processati.",
+      "Cambiano anche i confini. L’URSS si allarga a ovest e tiene i paesi baltici e la Polonia orientale. La Polonia in cambio riceve territori tedeschi fino ai fiumi Oder e Neisse. Milioni di tedeschi devono lasciare quelle terre. I trattati di pace con gli alleati della Germania, tra cui l’Italia, sono firmati a Parigi nel 1947.",
+    ],
+    title: "Le conferenze di Yalta e di Potsdam",
+    unit,
+  }),
+  topic({
+    after: ["s11.conferenze"],
+    id: "s11.onu",
+    items: [
+      recall(
+        "s11.conferenze.san-francisco",
+        "In quale città americana fu firmato nel giugno 1945 lo Statuto dell’ONU?",
+        "San Francisco",
+        ["a San Francisco"]
+      ),
+      recall("s11.conferenze.onu-anno", "In che anno nasce l’ONU?", "1945"),
+      recall(
+        "s11.conferenze.societa-nazioni",
+        "Quale organizzazione internazionale, nata dopo la Prima guerra mondiale, viene sostituita dall’ONU?",
+        "Società delle Nazioni",
+        [
+          "la Società delle Nazioni",
+          "SdN",
+          "Lega delle Nazioni",
+          "la Lega delle Nazioni",
+        ]
+      ),
+      recall(
+        "s11.conferenze.veto",
+        "Come si chiama il diritto dei cinque membri permanenti del Consiglio di sicurezza di bloccare una decisione?",
+        "Diritto di veto",
+        ["veto", "il veto", "il diritto di veto"]
+      ),
       explain(
         "s11.conferenze.onu",
         "Che cos’è l’ONU, quando nasce e come funziona?",
@@ -221,14 +235,12 @@ export const dopoguerra = [
       ),
     ],
     lesson: [
-      "Nel febbraio 1945 la Germania è quasi sconfitta. I capi dei tre grandi paesi alleati si incontrano a Yalta, in Crimea: Roosevelt per gli Stati Uniti, Churchill per la Gran Bretagna, Stalin per l’Unione Sovietica. Devono decidere come sarà l’Europa dopo la guerra.",
-      "A Yalta si decide che la Germania sarà divisa in zone di occupazione. I paesi liberati potranno scegliere il loro governo con elezioni libere. Stalin promette di entrare in guerra contro il Giappone. I tre si accordano anche per creare una nuova organizzazione mondiale per la pace.",
-      "Tra luglio e agosto 1945 i vincitori si ritrovano a Potsdam, vicino a Berlino. Roosevelt è morto e al suo posto c’è Harry Truman. La Germania è divisa in quattro zone: americana, britannica, francese e sovietica. Anche Berlino, che sta dentro la zona sovietica, è divisa in quattro settori. Il paese deve essere disarmato e liberato dal nazismo: è la denazificazione. I capi nazisti saranno processati.",
-      "Cambiano anche i confini. L’URSS si allarga a ovest e tiene i paesi baltici e la Polonia orientale. La Polonia in cambio riceve territori tedeschi fino ai fiumi Oder e Neisse. Milioni di tedeschi devono lasciare quelle terre. I trattati di pace con gli alleati della Germania, tra cui l’Italia, sono firmati a Parigi nel 1947.",
-      "Nel giugno 1945 a San Francisco i delegati di 50 Stati firmano lo Statuto dell’ONU, l’Organizzazione delle Nazioni Unite. Lo Statuto entra in vigore il 24 ottobre 1945: quel giorno nasce l’ONU. La sede è a New York. L’ONU sostituisce la Società delle Nazioni, che non aveva impedito la guerra. Il suo scopo è mantenere la pace e la sicurezza nel mondo.",
-      "Nell’Assemblea generale ogni Stato ha un voto, ma l’Assemblea può solo dare raccomandazioni. Le decisioni che contano spettano al Consiglio di sicurezza, che può anche autorizzare l’uso della forza. Cinque suoi membri sono permanenti: Stati Uniti, Unione Sovietica, Gran Bretagna, Francia e Cina. Ognuno ha il diritto di veto, cioè può bloccare da solo una decisione. Quando le superpotenze diventano nemiche, i veti fermano spesso l’ONU. Nel 1948 l’ONU approva la Dichiarazione universale dei diritti umani.",
+      "A Yalta i tre grandi alleati si sono accordati per creare una nuova organizzazione mondiale per la pace. Nel giugno 1945 a San Francisco i delegati di 50 Stati firmano lo Statuto dell’ONU, l’Organizzazione delle Nazioni Unite. Lo Statuto entra in vigore il 24 ottobre 1945: quel giorno nasce l’ONU. La sede è a New York.",
+      "L’ONU sostituisce la Società delle Nazioni, che non aveva impedito la guerra. Il suo scopo è mantenere la pace e la sicurezza nel mondo.",
+      "Nell’Assemblea generale ogni Stato ha un voto, ma l’Assemblea può solo dare raccomandazioni. Le decisioni che contano spettano al Consiglio di sicurezza, che può anche autorizzare l’uso della forza. Cinque suoi membri sono permanenti: Stati Uniti, Unione Sovietica, Gran Bretagna, Francia e Cina. Ognuno ha il diritto di veto, cioè può bloccare da solo una decisione.",
+      "Dopo la guerra Stati Uniti e Unione Sovietica diventano nemici. Così i loro veti fermano spesso l’ONU. Nel 1948 l’ONU approva la Dichiarazione universale dei diritti umani.",
     ],
-    title: "Yalta, Potsdam e la nascita dell’ONU",
+    title: "La nascita dell’ONU",
     unit,
   }),
   topic({
@@ -573,34 +585,6 @@ export const dopoguerra = [
         "Qual è la capitale della Germania Ovest, nata nel 1949?",
         "Bonn"
       ),
-      recall(
-        "s11.berlino.nato",
-        "Come si chiama l’organizzazione militare del blocco occidentale, nata dal Patto Atlantico del 1949?",
-        "NATO",
-        [
-          "la NATO",
-          "Alleanza atlantica",
-          "l’Alleanza atlantica",
-          "North Atlantic Treaty Organization",
-          "Organizzazione del Trattato dell’Atlantico del Nord",
-        ]
-      ),
-      recall(
-        "s11.berlino.varsavia",
-        "Come si chiama l’alleanza militare dei paesi comunisti, nata nel 1955?",
-        "Patto di Varsavia",
-        ["il Patto di Varsavia"]
-      ),
-      recall(
-        "s11.berlino.atlantico-anno",
-        "In che anno viene firmato il Patto Atlantico?",
-        "1949"
-      ),
-      recall(
-        "s11.berlino.varsavia-anno",
-        "In che anno nasce il Patto di Varsavia?",
-        "1955"
-      ),
       explain(
         "s11.berlino.crisi",
         "Che cosa fu la crisi di Berlino del 1948-1949 e come si concluse?",
@@ -623,6 +607,48 @@ export const dopoguerra = [
           ["fine", "Ricorda che Stalin toglie il blocco nel 1949"],
           ["germanie", "Collega la crisi alla nascita delle due Germanie"],
         ]
+      ),
+    ],
+    lesson: [
+      "Dopo il 1945 la Germania è divisa in quattro zone di occupazione. Berlino si trova dentro la zona sovietica, ma è divisa anch’essa: tre settori occidentali e uno sovietico. I vincitori non trovano un accordo sul futuro del paese.",
+      "Nel 1948 americani, britannici e francesi decidono di unire le loro zone e vi introducono una nuova moneta. Queste zone ricevono anche gli aiuti del piano Marshall. Stalin teme una Germania occidentale forte e alleata degli Stati Uniti.",
+      "Nel giugno 1948 i sovietici chiudono strade, ferrovie e canali che portano a Berlino Ovest. È il blocco di Berlino. Stalin vuole costringere gli occidentali a lasciare la città. Gli occidentali non cedono e organizzano un ponte aereo. Per quasi un anno migliaia di voli portano cibo, carbone e medicine a più di due milioni di abitanti.",
+      "Nel maggio 1949 Stalin toglie il blocco: ha perso. Nello stesso anno nascono due Stati tedeschi. A ovest la Repubblica federale tedesca, democratica, con capitale Bonn. A est la Repubblica democratica tedesca, comunista, con capitale Berlino Est. Berlino Ovest resta un’isola occidentale in mezzo alla Germania Est.",
+    ],
+    title: "La crisi di Berlino e le due Germanie",
+    unit,
+  }),
+  topic({
+    after: ["s11.berlino"],
+    id: "s11.alleanze",
+    items: [
+      recall(
+        "s11.berlino.nato",
+        "Come si chiama l’organizzazione militare del blocco occidentale, nata dal Patto Atlantico del 1949?",
+        "NATO",
+        [
+          "la NATO",
+          "Alleanza atlantica",
+          "l’Alleanza atlantica",
+          "North Atlantic Treaty Organization",
+          "Organizzazione del Trattato dell’Atlantico del Nord",
+        ]
+      ),
+      recall(
+        "s11.berlino.atlantico-anno",
+        "In che anno viene firmato il Patto Atlantico?",
+        "1949"
+      ),
+      recall(
+        "s11.berlino.varsavia",
+        "Come si chiama l’alleanza militare dei paesi comunisti, nata nel 1955?",
+        "Patto di Varsavia",
+        ["il Patto di Varsavia"]
+      ),
+      recall(
+        "s11.berlino.varsavia-anno",
+        "In che anno nasce il Patto di Varsavia?",
+        "1955"
       ),
       explain(
         "s11.berlino.alleanze",
@@ -655,14 +681,11 @@ export const dopoguerra = [
       ),
     ],
     lesson: [
-      "Dopo il 1945 la Germania è divisa in quattro zone di occupazione. Berlino si trova dentro la zona sovietica, ma è divisa anch’essa: tre settori occidentali e uno sovietico. I vincitori non trovano un accordo sul futuro del paese.",
-      "Nel 1948 americani, britannici e francesi decidono di unire le loro zone e vi introducono una nuova moneta. Queste zone ricevono anche gli aiuti del piano Marshall. Stalin teme una Germania occidentale forte e alleata degli Stati Uniti.",
-      "Nel giugno 1948 i sovietici chiudono strade, ferrovie e canali che portano a Berlino Ovest. È il blocco di Berlino. Stalin vuole costringere gli occidentali a lasciare la città. Gli occidentali non cedono e organizzano un ponte aereo. Per quasi un anno migliaia di voli portano cibo, carbone e medicine a più di due milioni di abitanti.",
-      "Nel maggio 1949 Stalin toglie il blocco: ha perso. Nello stesso anno nascono due Stati tedeschi. A ovest la Repubblica federale tedesca, democratica, con capitale Bonn. A est la Repubblica democratica tedesca, comunista, con capitale Berlino Est. Berlino Ovest resta un’isola occidentale in mezzo alla Germania Est.",
-      "La crisi spinge l’Occidente a unirsi anche sul piano militare. Nell’aprile 1949 Stati Uniti, Canada e paesi dell’Europa occidentale firmano il Patto Atlantico. L’Italia è tra i fondatori. È un’alleanza difensiva: chi attacca un membro li attacca tutti. La sua organizzazione militare è la NATO.",
-      "Nel 1955 la Germania Ovest entra nella NATO. L’Unione Sovietica risponde con il Patto di Varsavia, l’alleanza militare dei paesi comunisti dell’Europa orientale. Ora i due blocchi sono completi: due economie, due sistemi politici, due alleanze armate.",
+      "Nel 1948 i sovietici bloccano le vie di accesso a Berlino Ovest: è il blocco di Berlino. In Occidente cresce la paura di un’aggressione sovietica. La crisi spinge l’Occidente a unirsi anche sul piano militare.",
+      "Nell’aprile 1949 Stati Uniti, Canada e paesi dell’Europa occidentale firmano il Patto Atlantico. L’Italia è tra i fondatori. È un’alleanza difensiva: chi attacca un membro li attacca tutti. La sua organizzazione militare è la NATO, guidata di fatto dagli Stati Uniti.",
+      "Nel 1955 la Germania Ovest entra nella NATO. L’Unione Sovietica risponde nello stesso anno con il Patto di Varsavia, l’alleanza militare dei paesi comunisti dell’Europa orientale. Ora i due blocchi sono completi: due economie, due sistemi politici, due alleanze armate.",
     ],
-    title: "La crisi di Berlino, le due Germanie e le alleanze militari",
+    title: "La NATO e il Patto di Varsavia",
     unit,
   }),
   topic({
@@ -680,6 +703,48 @@ export const dopoguerra = [
         "Deterrenza",
         ["la deterrenza", "deterrente", "dissuasione", "la dissuasione"]
       ),
+      recall(
+        "s11.terrore.nome",
+        "Con quale espressione si indica la pace tra le due superpotenze, fondata sulla paura reciproca delle armi atomiche?",
+        "Equilibrio del terrore",
+        ["l’equilibrio del terrore", "equilibrio del terrore nucleare"]
+      ),
+      explain(
+        "s11.terrore.equilibrio",
+        "Che cosa si intende per «equilibrio del terrore»?",
+        "Fino al 1949 solo gli Stati Uniti hanno la bomba atomica. In quell’anno la costruisce anche l’Unione Sovietica, e comincia la corsa agli armamenti nucleari: bombe sempre più potenti, come la bomba all’idrogeno, e missili per lanciarle. Ognuna delle due superpotenze può distruggere l’altra, ma sa che subito dopo sarebbe distrutta a sua volta. Per questo nessuna attacca per prima: è la deterrenza. La pace si regge quindi sulla paura reciproca. È un equilibrio che evita la guerra diretta, ma tiene il mondo sotto la minaccia della distruzione.",
+        [
+          [
+            "entrambe",
+            "Dice che entrambe le superpotenze hanno armi nucleari capaci di distruggere l’altra",
+          ],
+          [
+            "paura",
+            "Spiega che nessuna attacca perché verrebbe distrutta a sua volta: la pace si regge sulla paura",
+          ],
+        ],
+        [
+          ["anno", "Ricorda la prima bomba atomica sovietica del 1949"],
+          ["corsa", "Parla di corsa agli armamenti o di bomba all’idrogeno"],
+          [
+            "termine",
+            "Usa il termine deterrenza o distruzione reciproca assicurata",
+          ],
+        ]
+      ),
+    ],
+    lesson: [
+      "Nel 1945 solo gli Stati Uniti hanno la bomba atomica. Nel 1949 la costruisce anche l’Unione Sovietica. Comincia la corsa agli armamenti nucleari.",
+      "Pochi anni dopo arriva la bomba all’idrogeno, molto più potente di quella di Hiroshima. Poi arrivano i missili, che possono lanciarla a grande distanza.",
+      "Ogni superpotenza può distruggere l’altra. Ma chi attacca per primo sa che sarà distrutto subito dopo. Per questo nessuno attacca: è la deterrenza. La pace si regge sulla paura reciproca. Questa situazione si chiama equilibrio del terrore. Così la guerra diretta non scoppia, ma lo scontro si sposta in crisi e guerre locali.",
+    ],
+    title: "L’equilibrio del terrore",
+    unit,
+  }),
+  topic({
+    after: ["s11.terrore", "s11.onu"],
+    id: "s11.crisi",
+    items: [
       recall(
         "s11.terrore.parallelo",
         "Lungo quale parallelo è divisa la Corea prima della guerra del 1950?",
@@ -712,39 +777,10 @@ export const dopoguerra = [
         ["Kennedy", "John F. Kennedy", "John Fitzgerald Kennedy", "JFK"]
       ),
       recall(
-        "s11.terrore.nome",
-        "Con quale espressione si indica la pace tra le due superpotenze, fondata sulla paura reciproca delle armi atomiche?",
-        "Equilibrio del terrore",
-        ["l’equilibrio del terrore", "equilibrio del terrore nucleare"]
-      ),
-      recall(
         "s11.terrore.distensione",
         "Come si chiama il periodo di rapporti meno tesi tra Stati Uniti e Unione Sovietica, negli anni Settanta?",
         "Distensione",
         ["la distensione"]
-      ),
-      explain(
-        "s11.terrore.equilibrio",
-        "Che cosa si intende per «equilibrio del terrore»?",
-        "Fino al 1949 solo gli Stati Uniti hanno la bomba atomica. In quell’anno la costruisce anche l’Unione Sovietica, e comincia la corsa agli armamenti nucleari: bombe sempre più potenti, come la bomba all’idrogeno, e missili per lanciarle. Ognuna delle due superpotenze può distruggere l’altra, ma sa che subito dopo sarebbe distrutta a sua volta. Per questo nessuna attacca per prima: è la deterrenza. La pace si regge quindi sulla paura reciproca. È un equilibrio che evita la guerra diretta, ma tiene il mondo sotto la minaccia della distruzione.",
-        [
-          [
-            "entrambe",
-            "Dice che entrambe le superpotenze hanno armi nucleari capaci di distruggere l’altra",
-          ],
-          [
-            "paura",
-            "Spiega che nessuna attacca perché verrebbe distrutta a sua volta: la pace si regge sulla paura",
-          ],
-        ],
-        [
-          ["anno", "Ricorda la prima bomba atomica sovietica del 1949"],
-          ["corsa", "Parla di corsa agli armamenti o di bomba all’idrogeno"],
-          [
-            "termine",
-            "Usa il termine deterrenza o distruzione reciproca assicurata",
-          ],
-        ]
       ),
       explain(
         "s11.terrore.crisi",
@@ -771,14 +807,13 @@ export const dopoguerra = [
       ),
     ],
     lesson: [
-      "Nel 1945 solo gli Stati Uniti hanno la bomba atomica. Nel 1949 la costruisce anche l’Unione Sovietica. Comincia la corsa agli armamenti nucleari. Pochi anni dopo arriva la bomba all’idrogeno, molto più potente di quella di Hiroshima, e poi i missili per lanciarla a grande distanza.",
-      "Ogni superpotenza può distruggere l’altra. Ma chi attacca per primo sa che sarà distrutto subito dopo. Per questo nessuno attacca: è la deterrenza. La pace si regge sulla paura reciproca. Questa situazione si chiama equilibrio del terrore.",
-      "Lo scontro si sposta allora in guerre locali, lontane dall’Europa. La prima è la guerra di Corea. Il paese è diviso lungo il 38° parallelo: Nord comunista, Sud alleato degli Stati Uniti. Nel 1950 il Nord invade il Sud. Intervengono gli Stati Uniti, sotto la bandiera dell’ONU, e poi la Cina comunista a fianco del Nord. Nel 1953 un armistizio lascia il confine dov’era.",
+      "Le due superpotenze non si combattono mai direttamente, perché una guerra atomica le distruggerebbe entrambe. Lo scontro si sposta allora in crisi e guerre locali, spesso lontane dall’Europa.",
+      "La prima è la guerra di Corea. Il paese è diviso lungo il 38° parallelo: Nord comunista, Sud alleato degli Stati Uniti. Nel 1950 il Nord invade il Sud. Intervengono gli Stati Uniti, sotto la bandiera dell’ONU, e poi la Cina comunista a fianco del Nord. Nel 1953 un armistizio lascia il confine dov’era.",
       "Il momento più pericoloso è la crisi di Cuba. Nel 1959 Fidel Castro ha preso il potere sull’isola e si è poi legato all’URSS. Nell’ottobre 1962 gli americani scoprono che i sovietici vi stanno installando missili nucleari, a poca distanza dalle loro coste. Il presidente John Kennedy circonda l’isola con le navi. Per alcuni giorni il mondo teme la guerra atomica. Poi il capo sovietico Nikita Chruščëv ritira i missili, e Kennedy promette di non invadere Cuba.",
       "Dopo Cuba le due superpotenze cercano di parlarsi. Nasce la «linea rossa», un collegamento diretto tra i governi di Washington e di Mosca. Ma gli scontri locali continuano. In Vietnam gli Stati Uniti combattono dal 1965 contro il Nord comunista e i guerriglieri del Sud. Non riescono a vincere e si ritirano nel 1973.",
       "Negli anni Settanta si apre la distensione, cioè un periodo di rapporti meno tesi. Nel 1972 Stati Uniti e URSS firmano il primo accordo per limitare le armi nucleari, detto SALT. Nel 1975, con gli accordi di Helsinki, i due blocchi riconoscono i confini europei e si impegnano a rispettare i diritti umani. Alla fine del decennio la tensione torna a salire.",
     ],
-    title: "L’equilibrio del terrore e le crisi della guerra fredda",
+    title: "Le crisi della guerra fredda: Corea, Cuba, Vietnam",
     unit,
   }),
   topic({
@@ -880,7 +915,7 @@ export const dopoguerra = [
     unit,
   }),
   topic({
-    after: ["s11.muro", "s11.terrore"],
+    after: ["s11.muro", "s11.crisi", "s11.alleanze"],
     id: "s11.caduta",
     items: [
       recall("s11.caduta.anno", "In che anno cade il muro di Berlino?", "1989"),

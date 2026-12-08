@@ -398,6 +398,50 @@ export const preparativiDiGuerra = [
         "Pio XI",
         ["papa Pio XI", "Pio undicesimo", "Pio 11"]
       ),
+      explain(
+        "s08.razziali.leggi",
+        "Che cosa stabiliscono le leggi razziali del 1938 e perché il fascismo le introduce?",
+        "Le leggi razziali del 1938 escludono gli ebrei italiani dalla vita pubblica. Gli ebrei non possono più frequentare le scuole e le università né insegnarvi. Non possono lavorare negli uffici pubblici, entrare nell’esercito, fare i giornalisti o sposare non ebrei. Molti perdono il lavoro e devono emigrare. Il fascismo le introduce soprattutto per allinearsi alla Germania nazista, dopo l’Asse. Pesa anche il razzismo cresciuto con la conquista dell’Etiopia, quando il regime vuole separare gli italiani dai popoli delle colonie. La maggior parte degli italiani non protesta.",
+        [
+          [
+            "esclusione",
+            "Dice che gli ebrei sono esclusi da scuola, impieghi pubblici o esercito",
+          ],
+          [
+            "germania",
+            "Dice che Mussolini vuole allinearsi alla Germania nazista",
+          ],
+        ],
+        [
+          [
+            "matrimoni",
+            "Ricorda il divieto di matrimonio tra ebrei e non ebrei",
+          ],
+          [
+            "etiopia",
+            "Collega il razzismo fascista alla conquista dell’Etiopia",
+          ],
+          ["anno", "Colloca le leggi nel 1938"],
+          [
+            "reazioni",
+            "Ricorda che la maggior parte degli italiani non protesta",
+          ],
+        ]
+      ),
+    ],
+    lesson: [
+      "Dopo l’Asse del 1936 Mussolini si lega sempre più a Hitler. Nel 1938 il fascismo copia anche l’antisemitismo nazista. Lo fa soprattutto per allinearsi alla Germania. Il razzismo era già cresciuto con la conquista dell’Etiopia: dal 1937 nelle colonie africane leggi apposite separano gli italiani dalla popolazione locale. Ora il bersaglio sono gli ebrei italiani, che erano pienamente integrati nella società.",
+      "Nel luglio 1938 esce il Manifesto degli scienziati razzisti, detto anche Manifesto della razza. Presenta il razzismo come una verità scientifica e dice che gli ebrei non appartengono alla «razza italiana». Nasce anche la rivista «La difesa della razza».",
+      "Tra settembre e novembre del 1938 arrivano le leggi razziali. Gli ebrei sono cacciati dalle scuole e dalle università, come studenti e come insegnanti. Non possono lavorare negli uffici pubblici, entrare nell’esercito, fare i giornalisti, sposare non ebrei. Molti perdono il lavoro e devono emigrare.",
+      "La maggior parte degli italiani non protesta. Nella Chiesa le posizioni sono diverse: papa Pio XI definisce l’antisemitismo «inammissibile», ma alcuni giornali cattolici lo sostengono.",
+    ],
+    title: "Le leggi razziali del 1938",
+    unit,
+  }),
+  topic({
+    after: ["s08.razziali"],
+    id: "s08.vassallo",
+    items: [
       recall(
         "s08.razziali.albania",
         "Quale paese dei Balcani l’Italia occupa nell’aprile 1939?",
@@ -435,36 +479,6 @@ export const preparativiDiGuerra = [
         ]
       ),
       explain(
-        "s08.razziali.leggi",
-        "Che cosa stabiliscono le leggi razziali del 1938 e perché il fascismo le introduce?",
-        "Le leggi razziali del 1938 escludono gli ebrei italiani dalla vita pubblica. Gli ebrei non possono più frequentare le scuole e le università né insegnarvi. Non possono lavorare negli uffici pubblici, entrare nell’esercito, fare i giornalisti o sposare non ebrei. Molti perdono il lavoro e devono emigrare. Il fascismo le introduce soprattutto per allinearsi alla Germania nazista, dopo l’Asse. Pesa anche il razzismo cresciuto con la conquista dell’Etiopia, quando il regime vuole separare gli italiani dai popoli delle colonie. La maggior parte degli italiani non protesta.",
-        [
-          [
-            "esclusione",
-            "Dice che gli ebrei sono esclusi da scuola, impieghi pubblici o esercito",
-          ],
-          [
-            "germania",
-            "Dice che Mussolini vuole allinearsi alla Germania nazista",
-          ],
-        ],
-        [
-          [
-            "matrimoni",
-            "Ricorda il divieto di matrimonio tra ebrei e non ebrei",
-          ],
-          [
-            "etiopia",
-            "Collega il razzismo fascista alla conquista dell’Etiopia",
-          ],
-          ["anno", "Colloca le leggi nel 1938"],
-          [
-            "reazioni",
-            "Ricorda che la maggior parte degli italiani non protesta",
-          ],
-        ]
-      ),
-      explain(
         "s08.razziali.vassallo",
         "Perché si dice che Mussolini diventa «vassallo» di Hitler?",
         "Vassallo vuol dire subordinato a un signore più potente. Dopo l’Asse del 1936 è la Germania a guidare e l’Italia a seguire. Nel 1937 Mussolini aderisce al patto anti-Komintern ed esce dalla Società delle Nazioni. Nel 1938 accetta l’Anschluss, cioè l’annessione dell’Austria, che nel 1934 aveva impedito, e copia l’antisemitismo nazista con le leggi razziali. Nel 1939 firma il Patto d’acciaio, che lo obbliga a entrare in guerra a fianco della Germania anche se è Hitler ad attaccare. L’Italia però non è pronta a combattere.",
@@ -490,13 +504,11 @@ export const preparativiDiGuerra = [
     ],
     lesson: [
       "Dopo l’Asse del 1936 l’Italia entra sempre più nell’orbita della Germania. Hitler è il più forte e decide. Mussolini lo segue. Per questo si dice che il duce diventa «vassallo» del Führer: un vassallo è chi dipende da un signore più potente.",
-      "Le prove sono molte. Nel 1937 l’Italia aderisce al patto anti-Komintern, firmato nel 1936 da Germania e Giappone contro l’Unione Sovietica. Il Komintern è l’organizzazione dei partiti comunisti guidata da Mosca. Nello stesso 1937 l’Italia esce dalla Società delle Nazioni. Nel marzo 1938 Mussolini accetta che Hitler annetta l’Austria: è l’Anschluss, cioè l’annessione. Nel 1934 lo aveva impedito.",
-      "Nel 1938 il fascismo copia anche l’antisemitismo nazista. Lo fa soprattutto per allinearsi alla Germania. Il razzismo era già cresciuto con la conquista dell’Etiopia: dal 1937 nelle colonie africane leggi apposite separano gli italiani dalla popolazione locale. Ora il bersaglio sono gli ebrei italiani, che erano pienamente integrati nella società.",
-      "Nel luglio 1938 esce il Manifesto degli scienziati razzisti, detto anche Manifesto della razza. Presenta il razzismo come una verità scientifica e dice che gli ebrei non appartengono alla «razza italiana». Nasce anche la rivista «La difesa della razza».",
-      "Tra settembre e novembre del 1938 arrivano le leggi razziali. Gli ebrei sono cacciati dalle scuole e dalle università, come studenti e come insegnanti. Non possono lavorare negli uffici pubblici, entrare nell’esercito, fare i giornalisti, sposare non ebrei. Molti perdono il lavoro e devono emigrare. La maggior parte degli italiani non protesta. Nella Chiesa le posizioni sono diverse: papa Pio XI definisce l’antisemitismo «inammissibile», ma alcuni giornali cattolici lo sostengono.",
+      "Le prove sono molte. Nel 1937 l’Italia aderisce al patto anti-Komintern, firmato nel 1936 da Germania e Giappone contro l’Unione Sovietica. Il Komintern è l’organizzazione dei partiti comunisti guidata da Mosca. Nello stesso 1937 l’Italia esce dalla Società delle Nazioni.",
+      "Nel marzo 1938 Mussolini accetta che Hitler annetta l’Austria: è l’Anschluss, cioè l’annessione. Nel 1934 lo aveva impedito. Nello stesso 1938 copia l’antisemitismo nazista con le leggi razziali contro gli ebrei.",
       "Nell’aprile 1939 Mussolini occupa l’Albania, per mostrare di essere alla pari di Hitler. Il 22 maggio 1939 firma con la Germania il Patto d’acciaio. È un’alleanza militare. Se uno dei due Stati entra in guerra, l’altro deve aiutarlo, anche quando è una guerra di attacco. Hitler nasconde a Mussolini i piani contro la Polonia. L’Italia non è pronta a combattere: Mussolini stesso chiede almeno tre anni di pace.",
     ],
-    title: "Mussolini vassallo di Hitler e le leggi razziali del 1938",
+    title: "Mussolini vassallo di Hitler: dall’Asse al Patto d’acciaio",
     unit,
   }),
   topic({
@@ -722,7 +734,7 @@ export const preparativiDiGuerra = [
     unit,
   }),
   topic({
-    after: ["s08.patto", "s08.razziali", "s08.spagna-guerra"],
+    after: ["s08.patto", "s08.vassallo", "s08.spagna-guerra"],
     id: "s08.giappone",
     items: [
       recall(

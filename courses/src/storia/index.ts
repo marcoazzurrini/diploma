@@ -40,5 +40,5 @@ export const storia = {
     ...dopoguerra,
     ...italiaRepubblicana,
   ],
-  version: 3,
+  version: 4,
 };

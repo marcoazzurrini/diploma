@@ -717,30 +717,6 @@ export const nazismo = [
         "Volkswagen",
         ["la Volkswagen"]
       ),
-      recall(
-        "s07.economia.goebbels",
-        "Chi era il ministro della Propaganda del Terzo Reich?",
-        "Joseph Goebbels",
-        ["Goebbels", "Josef Goebbels", "Paul Joseph Goebbels"]
-      ),
-      recall(
-        "s07.economia.gioventu",
-        "Come si chiamava l’organizzazione nazista che inquadrava i ragazzi tedeschi?",
-        "Gioventù hitleriana",
-        [
-          "la Gioventù hitleriana",
-          "Hitlerjugend",
-          "la Hitlerjugend",
-          "Hitler-Jugend",
-          "la Hitler-Jugend",
-        ]
-      ),
-      recall(
-        "s07.economia.olimpiadi",
-        "In quale città si tennero le Olimpiadi del 1936, usate dal regime come vetrina?",
-        "Berlino",
-        ["a Berlino"]
-      ),
       explain(
         "s07.economia.politica",
         "Spiega la politica economica del nazismo e i suoi risultati.",
@@ -767,6 +743,44 @@ export const nazismo = [
           ["guerra", "Dice che l’economia è orientata alla guerra"],
         ]
       ),
+    ],
+    lesson: [
+      "Nel 1933 la Germania ha 6 milioni di disoccupati. Hitler ha promesso lavoro, e su questo si gioca il consenso. Lo Stato prende la guida dell’economia, ma lascia le fabbriche ai proprietari. Dal 1934 il piano è affidato al ministro dell’Economia Hjalmar Schacht.",
+      "La prima mossa sono i lavori pubblici: autostrade, piazze, grandi edifici, case. Milioni di uomini tornano a lavorare. Il regime protegge il mercato interno con i dazi, perché vuole dipendere il meno possibile dall’estero. Compra materie prime dai paesi balcanici e vende loro prodotti finiti.",
+      "La spinta più forte viene dal riarmo, vietato da Versailles. Dal 1936 le commesse di armi sono al centro della produzione. Ci guadagnano soprattutto i grandi gruppi industriali. Nel 1938 la disoccupazione è quasi scomparsa. Ma è un’economia costruita per la guerra.",
+      "I lavoratori pagano un prezzo. Non ci sono più sindacati né diritto di sciopero, e i salari sono bloccati. Operai e padroni sono riuniti nel Fronte tedesco del lavoro, controllato dal partito. Alla fine degli anni Trenta Hitler fa nascere la Volkswagen, l’«auto del popolo»: una fabbrica di automobili a basso prezzo.",
+    ],
+    title: "La politica economica del nazismo",
+    unit,
+  }),
+  topic({
+    after: ["s07.economia"],
+    id: "s07.consenso",
+    items: [
+      recall(
+        "s07.economia.goebbels",
+        "Chi era il ministro della Propaganda del Terzo Reich?",
+        "Joseph Goebbels",
+        ["Goebbels", "Josef Goebbels", "Paul Joseph Goebbels"]
+      ),
+      recall(
+        "s07.economia.gioventu",
+        "Come si chiamava l’organizzazione nazista che inquadrava i ragazzi tedeschi?",
+        "Gioventù hitleriana",
+        [
+          "la Gioventù hitleriana",
+          "Hitlerjugend",
+          "la Hitlerjugend",
+          "Hitler-Jugend",
+          "la Hitler-Jugend",
+        ]
+      ),
+      recall(
+        "s07.economia.olimpiadi",
+        "In quale città si tennero le Olimpiadi del 1936, usate dal regime come vetrina?",
+        "Berlino",
+        ["a Berlino"]
+      ),
       explain(
         "s07.economia.consenso",
         "Come ottenne il nazismo il consenso dei tedeschi?",
@@ -792,14 +806,12 @@ export const nazismo = [
       ),
     ],
     lesson: [
-      "Nel 1933 la Germania ha 6 milioni di disoccupati. Hitler ha promesso lavoro, e su questo si gioca il consenso. Lo Stato prende la guida dell’economia, ma lascia le fabbriche ai proprietari. Dal 1934 il piano è affidato al ministro dell’Economia Hjalmar Schacht.",
-      "La prima mossa sono i lavori pubblici: autostrade, piazze, grandi edifici, case. Milioni di uomini tornano a lavorare. Il regime protegge il mercato interno con i dazi, perché vuole dipendere il meno possibile dall’estero. Compra materie prime dai paesi balcanici e vende loro prodotti finiti.",
-      "La spinta più forte viene dal riarmo, vietato da Versailles. Dal 1936 le commesse di armi sono al centro della produzione. Ci guadagnano soprattutto i grandi gruppi industriali. Nel 1938 la disoccupazione è quasi scomparsa. Ma è un’economia costruita per la guerra.",
-      "I lavoratori pagano un prezzo. Non ci sono più sindacati né diritto di sciopero, e i salari sono bloccati. Operai e padroni sono riuniti nel Fronte tedesco del lavoro. Questo organizza anche il tempo libero: gite, sport, vacanze a basso costo. Alla fine degli anni Trenta Hitler fa nascere la Volkswagen, l’«auto del popolo»: una fabbrica di automobili a basso prezzo.",
+      "Il regime nazista non si regge solo sul terrore: molti tedeschi lo appoggiano davvero. La prima ragione è il lavoro. La ripresa economica fa quasi sparire la disoccupazione e dà sicurezza dopo anni di miseria. I lavoratori sono inquadrati nel Fronte tedesco del lavoro, che ha preso il posto dei sindacati. Il Fronte organizza anche il tempo libero: gite, sport, vacanze a basso costo.",
       "Il consenso è costruito anche dalla propaganda. La dirige Joseph Goebbels, ministro della Propaganda. Controlla radio, cinema, giornali, arte. Le grandi adunate di Norimberga e le Olimpiadi di Berlino del 1936 mostrano una Germania forte e unita attorno al Führer.",
-      "I giovani sono inquadrati fin da bambini nella Gioventù hitleriana, dove imparano obbedienza e razzismo. Il riarmo dà ai tedeschi orgoglio nazionale: è la rivincita su Versailles. Lavoro, orgoglio e propaganda danno a Hitler un consenso reale e largo. Chi non è d’accordo tace per paura.",
+      "I giovani sono inquadrati fin da bambini nella Gioventù hitleriana, dove imparano obbedienza e razzismo. Così il regime si prepara una generazione fedele.",
+      "Il riarmo dà ai tedeschi orgoglio nazionale: è la rivincita su Versailles. Lavoro, orgoglio e propaganda danno a Hitler un consenso reale e largo. Ma il consenso convive con la repressione. Chi non è d’accordo tace per paura, perché il dissenso porta nei campi di concentramento.",
     ],
-    title: "La politica economica e il consenso",
+    title: "Il consenso: propaganda e inquadramento della società",
     unit,
   }),
   topic({

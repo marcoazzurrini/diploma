@@ -676,6 +676,44 @@ export const fascismo = [
         "Concordato",
         ["il Concordato"]
       ),
+      explain(
+        "s05.consenso.patti",
+        "Che cosa stabiliscono i Patti lateranensi e perché convengono a Mussolini?",
+        "I Patti lateranensi sono firmati l’11 febbraio 1929 da Mussolini e dal cardinale Gasparri, per conto di papa Pio XI. Chiudono il conflitto tra Stato e Chiesa aperto dalla presa di Roma del 1870. Con il trattato la Chiesa riconosce il Regno d’Italia con Roma capitale e l’Italia riconosce lo Stato della Città del Vaticano. Una convenzione finanziaria risarcisce la Chiesa. Il concordato regola i rapporti tra Stato e Chiesa in Italia: il cattolicesimo è la sola religione dello Stato, il matrimonio in chiesa vale anche per lo Stato e la religione si insegna nelle scuole. Mussolini ottiene così l’appoggio della Chiesa e il consenso dei cattolici.",
+        [
+          [
+            "riconoscimento",
+            "Dice che Chiesa e Stato italiano si riconoscono a vicenda e che nasce la Città del Vaticano",
+          ],
+          [
+            "consenso",
+            "Dice che Mussolini guadagna l’appoggio della Chiesa e il consenso dei cattolici",
+          ],
+        ],
+        [
+          ["anno", "Colloca i Patti nel 1929"],
+          [
+            "concordato",
+            "Indica un contenuto che riguarda la religione: cattolicesimo religione di Stato, matrimonio in chiesa valido per lo Stato o religione a scuola",
+          ],
+          ["conflitto", "Ricorda che il conflitto durava dal 1870"],
+          ["denaro", "Ricorda il risarcimento in denaro alla Chiesa"],
+        ]
+      ),
+    ],
+    lesson: [
+      "Il fascismo non governa solo con la paura: cerca anche il consenso, cioè l’approvazione della gente. Un passo decisivo è la pace con la Chiesa. Stato e Chiesa sono in conflitto dalla presa di Roma del 1870.",
+      "L’11 febbraio 1929 Mussolini e il cardinale Pietro Gasparri, per conto di papa Pio XI, firmano i Patti lateranensi. Il nome viene dal palazzo del Laterano.",
+      "I Patti hanno tre parti. Con il trattato la Chiesa riconosce il Regno d’Italia con Roma capitale, e l’Italia riconosce lo Stato della Città del Vaticano. Con la convenzione finanziaria l’Italia paga un risarcimento per la perdita dello Stato pontificio.",
+      "La terza parte è il concordato, che regola i rapporti tra Stato e Chiesa in Italia. Il cattolicesimo è confermato come sola religione dello Stato. Il matrimonio in chiesa vale anche per lo Stato e la religione si insegna nelle scuole. Mussolini ottiene così l’appoggio della Chiesa e di milioni di cattolici.",
+    ],
+    title: "I Patti lateranensi",
+    unit,
+  }),
+  topic({
+    after: ["s05.consenso"],
+    id: "s05.propaganda",
+    items: [
       recall(
         "s05.consenso.balilla",
         "Come si chiamavano i ragazzi tra gli otto e i quattordici anni inquadrati nell’organizzazione giovanile fascista?",
@@ -699,30 +737,6 @@ export const fascismo = [
           "OND",
           "Opera nazionale del Dopolavoro",
           "l’Opera nazionale del Dopolavoro",
-        ]
-      ),
-      explain(
-        "s05.consenso.patti",
-        "Che cosa stabiliscono i Patti lateranensi e perché convengono a Mussolini?",
-        "I Patti lateranensi sono firmati l’11 febbraio 1929 da Mussolini e dal cardinale Gasparri, per conto di papa Pio XI. Chiudono il conflitto tra Stato e Chiesa aperto dalla presa di Roma del 1870. Con il trattato la Chiesa riconosce il Regno d’Italia con Roma capitale e l’Italia riconosce lo Stato della Città del Vaticano. Una convenzione finanziaria risarcisce la Chiesa. Il concordato regola i rapporti tra Stato e Chiesa in Italia: il cattolicesimo è la sola religione dello Stato, il matrimonio in chiesa vale anche per lo Stato e la religione si insegna nelle scuole. Mussolini ottiene così l’appoggio della Chiesa e il consenso dei cattolici.",
-        [
-          [
-            "riconoscimento",
-            "Dice che Chiesa e Stato italiano si riconoscono a vicenda e che nasce la Città del Vaticano",
-          ],
-          [
-            "consenso",
-            "Dice che Mussolini guadagna l’appoggio della Chiesa e il consenso dei cattolici",
-          ],
-        ],
-        [
-          ["anno", "Colloca i Patti nel 1929"],
-          [
-            "concordato",
-            "Indica un contenuto che riguarda la religione: cattolicesimo religione di Stato, matrimonio in chiesa valido per lo Stato o religione a scuola",
-          ],
-          ["conflitto", "Ricorda che il conflitto durava dal 1870"],
-          ["denaro", "Ricorda il risarcimento in denaro alla Chiesa"],
         ]
       ),
       explain(
@@ -753,15 +767,13 @@ export const fascismo = [
       ),
     ],
     lesson: [
-      "Il fascismo non governa solo con la paura. Cerca il consenso, cioè l’approvazione della gente. Mussolini si fa chiamare duce, che significa capo e guida. Parla alla folla dal balcone di Palazzo Venezia, a Roma. Il suo ritratto e le sue frasi sono dappertutto. Il regime si richiama alla Roma antica: da lì vengono il fascio littorio e il saluto romano.",
-      "Un passo decisivo è la pace con la Chiesa. Stato e Chiesa sono in conflitto dalla presa di Roma del 1870. L’11 febbraio 1929 Mussolini e il cardinale Pietro Gasparri, per conto di papa Pio XI, firmano i Patti lateranensi. Il nome viene dal palazzo del Laterano.",
-      "I Patti hanno tre parti. Con il trattato la Chiesa riconosce il Regno d’Italia con Roma capitale, e l’Italia riconosce lo Stato della Città del Vaticano. Con la convenzione finanziaria l’Italia paga un risarcimento per la perdita dello Stato pontificio.",
-      "La terza parte è il concordato, che regola i rapporti tra Stato e Chiesa in Italia. Il cattolicesimo è confermato come sola religione dello Stato. Il matrimonio in chiesa vale anche per lo Stato e la religione si insegna nelle scuole. Mussolini ottiene così l’appoggio della Chiesa e di milioni di cattolici.",
+      "Il fascismo non governa solo con la paura. Cerca il consenso, cioè l’approvazione della gente. Con i Patti lateranensi del 1929, l’accordo con la Chiesa, ha ottenuto l’appoggio dei cattolici. Ma vuole conquistare tutta la società.",
+      "Mussolini si fa chiamare duce, che significa capo e guida. Parla alla folla dal balcone di Palazzo Venezia, a Roma. Il suo ritratto e le sue frasi sono dappertutto. Il regime si richiama alla Roma antica: da lì vengono il fascio littorio e il saluto romano.",
       "Il regime vuole formare i giovani. La scuola è controllata e dal 1930 le elementari usano un libro unico di Stato. Bambini e ragazzi entrano nell’Opera nazionale Balilla, nata nel 1926. Tra gli otto e i quattordici anni i maschi sono Balilla, poi Avanguardisti. Le bambine sono Piccole italiane. Portano la divisa, fanno ginnastica ed esercizi militari. Imparano il motto fascista «credere, obbedire, combattere». Nel 1931 i professori universitari devono giurare fedeltà al regime: su più di mille, solo una dozzina rifiuta.",
       "Il regime usa i nuovi mezzi di comunicazione di massa. La radio di Stato trasmette i discorsi del duce. Nei cinema, prima del film, passano i cinegiornali dell’Istituto Luce. I giornali ricevono ordini su che cosa scrivere. L’Opera nazionale Dopolavoro organizza il tempo libero dei lavoratori: gite, sport, spettacoli.",
       "Anche la famiglia è coinvolta. Mussolini vuole più nascite: è la battaglia demografica. Le famiglie numerose ricevono premi. La donna deve essere soprattutto moglie e madre. Negli anni Trenta il consenso è largo. Ma è un consenso costruito senza libertà: chi non è d’accordo non può dirlo.",
     ],
-    title: "I Patti lateranensi e la costruzione del consenso",
+    title: "La costruzione del consenso",
     unit,
   }),
   topic({
@@ -878,7 +890,7 @@ export const fascismo = [
     unit,
   }),
   topic({
-    after: ["s05.consenso", "s05.economia"],
+    after: ["s05.propaganda", "s05.economia"],
     id: "s05.etiopia",
     items: [
       recall(

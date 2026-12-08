@@ -229,6 +229,17 @@ export const ventiDiGuerra = [
         ]
       ),
       recall(
+        "s02.rivoluzione-1905.port-arthur",
+        "Quale base russa in Estremo Oriente è attaccata di sorpresa dal Giappone nel febbraio 1904?",
+        "Port Arthur",
+        [
+          "a Port Arthur",
+          "Porto Arthur",
+          "Port Artur",
+          "la base di Port Arthur",
+        ]
+      ),
+      recall(
         "s02.rivoluzione-1905.tsushima",
         "In quale battaglia navale del maggio 1905 i giapponesi distruggono la flotta russa?",
         "Tsushima",
@@ -240,54 +251,6 @@ export const ventiDiGuerra = [
           "stretto di Tsushima",
           "Tsuscima",
           "Tsusima",
-        ]
-      ),
-      recall(
-        "s02.rivoluzione-1905.domenica",
-        "Con quale nome è ricordata la strage di manifestanti a San Pietroburgo del 22 gennaio 1905?",
-        "Domenica di sangue",
-        [
-          "la domenica di sangue",
-          "domenica rossa",
-          "la domenica rossa",
-          "domenica sanguinosa",
-          "la domenica sanguinosa",
-        ]
-      ),
-      recall(
-        "s02.rivoluzione-1905.soviet",
-        "Come si chiamano i consigli eletti dagli operai che nascono in Russia nel 1905?",
-        "Soviet",
-        ["i soviet", "il soviet"]
-      ),
-      recall(
-        "s02.rivoluzione-1905.duma",
-        "Come si chiama il Parlamento russo concesso dallo zar nel 1905?",
-        "Duma",
-        ["la Duma", "Duma di Stato", "la Duma di Stato"]
-      ),
-      recall(
-        "s02.rivoluzione-1905.manifesto",
-        "Con quale documento del 1905 lo zar promette le libertà civili e un Parlamento?",
-        "Manifesto di ottobre",
-        [
-          "il Manifesto di ottobre",
-          "Manifesto d’ottobre",
-          "il Manifesto d’ottobre",
-          "Manifesto dell’ottobre",
-          "il Manifesto dell’ottobre",
-        ]
-      ),
-      recall(
-        "s02.rivoluzione-1905.stolypin",
-        "Quale primo ministro russo, in carica dal 1906 al 1911, è ricordato per la riforma agraria?",
-        "Stolypin",
-        [
-          "Pëtr Stolypin",
-          "Piotr Stolypin",
-          "Pyotr Stolypin",
-          "Pietro Stolypin",
-          "Stolipin",
         ]
       ),
       explain(
@@ -311,6 +274,67 @@ export const ventiDiGuerra = [
           ],
           ["tsushima", "Nomina la battaglia di Tsushima"],
           ["asia", "Dice che si ferma l’espansione russa in Estremo Oriente"],
+        ]
+      ),
+    ],
+    lesson: [
+      "Alla fine dell’Ottocento la Russia si espande in Estremo Oriente. Qui si scontra con il Giappone, che vuole le stesse terre: la Manciuria, regione del nord-est della Cina, e la Corea. Nel febbraio 1904 il Giappone attacca di sorpresa la flotta russa nella base di Port Arthur. Inizia la guerra russo-giapponese.",
+      "La Russia perde sulla terra e sul mare. Nel gennaio 1905 Port Arthur si arrende. Nel maggio 1905 la flotta russa è distrutta nella battaglia navale di Tsushima. Con la pace, firmata nello stesso anno, la Russia lascia al Giappone la Corea e il sud della Manciuria. La sua espansione in Estremo Oriente si ferma.",
+      "È la prima volta in età contemporanea che una grande potenza europea è battuta da un paese asiatico. La sconfitta mostra la debolezza dell’esercito e dello Stato, e toglie prestigio allo zar. Intanto la guerra peggiora la vita del popolo. Cresce così il malcontento che porta alla rivoluzione del 1905.",
+    ],
+    title: "La guerra russo-giapponese e le sconfitte militari",
+    unit,
+  }),
+  topic({
+    after: ["s02.rivoluzione-1905"],
+    id: "s02.rivoluzione-e-duma",
+    items: [
+      recall(
+        "s02.rivoluzione-1905.domenica",
+        "Con quale nome è ricordata la strage di manifestanti a San Pietroburgo del 22 gennaio 1905?",
+        "Domenica di sangue",
+        [
+          "la domenica di sangue",
+          "domenica rossa",
+          "la domenica rossa",
+          "domenica sanguinosa",
+          "la domenica sanguinosa",
+        ]
+      ),
+      recall(
+        "s02.rivoluzione-1905.soviet",
+        "Come si chiamano i consigli eletti dagli operai che nascono in Russia nel 1905?",
+        "Soviet",
+        ["i soviet", "il soviet"]
+      ),
+      recall(
+        "s02.rivoluzione-1905.manifesto",
+        "Con quale documento del 1905 lo zar promette le libertà civili e un Parlamento?",
+        "Manifesto di ottobre",
+        [
+          "il Manifesto di ottobre",
+          "Manifesto d’ottobre",
+          "il Manifesto d’ottobre",
+          "Manifesto dell’ottobre",
+          "il Manifesto dell’ottobre",
+        ]
+      ),
+      recall(
+        "s02.rivoluzione-1905.duma",
+        "Come si chiama il Parlamento russo concesso dallo zar nel 1905?",
+        "Duma",
+        ["la Duma", "Duma di Stato", "la Duma di Stato"]
+      ),
+      recall(
+        "s02.rivoluzione-1905.stolypin",
+        "Quale primo ministro russo, in carica dal 1906 al 1911, è ricordato per la riforma agraria?",
+        "Stolypin",
+        [
+          "Pëtr Stolypin",
+          "Piotr Stolypin",
+          "Pyotr Stolypin",
+          "Pietro Stolypin",
+          "Stolipin",
         ]
       ),
       explain(
@@ -338,14 +362,12 @@ export const ventiDiGuerra = [
       ),
     ],
     lesson: [
-      "Alla fine dell’Ottocento la Russia si espande in Estremo Oriente. Qui si scontra con il Giappone, che vuole le stesse terre: la Manciuria, regione del nord-est della Cina, e la Corea. Nel febbraio 1904 il Giappone attacca di sorpresa la flotta russa nella base di Port Arthur. Inizia la guerra russo-giapponese.",
-      "La Russia perde sulla terra e sul mare. Nel gennaio 1905 Port Arthur si arrende. Nel maggio 1905 la flotta russa è distrutta nella battaglia navale di Tsushima. Con la pace, firmata nello stesso anno, la Russia lascia al Giappone la Corea e il sud della Manciuria. La sua espansione in Estremo Oriente si ferma.",
-      "È la prima volta in età contemporanea che una grande potenza europea è battuta da un paese asiatico. La sconfitta mostra la debolezza dell’esercito e dello Stato, e toglie prestigio allo zar. La protesta scoppia quando si combatte ancora, perché la guerra peggiora la vita del popolo. Il 22 gennaio 1905, a San Pietroburgo, una folla pacifica va verso il palazzo dello zar per chiedere riforme. I soldati sparano e fanno una strage: è la «domenica di sangue», che rompe la fiducia del popolo nello zar.",
+      "Nel 1904-1905 la Russia perde la guerra contro il Giappone: lo zar Nicola II perde prestigio e la vita del popolo peggiora. La protesta scoppia quando si combatte ancora. Il 22 gennaio 1905, a San Pietroburgo, una folla pacifica va verso il palazzo dello zar per chiedere riforme. I soldati sparano e fanno una strage: è la «domenica di sangue», che rompe la fiducia del popolo nello zar.",
       "Inizia così la rivoluzione del 1905. Gli operai scioperano e i contadini si rivoltano. Alcuni reparti militari si ammutinano, cioè si ribellano ai comandanti, come i marinai della corazzata Potëmkin. Nascono i soviet, parola russa che significa «consigli»: sono assemblee elette dagli operai. In ottobre uno sciopero generale blocca il paese.",
       "Lo zar è costretto a cedere. Con il Manifesto di ottobre promette le libertà civili e una Duma, cioè un Parlamento che approva le leggi. Appena può, però, torna indietro: fa arrestare i capi del soviet di San Pietroburgo e riduce i poteri della Duma. Nel 1907 cambia la legge elettorale per avere una Duma obbediente. L’autocrazia resta in piedi.",
       "Dal 1906 al 1911 governa il primo ministro Pëtr Stolypin, che reprime con durezza i rivoluzionari. Fa anche una riforma agraria: i contadini possono lasciare la comunità di villaggio e comprare la terra. Nasce un gruppo di contadini agiati, i kulaki, ma la massa resta povera. I problemi della Russia non sono risolti.",
     ],
-    title: "La guerra con il Giappone e la rivoluzione del 1905",
+    title: "La rivoluzione del 1905 e la Duma",
     unit,
   }),
   topic({

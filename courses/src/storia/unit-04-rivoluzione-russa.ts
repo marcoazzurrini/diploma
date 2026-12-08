@@ -217,18 +217,6 @@ export const rivoluzioneRussa = [
         ["il decreto sulla terra"]
       ),
       recall(
-        "s04.lenin.ceka",
-        "Come si chiama la polizia politica creata dai bolscevichi alla fine del 1917?",
-        "Čeka",
-        ["la Čeka", "Ceka", "la Ceka", "Cheka", "la Cheka"]
-      ),
-      recall(
-        "s04.lenin.costituente",
-        "Quale assemblea, eletta a suffragio universale nel novembre 1917, viene sciolta con la forza dai bolscevichi?",
-        "Assemblea costituente",
-        ["l’Assemblea costituente", "la Costituente", "Costituente"]
-      ),
-      recall(
         "s04.lenin.brest",
         "Come si chiama la pace che la Russia firma con la Germania nel marzo 1918?",
         "Pace di Brest-Litovsk",
@@ -246,12 +234,6 @@ export const rivoluzioneRussa = [
         "s04.lenin.brest-anno",
         "In che anno viene firmata la pace di Brest-Litovsk?",
         "1918"
-      ),
-      recall(
-        "s04.lenin.proletariato",
-        "Con quale espressione Lenin indica il potere degli operai esercitato attraverso i soviet?",
-        "Dittatura del proletariato",
-        ["la dittatura del proletariato"]
       ),
       recall(
         "s04.lenin.capitale",
@@ -276,6 +258,38 @@ export const rivoluzioneRussa = [
           ["otto", "Ricorda la giornata di otto ore"],
         ]
       ),
+    ],
+    lesson: [
+      "Dopo l’insurrezione nasce un nuovo governo, il Consiglio dei commissari del popolo. Lo guida Lenin. Ne fanno parte anche Lev Trotskij, agli Esteri, e Iosif Stalin, incaricato dei rapporti con le nazionalità.",
+      "I primi atti sono due decreti. Il decreto sulla pace chiede a tutti i paesi in guerra di trattare subito. Il decreto sulla terra abolisce la grande proprietà terriera senza indennizzo: le terre passano ai soviet dei contadini. Poi il governo nazionalizza le banche e le industrie, cioè le fa passare allo Stato, e fissa la giornata di lavoro a otto ore.",
+      "Resta la guerra, perché il decreto sulla pace non basta a fermarla. Nel marzo 1918 la Russia firma con la Germania e i suoi alleati la pace di Brest-Litovsk. È una pace separata: la Russia esce così dalla Prima guerra mondiale.",
+      "Le condizioni sono durissime: la Russia perde la Polonia, i paesi baltici, la Finlandia e l’Ucraina. Lenin accetta per salvare la rivoluzione. Nello stesso mese la capitale viene spostata a Mosca.",
+    ],
+    title: "Lenin al potere: i primi decreti e la pace di Brest-Litovsk",
+    unit,
+  }),
+  topic({
+    after: ["s04.lenin"],
+    id: "s04.dittatura",
+    items: [
+      recall(
+        "s04.lenin.ceka",
+        "Come si chiama la polizia politica creata dai bolscevichi alla fine del 1917?",
+        "Čeka",
+        ["la Čeka", "Ceka", "la Ceka", "Cheka", "la Cheka"]
+      ),
+      recall(
+        "s04.lenin.costituente",
+        "Quale assemblea, eletta a suffragio universale nel novembre 1917, viene sciolta con la forza dai bolscevichi?",
+        "Assemblea costituente",
+        ["l’Assemblea costituente", "la Costituente", "Costituente"]
+      ),
+      recall(
+        "s04.lenin.proletariato",
+        "Con quale espressione Lenin indica il potere degli operai esercitato attraverso i soviet?",
+        "Dittatura del proletariato",
+        ["la dittatura del proletariato"]
+      ),
       explain(
         "s04.lenin.dittatura",
         "Perché si dice che il governo bolscevico diventa presto una dittatura?",
@@ -295,18 +309,15 @@ export const rivoluzioneRussa = [
       ),
     ],
     lesson: [
-      "Dopo l’insurrezione nasce un nuovo governo, il Consiglio dei commissari del popolo. Lo guida Lenin. Ne fanno parte anche Lev Trotskij, agli Esteri, e Iosif Stalin, incaricato dei rapporti con le nazionalità.",
-      "I primi atti sono due decreti. Il decreto sulla pace chiede a tutti i paesi in guerra di trattare subito. Il decreto sulla terra abolisce la grande proprietà terriera senza indennizzo: le terre passano ai soviet dei contadini. Poi il governo nazionalizza le banche e le industrie, cioè le fa passare allo Stato, e fissa la giornata di lavoro a otto ore.",
-      "Ma i bolscevichi limitano subito le libertà. Chiudono i giornali di opposizione. Alla fine del 1917 creano la Čeka, una polizia politica, e i tribunali rivoluzionari per colpire i «nemici della rivoluzione».",
+      "Dopo la rivoluzione d’ottobre il governo di Lenin limita subito le libertà. I bolscevichi chiudono i giornali di opposizione. Alla fine del 1917 creano la Čeka, una polizia politica, e i tribunali rivoluzionari per colpire i «nemici della rivoluzione».",
       "Nel novembre 1917 si vota a suffragio universale per l’Assemblea costituente, che deve scrivere la nuova Costituzione. I bolscevichi ottengono solo circa un quarto dei voti. Vincono i socialrivoluzionari, forti nelle campagne. Nel gennaio 1918 l’Assemblea si riunisce e i bolscevichi la sciolgono con la forza.",
       "Lenin parla di «dittatura del proletariato»: il potere agli operai attraverso i soviet. In pratica comanda un solo partito, che nel 1918 prende il nome di Partito comunista.",
-      "Resta la guerra. Nel marzo 1918 la Russia firma con la Germania e i suoi alleati la pace di Brest-Litovsk. È una pace separata: la Russia esce così dalla Prima guerra mondiale. Le condizioni sono durissime: la Russia perde la Polonia, i paesi baltici, la Finlandia e l’Ucraina. Lenin accetta per salvare la rivoluzione. Nello stesso mese la capitale viene spostata a Mosca.",
     ],
-    title: "Lenin al potere",
+    title: "La dittatura bolscevica: la Čeka e l’Assemblea costituente",
     unit,
   }),
   topic({
-    after: ["s04.lenin"],
+    after: ["s04.lenin", "s04.dittatura"],
     id: "s04.guerra-civile",
     items: [
       recall(
@@ -616,18 +627,6 @@ export const rivoluzioneRussa = [
         ["cinque", "cinque anni", "5 anni"]
       ),
       recall(
-        "s04.piani.kolchoz",
-        "Come si chiamano le aziende agricole collettive in cui i contadini lavorano insieme la terra ricevuta dallo Stato?",
-        "Kolchoz",
-        ["i kolchoz", "kolkhoz", "i kolkhoz", "colcos", "kolchos"]
-      ),
-      recall(
-        "s04.piani.sovchoz",
-        "Come si chiamano le aziende agricole statali in cui i contadini sono stipendiati come operai?",
-        "Sovchoz",
-        ["i sovchoz", "sovkhoz", "i sovkhoz", "sovcos", "sovchos"]
-      ),
-      recall(
         "s04.piani.stachanov",
         "Quale minatore diventa negli anni Trenta il modello del lavoratore sovietico instancabile?",
         "Stachanov",
@@ -638,12 +637,6 @@ export const rivoluzioneRussa = [
           "Stakanov",
           "Aleksej Stakhanov",
         ]
-      ),
-      recall(
-        "s04.piani.holodomor",
-        "Con quale nome gli ucraini ricordano la grande carestia del 1932-1933?",
-        "Holodomor",
-        ["l’Holodomor", "Golodomor"]
       ),
       explain(
         "s04.piani.cosa",
@@ -668,6 +661,38 @@ export const rivoluzioneRussa = [
           ],
         ]
       ),
+    ],
+    lesson: [
+      "Stalin è convinto che l’URSS, circondata da paesi nemici, debba diventare in fretta una grande potenza industriale. Nel 1928 chiude la NEP. Ogni attività privata è abolita: fabbriche, negozi e botteghe appartengono allo Stato.",
+      "L’economia è guidata dai piani quinquennali, cioè programmi di cinque anni. Li prepara un ufficio dello Stato, il Gosplan. Il piano stabilisce che cosa produrre, quanto e dove. Il primo va dal 1928 al 1932, il secondo dal 1933 al 1937. Si punta sull’industria pesante: acciaio, macchine, centrali elettriche, dighe, ferrovie.",
+      "I risultati sono enormi. In dieci anni l’URSS diventa una potenza industriale, mentre l’Occidente è colpito dalla crisi del 1929. Milioni di contadini si trasferiscono nelle città.",
+      "Ma il costo umano è alto. Gli operai sono sottoposti a una disciplina militare e non possono scioperare. Mancano cibo, vestiti e alloggi. La propaganda esalta il minatore Stachanov, capace di produrre molto più degli altri: da lui viene la parola «stacanovista».",
+    ],
+    title: "I piani quinquennali e l’industrializzazione",
+    unit,
+  }),
+  topic({
+    after: ["s04.piani"],
+    id: "s04.collettivizzazione",
+    items: [
+      recall(
+        "s04.piani.kolchoz",
+        "Come si chiamano le aziende agricole collettive in cui i contadini lavorano insieme la terra ricevuta dallo Stato?",
+        "Kolchoz",
+        ["i kolchoz", "kolkhoz", "i kolkhoz", "colcos", "kolchos"]
+      ),
+      recall(
+        "s04.piani.sovchoz",
+        "Come si chiamano le aziende agricole statali in cui i contadini sono stipendiati come operai?",
+        "Sovchoz",
+        ["i sovchoz", "sovkhoz", "i sovkhoz", "sovcos", "sovchos"]
+      ),
+      recall(
+        "s04.piani.holodomor",
+        "Con quale nome gli ucraini ricordano la grande carestia del 1932-1933?",
+        "Holodomor",
+        ["l’Holodomor", "Golodomor"]
+      ),
       explain(
         "s04.piani.campagne",
         "Che cos’è la collettivizzazione delle campagne e quali conseguenze ha?",
@@ -690,13 +715,12 @@ export const rivoluzioneRussa = [
       ),
     ],
     lesson: [
-      "Stalin è convinto che l’URSS, circondata da paesi nemici, debba diventare in fretta una grande potenza industriale. Nel 1928 chiude la NEP. Ogni attività privata è abolita: fabbriche, negozi e botteghe appartengono allo Stato.",
-      "L’economia è guidata dai piani quinquennali, cioè programmi di cinque anni. Li prepara un ufficio dello Stato, il Gosplan. Il piano stabilisce che cosa produrre, quanto e dove. Il primo va dal 1928 al 1932, il secondo dal 1933 al 1937. Si punta sull’industria pesante: acciaio, macchine, centrali elettriche, dighe, ferrovie.",
-      "I risultati sono enormi. In dieci anni l’URSS diventa una potenza industriale, mentre l’Occidente è colpito dalla crisi del 1929. Milioni di contadini si trasferiscono nelle città. Ma il costo umano è alto. Gli operai sono sottoposti a una disciplina militare e non possono scioperare. Mancano cibo, vestiti e alloggi. La propaganda esalta il minatore Stachanov, capace di produrre molto più degli altri: da lui viene la parola «stacanovista».",
-      "Il denaro e il cibo per l’industria devono venire dalle campagne: il grano serve a nutrire le città e a pagare le macchine comprate all’estero. Per questo, tra il 1929 e il 1930, Stalin impone la collettivizzazione forzata. I contadini perdono la terra e devono entrare nei kolchoz. Sono aziende collettive: i contadini lavorano insieme la terra e consegnano il raccolto allo Stato a prezzi bassissimi. Più rari sono i sovchoz, aziende statali dove i contadini sono stipendiati come operai.",
-      "I kulaki, i contadini benestanti, si oppongono: bruciano i raccolti e uccidono il bestiame. Stalin ordina di eliminarli «come classe». Milioni di persone sono deportate in Siberia e in Asia centrale, e moltissime muoiono o sono fucilate. La produzione agricola crolla. Tra il 1932 e il 1933 una grande carestia fa milioni di morti, soprattutto in Ucraina. Gli ucraini la ricordano come Holodomor, «morte per fame».",
+      "Dal 1928 Stalin vuole fare in fretta dell’URSS una grande potenza industriale. Il denaro e il cibo per l’industria devono venire dalle campagne: il grano serve a nutrire le città e a pagare le macchine comprate all’estero. Per questo, tra il 1929 e il 1930, Stalin impone la collettivizzazione forzata.",
+      "I contadini perdono la terra e devono entrare nei kolchoz. Sono aziende collettive: i contadini lavorano insieme la terra e consegnano il raccolto allo Stato a prezzi bassissimi. Più rari sono i sovchoz, aziende statali dove i contadini sono stipendiati come operai.",
+      "I kulaki, i contadini benestanti, si oppongono: bruciano i raccolti e uccidono il bestiame. Stalin ordina di eliminarli «come classe». Milioni di persone sono deportate in Siberia e in Asia centrale, e moltissime muoiono o sono fucilate.",
+      "La produzione agricola crolla. Tra il 1932 e il 1933 una grande carestia fa milioni di morti, soprattutto in Ucraina. Gli ucraini la ricordano come Holodomor, «morte per fame».",
     ],
-    title: "I piani quinquennali e la collettivizzazione",
+    title: "La collettivizzazione delle campagne e l’Holodomor",
     unit,
   }),
   topic({
@@ -808,7 +832,7 @@ export const rivoluzioneRussa = [
     unit,
   }),
   topic({
-    after: ["s04.piani", "s04.purghe"],
+    after: ["s04.piani", "s04.collettivizzazione", "s04.purghe"],
     id: "s04.totalitarismo",
     items: [
       recall(

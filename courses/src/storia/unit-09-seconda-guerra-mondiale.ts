@@ -426,7 +426,7 @@ export const secondaGuerraMondiale = [
   }),
   topic({
     after: ["s09.inghilterra"],
-    id: "s09.pearl-harbor",
+    id: "s09.carta-atlantica",
     items: [
       recall(
         "s09.pearl-harbor.presidente",
@@ -464,28 +464,6 @@ export const secondaGuerraMondiale = [
           "la Carta dell’Atlantico",
         ]
       ),
-      recall(
-        "s09.pearl-harbor.base",
-        "Quale base navale americana fu attaccata dai giapponesi il 7 dicembre 1941?",
-        "Pearl Harbor",
-        [
-          "la base di Pearl Harbor",
-          "base di Pearl Harbor",
-          "a Pearl Harbor",
-          "Pearl Harbour",
-        ]
-      ),
-      recall(
-        "s09.pearl-harbor.anno",
-        "In che anno gli Stati Uniti entrarono nella Seconda guerra mondiale?",
-        "1941"
-      ),
-      recall(
-        "s09.pearl-harbor.tripartito",
-        "Come si chiama il patto firmato nel 1940 da Germania, Italia e Giappone?",
-        "Patto tripartito",
-        ["il Patto tripartito", "Tripartito", "il Tripartito"]
-      ),
       explain(
         "s09.pearl-harbor.principi",
         "Che cos’è la Carta atlantica e quali principi afferma?",
@@ -513,6 +491,43 @@ export const secondaGuerraMondiale = [
           ],
         ]
       ),
+    ],
+    lesson: [
+      "Fino al 1941 gli Stati Uniti restano fuori dalla guerra. Molti americani sono isolazionisti: non vogliono occuparsi dei problemi dell’Europa. Il presidente Franklin Delano Roosevelt pensa invece che il nazismo vada fermato.",
+      "Nel marzo 1941 Roosevelt fa approvare la legge Affitti e prestiti. Con questa legge gli Stati Uniti danno alla Gran Bretagna navi, armi e rifornimenti, in prestito o da pagare più tardi. Così aiutano gli inglesi senza entrare in guerra.",
+      "Nell’agosto 1941 Roosevelt e Churchill si incontrano su una nave al largo dell’isola di Terranova. Firmano la Carta atlantica. Il documento dice come dovrà essere il mondo dopo la sconfitta del nazismo.",
+      "I principi più importanti sono questi. Nessuna conquista di territori. Ogni popolo sceglie liberamente il proprio governo. Libertà di commercio e accesso alle materie prime per tutti. Rinuncia all’uso della forza.",
+      "Così la guerra è presentata come uno scontro tra democrazie e dittature. Gli Stati Uniti però non combattono ancora. Entrano in guerra solo nel dicembre 1941, dopo l’attacco giapponese a Pearl Harbor.",
+    ],
+    title: "Gli Stati Uniti e la Carta atlantica",
+    unit,
+  }),
+  topic({
+    after: ["s09.carta-atlantica"],
+    id: "s09.pearl-harbor",
+    items: [
+      recall(
+        "s09.pearl-harbor.base",
+        "Quale base navale americana fu attaccata dai giapponesi il 7 dicembre 1941?",
+        "Pearl Harbor",
+        [
+          "la base di Pearl Harbor",
+          "base di Pearl Harbor",
+          "a Pearl Harbor",
+          "Pearl Harbour",
+        ]
+      ),
+      recall(
+        "s09.pearl-harbor.anno",
+        "In che anno gli Stati Uniti entrarono nella Seconda guerra mondiale?",
+        "1941"
+      ),
+      recall(
+        "s09.pearl-harbor.tripartito",
+        "Come si chiama il patto firmato nel 1940 da Germania, Italia e Giappone?",
+        "Patto tripartito",
+        ["il Patto tripartito", "Tripartito", "il Tripartito"]
+      ),
       explain(
         "s09.pearl-harbor.conseguenze",
         "Perché il Giappone attaccò Pearl Harbor e quali furono le conseguenze?",
@@ -535,14 +550,11 @@ export const secondaGuerraMondiale = [
       ),
     ],
     lesson: [
-      "Fino al 1941 gli Stati Uniti restano fuori dalla guerra. Molti americani sono isolazionisti: non vogliono occuparsi dei problemi dell’Europa. Il presidente Franklin Delano Roosevelt pensa invece che il nazismo vada fermato.",
-      "Nel marzo 1941 Roosevelt fa approvare la legge Affitti e prestiti. Con questa legge gli Stati Uniti danno alla Gran Bretagna navi, armi e rifornimenti, in prestito o da pagare più tardi. Così aiutano gli inglesi senza entrare in guerra.",
-      "Nell’agosto 1941 Roosevelt e Churchill si incontrano su una nave al largo dell’isola di Terranova. Firmano la Carta atlantica. Il documento dice come dovrà essere il mondo dopo la sconfitta del nazismo. Nessuna conquista di territori. Ogni popolo sceglie liberamente il proprio governo. Libertà di commercio e accesso alle materie prime per tutti. Rinuncia all’uso della forza. Così la guerra è presentata come uno scontro tra democrazie e dittature.",
-      "A portare in guerra gli Stati Uniti è però il Giappone, che dal 1937 combatte per conquistare la Cina. Dal settembre 1940 il Giappone è legato a Germania e Italia dal Patto tripartito. Vuole un grande impero in Asia e nel Pacifico, ricco di materie prime. Gli Stati Uniti sono l’ostacolo principale: nel 1941 smettono di vendere petrolio al Giappone.",
+      "Nel 1941 gli Stati Uniti aiutano la Gran Bretagna con armi e navi, ma non combattono. A portarli in guerra è il Giappone, che dal 1937 combatte per conquistare la Cina. Dal settembre 1940 il Giappone è legato a Germania e Italia dal Patto tripartito. Vuole un grande impero in Asia e nel Pacifico, ricco di materie prime. Gli Stati Uniti sono l’ostacolo principale: nel 1941 smettono di vendere petrolio al Giappone.",
       "I capi militari giapponesi decidono allora di distruggere la flotta americana del Pacifico. Il 7 dicembre 1941 i loro aerei attaccano di sorpresa la base di Pearl Harbor, nelle isole Hawaii. Molte navi sono affondate o danneggiate. Si salvano le portaerei, che quel giorno non sono in porto.",
       "Il giorno dopo gli Stati Uniti dichiarano guerra al Giappone. Poco dopo Germania e Italia dichiarano guerra agli Stati Uniti. La guerra in Europa e quella in Asia diventano un solo conflitto: ora la guerra è davvero mondiale. Nei primi mesi il Giappone conquista gran parte dell’Asia sud-orientale.",
     ],
-    title: "La Carta atlantica e Pearl Harbor",
+    title: "Pearl Harbor: la guerra diventa mondiale",
     unit,
   }),
   topic({
@@ -707,18 +719,6 @@ export const secondaGuerraMondiale = [
         "1943"
       ),
       recall(
-        "s09.svolta.teheran",
-        "In quale città si incontrarono per la prima volta insieme Roosevelt, Churchill e Stalin, alla fine del 1943?",
-        "Teheran",
-        ["a Teheran", "Tehran"]
-      ),
-      recall(
-        "s09.svolta.casablanca",
-        "In quale città del Marocco, nel gennaio 1943, Roosevelt e Churchill decisero di accettare solo una resa senza condizioni?",
-        "Casablanca",
-        ["a Casablanca"]
-      ),
-      recall(
         "s09.svolta.sicilia",
         "In quale isola italiana sbarcarono gli Alleati nel luglio 1943?",
         "Sicilia",
@@ -753,6 +753,39 @@ export const secondaGuerraMondiale = [
           ],
         ]
       ),
+    ],
+    lesson: [
+      "Nella prima metà del 1942 le potenze dell’Asse, cioè Germania, Italia e Giappone, sono al massimo della loro espansione. I loro nemici sono chiamati Alleati: Gran Bretagna, Stati Uniti e Unione Sovietica. Poi la guerra cambia direzione. Stati Uniti e Unione Sovietica hanno più uomini e più industrie. Le fabbriche americane producono enormi quantità di navi, aerei e carri armati.",
+      "Nel Pacifico la svolta è la battaglia delle Midway, nel giugno 1942. Il Giappone perde quattro grandi portaerei, il cuore della sua flotta. Poi gli americani conquistano l’isola di Guadalcanal. Da allora sono i giapponesi a doversi difendere.",
+      "In Nordafrica italiani e tedeschi combattono contro gli inglesi dal 1940. Nell’estate del 1942 arrivano fino in Egitto. Nell’autunno 1942 gli inglesi li sconfiggono a El Alamein. Poco dopo truppe americane e inglesi sbarcano in Marocco e in Algeria. Nella primavera del 1943 gli Alleati controllano tutto il Nordafrica.",
+      "La battaglia decisiva è Stalingrado, città sovietica sul fiume Volga. Nell’estate del 1942 i tedeschi attaccano verso sud, per arrivare al petrolio del Caucaso. A Stalingrado si combatte casa per casa per mesi. Poi l’Armata rossa circonda l’armata tedesca. Il 2 febbraio 1943 i tedeschi si arrendono. La Germania non sembra più invincibile.",
+      "Nel 1943 la guerra arriva in Italia. A luglio gli Alleati sbarcano in Sicilia. A settembre l’Italia firma l’armistizio con gli Alleati. Da questo momento l’Asse può solo difendersi: l’iniziativa è passata agli Alleati.",
+    ],
+    title: "1942-1943: la svolta nelle sorti della guerra",
+    unit,
+  }),
+  topic({
+    after: ["s09.svolta"],
+    id: "s09.conferenze",
+    items: [
+      recall(
+        "s09.svolta.casablanca",
+        "In quale città del Marocco, nel gennaio 1943, Roosevelt e Churchill decisero di accettare solo una resa senza condizioni?",
+        "Casablanca",
+        ["a Casablanca"]
+      ),
+      recall(
+        "s09.svolta.teheran",
+        "In quale città si incontrarono per la prima volta insieme Roosevelt, Churchill e Stalin, alla fine del 1943?",
+        "Teheran",
+        ["a Teheran", "Tehran"]
+      ),
+      recall(
+        "s09.conferenze.grandi",
+        "Con quale espressione sono chiamati insieme Roosevelt, Churchill e Stalin?",
+        "I tre grandi",
+        ["tre grandi", "i 3 grandi", "3 grandi", "i Big Three", "Big Three"]
+      ),
       explain(
         "s09.svolta.conferenze",
         "Che cosa decisero gli Alleati nelle conferenze di Casablanca e di Teheran?",
@@ -775,18 +808,16 @@ export const secondaGuerraMondiale = [
       ),
     ],
     lesson: [
-      "Nella prima metà del 1942 le potenze dell’Asse, cioè Germania, Italia e Giappone, sono al massimo della loro espansione. I loro nemici sono chiamati Alleati: Gran Bretagna, Stati Uniti e Unione Sovietica. Poi la guerra cambia direzione. Stati Uniti e Unione Sovietica hanno più uomini e più industrie. Le fabbriche americane producono enormi quantità di navi, aerei e carri armati.",
-      "Nel Pacifico la svolta è la battaglia delle Midway, nel giugno 1942. Il Giappone perde quattro grandi portaerei, il cuore della sua flotta. Poi gli americani conquistano l’isola di Guadalcanal. Da allora sono i giapponesi a doversi difendere.",
-      "In Nordafrica italiani e tedeschi combattono contro gli inglesi dal 1940. Nell’estate del 1942 arrivano fino in Egitto. Nell’autunno 1942 gli inglesi li sconfiggono a El Alamein. Poco dopo truppe americane e inglesi sbarcano in Marocco e in Algeria. Nella primavera del 1943 gli Alleati controllano tutto il Nordafrica.",
-      "La battaglia decisiva è Stalingrado, città sovietica sul fiume Volga. Nell’estate del 1942 i tedeschi attaccano verso sud, per arrivare al petrolio del Caucaso. A Stalingrado si combatte casa per casa per mesi. Poi l’Armata rossa circonda l’armata tedesca. Il 2 febbraio 1943 i tedeschi si arrendono. La Germania non sembra più invincibile.",
-      "Nel 1943 la guerra arriva in Italia. A luglio gli Alleati sbarcano in Sicilia. A settembre l’Italia firma l’armistizio con gli Alleati. Da questo momento l’Asse può solo difendersi: l’iniziativa è passata agli Alleati.",
-      "Gli Alleati preparano insieme le mosse successive. A Casablanca, in Marocco, nel gennaio 1943, Roosevelt e Churchill decidono che accetteranno solo una resa senza condizioni. Decidono anche di attaccare l’Italia. A Teheran, alla fine del 1943, si incontrano per la prima volta i «tre grandi»: Roosevelt, Churchill e Stalin. Stalin chiede un secondo fronte in Europa, perché il peso della guerra è quasi tutto sull’Armata rossa. Si decide quindi uno sbarco in Francia per il 1944. Si comincia anche a discutere del dopoguerra.",
+      "Nel 1943 l’iniziativa è passata agli Alleati, cioè Gran Bretagna, Stati Uniti e Unione Sovietica. Ora devono decidere insieme come vincere la guerra. Per questo i loro capi si incontrano in alcune conferenze.",
+      "La prima è a Casablanca, in Marocco, nel gennaio 1943. Roosevelt e Churchill decidono che accetteranno solo una resa senza condizioni. Decidono anche di attaccare l’Italia: nel luglio 1943 gli Alleati sbarcano in Sicilia.",
+      "La seconda è a Teheran, alla fine del 1943. Si incontrano per la prima volta i «tre grandi»: Roosevelt, Churchill e Stalin. Stalin chiede un secondo fronte in Europa, perché il peso della guerra è quasi tutto sull’Armata rossa. Si decide quindi uno sbarco in Francia per il 1944.",
+      "A Teheran si comincia anche a discutere del dopoguerra. Lo sbarco deciso nella conferenza avviene in Normandia nel giugno 1944.",
     ],
-    title: "1942-1943: la svolta nelle sorti della guerra",
+    title: "Le conferenze di Casablanca e di Teheran",
     unit,
   }),
   topic({
-    after: ["s09.svolta"],
+    after: ["s09.conferenze"],
     id: "s09.reich",
     items: [
       recall(

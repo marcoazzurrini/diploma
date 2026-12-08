@@ -350,7 +350,7 @@ export const primaGuerraMondiale = [
     items: [
       recall(
         "s03.fronte-italiano.cadorna",
-        "Quale generale comandò l’esercito italiano dal 1915 fino a Caporetto?",
+        "Quale generale comandò l’esercito italiano dal 1915 all’autunno del 1917?",
         "Luigi Cadorna",
         ["Cadorna", "il generale Cadorna", "generale Cadorna"]
       ),
@@ -366,97 +366,38 @@ export const primaGuerraMondiale = [
         "Strafexpedition",
         ["la Strafexpedition"]
       ),
-      recall(
-        "s03.fronte-italiano.caporetto",
-        "In quale battaglia dell’ottobre 1917 l’esercito italiano subì la sua sconfitta più grave?",
-        "Caporetto",
-        ["la battaglia di Caporetto", "battaglia di Caporetto", "a Caporetto"]
-      ),
-      recall(
-        "s03.fronte-italiano.diaz",
-        "Quale generale sostituì Cadorna dopo Caporetto?",
-        "Armando Diaz",
-        ["Diaz", "il generale Diaz", "generale Diaz"]
-      ),
-      recall(
-        "s03.fronte-italiano.piave",
-        "Su quale fiume si fermò la ritirata italiana dopo Caporetto?",
-        "Piave",
-        ["il Piave", "fiume Piave", "sul Piave"]
-      ),
-      recall(
-        "s03.fronte-italiano.vittorio-veneto",
-        "Con quale battaglia, tra ottobre e novembre 1918, l’Italia sconfisse l’Austria-Ungheria?",
-        "Vittorio Veneto",
-        [
-          "battaglia di Vittorio Veneto",
-          "la battaglia di Vittorio Veneto",
-          "a Vittorio Veneto",
-        ]
-      ),
-      recall(
-        "s03.fronte-italiano.villa-giusti",
-        "Come si chiama la villa vicino a Padova dove il 3 novembre 1918 fu firmato l’armistizio tra Italia e Austria-Ungheria?",
-        "Villa Giusti",
-        ["a Villa Giusti", "Giusti", "armistizio di Villa Giusti"]
-      ),
       explain(
-        "s03.fronte-italiano.caporetto-perche",
-        "Che cosa accadde a Caporetto e quali conseguenze ebbe?",
-        "Il 24 ottobre 1917 austriaci e tedeschi sfondarono il fronte italiano a Caporetto, sull’Isonzo. Poterono farlo anche perché la Russia, in piena rivoluzione, stava uscendo dalla guerra e sul fronte russo servivano meno truppe. L’esercito italiano si ritirò nel caos per oltre cento chilometri e circa 300 000 soldati furono fatti prigionieri. Il nemico occupò il Friuli e parte del Veneto, fino al Piave. Cadorna diede la colpa ai soldati e fu sostituito da Diaz. Il governo passò a Orlando. Da quel momento la guerra diventò difesa del territorio nazionale e il paese si unì.",
+        "s03.fronte-italiano.stallo",
+        "Come si combatté sul fronte italiano tra il 1915 e il 1916 e con quali risultati?",
+        "L’Italia entrò in guerra con un esercito numeroso ma male armato. Il fronte correva sulle Alpi, sul Carso e lungo l’Isonzo, e anche qui si combatté una guerra di trincea. Il generale Cadorna lanciò una serie di offensive sull’Isonzo per arrivare a Trieste: furono undici tra il 1915 e il 1917. Costarono centinaia di migliaia di morti e feriti senza risultati decisivi. Nel maggio 1916 gli austriaci attaccarono in Trentino con la Strafexpedition, ma furono fermati sull’altopiano di Asiago. Il fronte restò quindi quasi fermo.",
         [
           [
-            "sfondamento",
-            "Dice che austriaci e tedeschi sfondano il fronte e gli italiani si ritirano fino al Piave",
+            "offensive",
+            "Dice che Cadorna lanciò ripetute offensive sull’Isonzo",
           ],
           [
-            "cambio",
-            "Dice che Cadorna è sostituito da Diaz o che la guerra diventa difesa del territorio nazionale",
+            "risultati",
+            "Dice che costarono perdite enormi senza risultati decisivi: il fronte restò quasi fermo",
           ],
         ],
         [
-          ["data", "Colloca la battaglia nell’ottobre 1917"],
+          ["trincea", "Dice che anche in Italia fu guerra di trincea"],
           [
-            "russia",
-            "Collega l’offensiva alle truppe liberate dal fronte russo",
+            "strafexpedition",
+            "Ricorda la Strafexpedition austriaca del 1916, fermata dagli italiani",
           ],
-          ["prigionieri", "Ricorda i circa 300 000 prigionieri"],
-          ["orlando", "Ricorda il nuovo governo di Orlando"],
-        ]
-      ),
-      explain(
-        "s03.fronte-italiano.vittoria",
-        "Come l’Italia passò dalla sconfitta di Caporetto alla vittoria?",
-        "Dopo Caporetto l’esercito si fermò sul Piave. Il nuovo comandante Diaz trattò i soldati in modo più umano. Il governo promise la terra ai contadini alla fine della guerra. L’industria fornì più cannoni e furono chiamati i ragazzi del ’99, cioè i diciottenni. Nell’estate del 1918 l’attacco austriaco sul Piave fu respinto. A fine ottobre gli italiani attaccarono e vinsero a Vittorio Veneto. L’Impero austro-ungarico si stava sfasciando. Il 3 novembre firmò l’armistizio di Villa Giusti e il 4 novembre 1918 la guerra sul fronte italiano finì.",
-        [
-          [
-            "piave",
-            "Dice che l’esercito resiste sul Piave e respinge l’attacco austriaco",
-          ],
-          [
-            "veneto",
-            "Dice che la vittoria arriva con la battaglia di Vittorio Veneto, nell’autunno 1918",
-          ],
-        ],
-        [
-          ["diaz", "Ricorda i metodi più umani di Diaz"],
-          ["terra", "Ricorda la promessa della terra ai contadini"],
-          ["novantanove", "Ricorda i ragazzi del ’99"],
-          [
-            "armistizio",
-            "Ricorda l’armistizio di Villa Giusti o la data del 4 novembre 1918",
-          ],
+          ["esercito", "Dice che l’esercito italiano era male armato"],
+          ["trieste", "Indica Trieste come obiettivo delle offensive"],
         ]
       ),
     ],
     lesson: [
       "L’Italia entra in guerra con un esercito numeroso ma male armato: mancano cannoni e mitragliatrici. Il fronte corre sulle Alpi, sul Carso e lungo il fiume Isonzo. Anche qui è guerra di trincea, spesso in alta montagna.",
-      "Il comandante è il generale Luigi Cadorna. Tra il 1915 e il 1917 lancia undici offensive sull’Isonzo per arrivare a Trieste. Costano centinaia di migliaia di morti e feriti e non danno risultati decisivi. Nel maggio 1916 gli austriaci attaccano in Trentino con la Strafexpedition, la «spedizione punitiva» contro l’ex alleato. Gli italiani la fermano sull’altopiano di Asiago.",
-      "Nel 1917 in Russia scoppia la rivoluzione e l’esercito russo smette quasi di combattere. Austriaci e tedeschi possono così spostare truppe sul fronte italiano. Il 24 ottobre 1917 sfondano a Caporetto, sull’Isonzo. È un disastro: circa 300 000 soldati italiani sono fatti prigionieri. Gli altri si ritirano nel caos per oltre cento chilometri. Il nemico occupa il Friuli e parte del Veneto.",
-      "La ritirata si ferma sul fiume Piave. Cadorna dà la colpa alla viltà dei soldati e viene sostituito da Armando Diaz, più attento alle condizioni delle truppe. Capo del governo diventa Vittorio Emanuele Orlando. Ora si combatte per liberare il territorio nazionale, e anche chi era contrario alla guerra sostiene l’esercito.",
-      "Il governo promette la terra ai contadini a guerra finita. Arrivano più cannoni e i «ragazzi del ’99», i diciottenni appena chiamati. Nell’estate del 1918 l’attacco austriaco sul Piave fallisce. A fine ottobre gli italiani attaccano e vincono a Vittorio Veneto. Entrano a Trento e a Trieste. Il 3 novembre l’Austria-Ungheria firma l’armistizio a Villa Giusti, vicino a Padova. Entra in vigore il 4 novembre 1918: la guerra contro l’Austria è finita.",
+      "Il comandante è il generale Luigi Cadorna. Tra il 1915 e il 1917 lancia undici offensive sull’Isonzo per arrivare a Trieste. Costano centinaia di migliaia di morti e feriti e non danno risultati decisivi.",
+      "Nel maggio 1916 gli austriaci attaccano in Trentino con la Strafexpedition, la «spedizione punitiva» contro l’ex alleato. Gli italiani la fermano sull’altopiano di Asiago.",
+      "Dopo due anni il fronte italiano è quasi fermo, come quello occidentale. La svolta arriva nell’autunno del 1917, con la battaglia di Caporetto.",
     ],
-    title: "Il fronte italiano: dall’Isonzo a Vittorio Veneto",
+    title: "Il fronte italiano: l’Isonzo e la Strafexpedition",
     unit,
   }),
   topic({
@@ -761,7 +702,104 @@ export const primaGuerraMondiale = [
     unit,
   }),
   topic({
-    after: ["s03.svolta", "s03.fronte-italiano"],
+    after: ["s03.fronte-italiano", "s03.svolta"],
+    id: "s03.caporetto",
+    items: [
+      recall(
+        "s03.fronte-italiano.caporetto",
+        "In quale battaglia dell’ottobre 1917 l’esercito italiano subì la sua sconfitta più grave?",
+        "Caporetto",
+        ["la battaglia di Caporetto", "battaglia di Caporetto", "a Caporetto"]
+      ),
+      recall(
+        "s03.fronte-italiano.diaz",
+        "Quale generale sostituì Cadorna dopo Caporetto?",
+        "Armando Diaz",
+        ["Diaz", "il generale Diaz", "generale Diaz"]
+      ),
+      recall(
+        "s03.fronte-italiano.piave",
+        "Su quale fiume si fermò la ritirata italiana dopo Caporetto?",
+        "Piave",
+        ["il Piave", "fiume Piave", "sul Piave"]
+      ),
+      recall(
+        "s03.fronte-italiano.vittorio-veneto",
+        "Con quale battaglia, tra ottobre e novembre 1918, l’Italia sconfisse l’Austria-Ungheria?",
+        "Vittorio Veneto",
+        [
+          "battaglia di Vittorio Veneto",
+          "la battaglia di Vittorio Veneto",
+          "a Vittorio Veneto",
+        ]
+      ),
+      recall(
+        "s03.fronte-italiano.villa-giusti",
+        "Come si chiama la villa vicino a Padova dove il 3 novembre 1918 fu firmato l’armistizio tra Italia e Austria-Ungheria?",
+        "Villa Giusti",
+        ["a Villa Giusti", "Giusti", "armistizio di Villa Giusti"]
+      ),
+      explain(
+        "s03.fronte-italiano.caporetto-perche",
+        "Che cosa accadde a Caporetto e quali conseguenze ebbe?",
+        "Il 24 ottobre 1917 austriaci e tedeschi sfondarono il fronte italiano a Caporetto, sull’Isonzo. Poterono farlo anche perché la Russia, in piena rivoluzione, stava uscendo dalla guerra e sul fronte russo servivano meno truppe. L’esercito italiano si ritirò nel caos per oltre cento chilometri e circa 300 000 soldati furono fatti prigionieri. Il nemico occupò il Friuli e parte del Veneto, fino al Piave. Cadorna diede la colpa ai soldati e fu sostituito da Diaz. Il governo passò a Orlando. Da quel momento la guerra diventò difesa del territorio nazionale e il paese si unì.",
+        [
+          [
+            "sfondamento",
+            "Dice che austriaci e tedeschi sfondano il fronte e gli italiani si ritirano fino al Piave",
+          ],
+          [
+            "cambio",
+            "Dice che Cadorna è sostituito da Diaz o che la guerra diventa difesa del territorio nazionale",
+          ],
+        ],
+        [
+          ["data", "Colloca la battaglia nell’ottobre 1917"],
+          [
+            "russia",
+            "Collega l’offensiva alle truppe liberate dal fronte russo",
+          ],
+          ["prigionieri", "Ricorda i circa 300 000 prigionieri"],
+          ["orlando", "Ricorda il nuovo governo di Orlando"],
+        ]
+      ),
+      explain(
+        "s03.fronte-italiano.vittoria",
+        "Come l’Italia passò dalla sconfitta di Caporetto alla vittoria?",
+        "Dopo Caporetto l’esercito si fermò sul Piave. Il nuovo comandante Diaz trattò i soldati in modo più umano. Il governo promise la terra ai contadini alla fine della guerra. L’industria fornì più cannoni e furono chiamati i ragazzi del ’99, cioè i diciottenni. Nell’estate del 1918 l’attacco austriaco sul Piave fu respinto. A fine ottobre gli italiani attaccarono e vinsero a Vittorio Veneto. L’Impero austro-ungarico si stava sfasciando. Il 3 novembre firmò l’armistizio di Villa Giusti e il 4 novembre 1918 la guerra sul fronte italiano finì.",
+        [
+          [
+            "piave",
+            "Dice che l’esercito resiste sul Piave e respinge l’attacco austriaco",
+          ],
+          [
+            "veneto",
+            "Dice che la vittoria arriva con la battaglia di Vittorio Veneto, nell’autunno 1918",
+          ],
+        ],
+        [
+          ["diaz", "Ricorda i metodi più umani di Diaz"],
+          ["terra", "Ricorda la promessa della terra ai contadini"],
+          ["novantanove", "Ricorda i ragazzi del ’99"],
+          [
+            "armistizio",
+            "Ricorda l’armistizio di Villa Giusti o la data del 4 novembre 1918",
+          ],
+        ]
+      ),
+    ],
+    lesson: [
+      "Per due anni il fronte italiano resta quasi fermo: gli attacchi italiani sull’Isonzo non sfondano. Nell’autunno del 1917 tutto cambia.",
+      "Nel 1917 in Russia scoppia la rivoluzione e l’esercito russo smette quasi di combattere. Austriaci e tedeschi possono così spostare truppe sul fronte italiano. Il 24 ottobre 1917 sfondano a Caporetto, sul fiume Isonzo. È un disastro: circa 300 000 soldati italiani sono fatti prigionieri. Gli altri si ritirano nel caos per oltre cento chilometri. Il nemico occupa il Friuli e parte del Veneto.",
+      "La ritirata si ferma sul fiume Piave. Il comandante italiano, il generale Luigi Cadorna, dà la colpa alla viltà dei soldati e viene sostituito da Armando Diaz, più attento alle condizioni delle truppe. Capo del governo diventa Vittorio Emanuele Orlando. Ora si combatte per liberare il territorio nazionale, e anche chi era contrario alla guerra sostiene l’esercito.",
+      "Il governo promette la terra ai contadini a guerra finita. Arrivano più cannoni e i «ragazzi del ’99», i diciottenni appena chiamati.",
+      "Nell’estate del 1918 l’attacco austriaco sul Piave fallisce. A fine ottobre gli italiani attaccano e vincono a Vittorio Veneto. Entrano a Trento e a Trieste. Il 3 novembre l’Austria-Ungheria firma l’armistizio a Villa Giusti, vicino a Padova. Entra in vigore il 4 novembre 1918: la guerra contro l’Austria è finita.",
+    ],
+    title: "Da Caporetto a Vittorio Veneto",
+    unit,
+  }),
+  topic({
+    after: ["s03.svolta", "s03.caporetto"],
     id: "s03.fine",
     items: [
       recall(
