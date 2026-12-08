@@ -37,6 +37,8 @@ const styles = stylex.create({
     paddingBlockStart: { "@media (max-height: 900px)": 48, default: 112 },
     paddingInline: 32,
   },
+  // A lesson is a page of text, not a task: it starts right under the bar.
+  bodyReading: { paddingBlockStart: 32 },
   fill: (share: number) => ({ width: `${share * 100}%` }),
   fillBase: { height: "100%" },
   label: {
@@ -79,6 +81,8 @@ export interface SessionChromeProps {
   /** The word on the way out. A session says "Esci". */
   readonly exitLabel?: string;
   readonly onExit: () => void;
+  /** Starts the content right under the bar, for a lesson read at length. */
+  readonly reading?: boolean;
   readonly children: ReactNode;
 }
 
@@ -92,6 +96,7 @@ export const SessionChrome = ({
   children,
   exitLabel = "Esci",
   onExit,
+  reading = false,
 }: SessionChromeProps) => (
   <div {...stylex.props(styles.page)}>
     <header {...stylex.props(styles.bar)}>
@@ -148,6 +153,8 @@ export const SessionChrome = ({
       <div {...stylex.props(styles.spacer)} />
     </header>
     <SaveNotice />
-    <main {...stylex.props(styles.body)}>{children}</main>
+    <main {...stylex.props(styles.body, reading && styles.bodyReading)}>
+      {children}
+    </main>
   </div>
 );

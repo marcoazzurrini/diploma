@@ -126,8 +126,14 @@ const styles = stylex.create({
     flexDirection: { "@media (max-width: 1100px)": "column", default: "row" },
     gap: 16,
   },
-  // A lesson card is as wide as its text: a short line plus the padding.
-  reading: { maxWidth: 700 },
+  lessonEnd: {
+    display: "flex",
+    justifyContent: "flex-end",
+    paddingBlockStart: 12,
+  },
+  lessonTitle: { paddingBlockEnd: 8 },
+  // A lesson sits on the page itself, as wide as one line of its text.
+  reading: { maxWidth: 620 },
   regular: { maxWidth: 900 },
   statement: {
     display: "flex",
@@ -355,7 +361,7 @@ const useEnterKey = (handler: () => void) => {
 };
 
 /** The lesson of a knowledge topic. Reading it to the end opens its items. */
-const ReadingTask = ({ activity, course, onDone, topic }: TaskProps) => {
+const ReadingTask = ({ activity, onDone, topic }: TaskProps) => {
   const finish = useCallback(() => {
     onDone([
       {
@@ -371,22 +377,16 @@ const ReadingTask = ({ activity, course, onDone, topic }: TaskProps) => {
 
   return (
     <div {...stylex.props(styles.column, styles.reading)}>
-      <Card kind="task" style={styles.card}>
-        <div {...stylex.props(styles.cardHead)}>
-          <Tag color={course.color}>{course.title}</Tag>
-        </div>
-        <Text as="h1" variant="h2">
-          {topic.title}
-        </Text>
-        <Blocks blocks={topic.lesson} lesson />
-        <div {...stylex.props(styles.actions)}>
-          <span {...stylex.props(styles.grow)} />
-          <Button onClick={finish} size="large" variant="primary">
-            Continua
-            <Kbd onPrimary>↵</Kbd>
-          </Button>
-        </div>
-      </Card>
+      <Text as="h1" style={styles.lessonTitle} variant="h2">
+        {topic.title}
+      </Text>
+      <Blocks blocks={topic.lesson} lesson />
+      <div {...stylex.props(styles.lessonEnd)}>
+        <Button onClick={finish} size="large" variant="primary">
+          Continua
+          <Kbd onPrimary>↵</Kbd>
+        </Button>
+      </div>
     </div>
   );
 };
@@ -921,7 +921,11 @@ const RunningSession = (props: RunningProps) => {
   const TaskView = tasks[activity._tag];
 
   return (
-    <SessionChrome blocks={progress.blocks} onExit={exit}>
+    <SessionChrome
+      blocks={progress.blocks}
+      onExit={exit}
+      reading={activity._tag === "Reading"}
+    >
       <TaskView
         activity={activity}
         course={parts.course}
