@@ -29,6 +29,7 @@ const styles = stylex.create({
     paddingBlock: 16,
     paddingInline: 20,
   },
+  lessonStack: { gap: 20 },
   stack: { display: "flex", flexDirection: "column", gap: 12 },
 });
 
@@ -57,18 +58,24 @@ export const Formula = ({ boxed = false, tex }: FormulaProps) => {
 export interface BlocksProps {
   readonly blocks: readonly Block[];
   readonly boxedFormulas?: boolean;
+  /** Sets the text as a lesson, in the reading typeface and a short line. */
+  readonly lesson?: boolean;
 }
 
 /** Study content, each piece in the typeface its kind calls for. */
-export const Blocks = ({ blocks, boxedFormulas = false }: BlocksProps) => (
-  <div {...stylex.props(styles.stack)}>
+export const Blocks = ({
+  blocks,
+  boxedFormulas = false,
+  lesson = false,
+}: BlocksProps) => (
+  <div {...stylex.props(styles.stack, lesson && styles.lessonStack)}>
     {blocks.map((block, index) => {
       const key = `${block._tag}-${index}`;
 
       switch (block._tag) {
         case "Text": {
           return (
-            <Text key={key} variant="reading">
+            <Text key={key} variant={lesson ? "lesson" : "reading"}>
               {block.text}
             </Text>
           );

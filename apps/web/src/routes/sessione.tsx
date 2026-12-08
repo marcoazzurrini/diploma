@@ -126,6 +126,8 @@ const styles = stylex.create({
     flexDirection: { "@media (max-width: 1100px)": "column", default: "row" },
     gap: 16,
   },
+  // A lesson card is as wide as its text: a short line plus the padding.
+  reading: { maxWidth: 700 },
   regular: { maxWidth: 900 },
   statement: {
     display: "flex",
@@ -368,7 +370,7 @@ const ReadingTask = ({ activity, course, onDone, topic }: TaskProps) => {
   useEnterKey(finish);
 
   return (
-    <div {...stylex.props(styles.column, styles.regular)}>
+    <div {...stylex.props(styles.column, styles.reading)}>
       <Card kind="task" style={styles.card}>
         <div {...stylex.props(styles.cardHead)}>
           <Tag color={course.color}>{course.title}</Tag>
@@ -376,7 +378,7 @@ const ReadingTask = ({ activity, course, onDone, topic }: TaskProps) => {
         <Text as="h1" variant="h2">
           {topic.title}
         </Text>
-        <Blocks blocks={topic.lesson} />
+        <Blocks blocks={topic.lesson} lesson />
         <div {...stylex.props(styles.actions)}>
           <span {...stylex.props(styles.grow)} />
           <Button onClick={finish} size="large" variant="primary">
@@ -410,7 +412,7 @@ const ExampleTask = ({ course, learner, onDone, topic }: TaskProps) => {
         <Text as="h1" variant="h2">
           {topic.title}
         </Text>
-        <Blocks blocks={topic.lesson} boxedFormulas />
+        <Blocks blocks={topic.lesson} boxedFormulas lesson />
         <Text variant="overline">Esempio</Text>
         <Blocks blocks={topic.workedExample.prompt} />
         <div {...stylex.props(styles.worked)}>

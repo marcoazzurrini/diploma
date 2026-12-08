@@ -52,6 +52,15 @@ const variants = stylex.create({
     lineHeight: "30px",
   },
   label: { fontSize: 15, fontWeight: 500, lineHeight: "22px" },
+  // Lesson text, read at length: about 60 characters to a line.
+  lesson: {
+    color: color.fgBody,
+    fontFamily: font.reading,
+    fontSize: 20,
+    fontWeight: 400,
+    lineHeight: "34px",
+    maxWidth: "31em",
+  },
   literary: {
     color: color.fgBody,
     fontFamily: font.serif,
@@ -99,6 +108,7 @@ const tags = {
   h2: "h2",
   h3: "h3",
   label: "span",
+  lesson: "p",
   literary: "p",
   overline: "span",
   reading: "p",

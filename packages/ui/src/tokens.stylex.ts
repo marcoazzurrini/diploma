@@ -94,11 +94,15 @@ export const motion = stylex.defineVars({
   slow: "320ms",
 });
 
-/** Typefaces. Inter and Inter Tight stand in for Notion's own fonts. */
+/**
+ * Typefaces. Inter and Inter Tight stand in for Notion's own fonts. Libron
+ * sets lesson text, which is read at length.
+ */
 export const font = stylex.defineVars({
   display:
     "'Inter Tight Variable', 'Inter Variable', -apple-system, sans-serif",
   mono: "'JetBrains Mono Variable', Menlo, monospace",
+  reading: "Libron, Georgia, serif",
   sans: "'Inter Variable', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif",
   serif: "'Source Serif 4 Variable', Georgia, serif",
 });

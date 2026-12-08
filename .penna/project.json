@@ -81,7 +81,8 @@
   "w-accent": "#4338ca",
   "w-accent-soft": "#edebfc",
   "w-error": "#b42318",
-  "note": "#4338ca"
+  "note": "#4338ca",
+  "font-reading": "Libron, Georgia, serif"
  },
  "themes": {
   "dark": {
