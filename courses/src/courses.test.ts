@@ -12,7 +12,7 @@ test("every course package is valid", () => {
   }
 });
 
-test("every generated answer is a whole or simple number", () => {
+test("every generated answer is a whole number, a simple fraction or a short decimal", () => {
   for (const raw of coursePackages) {
     const parsed = parseCourse(raw);
     const topics = Result.isSuccess(parsed) ? parsed.success.topics : [];
@@ -22,8 +22,9 @@ test("every generated answer is a whole or simple number", () => {
         for (const step of problem.steps) {
           const value = step.check?._tag === "Numeric" ? step.check.value : 0;
           expect(Number.isFinite(value)).toBe(true);
-          expect(Math.abs(value * 6 - Math.round(value * 6))).toBeLessThan(
-            1e-9
+          // Sixths and two decimals both divide 600 evenly.
+          expect(Math.abs(value * 600 - Math.round(value * 600))).toBeLessThan(
+            1e-6
           );
         }
       }
