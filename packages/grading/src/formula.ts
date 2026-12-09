@@ -27,6 +27,50 @@ const balanced = (text: string): boolean => {
   return depth === 0;
 };
 
+/** Names the parser must keep whole: functions and constants a learner may type. */
+const KNOWN_NAMES = new Set([
+  "abs",
+  "acos",
+  "asin",
+  "atan",
+  "cos",
+  "e",
+  "exp",
+  "log",
+  "pi",
+  "sin",
+  "sqrt",
+  "tan",
+]);
+
+/** Italian and textbook spellings, in the spelling the parser knows. */
+const SPELLINGS = new Map([
+  ["arctan", "atan"],
+  ["arctg", "atan"],
+  ["ln", "log"],
+  ["sen", "sin"],
+  ["tg", "tan"],
+]);
+
+const NAMES = [...SPELLINGS.keys(), ...KNOWN_NAMES].toSorted(
+  (first, second) => second.length - first.length
+);
+
+/**
+ * A run of letters in the spelling the parser knows. Letters side by side
+ * are a product, as in 3ab, so a run is split into single letters. A name
+ * the run ends with stays whole, as in `xsqrt(x)`.
+ */
+const spelled = (run: string): string => {
+  const name = NAMES.find((entry) => run.endsWith(entry) && entry.length > 1);
+  const letters = name === undefined ? run : run.slice(0, -name.length);
+
+  return [
+    ...letters.split(""),
+    ...(name === undefined ? [] : [SPELLINGS.get(name) ?? name]),
+  ].join("*");
+};
+
 /** Typographic signs a learner may paste or pick, in the spelling the parser knows. */
 const plain = (text: string): string =>
   text
@@ -39,6 +83,7 @@ const plain = (text: string): string =>
     .replaceAll("²", "^2")
     .replaceAll("³", "^3")
     .replaceAll(",", ".")
+    .replaceAll(/[a-zA-Z]+/gu, spelled)
     // A single letter before a bracket is a variable times the bracket, as in
     // 2x(x+1). Without this the parser would read x(...) as a function call.
     .replaceAll(/(?<![a-zA-Z])(?<name>[a-zA-Z])\(/gu, "$<name>*(");

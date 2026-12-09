@@ -33,3 +33,14 @@ test("a formula check runs through the same entry as the other checks", () => {
   expect(runCheck(check, "2x(x^2+2)")).toBe("right");
   expect(runCheck(check, "6x^2")).toBe("wrong");
 });
+
+test("letters side by side are a product, and known names stay whole", () => {
+  expect(sameFormula("6*a^2*b - 3*a*b", "6a^2b - 3ab")).toBe(true);
+  expect(sameFormula("x*y", "yx")).toBe(true);
+  expect(sameFormula("x*y", "x+y")).toBe(false);
+  expect(sameFormula("x*sqrt(x)", "xsqrt(x)")).toBe(true);
+  expect(sameFormula("log(x)", "ln(x)")).toBe(true);
+  expect(sameFormula("sin(x) + e^(2x)", "sen(x) + e^(2x)")).toBe(true);
+  expect(sameFormula("2*pi*x", "2pi x")).toBe(true);
+  expect(sameFormula("log10(x)", "log10(x)")).toBe(true);
+});
