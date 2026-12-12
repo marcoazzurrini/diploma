@@ -30,3 +30,15 @@ export const logEntry = sqliteTable(
     index("log_entry_user_sequence_idx").on(table.userId, table.sequence),
   ]
 );
+
+/**
+ * Which copy of a learner's log is current. The number goes up when entries
+ * are removed on the server. A browser that holds an older number throws its
+ * own copy away and reads the log again, so the server always has the last word.
+ */
+export const logGeneration = sqliteTable("log_generation", {
+  generation: integer("generation").notNull(),
+  userId: text("user_id")
+    .primaryKey()
+    .references(() => user.id, { onDelete: "cascade" }),
+});

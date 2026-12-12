@@ -4,9 +4,38 @@ import { Effect, Layer, ManagedRuntime } from "effect";
 import { EventJournal } from "effect/eventlog";
 
 import { gradeAnswers } from "./grade.ts";
-import { syncTransport } from "./sync.ts";
+import { localGeneration, syncTransport } from "./sync.ts";
 
 const IDENTITY_KEY = "diploma.identity";
+const LOG_DATABASE = "diploma-log";
+
+/**
+ * The IndexedDB database of the current copy of the log. Each generation has
+ * its own, so a copy the server has overruled is never read again.
+ */
+const logDatabase = (): string => {
+  const generation = localGeneration();
+
+  return generation === 0 ? LOG_DATABASE : `${LOG_DATABASE}-${generation}`;
+};
+
+/**
+ * Deletes the copies of the log that the server has overruled. The log is
+ * right without this, so a browser that cannot list its databases skips it.
+ */
+const dropOldLogs = async (current: string) => {
+  const databases = await indexedDB.databases().catch(() => []);
+
+  for (const { name } of databases) {
+    if (
+      name !== undefined &&
+      name !== current &&
+      name.startsWith(LOG_DATABASE)
+    ) {
+      indexedDB.deleteDatabase(name);
+    }
+  }
+};
 
 const unreachable = (reason: string) => new ModelUnavailable({ reason });
 
@@ -44,8 +73,12 @@ const makeRuntime = () => {
     }
   );
 
+  const database = logDatabase();
+
+  void dropOldLogs(database);
+
   const answerLog = answerLogLayer(
-    EventJournal.layerIndexedDb({ database: "diploma-log" })
+    EventJournal.layerIndexedDb({ database })
   ).pipe(Layer.provide(identity));
 
   // Entries reach the server within this long of being written, and entries

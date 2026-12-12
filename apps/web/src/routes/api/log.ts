@@ -37,9 +37,14 @@ export const Route = createFileRoute("/api/log")({
 
         const body = decodePush(await request.json());
 
-        return Result.isSuccess(body)
-          ? Response.json(await pushEntries(userId, body.success.entries))
-          : refused(400, "The entries are malformed.");
+        if (Result.isFailure(body)) {
+          return refused(400, "The entries are malformed.");
+        }
+
+        const reply = await pushEntries(userId, body.success);
+
+        // 409 tells the device that its copy of the log is out of date.
+        return Response.json(reply, { status: "acks" in reply ? 200 : 409 });
       },
     },
   },

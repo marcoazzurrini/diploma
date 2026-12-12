@@ -7,11 +7,12 @@ import {
   user,
   verification,
 } from "./auth-schema.ts";
-import { logEntry } from "./log-schema.ts";
+import { logEntry, logGeneration } from "./log-schema.ts";
 
 export const schema = {
   account,
   logEntry,
+  logGeneration,
   passkey,
   session,
   user,
@@ -32,4 +33,4 @@ export {
   verification,
 } from "./auth-schema.ts";
 
-export { logEntry } from "./log-schema.ts";
+export { logEntry, logGeneration } from "./log-schema.ts";
