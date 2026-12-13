@@ -433,6 +433,20 @@ test("a topic passed in placement is known but due again after a short interval"
   );
 });
 
+test("a session after placement still teaches when no review is due yet", () => {
+  const events: LearnerEvent[] = [
+    placedAll(T0, [EQUAZIONI]),
+    { _tag: "StudyTimeLogged", at: T0 + 1, courseId: MATH, minutes: 1 },
+  ];
+
+  const tasks = buildSession(
+    { curriculum: sampleCurriculum, scheduler, state: stateAfter(events) },
+    { courseId: MATH, minutes: 15, now: T0 + 2 }
+  ).blocks.flatMap((block) => block.tasks);
+
+  expect(tasks.some((task) => task._tag === "Lesson")).toBe(true);
+});
+
 test("in the last weeks before an exam every card comes due again", () => {
   const courseId = knowledgeCourse.id;
   const topicId = TopicId.make("st.giolitti");

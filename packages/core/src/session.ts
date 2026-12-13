@@ -379,7 +379,8 @@ const subjectLimit = (minutes: number): number => {
 
 /**
  * New lessons pause while the reviews forecast for the next 7 days exceed half
- * of the time studied over the last 7 days.
+ * of the time studied over the last 7 days. A session applies the pause only
+ * when it has reviews to offer in their place.
  */
 export const lessonsPaused = (inputs: Inputs, now: number): boolean => {
   const { curriculum, scheduler, state } = inputs;
@@ -457,8 +458,7 @@ const diagnosticTasks = (
 const subjectOf = (
   inputs: Inputs,
   request: SessionRequest,
-  courseId: CourseId,
-  withLessons: boolean
+  courseId: CourseId
 ): Subject => {
   const { curriculum, scheduler, state } = inputs;
   const due = dueReviews(curriculum, scheduler, state, courseId, request.now);
@@ -475,7 +475,7 @@ const subjectOf = (
   return {
     courseId,
     dueCount: due.length,
-    lessons: withLessons ? lessonTopics(inputs, courseId) : [],
+    lessons: [],
     reviews: [
       ...diagnosticTasks(inputs, courseId, request.now),
       ...remediation,
@@ -489,21 +489,33 @@ const subjectsOf = (
   inputs: Inputs,
   request: SessionRequest
 ): readonly Subject[] => {
+  const asked = [...inputs.curriculum.courses.keys()].filter(
+    (courseId) =>
+      request.courseId === undefined || request.courseId === courseId
+  );
+
+  const reviewing = asked.map((courseId) =>
+    subjectOf(inputs, request, courseId)
+  );
+
+  // The pause holds lessons back only while there is something to review
+  // instead. With nothing owed now, a paused session would be empty and the
+  // learner could never study enough to lift the pause.
+  const owing = reviewing.some((subject) => subject.reviews.length > 0);
+
   const withLessons =
     request.minutes > REVIEW_ONLY_MINUTES &&
-    !lessonsPaused(inputs, request.now);
+    !(owing && lessonsPaused(inputs, request.now));
 
-  const subjects: Subject[] = [];
+  const subjects = reviewing.flatMap((subject) => {
+    const lessons = withLessons
+      ? lessonTopics(inputs, subject.courseId)
+      : subject.lessons;
 
-  for (const courseId of inputs.curriculum.courses.keys()) {
-    if (request.courseId === undefined || request.courseId === courseId) {
-      const subject = subjectOf(inputs, request, courseId, withLessons);
-
-      if (subject.reviews.length > 0 || subject.lessons.length > 0) {
-        subjects.push(subject);
-      }
-    }
-  }
+    return subject.reviews.length > 0 || lessons.length > 0
+      ? [{ ...subject, lessons }]
+      : [];
+  });
 
   return subjects
     .toSorted((first, second) => total(second.reviews) - total(first.reviews))

@@ -616,11 +616,14 @@ interface EndProps {
   readonly progress: SessionProgress;
   readonly spent: ReadonlyMap<string, number>;
   readonly onHome: () => void;
-  readonly onMore: () => void;
+  /** Starts another session. Absent when there is nothing left to study now. */
+  readonly onMore: (() => void) | undefined;
+  /** No task was ever served: the session had nothing to offer. */
+  readonly empty: boolean;
 }
 
 /** The end of a session: what was done and what was postponed, with no remark on pace. */
-const End = ({ learner, onHome, onMore, progress, spent }: EndProps) => {
+const End = ({ empty, learner, onHome, onMore, progress, spent }: EndProps) => {
   const summaries = summarize(learner, progress, spent);
 
   /** Misconceptions a follow-up question confirmed during this session. */
@@ -651,8 +654,12 @@ const End = ({ learner, onHome, onMore, progress, spent }: EndProps) => {
   return (
     <div {...stylex.props(styles.column, styles.regular)}>
       <div {...stylex.props(styles.endTitle)}>
-        <Text variant="small">{formatMinutes(totalMinutes)}</Text>
-        <Text variant="h1">Sessione finita</Text>
+        {empty ? null : (
+          <Text variant="small">{formatMinutes(totalMinutes)}</Text>
+        )}
+        <Text variant="h1">
+          {empty ? "Niente da studiare adesso" : "Sessione finita"}
+        </Text>
       </div>
       <div {...stylex.props(styles.endCards)}>
         {summaries.map((summary) => (
@@ -713,10 +720,14 @@ const End = ({ learner, onHome, onMore, progress, spent }: EndProps) => {
         <Button onClick={onHome} size="large">
           Torna a Oggi
         </Button>
-        <span {...stylex.props(styles.grow)} />
-        <Button onClick={onMore} size="large" variant="primary">
-          Altri 15 minuti
-        </Button>
+        {onMore === undefined ? null : (
+          <>
+            <span {...stylex.props(styles.grow)} />
+            <Button onClick={onMore} size="large" variant="primary">
+              Altri 15 minuti
+            </Button>
+          </>
+        )}
       </div>
     </div>
   );
@@ -737,7 +748,21 @@ interface Running {
   readonly turn: number;
   /** Milliseconds studied so far, by course. */
   readonly spent: ReadonlyMap<string, number>;
+  /** Another session would have something to offer. */
+  readonly more: boolean;
 }
+
+/** Whether a further 15 minutes would hold any task. */
+const offersMore = (
+  learner: Ready,
+  state: Ready["state"],
+  courseId: CourseId | undefined,
+  now: number
+): boolean =>
+  buildSession(
+    { curriculum, scheduler: learner.scheduler, state },
+    { courseId, minutes: 15, now }
+  ).blocks.length > 0;
 
 const begin = ({
   courseId,
@@ -757,6 +782,7 @@ const begin = ({
 
   return {
     activity: first.activity,
+    more: offersMore(learner, learner.state, courseId, startedAt),
     progress: first.progress,
     spent: new Map(),
     turn: 0,
@@ -789,7 +815,7 @@ const RunningSession = (props: RunningProps) => {
   const since = useRef(startedAt);
   const logged = useRef(false);
   const [running, setRunning] = useState<Running>(() => begin(props));
-  const { activity, progress, spent, turn } = running;
+  const { activity, more, progress, spent, turn } = running;
 
   const done = useCallback(
     (events: readonly LearnerEvent[]) => {
@@ -838,7 +864,7 @@ const RunningSession = (props: RunningProps) => {
         lastCourse !== undefined &&
         spare >= 5
       ) {
-        const more = buildSession(
+        const rest = buildSession(
           { curriculum, scheduler: learner.scheduler, state },
           { courseId: lastCourse, minutes: spare, now }
         );
@@ -846,7 +872,7 @@ const RunningSession = (props: RunningProps) => {
         next = currentActivity(
           curriculum,
           state,
-          extendSession(curriculum, next.progress, more)
+          extendSession(curriculum, next.progress, rest)
         );
       }
 
@@ -869,21 +895,13 @@ const RunningSession = (props: RunningProps) => {
 
       setRunning({
         activity: next.activity,
+        more: offersMore(learner, state, courseId, now),
         progress: next.progress,
         spent: nextSpent,
         turn: turn + 1,
       });
     },
-    [
-      activity,
-      courseId,
-      learner.scheduler,
-      learner.state,
-      progress,
-      props.minutes,
-      spent,
-      turn,
-    ]
+    [activity, courseId, learner, progress, props.minutes, spent, turn]
   );
 
   const exit = () => {
@@ -903,14 +921,23 @@ const RunningSession = (props: RunningProps) => {
     return (
       <SessionChrome blocks={progress.blocks} onExit={exit}>
         <End
+          empty={turn === 0}
           learner={learner}
           onHome={exit}
-          onMore={() => {
-            void navigate({
-              search: { materia: courseId, minuti: 15, turno: Date.now() },
-              to: "/sessione",
-            });
-          }}
+          onMore={
+            more
+              ? () => {
+                  void navigate({
+                    search: {
+                      materia: courseId,
+                      minuti: 15,
+                      turno: Date.now(),
+                    },
+                    to: "/sessione",
+                  });
+                }
+              : undefined
+          }
           progress={progress}
           spent={spent}
         />
