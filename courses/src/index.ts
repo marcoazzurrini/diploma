@@ -1,3 +1,4 @@
+import { informatica } from "./informatica/index.ts";
 import { matematica } from "./matematica/index.ts";
 import { storia } from "./storia/index.ts";
 
@@ -5,4 +6,4 @@ import { storia } from "./storia/index.ts";
  * Every course package the app can load, as raw data. The harness checks each
  * one with `parseCourse` before use.
  */
-export const coursePackages = [matematica, storia];
+export const coursePackages = [informatica, matematica, storia];
