@@ -1,6 +1,11 @@
 import { isRight } from "@diploma/flows";
 import type { FlowOutput } from "@diploma/flows";
-import { formulaTex, MAX_ANSWER_LENGTH } from "@diploma/grading";
+import {
+  formOf,
+  formulaTex,
+  MAX_ANSWER_LENGTH,
+  readDrawing,
+} from "@diploma/grading";
 import type { Question } from "@diploma/grading";
 import { AnswerField, Button, Callout, Kbd, Text } from "@diploma/ui";
 import { color, font, radius } from "@diploma/ui/tokens.stylex";
@@ -11,7 +16,10 @@ import type { ReactNode } from "react";
 
 import { useAnswerFlow } from "../app/use-answer-flow.ts";
 import type { FlowSnapshot } from "../app/use-answer-flow.ts";
-import { Formula } from "./blocks.tsx";
+import { CodeText, Formula } from "./blocks.tsx";
+import { CodeField } from "./code-field.tsx";
+import { DiagramField, drawingReady } from "./diagram-field.tsx";
+import { ErDiagram, layOut } from "./er-diagram.tsx";
 import { FormulaField, formulaReads } from "./formula-field.tsx";
 
 type Slot = FlowSnapshot["context"]["slots"][number];
@@ -51,6 +59,7 @@ const styles = stylex.create({
     lineHeight: "26px",
   },
   boxes: { alignItems: "stretch", display: "flex", gap: 10 },
+  boxesWide: { flexDirection: "column" },
   check: {
     accentColor: color.primary,
     flexShrink: 0,
@@ -66,6 +75,7 @@ const styles = stylex.create({
   },
   divider: { backgroundColor: color.border, height: 1 },
   grow: { flex: 1 },
+  lines: { whiteSpace: "pre-line" },
   mark: {
     alignItems: "center",
     borderRadius: radius.full,
@@ -125,19 +135,76 @@ const styles = stylex.create({
 /** The length of an answer is shown once it nears the limit. */
 const COUNT_FROM = 1200;
 
-const isFormula = (question: Question): boolean =>
-  question.check?._tag === "Formula";
+/** Code and diagrams need the full width, so their answers sit one above the other. */
+const isWide = (question: Question): boolean => {
+  const form = formOf(question);
+
+  return form !== "text" && form !== "formula";
+};
 
 interface ShownProps {
   readonly question: Question;
   readonly text: string;
 }
 
-/** An answer as the learner should read it: a formula typeset, anything else as text. */
+/** An answer as the learner should read it: typeset, as code, as a drawing or as text. */
 const Shown = ({ question, text }: ShownProps) => {
-  const tex = isFormula(question) ? formulaTex(text) : undefined;
+  const form = formOf(question);
 
-  return tex === undefined ? text : <Formula tex={tex} />;
+  if (form === "formula") {
+    const tex = formulaTex(text);
+
+    return tex === undefined ? text : <Formula tex={tex} />;
+  }
+
+  if (form === "diagram") {
+    const drawing = readDrawing(text);
+
+    return drawing === undefined ? (
+      <span {...stylex.props(styles.lines)}>{text}</span>
+    ) : (
+      <ErDiagram drawing={drawing} />
+    );
+  }
+
+  return form === "text" ? text : <CodeText>{text}</CodeText>;
+};
+
+interface ExpectedProps {
+  readonly question: Question;
+}
+
+/** The expected answer. An expected diagram is drawn from its check. */
+const Expected = ({ question }: ExpectedProps) =>
+  question.check?._tag === "Diagram" ? (
+    <ErDiagram drawing={layOut(question.check.expected)} />
+  ) : (
+    <Shown question={question} text={question.expected} />
+  );
+
+/** The keys that hand in each kind of answer. In a drawing, Enter adds an attribute. */
+const SUBMIT_KEYS = {
+  code: "⌘ ↵",
+  diagram: undefined,
+  formula: "↵",
+  php: "⌘ ↵",
+  sql: "⌘ ↵",
+  text: "↵",
+} as const satisfies Record<ReturnType<typeof formOf>, string | undefined>;
+
+/** Whether an answer can be handed in. An unfinished one is not an error yet. */
+const isReady = (question: Question, value: string): boolean => {
+  if (value.trim() === "") {
+    return false;
+  }
+
+  const form = formOf(question);
+
+  if (form === "formula") {
+    return formulaReads(value);
+  }
+
+  return form !== "diagram" || drawingReady(value);
 };
 
 const graderNote = (slot: Slot): string | undefined => {
@@ -199,20 +266,25 @@ const SlotVerdict = ({ onContest, showPrompt, slot }: SlotVerdictProps) => {
         </Button>
       </div>
       {right ? null : (
-        <div {...stylex.props(styles.boxes)}>
+        <div
+          {...stylex.props(
+            styles.boxes,
+            isWide(slot.question) && styles.boxesWide
+          )}
+        >
           {slot.answer.trim() === "" ? null : (
             <div {...stylex.props(styles.box, styles.boxGiven)}>
               <span {...stylex.props(styles.boxLabel)}>Tu</span>
-              <span {...stylex.props(styles.boxValue)}>
+              <div {...stylex.props(styles.boxValue)}>
                 <Shown question={slot.question} text={slot.answer} />
-              </span>
+              </div>
             </div>
           )}
           <div {...stylex.props(styles.box, styles.boxExpected)}>
             <span {...stylex.props(styles.boxLabel)}>Atteso</span>
-            <span {...stylex.props(styles.boxValue)}>
-              <Shown question={slot.question} text={slot.question.expected} />
-            </span>
+            <div {...stylex.props(styles.boxValue)}>
+              <Expected question={slot.question} />
+            </div>
           </div>
         </div>
       )}
@@ -275,9 +347,9 @@ const SelfMark = ({ onMark, slots }: SelfMarkProps) => {
         <div key={slot.question.id} {...stylex.props(styles.step)}>
           <div {...stylex.props(styles.box, styles.boxExpected)}>
             <span {...stylex.props(styles.boxLabel)}>Atteso</span>
-            <span {...stylex.props(styles.boxValue)}>
-              <Shown question={slot.question} text={slot.question.expected} />
-            </span>
+            <div {...stylex.props(styles.boxValue)}>
+              <Expected question={slot.question} />
+            </div>
           </div>
           {(
             slot.question.rubric ?? [
@@ -330,6 +402,72 @@ const useEnter = (active: boolean, handler: () => void) => {
   }, [active, handler]);
 };
 
+interface FieldProps {
+  readonly question: Question;
+  readonly value: string;
+  readonly locked: boolean;
+  readonly onChange: (value: string) => void;
+  readonly onSubmit: () => void;
+}
+
+/** The field that suits the question: a line, a formula, code or a drawing. */
+const Field = ({ locked, onChange, onSubmit, question, value }: FieldProps) => {
+  const form = formOf(question);
+
+  switch (form) {
+    case "formula": {
+      return (
+        <FormulaField
+          label={question.prompt}
+          locked={locked}
+          onChange={onChange}
+          onSubmit={onSubmit}
+          value={value}
+        />
+      );
+    }
+
+    case "diagram": {
+      return <DiagramField locked={locked} onChange={onChange} value={value} />;
+    }
+
+    case "code":
+    case "php":
+    case "sql": {
+      return (
+        <CodeField
+          language={form}
+          locked={locked}
+          onChange={onChange}
+          onSubmit={onSubmit}
+          question={question}
+          value={value}
+        />
+      );
+    }
+
+    case "text": {
+      return (
+        <AnswerField
+          autoFocus
+          label={question.prompt}
+          locked={locked}
+          onChange={(next) => {
+            onChange(next.slice(0, MAX_ANSWER_LENGTH));
+          }}
+          onSubmit={onSubmit}
+          rows={question.long ? 5 : 1}
+          value={value}
+        />
+      );
+    }
+
+    default: {
+      return form satisfies never;
+    }
+  }
+};
+
 export interface AnswerFieldsProps {
   readonly questions: readonly Question[];
   readonly stepPrompts: boolean;
@@ -363,10 +501,7 @@ export const AnswerFields = ({
   const currentQuestion = questions[at];
 
   const ready =
-    current.trim() !== "" &&
-    (currentQuestion === undefined ||
-      !isFormula(currentQuestion) ||
-      formulaReads(current));
+    currentQuestion !== undefined && isReady(currentQuestion, current);
 
   const forward = () => {
     if (!ready || grading) {
@@ -380,6 +515,8 @@ export const AnswerFields = ({
     }
   };
 
+  const asked = questions[at];
+  const keys = asked === undefined ? undefined : SUBMIT_KEYS[formOf(asked)];
   let forwardLabel = last ? "Conferma" : "Avanti";
 
   if (grading) {
@@ -410,9 +547,9 @@ export const AnswerFields = ({
                   <span {...stylex.props(styles.stepLabel)}>
                     {question.prompt}
                   </span>
-                  <span {...stylex.props(styles.answered)}>
+                  <div {...stylex.props(styles.answered)}>
                     <Shown question={question} text={value} />
-                  </span>
+                  </div>
                 </div>
               ) : (
                 <span {...stylex.props(styles.stepTitle, styles.stepTitleWait)}>
@@ -447,38 +584,18 @@ export const AnswerFields = ({
                 </span>
               </div>
             ) : null}
-            {isFormula(question) ? (
-              <FormulaField
-                label={question.prompt}
-                locked={grading}
-                onChange={(next) => {
-                  setAnswers(
-                    answers.map((entry, slot) =>
-                      slot === index ? next : entry
-                    )
-                  );
-                }}
-                onSubmit={forward}
-                value={value}
-              />
-            ) : (
-              <AnswerField
-                autoFocus
-                label={question.prompt}
-                locked={grading}
-                onChange={(next) => {
-                  setAnswers(
-                    answers.map((entry, slot) =>
-                      slot === index ? next.slice(0, MAX_ANSWER_LENGTH) : entry
-                    )
-                  );
-                }}
-                onSubmit={forward}
-                rows={question.long ? 5 : 1}
-                value={value}
-              />
-            )}
-            {value.length >= COUNT_FROM ? (
+            <Field
+              locked={grading}
+              onChange={(next) => {
+                setAnswers(
+                  answers.map((entry, slot) => (slot === index ? next : entry))
+                );
+              }}
+              onSubmit={forward}
+              question={question}
+              value={value}
+            />
+            {!isWide(question) && value.length >= COUNT_FROM ? (
               <span {...stylex.props(styles.stepLabel)}>
                 {value.length} / {MAX_ANSWER_LENGTH}
               </span>
@@ -498,7 +615,7 @@ export const AnswerFields = ({
           variant="primary"
         >
           {forwardLabel}
-          {grading ? null : <Kbd onPrimary>↵</Kbd>}
+          {grading || keys === undefined ? null : <Kbd onPrimary>{keys}</Kbd>}
         </Button>
       </div>
     </div>
@@ -595,12 +712,12 @@ export const AnswerTask = ({
 
   const { slots, reported } = snapshot.context;
 
-  if (stage === "answering" || stage === "grading") {
+  if (stage === "answering" || stage === "running" || stage === "grading") {
     return (
       <div {...stylex.props(styles.stack)}>
         {asking}
         <AnswerFields
-          grading={stage === "grading"}
+          grading={stage !== "answering"}
           onConfirm={(answers) => {
             dispatch({ answers: [...answers], type: "CONFIRM" });
           }}

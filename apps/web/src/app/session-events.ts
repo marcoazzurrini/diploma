@@ -48,6 +48,14 @@ export const questionsOfProblem = (
       question.check = step.check;
     }
 
+    if (step.form !== undefined) {
+      question.form = step.form;
+    }
+
+    if (step.rubric !== undefined) {
+      question.rubric = step.rubric;
+    }
+
     if (step.traps !== undefined && step.traps.length > 0) {
       question.traps = step.traps;
     }

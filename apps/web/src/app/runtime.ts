@@ -1,9 +1,16 @@
-import { ModelGrader, ModelUnavailable } from "@diploma/grading";
+import {
+  CodeRunner,
+  ModelGrader,
+  ModelUnavailable,
+  RunnerUnavailable,
+} from "@diploma/grading";
+import type { Judgement } from "@diploma/grading";
 import { answerLogLayer, httpRemoteLayer, identityLayer } from "@diploma/log";
 import { Effect, Layer, ManagedRuntime } from "effect";
 import { EventJournal } from "effect/eventlog";
 
 import { gradeAnswers } from "./grade.ts";
+import { runInSandbox, TooSlow } from "./sandbox.ts";
 import { localGeneration, syncTransport } from "./sync.ts";
 
 const IDENTITY_KEY = "diploma.identity";
@@ -65,6 +72,30 @@ const modelGrader = Layer.succeed(ModelGrader, {
   },
 });
 
+const endless: Judgement = {
+  correct: false,
+  grader: "code",
+  reason: "Il codice non finisce mai. Controlla i cicli.",
+};
+
+/**
+ * Judges code by running it in the sandbox worker. Code that does not end is
+ * wrong; a sandbox that does not load is nobody's answer.
+ */
+const codeRunner = Layer.succeed(CodeRunner, {
+  judge: (check, answer) =>
+    Effect.tryPromise({
+      catch: (error) =>
+        error instanceof TooSlow
+          ? error
+          : new RunnerUnavailable({ reason: String(error) }),
+      try: async (): Promise<Judgement> => ({
+        ...(await runInSandbox({ _tag: "Judge", answer, check })),
+        grader: "code",
+      }),
+    }).pipe(Effect.catchTag("TooSlow", () => Effect.succeed(endless))),
+});
+
 const makeRuntime = () => {
   const identity = identityLayer(
     localStorage.getItem(IDENTITY_KEY) ?? undefined,
@@ -87,7 +118,7 @@ const makeRuntime = () => {
     Layer.provideMerge(answerLog)
   );
 
-  return ManagedRuntime.make(Layer.mergeAll(synced, modelGrader));
+  return ManagedRuntime.make(Layer.mergeAll(synced, modelGrader, codeRunner));
 };
 
 export type AppRuntime = ReturnType<typeof makeRuntime>;

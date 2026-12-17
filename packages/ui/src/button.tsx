@@ -127,6 +127,8 @@ const kbd = stylex.create({
   root: {
     backgroundColor: color.bgActive,
     borderRadius: 4,
+    // A phone has no such key.
+    display: { "@media (hover: none)": "none", default: null },
     fontSize: 12,
     lineHeight: "18px",
     paddingInline: 6,

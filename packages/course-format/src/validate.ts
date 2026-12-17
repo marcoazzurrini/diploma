@@ -2,7 +2,7 @@ import { Result, Schema } from "effect";
 
 import type { TopicId } from "./ids.ts";
 import { Course } from "./schema.ts";
-import type { Topic } from "./schema.ts";
+import type { Block, Diagram, Topic } from "./schema.ts";
 
 /** Why a course package was refused. Each issue names the place it was found. */
 export type CourseIssue =
@@ -20,6 +20,11 @@ export type CourseIssue =
       readonly topicId: string;
     }
   | { readonly _tag: "ExplainWithoutRubric"; readonly itemId: string }
+  | {
+      readonly _tag: "DiagramEndUnknown";
+      readonly entity: string;
+      readonly topicId: string;
+    }
   | { readonly _tag: "KnowledgeHasKeyPrerequisite"; readonly topicId: string };
 
 const duplicates = (ids: readonly string[]): readonly string[] => {
@@ -46,7 +51,10 @@ const idsOf = (topic: Topic): readonly string[] =>
     : [
         ...topic.problems.flatMap((problem) => [
           problem.id,
-          ...problem.steps.map((step) => step.id),
+          ...problem.steps.flatMap((step) => [
+            step.id,
+            ...(step.rubric ?? []).map((point) => point.id),
+          ]),
         ]),
         ...topic.misconceptions.map((misconception) => misconception.id),
       ];
@@ -163,6 +171,50 @@ const cycleIssues = (course: Course): readonly CourseIssue[] => {
   return issues;
 };
 
+/** Every E/R diagram of a topic: those shown and those asked for. */
+const diagramsOf = (topic: Topic): readonly Diagram[] => {
+  const blocks: readonly Block[] =
+    topic.kind === "knowledge"
+      ? topic.lesson
+      : [
+          ...topic.lesson,
+          ...topic.workedExample.prompt,
+          ...topic.workedExample.steps.flat(),
+          ...topic.problems.flatMap((problem) => problem.prompt),
+        ];
+
+  const shown = blocks.flatMap((block) =>
+    block._tag === "Diagram" ? [block.diagram] : []
+  );
+
+  const asked =
+    topic.kind === "knowledge"
+      ? []
+      : topic.problems.flatMap((problem) =>
+          problem.steps.flatMap((step) =>
+            step.check?._tag === "Diagram" ? [step.check.expected] : []
+          )
+        );
+
+  return [...shown, ...asked];
+};
+
+const diagramIssues = (course: Course): readonly CourseIssue[] =>
+  course.topics.flatMap((topic) =>
+    diagramsOf(topic).flatMap((diagram) => {
+      const names = new Set(diagram.entities.map((entity) => entity.name));
+
+      return diagram.relationships
+        .flatMap((relationship) => relationship.ends)
+        .filter((end) => !names.has(end.entity))
+        .map((end) => ({
+          _tag: "DiagramEndUnknown" as const,
+          entity: end.entity,
+          topicId: topic.id,
+        }));
+    })
+  );
+
 const contentIssues = (course: Course): readonly CourseIssue[] => {
   const ids = [
     course.id,
@@ -190,6 +242,7 @@ const contentIssues = (course: Course): readonly CourseIssue[] => {
 /** Checks the rules a schema cannot express: unique ids, real links, no cycles. */
 export const checkCourse = (course: Course): readonly CourseIssue[] => [
   ...contentIssues(course),
+  ...diagramIssues(course),
   ...linkIssues(course),
   ...cycleIssues(course),
 ];

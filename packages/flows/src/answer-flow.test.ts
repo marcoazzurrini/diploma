@@ -1,6 +1,11 @@
 import { expect, test } from "bun:test";
 
-import { ModelGrader, ModelUnavailable } from "@diploma/grading";
+import {
+  CodeRunner,
+  ModelGrader,
+  ModelUnavailable,
+  RunnerUnavailable,
+} from "@diploma/grading";
 import type { Judgement, Question } from "@diploma/grading";
 import { createEffectActor, join, send, waitFor } from "@xstate/effect";
 import { Effect, Layer } from "effect";
@@ -39,14 +44,24 @@ const silent = Layer.succeed(ModelGrader, { judge: () => Effect.never });
 const answering = (verdicts: readonly Judgement[]) =>
   Layer.succeed(ModelGrader, { judge: () => Effect.succeed(verdicts) });
 
+const noEngine = Layer.succeed(CodeRunner, {
+  judge: () => Effect.fail(new RunnerUnavailable({ reason: "offline" })),
+});
+
 const run = async <A, E>(
-  program: Effect.Effect<A, E, ModelGrader | import("effect").Scope.Scope>,
-  grader: Layer.Layer<ModelGrader>
+  program: Effect.Effect<
+    A,
+    E,
+    CodeRunner | ModelGrader | import("effect").Scope.Scope
+  >,
+  grader: Layer.Layer<ModelGrader>,
+  runner: Layer.Layer<CodeRunner> = noEngine
 ) =>
   await Effect.runPromise(
     program.pipe(
       Effect.scoped,
       Effect.provide(grader),
+      Effect.provide(runner),
       Effect.provide(TestClock.layer())
     )
   );
@@ -235,4 +250,61 @@ test("a wrong answer that walks into a trap names its misconception", async () =
     correct: true,
     grader: "code",
   });
+});
+
+const query: Question = {
+  check: {
+    _tag: "Sql",
+    ordered: false,
+    probes: [],
+    setup: "",
+    solution: "SELECT 1",
+  },
+  expected: "SELECT 1",
+  id: "query",
+  long: false,
+  prompt: "Scrivi la query.",
+};
+
+const gradersOf = (answers: readonly string[]) =>
+  Effect.gen(function* () {
+    const actor = yield* createEffectActor(answerFlow, {
+      input: { questions: [short, query] },
+    });
+
+    yield* send(actor, { answers, type: "CONFIRM" });
+    const snapshot = yield* waitFor(actor, (state) => state.matches("verdict"));
+
+    return snapshot.context.slots.map((slot) => [
+      slot.judgement?.grader,
+      slot.judgement?.reason,
+    ]);
+  });
+
+test("code is run, and only the rest goes to the model", async () => {
+  const runner = Layer.succeed(CodeRunner, {
+    judge: () =>
+      Effect.succeed({ correct: false, grader: "code", reason: "Vuoto." }),
+  });
+
+  const model = answering([{ correct: true, grader: "model", reason: "Sì." }]);
+
+  expect(
+    await run(gradersOf(["A Sarajevo", "SELECT 2"]), model, runner)
+  ).toEqual([
+    ["model", "Sì."],
+    ["code", "Vuoto."],
+  ]);
+});
+
+test("without the engine, the model reads the code too", async () => {
+  const model = answering([
+    { correct: true, grader: "model", reason: "Uno." },
+    { correct: true, grader: "model", reason: "Due." },
+  ]);
+
+  expect(await run(gradersOf(["A Sarajevo", "SELECT 1"]), model)).toEqual([
+    ["model", "Uno."],
+    ["model", "Due."],
+  ]);
 });

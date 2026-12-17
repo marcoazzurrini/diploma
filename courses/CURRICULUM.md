@@ -40,7 +40,7 @@ A topic is the unit the scheduler teaches, tests and repeats. If a topic holds t
 
 ### Questions and exercises
 
-- Ask only what the app can check. Read the check types in the schema and the grading code in `packages/grading/src/` before you design questions. There is no multiple choice, and there are no images.
+- Ask only what the app can check. Read the check types in the schema and the grading code in `packages/grading/src/` before you design questions. There is no multiple choice. The only pictures are E/R diagrams.
 - A recall question has exactly one defensible short answer, and the lesson states it. List every other reasonable spelling in `accept`.
 - An explain question is what the examiner says aloud. Its rubric points are single statements that can each be judged as said or not said. Core points decide pass or fail.
 - Exercises in a skill topic run from very easy to exam level, and no two are the same. Difficulty 5 is standard and 7 is exam level.
@@ -50,7 +50,7 @@ A topic is the unit the scheduler teaches, tests and repeats. If a topic holds t
 
 ### Asking for an answer that is not a number
 
-An exercise step takes one typed answer: a number or a formula. Many natural questions have neither as their answer. These forms worked in Matematica. Design the numbers so that each of them has exactly one right answer.
+An exercise step in Matematica takes one typed answer: a number or a formula. Many natural questions have neither as their answer. These forms worked there. Design the numbers so that each of them has exactly one right answer.
 
 - **An inequality or an interval.** Ask the boundary numbers. Then ask a question whose answer shows the direction, such as "the smallest whole number that is a solution" or "how many whole numbers are solutions".
 - **A set of solutions.** Ask the smallest and the largest solution, or their sum and their product.
@@ -60,9 +60,21 @@ An exercise step takes one typed answer: a number or a formula. Many natural que
 - **Where a quantity is positive, or where a function rises.** Ask the boundary points, then a count such as "in how many intervals is it positive". The sign at a test point shows too little.
 - **A result whose form matters**, such as a factorisation. Ask the numbers inside the form: for (x + a)(x + b) with a < b, ask a and b.
 - **A long study with many results.** Ask the three or four numbers that pin it down, not every intermediate result.
-- **A graph.** The app shows no images. Describe the situation in words and numbers, or ask for the numbers that determine the graph.
+- **A graph.** The app draws no graphs. Describe the situation in words and numbers, or ask for the numbers that determine the graph.
 
 Keep an exercise to four steps at most. The number of answer boxes can hint at the answer, for example at how many solutions exist, so keep the number of steps the same across the exercises of one kind.
+
+### Asking for code or a diagram
+
+The app runs SQL and PHP in the browser and compares what the learner's code does with what the solution does. It never compares the text. See `packages/sandbox/src/` for what runs, and `src/informatica/build.ts` for the builders.
+
+- **A query** is right when its rows are those of the solution. Column names and column order do not count. Say in the request which columns to show, and set `ordered` only when the request asks for an order.
+- **A change to the database** needs probes: queries or statements run on the learner's database and on the solution's, whose replies must match. Probe what the exercise is about, including what must be refused. Each probe carries the sentence the learner reads when it fails.
+- **A PHP page** is sent one or more requests. State in the request the exact names of the fields and the exact texts the page must show. Add a request with a hostile or missing value when the topic is about that.
+- **An E/R diagram** is compared entity by entity. The request must settle every cardinality and name every attribute. Use `also` for other fair names of an entity.
+- **Anything else**, such as HTML, is judged by a language model against rubric points. Use it only where code cannot decide.
+- The data must give a wrong query a wrong result. A join exercise needs a row without a match, and a filter needs rows it throws away.
+- SQL is the MySQL of the exam, run by SQLite through a translator. `ALTER TABLE ... ADD CONSTRAINT`, `MODIFY` and `x - INTERVAL` do not run. "Today" is always 16 June 2027.
 
 ### Ids never change
 

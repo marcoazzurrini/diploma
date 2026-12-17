@@ -1,6 +1,7 @@
 import { Result, Schema } from "effect";
 
-import { Question } from "./question.ts";
+import { drawingText, readDrawing } from "./diagram.ts";
+import { formOf, Question } from "./question.ts";
 import type { Judgement } from "./question.ts";
 
 /** What the browser sends to be graded: every answer of one task that code could not judge. */
@@ -15,11 +16,16 @@ export type GradingRequest = typeof GradingRequest.Type;
 /** Longest answer the grader accepts, in characters. */
 export const MAX_ANSWER_LENGTH = 1500;
 
+/** Longest answer in code or drawn as a diagram. */
+export const MAX_CODE_LENGTH = 8000;
+
 export const GRADER_SYSTEM = `You grade answers written by one adult student preparing the Italian Maturità exam. The student wrote each answer from memory, and you are the only correction they get, so a wrong verdict in either direction costs them: a false pass hides a gap, a false fail sends them back over what they know.
 
 For each numbered item you receive the question, the expected answer, sometimes a rubric, and the student's answer.
 
 Judge the content, never the form. Spelling, typing slips, missing accents, word order and style do not matter. The student has dyslexia, so read through such slips to what was meant. An answer in different words that says the same thing is correct. An answer that is vague where the expected answer is specific is wrong.
+
+Some answers are code or an E/R diagram written out in words. Judge whether they do what the question asks. Another correct solution is as good as the expected one, and small syntax slips do not matter unless the question is about syntax. In a diagram, (min,max) beside an entity says how many times one instance of it takes part in the relationship.
 
 When a rubric is given, the answer is correct only if it makes every point marked "core". Points not marked core are welcome but never decide the verdict.
 
@@ -61,6 +67,21 @@ const Verdicts = Schema.Struct({
   ),
 });
 
+/** The answer as the model should read it. A diagram is put into words. */
+const answerText = (question: Question, answer: string): string => {
+  const form = formOf(question);
+
+  if (form === "diagram") {
+    const drawing = readDrawing(answer);
+
+    return drawing === undefined ? "" : `\n${drawingText(drawing)}`;
+  }
+
+  return form === "text" || form === "formula"
+    ? answer.slice(0, MAX_ANSWER_LENGTH)
+    : `\n${answer.slice(0, MAX_CODE_LENGTH)}`;
+};
+
 const itemText = (
   item: GradingRequest["asked"][number],
   index: number
@@ -83,7 +104,7 @@ const itemText = (
     );
   }
 
-  lines.push(`Student's answer: ${answer.slice(0, MAX_ANSWER_LENGTH)}`);
+  lines.push(`Student's answer: ${answerText(question, answer)}`);
 
   return lines.join("\n");
 };

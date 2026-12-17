@@ -47,6 +47,7 @@ import { Blocks } from "../components/blocks.tsx";
 import { CourseIcon } from "../components/course-icon.tsx";
 import { LevelScale } from "../components/level-scale.tsx";
 import { SessionChrome } from "../components/session-chrome.tsx";
+import { SetupTables, setupOf } from "../components/setup-tables.tsx";
 
 type Ready = Extract<Learner, { status: "ready" }>;
 
@@ -152,6 +153,18 @@ const styles = stylex.create({
     padding: 32,
   },
   wide: { maxWidth: 1400 },
+  // The answer stays in sight while the learner scrolls through the tables.
+  besideTables: {
+    alignSelf: { "@media (max-width: 1100px)": "auto", default: "flex-start" },
+    insetBlockStart: 24,
+    position: { "@media (max-width: 1100px)": "static", default: "sticky" },
+  },
+  // As wide as its widest table, with room left for the answer.
+  withTables: {
+    maxWidth: { "@media (max-width: 1100px)": "none", default: "58%" },
+    minWidth: { "@media (max-width: 1100px)": 0, default: 520 },
+    width: { "@media (max-width: 1100px)": "auto", default: "min-content" },
+  },
   worked: { display: "flex", flexDirection: "column", gap: 16 },
   workedStep: { alignItems: "flex-start", display: "flex", gap: 14 },
 });
@@ -285,6 +298,8 @@ const ProblemTask = ({
     return null;
   }
 
+  const setup = setupOf(questions);
+
   const statement = (
     <>
       <div {...stylex.props(styles.cardHead)}>
@@ -295,6 +310,7 @@ const ProblemTask = ({
         </Text>
       </div>
       <Blocks blocks={problem.prompt} boxedFormulas />
+      <SetupTables setup={setup} />
     </>
   );
 
@@ -315,13 +331,20 @@ const ProblemTask = ({
     >
       <div {...stylex.props(styles.panes)}>
         {judging ? null : (
-          <Card kind="task" style={styles.statement}>
+          <Card
+            kind="task"
+            style={[styles.statement, setup !== "" && styles.withTables]}
+          >
             {statement}
           </Card>
         )}
         <Card
           kind="task"
-          style={judging ? [styles.card, styles.cardInRow] : styles.steps}
+          style={
+            judging
+              ? [styles.card, styles.cardInRow]
+              : [styles.steps, setup !== "" && styles.besideTables]
+          }
         >
           <AnswerTask
             asking={null}

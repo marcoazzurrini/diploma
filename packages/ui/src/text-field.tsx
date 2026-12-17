@@ -40,11 +40,13 @@ export interface TextFieldProps {
   readonly type?: "text" | "email" | "password";
   /** Tells the browser what the field holds, so it can fill it in. */
   readonly autoComplete?: "email" | "current-password" | "new-password" | "off";
+  readonly autoFocus?: boolean;
 }
 
 /** A labelled one-line field for forms, such as the login form. */
 export const TextField = ({
   autoComplete = "off",
+  autoFocus = false,
   label,
   onChange,
   type = "text",
@@ -59,6 +61,8 @@ export const TextField = ({
       </label>
       <input
         autoComplete={autoComplete}
+        // oxlint-disable-next-line jsx-a11y/no-autofocus -- set only for a field the learner just asked for
+        autoFocus={autoFocus}
         id={id}
         onChange={(event) => {
           onChange(event.target.value);

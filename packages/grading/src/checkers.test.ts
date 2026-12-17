@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 
-import { normalizeText, parseNumber, runCheck } from "./checkers.ts";
+import { parseNumber, runCheck } from "./checkers.ts";
+import { normalizeText } from "./text.ts";
 
 test("text is compared without case, accents or punctuation", () => {
   expect(normalizeText("  Il Patto di Londra. ")).toBe("il patto di londra");

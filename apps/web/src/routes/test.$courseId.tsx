@@ -7,7 +7,6 @@ import {
 import type { LearnerEvent } from "@diploma/core";
 import { CourseId } from "@diploma/course-format";
 import type { Course, Topic } from "@diploma/course-format";
-import { runCheck } from "@diploma/grading";
 import { Button, Card, Kbd, Tag, Text } from "@diploma/ui";
 import { color, radius, shadow } from "@diploma/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
@@ -16,12 +15,14 @@ import { ArrowLeft, Check, CircleHelp, ListChecks, Pause } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { curriculum } from "../app/courses.ts";
+import { judgeByCode } from "../app/judge-by-code.ts";
 import { record, useLearner } from "../app/learner.ts";
 import type { Learner } from "../app/learner.ts";
 import { questionsOfItem, questionsOfProblem } from "../app/session-events.ts";
 import { AnswerFields } from "../components/answer-task.tsx";
 import { Blocks } from "../components/blocks.tsx";
 import { SessionChrome } from "../components/session-chrome.tsx";
+import { SetupTables, setupOf } from "../components/setup-tables.tsx";
 
 type Ready = Extract<Learner, { status: "ready" }>;
 
@@ -182,6 +183,8 @@ const Question = ({
       : questionsOfProblem(asked.problem, []);
   }, [asked]);
 
+  const [judging, setJudging] = useState(false);
+
   if (asked === undefined) {
     return null;
   }
@@ -200,17 +203,16 @@ const Question = ({
             {asked.item.prompt}
           </Text>
         ) : (
-          <Blocks blocks={asked.problem.prompt} boxedFormulas />
+          <>
+            <Blocks blocks={asked.problem.prompt} boxedFormulas />
+            <SetupTables setup={setupOf(questions)} />
+          </>
         )}
         <AnswerFields
-          grading={false}
+          grading={judging}
           onConfirm={(answers) => {
-            onAnswer(
-              questions.every(
-                (question, index) =>
-                  runCheck(question.check, answers[index] ?? "") === "right"
-              )
-            );
+            setJudging(true);
+            void judgeByCode(questions, answers).then(onAnswer);
           }}
           onGiveUp={() => {
             onAnswer(false);

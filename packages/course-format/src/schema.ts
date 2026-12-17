@@ -22,15 +22,128 @@ export const Weight = Schema.Finite.pipe(
 
 const Text = Schema.NonEmptyString;
 
+/** An attribute of an entity or of a relationship in an E/R diagram. */
+export const DiagramAttribute = Schema.Struct({
+  /** Other names a learner may reasonably give it. */
+  also: Schema.optionalKey(Schema.Array(Text)),
+  /** Part of the entity's identifier. */
+  key: Schema.optionalKey(Schema.Boolean),
+  name: Text,
+});
+
+export type DiagramAttribute = typeof DiagramAttribute.Type;
+
+/**
+ * One side of a relationship: how many times one instance of the entity takes
+ * part in it, as (min, max).
+ */
+export const DiagramEnd = Schema.Struct({
+  entity: Text,
+  max: Schema.Literals(["1", "N"]),
+  min: Schema.Literals(["0", "1"]),
+});
+
+export type DiagramEnd = typeof DiagramEnd.Type;
+
+/** An E/R diagram: entities and the binary relationships between them. */
+export const Diagram = Schema.Struct({
+  entities: Schema.NonEmptyArray(
+    Schema.Struct({
+      also: Schema.optionalKey(Schema.Array(Text)),
+      attributes: Schema.Array(DiagramAttribute),
+      name: Text,
+    })
+  ),
+  relationships: Schema.Array(
+    Schema.Struct({
+      attributes: Schema.optionalKey(Schema.Array(DiagramAttribute)),
+      ends: Schema.Tuple([DiagramEnd, DiagramEnd]),
+      name: Text,
+    })
+  ),
+});
+
+export type Diagram = typeof Diagram.Type;
+
+/** One value of a table row. */
+export const Cell = Schema.Union([Schema.String, Schema.Finite, Schema.Null]);
+
+export type Cell = typeof Cell.Type;
+
 /** One piece of study content. The harness picks the typeface from the tag. */
 export const Block = Schema.Union([
   Schema.TaggedStruct("Text", { text: Text }),
   Schema.TaggedStruct("Formula", { tex: Text }),
   Schema.TaggedStruct("Code", { code: Text, language: Text }),
   Schema.TaggedStruct("Quote", { text: Text }),
+  Schema.TaggedStruct("Table", {
+    caption: Schema.optionalKey(Text),
+    columns: Schema.NonEmptyArray(Text),
+    rows: Schema.Array(Schema.Array(Cell)),
+  }),
+  Schema.TaggedStruct("Diagram", { diagram: Diagram }),
 ]).pipe(Schema.toTaggedUnion("_tag"));
 
 export type Block = typeof Block.Type;
+
+/**
+ * A question put to the database after the learner's code has run. Its result
+ * must be the one the solution gives, whether that is rows or a refusal.
+ */
+export const Probe = Schema.Struct({
+  /** What went wrong when the results differ, said to the learner. */
+  says: Text,
+  sql: Text,
+});
+
+export type Probe = typeof Probe.Type;
+
+const Fields = Schema.Record(Schema.String, Schema.String);
+
+/** One request sent to a PHP page, and what must come back. */
+export const PageRequest = Schema.Struct({
+  get: Schema.optionalKey(Fields),
+  /** Text that must not be in the page source, such as an unescaped tag. */
+  hides: Schema.optionalKey(Schema.Array(Text)),
+  post: Schema.optionalKey(Fields),
+  /** The page the answer must redirect to. */
+  redirect: Schema.optionalKey(Text),
+  /** Session values set by an earlier page. */
+  session: Schema.optionalKey(Fields),
+  /** Session values that must be set once the page has run. */
+  sessionAfter: Schema.optionalKey(Fields),
+  /** Session values that must be gone once the page has run. */
+  sessionWithout: Schema.optionalKey(Schema.Array(Text)),
+  /** Text a reader must see on the page. */
+  shows: Schema.optionalKey(Schema.Array(Text)),
+});
+
+export type PageRequest = typeof PageRequest.Type;
+
+/**
+ * An answer in SQL. With no probes, its last result must equal that of the
+ * solution. With probes, the state it leaves in the database is compared.
+ */
+export const SqlCheck = Schema.TaggedStruct("Sql", {
+  /** Whether the order of the rows counts. */
+  ordered: Schema.Boolean,
+  probes: Schema.Array(Probe),
+  /** SQL that builds the database the answer runs on. Empty for none. */
+  setup: Schema.String,
+  solution: Text,
+});
+
+export type SqlCheck = typeof SqlCheck.Type;
+
+/** An answer that is a PHP page. It is asked each request in turn. */
+export const PhpCheck = Schema.TaggedStruct("Php", {
+  probes: Schema.Array(Probe),
+  requests: Schema.NonEmptyArray(PageRequest),
+  setup: Schema.String,
+  solution: Text,
+});
+
+export type PhpCheck = typeof PhpCheck.Type;
 
 /**
  * How code can check an answer before any language model is asked. A course
@@ -43,9 +156,20 @@ export const Check = Schema.Union([
     value: Schema.Finite,
   }),
   Schema.TaggedStruct("Formula", { expected: Text }),
+  Schema.TaggedStruct("Diagram", { expected: Diagram }),
+  SqlCheck,
+  PhpCheck,
 ]).pipe(Schema.toTaggedUnion("_tag"));
 
 export type Check = typeof Check.Type;
+
+/**
+ * How an answer is given when no check says it: as code in a language, or as
+ * an E/R diagram. A language model judges such an answer.
+ */
+export const AnswerForm = Schema.Literals(["code", "diagram", "php", "sql"]);
+
+export type AnswerForm = typeof AnswerForm.Type;
 
 /** One point an explanation must make. Core points decide pass or fail. */
 export const RubricPoint = Schema.Struct({
@@ -85,8 +209,11 @@ export const Step = Schema.Struct({
   core: Schema.Boolean,
   difficulty: Schema.optionalKey(Difficulty),
   expected: Text,
+  form: Schema.optionalKey(AnswerForm),
   id: StepId,
   prompt: Text,
+  /** What a step without a check is judged against. */
+  rubric: Schema.optionalKey(Schema.NonEmptyArray(RubricPoint)),
   topicId: TopicId,
   traps: Schema.optionalKey(Schema.Array(Trap)),
 });

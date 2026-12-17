@@ -11,5 +11,11 @@
   "dependencies": {
     "@diploma/course-format": "workspace:*",
     "effect": "4.1.7"
+  },
+  "devDependencies": {
+    "@diploma/sandbox": "workspace:*",
+    "@types/sql.js": "^1.4.9",
+    "php-wasm": "0.2.0",
+    "sql.js": "1.17.0"
   }
 }

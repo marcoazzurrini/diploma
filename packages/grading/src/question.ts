@@ -1,4 +1,4 @@
-import { Check, RubricPoint } from "@diploma/course-format";
+import { AnswerForm, Check, RubricPoint } from "@diploma/course-format";
 import { Context, Data, Schema } from "effect";
 import type { Effect } from "effect";
 
@@ -16,6 +16,8 @@ export const Question = Schema.Struct({
   misconceptions: Schema.optionalKey(Schema.Array(KnownMisconception)),
   check: Schema.optionalKey(Check),
   expected: Schema.String,
+  /** How the answer is written, when its check does not say so. */
+  form: Schema.optionalKey(AnswerForm),
   id: Schema.String,
   /** A long answer, such as an explanation, is too weak to self-mark. */
   long: Schema.Boolean,
@@ -30,6 +32,23 @@ export const Question = Schema.Struct({
 });
 
 export type Question = typeof Question.Type;
+
+/** The checks that fix how the answer is written. */
+const FORMS = {
+  Diagram: "diagram",
+  Formula: "formula",
+  Php: "php",
+  Sql: "sql",
+} as const;
+
+/** How the answer to a question is written: typed text, a formula, code or a diagram. */
+export const formOf = (question: Question): AnswerForm | "formula" | "text" => {
+  const tag = question.check?._tag;
+
+  return tag === undefined || tag === "Exact" || tag === "Numeric"
+    ? (question.form ?? "text")
+    : FORMS[tag];
+};
 
 /** Who decided: code, a language model, or the learner against a checklist. */
 export const GradedBy = Schema.Literals(["code", "model", "self"]);
@@ -46,6 +65,28 @@ export const Judgement = Schema.Struct({
 });
 
 export type Judgement = typeof Judgement.Type;
+
+/** A check that has to run the answer. */
+export type RunnableCheck = Extract<Check, { _tag: "Php" | "Sql" }>;
+
+export const isRunnable = (check: Check | undefined): check is RunnableCheck =>
+  check?._tag === "Php" || check?._tag === "Sql";
+
+/** The engine that runs code could not be loaded. */
+export class RunnerUnavailable extends Data.TaggedError("RunnerUnavailable")<{
+  readonly reason: string;
+}> {}
+
+/** Judges an answer by running it, away from the page it was typed in. */
+export class CodeRunner extends Context.Service<
+  CodeRunner,
+  {
+    readonly judge: (
+      check: RunnableCheck,
+      answer: string
+    ) => Effect.Effect<Judgement, RunnerUnavailable>;
+  }
+>()("@diploma/grading/CodeRunner") {}
 
 /** The language model could not be reached, or did not answer in time. */
 export class ModelUnavailable extends Data.TaggedError("ModelUnavailable")<{

@@ -1,5 +1,9 @@
 {
-  "include": ["**/*.ts", "**/*.tsx"],
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "../../packages/sandbox/src/php-wasm.d.ts"
+  ],
   "compilerOptions": {
     "target": "ES2024",
     "jsx": "react-jsx",

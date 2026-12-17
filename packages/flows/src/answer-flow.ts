@@ -1,6 +1,14 @@
-import { Judgement, ModelGrader, Question, runCheck } from "@diploma/grading";
+import {
+  CodeRunner,
+  inspect,
+  isRunnable,
+  Judgement,
+  ModelGrader,
+  Question,
+  runCheck,
+} from "@diploma/grading";
 import { createEffectLogic, setupEffect } from "@xstate/effect";
-import { Schema } from "effect";
+import { Effect, Schema } from "effect";
 
 /** How long the language model may take before the learner marks the answer. */
 export const MODEL_TIMEOUT_MS = 10_000;
@@ -46,7 +54,7 @@ const judgeByCode = (
   question: Question,
   answer: string
 ): Judgement | undefined => {
-  const result = runCheck(question.check, answer);
+  const { reason, result } = inspect(question.check, answer);
 
   if (result === "undecided") {
     return undefined;
@@ -55,13 +63,50 @@ const judgeByCode = (
   const misconceptionId =
     result === "wrong" ? trapped(question, answer) : undefined;
 
+  const base: Judgement = { correct: result === "right", grader: "code" };
+  const judgement = reason === undefined ? base : { ...base, reason };
+
   return misconceptionId === undefined
-    ? { correct: result === "right", grader: "code" }
-    : { correct: false, grader: "code", misconceptionId };
+    ? judgement
+    : { ...judgement, misconceptionId };
 };
 
 const undecided = (slots: readonly Slot[]) =>
   slots.filter((slot) => slot.judgement === undefined);
+
+/** The answers that can be judged by running them. */
+const runnable = (slots: readonly Slot[]) =>
+  undecided(slots).filter((slot) => isRunnable(slot.question.check));
+
+/** Puts new judgements into the slots `asked` picked, in the same order. */
+const judged = (
+  slots: readonly Slot[],
+  asked: readonly Slot[],
+  judgements: readonly Judgement[]
+): readonly Slot[] =>
+  slots.map((slot): Slot => {
+    const judgement = judgements[asked.indexOf(slot)];
+
+    return judgement === undefined ? slot : { ...slot, judgement };
+  });
+
+/** Runs every answer written in code, one after the other. */
+const runCode = createEffectLogic({
+  effect: ({ input }) =>
+    CodeRunner.use((runner) =>
+      Effect.all(
+        input.asked.map((slot) =>
+          isRunnable(slot.question.check)
+            ? runner.judge(slot.question.check, slot.answer)
+            : Effect.die("not code")
+        )
+      )
+    ),
+  schemas: {
+    input: Schema.Struct({ asked: Schema.Array(Slot) }),
+    output: Schema.Array(Judgement),
+  },
+});
 
 /** Asks the language model about every answer code could not judge. */
 const askModel = createEffectLogic({
@@ -80,13 +125,17 @@ const askModel = createEffectLogic({
   },
 });
 
+/** Where an answer goes once every check so far has had its say. */
+const unjudgedTarget = (slots: readonly Slot[]) =>
+  undecided(slots).length > 0 ? ("grading" as const) : ("verdict" as const);
+
 /**
- * One task from answer to verdict. Code checks run first. What they cannot
- * decide goes to the language model; if it is silent for ten seconds, a short
+ * One task from answer to verdict. Code checks run first, and an answer that is
+ * code itself is run. What they cannot decide goes to the language model; if it is silent for ten seconds, a short
  * answer is marked by the learner and a long one is postponed.
  */
 export const answerFlow = setupEffect({
-  actors: { askModel },
+  actors: { askModel, runCode },
   schemas: {
     context: Context,
     events: {
@@ -130,7 +179,8 @@ export const answerFlow = setupEffect({
 
           return {
             context: { ...context, slots },
-            target: undecided(slots).length > 0 ? "grading" : "verdict",
+            target:
+              runnable(slots).length > 0 ? "running" : unjudgedTarget(slots),
           };
         },
         GIVE_UP: ({ context }) => ({
@@ -158,13 +208,11 @@ export const answerFlow = setupEffect({
       invoke: {
         input: ({ context }) => ({ asked: undecided(context.slots) }),
         onDone: ({ context, event }) => {
-          const verdicts = [...event.output];
-
-          const slots = context.slots.map((slot): Slot => {
-            const judgement = slot.judgement ?? verdicts.shift();
-
-            return judgement === undefined ? slot : { ...slot, judgement };
-          });
+          const slots = judged(
+            context.slots,
+            undecided(context.slots),
+            event.output
+          );
 
           return {
             context: { ...context, slots },
@@ -183,6 +231,26 @@ export const answerFlow = setupEffect({
       }),
     },
     postponed: { output: () => ({ _tag: "Postponed" }), type: "final" },
+    running: {
+      invoke: {
+        input: ({ context }) => ({ asked: runnable(context.slots) }),
+        onDone: ({ context, event }) => {
+          const slots = judged(
+            context.slots,
+            runnable(context.slots),
+            event.output
+          );
+
+          return {
+            context: { ...context, slots },
+            target: unjudgedTarget(slots),
+          };
+        },
+        // Without the engine, the language model reads the code instead.
+        onError: { target: "grading" },
+        src: "runCode",
+      },
+    },
     selfMark: {
       on: {
         MARK: ({ context, event }) => {

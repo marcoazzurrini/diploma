@@ -3,8 +3,9 @@
  * tables of numbers; every answer is computed here, never typed in.
  */
 
-/** One paragraph of a lesson. */
-export const text = (value: string) => ({ _tag: "Text" as const, text: value });
+import type { explain, recall, text } from "../build.ts";
+
+export { explain, recall, text } from "../build.ts";
 
 /** One displayed formula, written in TeX. */
 export const formula = (tex: string) => ({ _tag: "Formula" as const, tex });
@@ -265,48 +266,6 @@ export const askFraction = (
   ),
   ask("Denominatore del risultato ridotto", result.bottom),
 ];
-
-/**
- * A question with one short answer, for a definition or a statement. The
- * check is strict, so `accept` lists every other reasonable writing.
- */
-export const recall = (
-  id: string,
-  prompt: string,
-  answer: string,
-  accept: readonly string[] = []
-) => ({
-  answer,
-  check: { _tag: "Exact" as const, accept: [answer, ...accept] },
-  id,
-  kind: "recall" as const,
-  prompt,
-});
-
-/** One point of a rubric, as `[key, text]`. The key ends the point's id. */
-export type Point = readonly [key: string, text: string];
-
-const pointsOf = (id: string, core: boolean, points: readonly Point[]) =>
-  points.map(([key, value]) => ({ core, id: `${id}.${key}`, text: value }));
-
-/**
- * A question answered aloud in a few sentences, as in the oral exam: a
- * definition, the statement of a theorem or its proof. Core points decide
- * pass or fail; the other points make the answer complete.
- */
-export const explain = (
-  id: string,
-  prompt: string,
-  answer: string,
-  core: readonly Point[],
-  extra: readonly Point[] = []
-) => ({
-  answer,
-  id,
-  kind: "explain" as const,
-  prompt,
-  rubric: [...pointsOf(id, true, core), ...pointsOf(id, false, extra)],
-});
 
 /**
  * One theory topic: what the oral exam can ask about a definition or a

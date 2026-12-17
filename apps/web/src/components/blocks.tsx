@@ -4,6 +4,9 @@ import { color, font, radius } from "@diploma/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { renderToString } from "katex";
 
+import { DataTable } from "./data-table.tsx";
+import { ErDiagram, layOut } from "./er-diagram.tsx";
+
 const styles = stylex.create({
   code: {
     backgroundColor: color.bgSubtle,
@@ -55,6 +58,15 @@ export const Formula = ({ boxed = false, tex }: FormulaProps) => {
   );
 };
 
+export interface CodeTextProps {
+  readonly children: string;
+}
+
+/** Code as it is written, line by line. */
+export const CodeText = ({ children }: CodeTextProps) => (
+  <pre {...stylex.props(styles.code)}>{children}</pre>
+);
+
 export interface BlocksProps {
   readonly blocks: readonly Block[];
   readonly boxedFormulas?: boolean;
@@ -86,11 +98,7 @@ export const Blocks = ({
         }
 
         case "Code": {
-          return (
-            <pre key={key} {...stylex.props(styles.code)}>
-              {block.code}
-            </pre>
-          );
+          return <CodeText key={key}>{block.code}</CodeText>;
         }
 
         case "Quote": {
@@ -99,6 +107,23 @@ export const Blocks = ({
               {block.text}
             </Text>
           );
+        }
+
+        case "Table": {
+          return (
+            <DataTable
+              columns={block.columns.map((name) => ({ name }))}
+              key={key}
+              rows={block.rows}
+              {...(block.caption === undefined
+                ? {}
+                : { caption: block.caption })}
+            />
+          );
+        }
+
+        case "Diagram": {
+          return <ErDiagram drawing={layOut(block.diagram)} key={key} />;
         }
 
         default: {

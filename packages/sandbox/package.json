@@ -1,0 +1,21 @@
+{
+  "name": "@diploma/sandbox",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@diploma/course-format": "workspace:*",
+    "@diploma/grading": "workspace:*",
+    "effect": "4.1.7",
+    "php-wasm": "0.2.0",
+    "sql.js": "1.17.0"
+  },
+  "devDependencies": {
+    "@types/sql.js": "^1.4.9"
+  }
+}

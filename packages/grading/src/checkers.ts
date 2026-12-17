@@ -1,6 +1,8 @@
 import type { Check } from "@diploma/course-format";
 
+import { diagramFaults, readDrawing } from "./diagram.ts";
 import { sameFormula } from "./formula.ts";
+import { normalizeText } from "./text.ts";
 
 /**
  * What a code check concluded. `undecided` means code cannot judge the
@@ -8,14 +10,14 @@ import { sameFormula } from "./formula.ts";
  */
 export type CheckResult = "right" | "wrong" | "undecided";
 
-/** Lower case, no accents, no punctuation, single spaces. Spelling slips of case or accent never fail an answer. */
-export const normalizeText = (value: string): string =>
-  value
-    .normalize("NFD")
-    .replaceAll(/\p{Diacritic}/gu, "")
-    .toLowerCase()
-    .replaceAll(/[^\p{Letter}\p{Number}]+/gu, " ")
-    .trim();
+/** A conclusion, with the reason when the check can tell what is wrong. */
+export interface Inspection {
+  readonly reason?: string;
+  readonly result: CheckResult;
+}
+
+/** Reasons shown at once. More than this is a list to read, not a hint. */
+const MAX_REASONS = 3;
 
 /**
  * Reads a number as a learner types it: a comma or a point for decimals, a
@@ -68,22 +70,27 @@ const numeric: Checker<Extract<Check, { _tag: "Numeric" }>> = (
   return Math.abs(given - check.value) <= check.tolerance ? "right" : "wrong";
 };
 
-/**
- * Runs the code check a course named for an answer. An empty answer is always
- * wrong. A missing check, or one this build cannot run, is undecided.
- */
-export const runCheck = (
-  check: Check | undefined,
+const diagram = (
+  check: Extract<Check, { _tag: "Diagram" }>,
+  answer: string
+): Inspection => {
+  const drawing = readDrawing(answer);
+
+  if (drawing === undefined) {
+    return { result: "wrong" };
+  }
+
+  const faults = diagramFaults(drawing, check.expected);
+
+  return faults.length === 0
+    ? { result: "right" }
+    : { reason: faults.slice(0, MAX_REASONS).join(" "), result: "wrong" };
+};
+
+const concluded = (
+  check: Exclude<Check, { _tag: "Diagram" }>,
   answer: string
 ): CheckResult => {
-  if (answer.trim() === "") {
-    return "wrong";
-  }
-
-  if (check === undefined) {
-    return "undecided";
-  }
-
   switch (check._tag) {
     case "Exact": {
       return exact(check, answer);
@@ -103,8 +110,41 @@ export const runCheck = (
       return same ? "right" : "wrong";
     }
 
+    // Code has to be run to be judged, which a `CodeRunner` does.
+    case "Php":
+    case "Sql": {
+      return "undecided";
+    }
+
     default: {
       return check satisfies never;
     }
   }
 };
+
+/**
+ * Checks an answer and says what is wrong with it where the check can tell. An
+ * empty answer is always wrong. A missing check is undecided.
+ */
+export const inspect = (
+  check: Check | undefined,
+  answer: string
+): Inspection => {
+  if (answer.trim() === "") {
+    return { result: "wrong" };
+  }
+
+  if (check === undefined) {
+    return { result: "undecided" };
+  }
+
+  return check._tag === "Diagram"
+    ? diagram(check, answer)
+    : { result: concluded(check, answer) };
+};
+
+/** Only the conclusion of `inspect`. */
+export const runCheck = (
+  check: Check | undefined,
+  answer: string
+): CheckResult => inspect(check, answer).result;
