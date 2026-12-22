@@ -11,6 +11,7 @@ import { curriculum } from "../app/courses.ts";
 import { useLearner } from "../app/learner.ts";
 import type { Learner } from "../app/learner.ts";
 import { LevelScale } from "../components/level-scale.tsx";
+import { Rehearsal } from "../components/rehearsal.tsx";
 import { Shell } from "../components/shell.tsx";
 import {
   dueText,
@@ -170,10 +171,11 @@ const Detail = ({ course, learner, now, topic }: DetailProps) => {
             size="large"
             variant="primary"
           >
-            Studia
+            Studia la materia
           </Button>
         </div>
       </div>
+      <Rehearsal key={topic.id} topic={topic} />
       {topic.kind === "skill" ? (
         <div {...stylex.props(styles.level)}>
           <LevelScale

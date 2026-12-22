@@ -32,6 +32,9 @@ const RootDocument = ({ children }: { children: ReactNode }) => (
   <html lang="it">
     <head>
       <HeadContent />
+      {import.meta.env.DEV && (
+        <link href="/virtual:stylex.css" rel="stylesheet" />
+      )}
     </head>
     <body {...stylex.props(styles.body)}>
       {children}
@@ -73,6 +76,9 @@ export const Route = createRootRoute({
   component: Root,
   head: () => ({
     links: [{ href: appCss, rel: "stylesheet" }],
+    scripts: import.meta.env.DEV
+      ? [{ src: "/@id/virtual:stylex:runtime", type: "module" }]
+      : [],
     meta: [
       { charSet: "utf-8" },
       { content: "width=device-width, initial-scale=1", name: "viewport" },

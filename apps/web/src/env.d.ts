@@ -1,6 +1,8 @@
 /** Secrets and settings of the Worker that `wrangler types` cannot see. */
 declare namespace Cloudflare {
   interface Env {
+    ELEVENLABS_API_KEY?: string;
+    ELEVENLABS_VOICE_ID?: string;
     /** Key for the Claude API. Without it, grading falls back to the learner. */
     ANTHROPIC_API_KEY?: string;
     /** Signs session cookies. Without it, nobody can sign in. */

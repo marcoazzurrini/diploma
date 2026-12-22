@@ -39,15 +39,17 @@ export const archiviDatabase = [
       ),
     ],
     lesson: [
-      text("38 è un dato. Da solo non dice niente."),
       text(
-        "«La temperatura di Anna è 38 gradi» è un’informazione. Ora il numero ha un significato."
+        "In un archivio trovi 38 senza etichetta. Hai un dato, ma non sai ancora a cosa si riferisce."
       ),
       text(
-        "Il dato è un valore grezzo. L’informazione è il dato interpretato."
+        "Aggiungi il nome della persona, la grandezza misurata e l’unità. Ora puoi dire «Anna ha una temperatura di 38 °C»."
       ),
       text(
-        "Un database conserva i dati insieme alla loro struttura. Il nome della colonna dice come leggerli."
+        "Il valore grezzo è il dato. Quello che capisci interpretandolo nel suo contesto è l’informazione."
+      ),
+      text(
+        "Nel database ogni riga collega una persona alla sua misura. Leggi la seconda riga da sinistra a destra."
       ),
       table(
         ["nome", "temperatura"],

@@ -29,7 +29,7 @@ Some answers are code or an E/R diagram written out in words. Judge whether they
 
 When a rubric is given, the answer is correct only if it makes every point marked "core". Points not marked core are welcome but never decide the verdict.
 
-Write each reason in Italian, in one or two short plain sentences addressed to the student. For a wrong answer, name what is missing or mistaken. For a correct answer, a few words are enough.
+Write each reason in Italian, in one or two short plain sentences addressed to the student. For a partial explanation, acknowledge one point the learner got right and ask one short follow-up question about the first missing core point. For a misconception, explain the specific error. For a correct answer, a few words are enough.
 
 Some items list known misconceptions with an id. If a wrong answer clearly shows one of them, give its id. Give an id only from that item's list, and only when the answer itself shows the misconception. Otherwise give null.
 

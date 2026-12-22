@@ -11,7 +11,7 @@ import { Button, Card, Kbd, Tag, Text } from "@diploma/ui";
 import { color, radius, shadow } from "@diploma/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, Check, CircleHelp, ListChecks, Pause } from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { curriculum } from "../app/courses.ts";
@@ -19,7 +19,7 @@ import { judgeByCode } from "../app/judge-by-code.ts";
 import { record, useLearner } from "../app/learner.ts";
 import type { Learner } from "../app/learner.ts";
 import { questionsOfItem, questionsOfProblem } from "../app/session-events.ts";
-import { AnswerFields } from "../components/answer-task.tsx";
+import { AnswerFields, draftKey } from "../components/answer-task.tsx";
 import { Blocks } from "../components/blocks.tsx";
 import { SessionChrome } from "../components/session-chrome.tsx";
 import { SetupTables, setupOf } from "../components/setup-tables.tsx";
@@ -104,54 +104,6 @@ const useEnterKey = (handler: () => void) => {
   }, [handler]);
 };
 
-interface IntroProps {
-  readonly course: Course;
-  readonly onStart: () => void;
-  readonly onSkip: () => void;
-}
-
-/** What the test is, in three facts, and the two ways forward. */
-const Intro = ({ course, onSkip, onStart }: IntroProps) => {
-  useEnterKey(onStart);
-
-  return (
-    <div {...stylex.props(styles.column, styles.intro)}>
-      <Card kind="task" style={styles.card}>
-        <div {...stylex.props(styles.actions)}>
-          <Tag color={course.color}>{course.title}</Tag>
-        </div>
-        <Text variant="h1">Test di ingresso</Text>
-        <div {...stylex.props(styles.facts)}>
-          <div {...stylex.props(styles.fact)}>
-            <ListChecks aria-hidden size={20} />
-            <Text variant="reading">
-              Al massimo {course.topics.length} domande
-            </Text>
-          </div>
-          <div {...stylex.props(styles.fact)}>
-            <CircleHelp aria-hidden size={20} />
-            <Text variant="reading">Se non sai, scegli «Non lo so»</Text>
-          </div>
-          <div {...stylex.props(styles.fact)}>
-            <Pause aria-hidden size={20} />
-            <Text variant="reading">Puoi interrompere e riprendere</Text>
-          </div>
-        </div>
-        <div {...stylex.props(styles.actions)}>
-          <Button onClick={onSkip} size="large" variant="ghost">
-            Parti da zero
-          </Button>
-          <span {...stylex.props(styles.grow)} />
-          <Button onClick={onStart} size="large" variant="primary">
-            Inizia
-            <Kbd onPrimary>↵</Kbd>
-          </Button>
-        </div>
-      </Card>
-    </div>
-  );
-};
-
 interface QuestionProps {
   readonly course: Course;
   readonly topic: Topic;
@@ -211,10 +163,12 @@ const Question = ({
         <AnswerFields
           grading={judging}
           onConfirm={(answers) => {
+            localStorage.removeItem(draftKey(questions));
             setJudging(true);
             void judgeByCode(questions, answers).then(onAnswer);
           }}
           onGiveUp={() => {
+            localStorage.removeItem(draftKey(questions));
             onAnswer(false);
           }}
           questions={questions}
@@ -308,7 +262,7 @@ const Test = ({ course, learner }: TestProps) => {
   const progress = learner.state.placements.get(course.id) ?? emptyPlacement;
   const answered = progress.known.size + progress.unknown.size > 0;
   const placed = learner.state.placedCourses.has(course.id);
-  const [begun, setBegun] = useState(answered);
+
   const topicId = nextPlacementTopic(curriculum, course.id, progress);
 
   const topic =
@@ -319,7 +273,7 @@ const Test = ({ course, learner }: TestProps) => {
     topic !== undefined && placementQuestion(topic) === undefined;
 
   useEffect(() => {
-    if (unaskable && topic !== undefined && begun && !placed) {
+    if (unaskable && topic !== undefined && !placed) {
       record({
         ...stampFor(course.id),
         _tag: "PlacementAnswered",
@@ -327,7 +281,7 @@ const Test = ({ course, learner }: TestProps) => {
         topicId: topic.id,
       });
     }
-  }, [begun, course.id, placed, topic, unaskable]);
+  }, [course.id, placed, topic, unaskable]);
 
   const leave = () => {
     void navigate({ to: "/" });
@@ -344,7 +298,7 @@ const Test = ({ course, learner }: TestProps) => {
     });
   };
 
-  if (placed || (begun && topic === undefined)) {
+  if (placed || topic === undefined) {
     return (
       <SessionChrome blocks={[]} exitLabel="Indietro" onExit={leave}>
         <Result
@@ -368,24 +322,6 @@ const Test = ({ course, learner }: TestProps) => {
     );
   }
 
-  if (!begun || topic === undefined) {
-    return (
-      <SessionChrome blocks={[]} exitLabel="Indietro" onExit={leave}>
-        <Intro
-          course={course}
-          onSkip={() => {
-            study([
-              { ...stampFor(course.id), _tag: "PlacementCompleted", known: [] },
-            ]);
-          }}
-          onStart={() => {
-            setBegun(true);
-          }}
-        />
-      </SessionChrome>
-    );
-  }
-
   return (
     <SessionChrome
       bar={{
@@ -397,23 +333,44 @@ const Test = ({ course, learner }: TestProps) => {
       exitLabel="Interrompi"
       onExit={leave}
     >
-      <Question
-        canGoBack={answered}
-        course={course}
-        key={topic.id}
-        onAnswer={(passed) => {
-          record({
-            ...stampFor(course.id),
-            _tag: "PlacementAnswered",
-            passed,
-            topicId: topic.id,
-          });
-        }}
-        onBack={() => {
-          record({ ...stampFor(course.id), _tag: "PlacementRetracted" });
-        }}
-        topic={topic}
-      />
+      <div {...stylex.props(styles.column, styles.question)}>
+        <Text variant="small">
+          Questa domanda serve a saltare ciò che sai già.
+        </Text>
+        <Question
+          canGoBack={answered}
+          course={course}
+          key={topic.id}
+          onAnswer={(passed) => {
+            record({
+              ...stampFor(course.id),
+              _tag: "PlacementAnswered",
+              passed,
+              topicId: topic.id,
+            });
+          }}
+          onBack={() => {
+            record({ ...stampFor(course.id), _tag: "PlacementRetracted" });
+          }}
+          topic={topic}
+        />
+        <Button
+          variant="ghost"
+          onClick={() => {
+            study([
+              {
+                ...stampFor(course.id),
+                _tag: "PlacementCompleted",
+                known: [...progress.known],
+              },
+            ]);
+          }}
+        >
+          {answered
+            ? "Termina il test e studia"
+            : "Salta il test e parti da zero"}
+        </Button>
+      </div>
     </SessionChrome>
   );
 };

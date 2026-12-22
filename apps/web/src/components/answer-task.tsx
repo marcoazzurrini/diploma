@@ -10,10 +10,12 @@ import type { Question } from "@diploma/grading";
 import { AnswerField, Button, Callout, Kbd, Text } from "@diploma/ui";
 import { color, font, radius } from "@diploma/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
+import { Schema } from "effect";
 import { Check, Search, Sparkles, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
+import { ownerKey } from "../app/account.ts";
 import { useAnswerFlow } from "../app/use-answer-flow.ts";
 import type { FlowSnapshot } from "../app/use-answer-flow.ts";
 import { CodeText, Formula } from "./blocks.tsx";
@@ -21,6 +23,7 @@ import { CodeField } from "./code-field.tsx";
 import { DiagramField, drawingReady } from "./diagram-field.tsx";
 import { ErDiagram, layOut } from "./er-diagram.tsx";
 import { FormulaField, formulaReads } from "./formula-field.tsx";
+import { Speech } from "./speech.tsx";
 
 type Slot = FlowSnapshot["context"]["slots"][number];
 
@@ -244,6 +247,7 @@ interface SlotVerdictProps {
 
 /** The verdict on one answer: right or wrong, what was expected, and who judged. */
 const SlotVerdict = ({ onContest, showPrompt, slot }: SlotVerdictProps) => {
+  const [repair, setRepair] = useState("");
   const right = isRight(slot);
   const note = graderNote(slot);
   const answerAsTitle = right && !showPrompt;
@@ -265,6 +269,9 @@ const SlotVerdict = ({ onContest, showPrompt, slot }: SlotVerdictProps) => {
           {slot.overruled ? "Annulla" : "Non sono d’accordo"}
         </Button>
       </div>
+      {slot.judgement?.reason !== undefined && (
+        <Text variant="reading">{slot.judgement.reason}</Text>
+      )}
       {right ? null : (
         <div
           {...stylex.props(
@@ -281,15 +288,38 @@ const SlotVerdict = ({ onContest, showPrompt, slot }: SlotVerdictProps) => {
             </div>
           )}
           <div {...stylex.props(styles.box, styles.boxExpected)}>
-            <span {...stylex.props(styles.boxLabel)}>Atteso</span>
-            <div {...stylex.props(styles.boxValue)}>
-              <Expected question={slot.question} />
-            </div>
+            {slot.question.long &&
+            slot.judgement?.reason?.includes("?") === true ? (
+              <>
+                <label>
+                  Prova a completare la risposta
+                  <textarea
+                    rows={3}
+                    value={repair}
+                    onChange={(event) => {
+                      setRepair(event.target.value);
+                    }}
+                  />
+                </label>
+                <Speech text={slot.judgement.reason} write={setRepair} />
+                <details>
+                  <summary>
+                    Confronta con la risposta · la prima valutazione resta
+                    invariata
+                  </summary>
+                  <Expected question={slot.question} />
+                </details>
+              </>
+            ) : (
+              <>
+                <span {...stylex.props(styles.boxLabel)}>Atteso</span>
+                <div {...stylex.props(styles.boxValue)}>
+                  <Expected question={slot.question} />
+                </div>
+              </>
+            )}
           </div>
         </div>
-      )}
-      {slot.judgement?.reason === undefined ? null : (
-        <Text variant="reading">{slot.judgement.reason}</Text>
       )}
       {note === undefined ? null : (
         <span {...stylex.props(styles.note)}>
@@ -468,6 +498,9 @@ const Field = ({ locked, onChange, onSubmit, question, value }: FieldProps) => {
   }
 };
 
+export const draftKey = (questions: readonly Question[]) =>
+  ownerKey(`draft:${JSON.stringify(questions.map((q) => [q.id, q.prompt]))}`);
+
 export interface AnswerFieldsProps {
   readonly questions: readonly Question[];
   readonly stepPrompts: boolean;
@@ -489,11 +522,40 @@ export const AnswerFields = ({
   questions,
   stepPrompts,
 }: AnswerFieldsProps) => {
-  const [answers, setAnswers] = useState<readonly string[]>(() =>
-    questions.map(() => "")
+  const key = draftKey(questions);
+
+  const [answers, setAnswers] = useState<readonly string[]>(() => {
+    try {
+      const draft = Schema.decodeUnknownSync(
+        Schema.fromJsonString(Schema.Array(Schema.String))
+      )(localStorage.getItem(key));
+
+      if (draft.length === questions.length) {
+        return draft;
+      }
+    } catch {
+      // A missing or unreadable draft starts with blank fields.
+    }
+
+    return questions.map(() => "");
+  });
+
+  const [at, setAt] = useState(() =>
+    Math.max(
+      0,
+      answers.findIndex((value) => !value.trim())
+    )
   );
 
-  const [at, setAt] = useState(0);
+  const change = (index: number, next: string) => {
+    const updated = answers.map((entry, slot) =>
+      slot === index ? next : entry
+    );
+
+    setAnswers(updated);
+    localStorage.setItem(key, JSON.stringify(updated));
+  };
+
   const single = questions.length === 1;
   const last = at === questions.length - 1;
   const current = answers[at] ?? "";
@@ -584,12 +646,18 @@ export const AnswerFields = ({
                 </span>
               </div>
             ) : null}
+            {formOf(question) === "text" && !grading && (
+              <Speech
+                text={question.prompt}
+                write={(transcript) => {
+                  change(index, [value, transcript].filter(Boolean).join(" "));
+                }}
+              />
+            )}
             <Field
               locked={grading}
               onChange={(next) => {
-                setAnswers(
-                  answers.map((entry, slot) => (slot === index ? next : entry))
-                );
+                change(index, next);
               }}
               onSubmit={forward}
               question={question}
@@ -664,15 +732,17 @@ export const AnswerTask = ({
 
   useEffect(() => {
     if (output?._tag === "Graded") {
+      localStorage.removeItem(draftKey(questions));
       onFinished(output);
     }
-  }, [output, onFinished]);
+  }, [output, onFinished, questions]);
 
   const skip = useCallback(() => {
     if (output !== undefined) {
+      localStorage.removeItem(draftKey(questions));
       onFinished(output);
     }
-  }, [output, onFinished]);
+  }, [output, onFinished, questions]);
 
   useEnter(postponed, skip);
 
@@ -772,6 +842,19 @@ export const AnswerTask = ({
       {slots.map((slot, index) => (
         <div key={slot.question.id} {...stylex.props(styles.step)}>
           {index === 0 ? null : <div {...stylex.props(styles.divider)} />}
+          {formOf(slot.question) === "text" &&
+            !(
+              slot.question.long &&
+              !isRight(slot) &&
+              slot.judgement?.reason?.includes("?") === true
+            ) && (
+              <Speech
+                text={
+                  slot.judgement?.reason ??
+                  (isRight(slot) ? "Esatto." : slot.question.expected)
+                }
+              />
+            )}
           <SlotVerdict
             onContest={() => {
               dispatch({ index, type: "CONTEST" });

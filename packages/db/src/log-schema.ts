@@ -51,3 +51,11 @@ export const gradingUsage = sqliteTable("grading_usage", {
   day: integer("day").notNull(),
   requests: integer("requests").notNull(),
 });
+
+export const speechUsage = sqliteTable("speech_usage", {
+  userId: text("user_id")
+    .primaryKey()
+    .references(() => user.id, { onDelete: "cascade" }),
+  day: integer("day").notNull(),
+  requests: integer("requests").notNull(),
+});

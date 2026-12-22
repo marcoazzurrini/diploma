@@ -6,7 +6,6 @@ import { X } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { curriculum } from "../app/courses.ts";
-import { formatMinutes } from "../app/format.ts";
 import { subjectFill } from "./level-scale.tsx";
 import type { SubjectColor } from "./level-scale.tsx";
 import { SaveNotice } from "./save-notice.tsx";
@@ -142,9 +141,6 @@ export const SessionChrome = ({
               </div>
               <div {...stylex.props(styles.label)}>
                 <span {...stylex.props(styles.name)}>{course.title}</span>
-                <span {...stylex.props(styles.minutes)}>
-                  {formatMinutes(block.minutes)}
-                </span>
               </div>
             </div>
           );

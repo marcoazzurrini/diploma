@@ -6,7 +6,13 @@ import {
   SESSION_LENGTHS,
 } from "@diploma/core";
 import type { LearnerEvent, SessionLength } from "@diploma/core";
-import { CourseId } from "@diploma/course-format";
+import {
+  CourseId,
+  ItemId,
+  TopicId,
+  ProblemId,
+  MisconceptionId,
+} from "@diploma/course-format";
 import type {
   Course,
   Misconception,
@@ -15,15 +21,13 @@ import type {
 } from "@diploma/course-format";
 import {
   currentActivity,
-  extendSession,
   finishActivity,
   insertFirst,
   isRight,
-  minutesLeft,
   startSession,
 } from "@diploma/flows";
 import type { Activity, FlowOutput, SessionProgress } from "@diploma/flows";
-import { Button, Callout, Card, IconTile, Kbd, Tag, Text } from "@diploma/ui";
+import { Button, Callout, Card, IconTile, Tag, Text } from "@diploma/ui";
 import { color, radius, shadow } from "@diploma/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
@@ -31,11 +35,16 @@ import { Schema } from "effect";
 import { Search as SearchIcon } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { ownerKey } from "../app/account.ts";
 import { curriculum } from "../app/courses.ts";
 import { formatLevel, formatMinutes } from "../app/format.ts";
 import { readLearner, recordMany, useLearner } from "../app/learner.ts";
 import type { Learner } from "../app/learner.ts";
-import { markSessionClosed, markSessionOpen } from "../app/open-session.ts";
+import {
+  OpenSession,
+  markSessionClosed,
+  markSessionOpen,
+} from "../app/open-session.ts";
 import {
   eventsOf,
   questionsOfItem,
@@ -45,6 +54,7 @@ import {
 import { AnswerTask } from "../components/answer-task.tsx";
 import { Blocks } from "../components/blocks.tsx";
 import { CourseIcon } from "../components/course-icon.tsx";
+import { Guided } from "../components/guided.tsx";
 import { LevelScale } from "../components/level-scale.tsx";
 import { SessionChrome } from "../components/session-chrome.tsx";
 import { SetupTables, setupOf } from "../components/setup-tables.tsx";
@@ -366,106 +376,30 @@ const ProblemTask = ({
   );
 };
 
-const useEnterKey = (handler: () => void) => {
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        handler();
-      }
-    };
+const ReadingTask = ({ activity, onDone, topic }: TaskProps) => (
+  <Guided
+    topic={topic}
+    finish={() => {
+      onDone([
+        {
+          _tag: "LessonRead",
+          at: Date.now(),
+          courseId: activity.courseId,
+          topicId: topic.id,
+        },
+      ]);
+    }}
+  />
+);
 
-    globalThis.addEventListener("keydown", onKey);
-
-    return () => {
-      globalThis.removeEventListener("keydown", onKey);
-    };
-  }, [handler]);
-};
-
-/** The lesson of a knowledge topic. Reading it to the end opens its items. */
-const ReadingTask = ({ activity, onDone, topic }: TaskProps) => {
-  const finish = useCallback(() => {
-    onDone([
-      {
-        _tag: "LessonRead",
-        at: Date.now(),
-        courseId: activity.courseId,
-        topicId: topic.id,
-      },
-    ]);
-  }, [activity.courseId, onDone, topic.id]);
-
-  useEnterKey(finish);
-
-  return (
-    <div {...stylex.props(styles.column, styles.reading)}>
-      <Text as="h1" style={styles.lessonTitle} variant="h2">
-        {topic.title}
-      </Text>
-      <Blocks blocks={topic.lesson} lesson />
-      <div {...stylex.props(styles.lessonEnd)}>
-        <Button onClick={finish} size="large" variant="primary">
-          Continua
-          <Kbd onPrimary>↵</Kbd>
-        </Button>
-      </div>
-    </div>
-  );
-};
-
-/** The first half of a skill lesson: the idea and one worked example. */
-const ExampleTask = ({ course, learner, onDone, topic }: TaskProps) => {
-  const finish = useCallback(() => {
-    onDone([]);
-  }, [onDone]);
-
-  useEnterKey(finish);
-
-  if (topic.kind !== "skill") {
-    return null;
-  }
-
-  return (
-    <div {...stylex.props(styles.column, styles.regular)}>
-      <Card kind="task" style={styles.card}>
-        <div {...stylex.props(styles.cardHead)}>
-          <Tag color={course.color}>{course.title}</Tag>
-        </div>
-        <Text as="h1" variant="h2">
-          {topic.title}
-        </Text>
-        <Blocks blocks={topic.lesson} boxedFormulas lesson />
-        <Text variant="overline">Esempio</Text>
-        <Blocks blocks={topic.workedExample.prompt} />
-        <div {...stylex.props(styles.worked)}>
-          {topic.workedExample.steps.map((step, index) => (
-            // oxlint-disable-next-line react/no-array-index-key -- the steps of a worked example never reorder
-            <div key={index} {...stylex.props(styles.workedStep)}>
-              <span {...stylex.props(styles.number)}>{index + 1}</span>
-              <div {...stylex.props(styles.grow)}>
-                <Blocks blocks={step} />
-              </div>
-            </div>
-          ))}
-        </div>
-        <div {...stylex.props(styles.actions)}>
-          <span {...stylex.props(styles.grow)} />
-          <Button onClick={finish} size="large" variant="primary">
-            Ora tocca a te
-            <Kbd onPrimary>↵</Kbd>
-          </Button>
-        </div>
-      </Card>
-      <div {...stylex.props(styles.level)}>
-        <LevelScale
-          color={course.color}
-          rating={ratingOf(learner.state, topic.id)}
-        />
-      </div>
-    </div>
-  );
-};
+const ExampleTask = ({ topic, onDone }: TaskProps) => (
+  <Guided
+    topic={topic}
+    finish={() => {
+      onDone([]);
+    }}
+  />
+);
 
 /** The follow-up question of a misconception. A wrong answer confirms it. */
 const DiagnosticTask = ({ activity, course, onDone, topic }: TaskProps) => {
@@ -747,7 +681,7 @@ const End = ({ empty, learner, onHome, onMore, progress, spent }: EndProps) => {
           <>
             <span {...stylex.props(styles.grow)} />
             <Button onClick={onMore} size="large" variant="primary">
-              Altri 15 minuti
+              Continua
             </Button>
           </>
         )}
@@ -787,6 +721,79 @@ const offersMore = (
     { courseId, minutes: 15, now }
   ).blocks.length > 0;
 
+const revision = (learner: Ready) =>
+  JSON.stringify([
+    learner.events.length,
+    learner.events.at(-1),
+    Array.from(curriculum.courses.values(), (course) => course.version),
+  ]);
+
+const base = { courseId: CourseId, topicId: TopicId };
+
+const progressSchema = Schema.Struct({
+  minutes: Schema.Number,
+  startedAt: Schema.Number,
+  postponed: Schema.Number,
+  blocks: Schema.Array(
+    Schema.Struct({
+      courseId: CourseId,
+      minutes: Schema.Number,
+      total: Schema.Number,
+      done: Schema.Number,
+    })
+  ),
+  queue: Schema.Array(
+    Schema.Union([
+      Schema.Struct({ ...base, _tag: Schema.Literal("Reading") }),
+      Schema.Struct({ ...base, _tag: Schema.Literal("Example") }),
+      Schema.Struct({ ...base, _tag: Schema.Literal("Card"), itemId: ItemId }),
+      Schema.Struct({
+        ...base,
+        _tag: Schema.Literal("Practice"),
+        served: Schema.Number,
+      }),
+      Schema.Struct({
+        ...base,
+        _tag: Schema.Literal("Diagnostic"),
+        misconceptionId: MisconceptionId,
+      }),
+      Schema.Struct({
+        ...base,
+        _tag: Schema.Literal("Problem"),
+        problemId: ProblemId,
+        mode: Schema.Literals(["lesson", "review"]),
+      }),
+    ])
+  ),
+});
+
+const restore = (
+  learner: Ready,
+  courseId: CourseId | undefined,
+  startedAt: number
+): SessionProgress | undefined => {
+  try {
+    const saved = Schema.decodeUnknownSync(Schema.fromJsonString(OpenSession))(
+      localStorage.getItem(ownerKey("open-session"))
+    );
+
+    if (saved.revision !== revision(learner) || saved.courseId !== courseId) {
+      return undefined;
+    }
+
+    const progress = Schema.decodeUnknownSync(
+      Schema.fromJsonString(progressSchema)
+    )(saved.progress);
+
+    return progress.queue.length &&
+      progress.queue.every((item) => curriculum.topics.has(item.topicId))
+      ? { ...progress, startedAt }
+      : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
 const begin = ({
   courseId,
   learner,
@@ -799,8 +806,17 @@ const begin = ({
     state: learner.state,
   };
 
-  const plan = buildSession(inputs, { courseId, minutes, now: startedAt });
-  const begun = startSession(curriculum, plan, minutes, startedAt);
+  const plan = buildSession(inputs, {
+    guided: true,
+    courseId,
+    minutes: 15,
+    now: startedAt,
+  });
+
+  const begun =
+    restore(learner, courseId, startedAt) ??
+    startSession(curriculum, plan, minutes, startedAt);
+
   const first = currentActivity(curriculum, learner.state, begun);
 
   return {
@@ -840,6 +856,20 @@ const RunningSession = (props: RunningProps) => {
   }, []);
   const [running, setRunning] = useState<Running>(() => begin(props));
   const { activity, more, progress, spent, turn } = running;
+
+  useEffect(() => {
+    if (activity) {
+      markSessionOpen({
+        at: Date.now(),
+        minutes: props.minutes,
+        courseId,
+        progress: JSON.stringify(progress),
+        revision: revision(learner),
+      });
+    } else {
+      markSessionClosed();
+    }
+  }, [activity, progress, courseId, props.minutes, learner]);
 
   const done = useCallback(
     (events: readonly LearnerEvent[]) => {
@@ -895,42 +925,7 @@ const RunningSession = (props: RunningProps) => {
         }
       }
 
-      let next = currentActivity(curriculum, state, finished);
-
-      // When the queue runs out with time to spare, plan the rest: a lesson
-      // may have unlocked the next topic since the session began.
-      const lastCourse = next.progress.blocks.at(-1)?.courseId;
-      const spare = minutesLeft(next.progress);
-
-      if (
-        next.activity === undefined &&
-        lastCourse !== undefined &&
-        spare >= 5
-      ) {
-        const rest = buildSession(
-          { curriculum, scheduler: learner.scheduler, state },
-          { courseId: lastCourse, minutes: spare, now }
-        );
-
-        next = currentActivity(
-          curriculum,
-          state,
-          extendSession(curriculum, next.progress, rest)
-        );
-      }
-
-      // While tasks remain, remember the session so it can be offered again
-      // if the tab closes. Once it is over there is nothing to resume.
-      if (next.activity === undefined) {
-        markSessionClosed();
-      } else {
-        markSessionOpen(
-          courseId === undefined
-            ? { at: now, minutes: props.minutes }
-            : { at: now, courseId, minutes: props.minutes }
-        );
-      }
-
+      const next = currentActivity(curriculum, state, finished);
       setRunning({
         activity: next.activity,
         more: offersMore(learner, state, courseId, now),
@@ -939,12 +934,10 @@ const RunningSession = (props: RunningProps) => {
         turn: turn + 1,
       });
     },
-    [activity, courseId, learner, progress, props.minutes, spent, turn]
+    [activity, courseId, learner, progress, spent, turn]
   );
 
   const exit = () => {
-    markSessionClosed();
-
     void navigate({ to: "/" });
   };
 
@@ -984,6 +977,7 @@ const RunningSession = (props: RunningProps) => {
     <SessionChrome
       blocks={progress.blocks}
       onExit={exit}
+      exitLabel="Pausa"
       reading={activity._tag === "Reading"}
     >
       <TaskView

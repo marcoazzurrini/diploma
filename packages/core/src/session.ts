@@ -68,6 +68,8 @@ export interface SessionPlan {
 }
 
 export interface SessionRequest {
+  /** Follow the course sequence and reserve a new topic after one review. */
+  readonly guided?: boolean;
   readonly minutes: number;
   readonly now: number;
   /** Study this course only. */
@@ -222,7 +224,8 @@ const reviewTasks = (
 /** Topics whose lesson can be served now, most depended-on first. */
 const lessonTopics = (
   inputs: Inputs,
-  courseId: CourseId
+  courseId: CourseId,
+  guided = false
 ): readonly TopicId[] => {
   const { curriculum, state } = inputs;
   const topics = curriculum.courses.get(courseId)?.topics ?? [];
@@ -237,6 +240,14 @@ const lessonTopics = (
   const started = open.filter(
     (topic) => state.skills.get(topic.id)?.phase === "learning"
   );
+
+  // Guided study follows the authored sequence across skills and knowledge.
+  // Resume a partially practised skill before opening another topic.
+  if (guided) {
+    const next = started.at(0) ?? open.at(0);
+
+    return next ? [next.id] : [];
+  }
 
   const firstKnowledge = open.find((topic) => topic.kind === "knowledge");
 
@@ -509,7 +520,7 @@ const subjectsOf = (
 
   const subjects = reviewing.flatMap((subject) => {
     const lessons = withLessons
-      ? lessonTopics(inputs, subject.courseId)
+      ? lessonTopics(inputs, subject.courseId, request.guided)
       : subject.lessons;
 
     return subject.reviews.length > 0 || lessons.length > 0
@@ -519,7 +530,7 @@ const subjectsOf = (
 
   return subjects
     .toSorted((first, second) => total(second.reviews) - total(first.reviews))
-    .slice(0, subjectLimit(request.minutes));
+    .slice(0, request.guided === true ? 1 : subjectLimit(request.minutes));
 };
 
 /**
@@ -541,7 +552,9 @@ export const buildSession = (
   const scale = owed > request.minutes ? request.minutes / owed : 1;
 
   const reviewed = subjects.map((subject) =>
-    fit(subject.reviews, total(subject.reviews) * scale)
+    request.guided === true
+      ? subject.reviews.slice(0, 1)
+      : fit(subject.reviews, total(subject.reviews) * scale)
   );
 
   let left =
@@ -550,16 +563,19 @@ export const buildSession = (
   const blocks = subjects.map((subject, index): SessionBlock => {
     const reviews = reviewed[index] ?? [];
 
-    const extra = fit(
-      subject.reviews.filter((task) => !reviews.includes(task)),
-      left
-    );
+    const extra =
+      request.guided === true
+        ? []
+        : fit(
+            subject.reviews.filter((task) => !reviews.includes(task)),
+            left
+          );
 
     left -= total(extra);
     const lessons: Task[] = [];
 
     for (const topicId of subject.lessons) {
-      if (MINUTES.lesson <= left) {
+      if (request.guided === true || MINUTES.lesson <= left) {
         lessons.push({
           _tag: "Lesson",
           courseId: subject.courseId,
@@ -567,6 +583,10 @@ export const buildSession = (
           topicId,
         });
         left -= MINUTES.lesson;
+
+        if (request.guided === true) {
+          break;
+        }
       }
     }
 
@@ -624,7 +644,7 @@ export const courseLoad = (
   return {
     dueCount: due.length,
     dueMinutes: total(reviewTasks(inputs, due)),
-    nextLesson: lessonTopics(inputs, courseId)[0],
+    nextLesson: lessonTopics(inputs, courseId, true)[0],
     started: started || state.placedCourses.has(courseId),
   };
 };

@@ -1,6 +1,5 @@
 import {
   missingPrerequisites,
-  SESSION_LENGTHS,
   topicDueAt,
   topicStage,
   topicStatus,
@@ -192,7 +191,7 @@ interface SubjectProps {
 const Subject = ({ course, learner, now }: SubjectProps) => {
   const navigate = useNavigate();
   const [filter, setFilter] = useState<Filter>("all");
-  const [picking, setPicking] = useState(false);
+
   const rows = rowsOf(course, learner, now);
   const shown = rows.filter((row) => matches(row, filter, now));
   const units = Map.groupBy(shown, (row) => row.topic.unit ?? "");
@@ -216,31 +215,15 @@ const Subject = ({ course, learner, now }: SubjectProps) => {
         <Text style={styles.title} variant="h1">
           {course.title}
         </Text>
-        {picking ? (
-          <div {...stylex.props(styles.pick)}>
-            {SESSION_LENGTHS.map((minutes) => (
-              <Button
-                key={minutes}
-                onClick={() => {
-                  study(minutes);
-                }}
-                size="large"
-              >
-                {minutes}
-              </Button>
-            ))}
-          </div>
-        ) : (
-          <Button
-            onClick={() => {
-              setPicking(true);
-            }}
-            size="large"
-            variant="primary"
-          >
-            Studia
-          </Button>
-        )}
+        <Button
+          onClick={() => {
+            study(15);
+          }}
+          size="large"
+          variant="primary"
+        >
+          Studia
+        </Button>
       </div>
       <div {...stylex.props(styles.summary)}>
         <div aria-hidden {...stylex.props(styles.bar)}>

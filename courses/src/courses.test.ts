@@ -7,7 +7,7 @@ import { Result } from "effect";
 import { PhpBase } from "php-wasm/PhpBase";
 import initSqlJs from "sql.js";
 
-import { coursePackages } from "./index.ts";
+import { caseFor, connections, coursePackages, turnsFor } from "./index.ts";
 import { databases } from "./informatica/databases.ts";
 
 const sandbox = createSandbox({
@@ -144,4 +144,75 @@ test("course packages cannot overwrite each other's global curriculum keys", () 
   }
 
   expect(new Set(keys).size).toBe(keys.length);
+});
+
+test("guided steps preserve every lesson block and worked step in order", () => {
+  for (const course of courses) {
+    for (const topic of course.topics) {
+      const turns = turnsFor(topic);
+      expect(
+        turns
+          .filter((turn) => turn.example !== true)
+          .flatMap((turn) => turn.blocks)
+      ).toEqual([...topic.lesson]);
+
+      if (topic.kind === "skill") {
+        expect(
+          turns
+            .filter((turn) => turn.example === true)
+            .map((turn) => turn.blocks)
+        ).toEqual([...topic.workedExample.steps]);
+      }
+    }
+
+    expect(
+      turnsFor(course.topics[0]).some((turn) => turn.check !== undefined)
+    ).toBe(true);
+  }
+});
+
+test("every topic opens with a distinct short case and keeps its study path", () => {
+  const prompts = new Set<string>();
+
+  for (const topic of topics) {
+    const entry = caseFor(topic.id);
+
+    if (!entry) {
+      throw new Error(topic.id);
+    }
+
+    expect(entry.prompt.endsWith("?")).toBe(true);
+    expect(entry.answer.trim().split(/\s+/u).length).toBeLessThanOrEqual(50);
+    prompts.add(entry.prompt);
+    const first = turnsFor(topic).at(0);
+
+    if (topic.kind === "skill" && !first?.check) {
+      expect(first?.preview).toBe(true);
+      expect(turnsFor(topic).at(1)?.example).toBe(true);
+    }
+  }
+
+  expect(prompts.size).toBe(topics.length);
+});
+
+test("each history unit ends with a connection for the oral exam", () => {
+  const history = courses.find((course) => course.id === "storia");
+
+  if (!history) {
+    throw new Error("Missing history course");
+  }
+
+  const endings = new Map(
+    history.topics.map((topic) => [topic.unit, topic.id])
+  );
+
+  expect([...connections.keys()]).toEqual([...endings.values()]);
+
+  for (const topic of history.topics) {
+    const link = connections.get(topic.id);
+
+    if (link) {
+      expect(turnsFor(topic).at(-1)?.recall).toEqual(link);
+    }
+  }
 });

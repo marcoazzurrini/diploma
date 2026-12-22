@@ -3,7 +3,7 @@ import { expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-import { reserveGradingRequest } from "./index.ts";
+import { reserveGradingRequest, reserveSpeechRequest } from "./index.ts";
 
 test("grading reservations enforce the account and UTC day limit", () => {
   const db = new Database(":memory:");
@@ -19,6 +19,9 @@ test("grading reservations enforce the account and UTC day limit", () => {
     db.run(
       "INSERT INTO user(id,name,email) VALUES ('a','a','a'),('b','b','b')"
     );
+    const speech = db.query(reserveSpeechRequest);
+    expect(speech.get("a", 1)).toEqual({ requests: 1 });
+    expect(speech.get("a", 1)).toBeNull();
     const reserve = db.query(reserveGradingRequest);
     expect(reserve.get("a", 2)).toEqual({ requests: 1 });
     expect(reserve.get("a", 2)).toEqual({ requests: 2 });

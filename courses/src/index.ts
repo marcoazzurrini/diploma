@@ -7,3 +7,9 @@ import { storia } from "./storia/index.ts";
  * one with `parseCourse` before use.
  */
 export const coursePackages = [informatica, matematica, storia];
+
+export { turnsFor } from "./guides.ts";
+
+export { caseFor } from "./cases.ts";
+
+export { connections } from "./storia/connections.ts";

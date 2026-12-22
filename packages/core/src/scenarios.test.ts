@@ -649,3 +649,21 @@ test("a topic moves from to-do to learned as its lesson is passed", () => {
   expect(stage([failed(EQUAZIONI, T0)])).toBe("inProgress");
   expect(stage([placedAll(T0, [EQUAZIONI])])).toBe("learned");
 });
+
+test("a guided review leaves room for new learning", () => {
+  const state = stateAfter([placedAll(T0, [EQUAZIONI])]);
+  const inputs = { curriculum: sampleCurriculum, scheduler, state };
+
+  const request = {
+    courseId: MATH,
+    minutes: 15,
+    now: T0 + (PLACEMENT_INTERVAL_DAYS + 1) * DAY_MS,
+  };
+
+  const tasks = buildSession(inputs, {
+    ...request,
+    guided: true,
+  }).blocks.flatMap((block) => block.tasks);
+
+  expect(tasks.map((task) => task._tag)).toEqual(["ProblemReview", "Lesson"]);
+});

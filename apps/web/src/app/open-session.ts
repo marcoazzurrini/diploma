@@ -4,13 +4,12 @@ import { useSyncExternalStore } from "react";
 
 import { ownerKey } from "./account.ts";
 
-/** A session left open is offered again for this long. */
-const OFFERED_FOR_MS = 30 * 60_000;
-
-const OpenSession = Schema.Struct({
+export const OpenSession = Schema.Struct({
   /** When the last task of the session was finished. */
   at: Schema.Number,
-  courseId: Schema.optionalKey(CourseId),
+  progress: Schema.optionalKey(Schema.String),
+  revision: Schema.optionalKey(Schema.String),
+  courseId: Schema.optional(CourseId),
   minutes: Schema.Literals([5, 15, 30, 60]),
 });
 
@@ -50,11 +49,7 @@ const subscribe = (listener: () => void) => {
 const getSnapshot = () => localStorage.getItem(ownerKey("open-session"));
 const getServerSnapshot = () => null;
 
-/**
- * The session that was left open less than half an hour before `now`, if any.
- * Finished tasks are already in the log; only the task in progress was lost.
- */
-export const useOpenSession = (now: number): OpenSession | undefined => {
+export const useOpenSession = (): OpenSession | undefined => {
   const stored = useSyncExternalStore(
     subscribe,
     getSnapshot,
@@ -67,5 +62,5 @@ export const useOpenSession = (now: number): OpenSession | undefined => {
     return undefined;
   }
 
-  return now - parsed.success.at < OFFERED_FOR_MS ? parsed.success : undefined;
+  return parsed.success;
 };

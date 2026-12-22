@@ -59,7 +59,7 @@ export const premesse = [
       ),
       explain(
         "s00.borghesia.societa",
-        "Che cosa si intende per società borghese dell’Ottocento?",
+        "Chi guidava la società borghese dell’Ottocento? Indica anche un valore importante per questa classe.",
         "È la società dell’Europa industriale del secondo Ottocento, guidata dalla borghesia. La borghesia è la classe di chi possiede fabbriche, banche e commerci o esercita le professioni. Ha il potere economico e, dove il voto dipende dalla ricchezza, anche quello politico. I suoi valori sono il lavoro, il risparmio, la famiglia, la proprietà privata e la fiducia nel progresso. In economia sostiene il liberismo. Di fronte ha il proletariato, che vive in condizioni molto dure.",
         [
           [
@@ -99,12 +99,12 @@ export const premesse = [
       ),
     ],
     lesson: [
-      "Nel secondo Ottocento l’industria si diffonde in Europa. La classe che guida questa società è la borghesia. Ne fanno parte industriali, banchieri, commercianti e professionisti come avvocati e medici.",
-      "La borghesia ha il potere economico. Ha anche quello politico, perché quasi ovunque vota solo chi ha una certa ricchezza. I suoi valori sono il lavoro, il risparmio, la famiglia e la proprietà privata. In politica sostiene il liberalismo, che difende le libertà dell’individuo. In economia sostiene il liberismo: lo Stato non deve intervenire e il commercio deve essere libero.",
-      "La borghesia crede nel progresso. La corrente di pensiero che esprime questa fiducia nella scienza si chiama positivismo.",
-      "Di fronte alla borghesia c’è il proletariato: gli operai salariati, che possiedono solo il proprio lavoro. Lavorano anche dodici o più ore al giorno, per salari bassi. Lavorano anche donne e bambini. Non ci sono tutele per malattia, infortuni e vecchiaia. Questo problema si chiama questione sociale.",
-      "Da solo l’operaio è debole, perciò i lavoratori si uniscono: nasce il movimento operaio. Le prime associazioni sono le società di mutuo soccorso: i soci versano una quota e ricevono aiuto in caso di malattia o infortunio. Poi nascono i sindacati, che trattano con i padroni su salari e orari. La loro arma è lo sciopero, cioè il rifiuto collettivo di lavorare.",
-      "Infine gli operai si organizzano anche in politica, con i partiti socialisti.",
+      "Nell’Europa del secondo Ottocento un industriale possiede la fabbrica. Un operaio riceve un salario per il suo lavoro. Il primo appartiene alla borghesia, il secondo al proletariato.",
+      "Anche banchieri, commercianti e professionisti fanno parte della borghesia. Fra i suoi valori ci sono lavoro, risparmio, famiglia e proprietà privata. Dove il voto dipende dalla ricchezza, il potere economico diventa anche politico.",
+      "Due parole simili indicano idee diverse. Il liberalismo difende le libertà individuali. Il liberismo sostiene il libero scambio e limita l’intervento dello Stato nell’economia. La fiducia nella scienza e nel progresso prende il nome di positivismo.",
+      "In fabbrica lavorano anche donne e bambini. I turni possono superare le dodici ore. Salari bassi e mancanza di tutele per malattia, infortuni e vecchiaia alimentano la questione sociale.",
+      "Per aiutarsi in caso di bisogno gli operai creano società di mutuo soccorso. Per cambiare salari e orari fondano sindacati. Se la trattativa fallisce possono scioperare, cioè rifiutarsi insieme di lavorare.",
+      "La cassa comune protegge chi si ammala. Il sindacato tratta con il datore di lavoro. Per cambiare le leggi, il movimento operaio porta le proprie richieste in politica attraverso i partiti socialisti.",
     ],
     title: "La società borghese e il movimento operaio",
     unit,

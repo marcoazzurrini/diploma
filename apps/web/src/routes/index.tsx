@@ -3,15 +3,14 @@ import {
   courseLoad,
   courseReadiness,
   placementShare,
-  SESSION_LENGTHS,
 } from "@diploma/core";
-import type { SessionLength } from "@diploma/core";
+import type { SessionLength, Task } from "@diploma/core";
 import type { Course, CourseId } from "@diploma/course-format";
-import { Button, Callout, IconTile, Tag, Text } from "@diploma/ui";
-import { color, font, radius, shadow } from "@diploma/ui/tokens.stylex";
+import { caseFor } from "@diploma/courses";
+import { Button, IconTile, Text } from "@diploma/ui";
+import { color, radius } from "@diploma/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
 
 import { courses, curriculum } from "../app/courses.ts";
 import {
@@ -52,54 +51,6 @@ const styles = stylex.create({
   },
   head: { display: "flex", flexDirection: "column", gap: 4 },
   hidden: { display: "none" },
-  length: {
-    backgroundColor: color.bg,
-    borderRadius: radius.lg,
-    borderStyle: "none",
-    boxShadow: {
-      ":hover": `${shadow.ring}, ${shadow["2"]}`,
-      default: `${shadow.ring}, ${shadow["1"]}`,
-    },
-    color: color.fg,
-    cursor: { ":disabled": "default", default: "pointer" },
-    display: "flex",
-    flex: 1,
-    flexDirection: "column",
-    fontFamily: font.sans,
-    height: 156,
-    justifyContent: "space-between",
-    minWidth: 0,
-    opacity: { ":disabled": 0.45, default: 1 },
-    outlineColor: color.focus,
-    outlineOffset: 2,
-    outlineStyle: { ":focus-visible": "solid", default: "none" },
-    outlineWidth: 3,
-    padding: 20,
-    textAlign: "start",
-    transitionDuration: "200ms",
-    transitionProperty: "box-shadow",
-  },
-  lengthNumber: {
-    fontFamily: font.display,
-    fontSize: 44,
-    fontWeight: 600,
-    letterSpacing: "-0.025em",
-    lineHeight: "44px",
-  },
-  lengthTags: {
-    alignItems: "flex-start",
-    display: "flex",
-    flexDirection: "column",
-    gap: 4,
-  },
-  lengthUnit: {
-    color: color.fgMuted,
-    fontSize: 15,
-    fontWeight: 500,
-    lineHeight: "22px",
-  },
-  lengthValue: { alignItems: "baseline", display: "flex", gap: 6 },
-  lengths: { alignItems: "center", display: "flex", gap: 12 },
   panel: {
     backgroundColor: color.bgSubtle,
     borderRadius: radius.lg,
@@ -156,57 +107,6 @@ const inputsOf = (learner: Ready) => ({
   state: learner.state,
 });
 
-/** Subjects a session of this length would cover, in order. */
-const subjectsFor = (
-  learner: Ready,
-  minutes: SessionLength,
-  now: number
-): readonly Course[] =>
-  buildSession(inputsOf(learner), { minutes, now }).blocks.flatMap((block) => {
-    const course = curriculum.courses.get(block.courseId);
-
-    return course === undefined ? [] : [course];
-  });
-
-interface LengthsProps {
-  readonly learner: Ready;
-  readonly now: number;
-  readonly onPick: (minutes: SessionLength) => void;
-}
-
-/** The four session lengths. Picking one starts the session with no further step. */
-const Lengths = ({ learner, now, onPick }: LengthsProps) => (
-  <div {...stylex.props(styles.lengths)}>
-    {SESSION_LENGTHS.map((minutes) => {
-      const subjects = subjectsFor(learner, minutes, now);
-
-      return (
-        <button
-          disabled={subjects.length === 0}
-          key={minutes}
-          onClick={() => {
-            onPick(minutes);
-          }}
-          type="button"
-          {...stylex.props(styles.length)}
-        >
-          <span {...stylex.props(styles.lengthValue)}>
-            <span {...stylex.props(styles.lengthNumber)}>{minutes}</span>
-            <span {...stylex.props(styles.lengthUnit)}>min</span>
-          </span>
-          <span {...stylex.props(styles.lengthTags)}>
-            {subjects.map((course) => (
-              <Tag color={course.color} key={course.id}>
-                {course.title}
-              </Tag>
-            ))}
-          </span>
-        </button>
-      );
-    })}
-  </div>
-);
-
 interface CourseRowProps {
   readonly course: Course;
   readonly learner: Ready;
@@ -237,7 +137,6 @@ const CourseRow = ({
   onStudy,
   onTest,
 }: CourseRowProps) => {
-  const [picking, setPicking] = useState(false);
   const load = courseLoad(inputsOf(learner), course.id, now);
 
   const next =
@@ -267,7 +166,7 @@ const CourseRow = ({
     <Button
       disabled={idle}
       onClick={() => {
-        setPicking(true);
+        onStudy(course.id, 15);
       }}
     >
       Studia
@@ -283,21 +182,6 @@ const CourseRow = ({
       >
         {testing ? "Riprendi il test" : "Inizia"}
       </Button>
-    );
-  } else if (picking) {
-    action = (
-      <div {...stylex.props(styles.pick)}>
-        {SESSION_LENGTHS.map((minutes) => (
-          <Button
-            key={minutes}
-            onClick={() => {
-              onStudy(course.id, minutes);
-            }}
-          >
-            {minutes}
-          </Button>
-        ))}
-      </div>
     );
   }
 
@@ -325,11 +209,23 @@ const list = stylex.create({
   root: { listStyle: "none", margin: 0, padding: 0 },
 });
 
+const taskTitle = (first: Task | undefined): string | undefined => {
+  if (!first) {
+    return undefined;
+  }
+
+  const title = curriculum.topics.get(first.topicId)?.title;
+
+  return first._tag === "Lesson"
+    ? (caseFor(first.topicId)?.prompt ?? title)
+    : title;
+};
+
 const Today = () => {
   const learner = useLearner();
   const navigate = useNavigate();
   const { now } = Route.useLoaderData();
-  const open = useOpenSession(now);
+  const open = useOpenSession();
 
   if (learner.status !== "ready") {
     return (
@@ -360,22 +256,36 @@ const Today = () => {
   );
 
   const anyStarted = loads.some((load) => load.started);
-  const anyDue = loads.some((load) => load.dueMinutes > 0);
 
-  const openCourse =
-    open?.courseId === undefined
-      ? undefined
-      : curriculum.courses.get(open.courseId)?.title;
+  const first = buildSession(inputsOf(learner), {
+    guided: true,
+    minutes: 15,
+    now,
+  })
+    .blocks.at(0)
+    ?.tasks.at(0);
 
-  // The heading says the one thing that matters now: where to begin, that
-  // today's reviews are done, or simply how much time there is.
-  let heading = "Quanto tempo hai?";
+  const placement =
+    courses.find(
+      (course) =>
+        learner.state.placements.has(course.id) &&
+        !courseLoad(inputsOf(learner), course.id, now).started
+    ) ?? courses.find((_, index) => !loads[index]?.started);
 
-  if (!anyStarted) {
-    heading = "Da quale materia inizi?";
-  } else if (!anyDue) {
-    heading = "Ripassi di oggi finiti";
-  }
+  const suggestion = taskTitle(first);
+
+  const launch = () => {
+    if (open) {
+      start(open.minutes, open.courseId);
+    } else if (first) {
+      start(15);
+    } else if (placement) {
+      void navigate({
+        params: { courseId: placement.id },
+        to: "/test/$courseId",
+      });
+    }
+  };
 
   return (
     <Shell learner={learner} now={now}>
@@ -384,30 +294,32 @@ const Today = () => {
           <Text variant="small">{formatDay(now)}</Text>
           <Text variant="h1">Oggi</Text>
         </div>
-        {open === undefined ? null : (
-          <Callout tone="neutral">
-            <div {...stylex.props(styles.resume)}>
-              Sessione a metà
-              {openCourse === undefined ? "" : ` · ${openCourse}`}
-              <Button
-                onClick={() => {
-                  start(open.minutes, open.courseId);
-                }}
-                variant="primary"
-              >
-                Riprendi
-              </Button>
-            </div>
-          </Callout>
-        )}
         <div {...stylex.props(styles.grid)}>
-          <section
-            {...stylex.props(styles.section, !anyStarted && styles.hidden)}
-          >
+          <section {...stylex.props(styles.section)}>
             <Text as="h2" variant="title">
-              {heading}
+              {open
+                ? "Da dove eri rimasto"
+                : (suggestion ?? (placement ? placement.title : "Sei in pari"))}
             </Text>
-            <Lengths learner={learner} now={now} onPick={start} />
+            {open || first || placement ? (
+              <>
+                <Text variant="body">
+                  {open || first
+                    ? "Una domanda alla volta. Puoi fermarti quando vuoi."
+                    : "Partiamo da una domanda per capire cosa sai già."}
+                </Text>
+                <div>
+                  <Button size="large" variant="primary" onClick={launch}>
+                    {open ||
+                    (!first &&
+                      placement &&
+                      learner.state.placements.has(placement.id))
+                      ? "Riprendi"
+                      : "Inizia"}
+                  </Button>
+                </div>
+              </>
+            ) : null}
           </section>
           <aside
             {...stylex.props(
@@ -450,7 +362,7 @@ const Today = () => {
           </aside>
           <section {...stylex.props(styles.sectionTight)}>
             <Text as="h2" variant="title">
-              {anyStarted ? "Da fare" : heading}
+              Materie
             </Text>
             <ul {...stylex.props(list.root)}>
               {courses.map((course) => (

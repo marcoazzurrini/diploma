@@ -76,19 +76,19 @@ const ordineProdotto = skill({
   id: ORDINE_PRODOTTO,
   lesson: [
     text(
-      "Un’espressione è una fila di numeri e operazioni. Per calcolarla c’è un ordine fisso, uguale per tutti."
+      "Scrivi la spesa in una sola espressione. Il 2 è il prezzo del quaderno. Il gruppo 3 × 4 è il costo di tre penne da 4 euro ciascuna."
     ),
     text(
-      "Regola 1. Moltiplicazioni e divisioni si fanno prima di addizioni e sottrazioni, anche se sono scritte dopo."
+      "Calcola prima prodotti e divisioni. Solo dopo esegui somme e sottrazioni."
     ),
     formula("2 + 3 \\cdot 4 = 2 + 12 = 14"),
     text(
-      "Regola 2. Operazioni dello stesso livello si fanno da sinistra a destra."
+      "Se le operazioni hanno la stessa precedenza, parti da sinistra. Segui prima le due sottrazioni, poi la divisione e il prodotto."
     ),
     formula("20 - 5 - 3 = 15 - 3 = 12"),
     formula("24 \\div 4 \\cdot 2 = 6 \\cdot 2 = 12"),
     text(
-      "L’errore tipico è calcolare tutto da sinistra a destra. In 2 + 3 · 4 chi fa prima 2 + 3 ottiene 20, che è sbagliato."
+      "Se ottieni 20, hai sommato 2 e 3 prima di moltiplicare. Hai moltiplicato per quattro anche il prezzo del quaderno. Rileggi quali oggetti costano 4 euro ciascuno."
     ),
   ],
   misconceptions: [

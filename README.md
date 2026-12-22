@@ -67,3 +67,11 @@ The old browser database did not identify its owner. The new app preserves it an
 - The email allowlist controls registration. To revoke access, remove the address and revoke existing sessions and login methods. Local browser data survives sign-out. Use separate OS profiles on shared machines.
 - For a course reset, run `bun scripts/reset-course.ts <courseId> --local` from `apps/web` to preview a local reset. Omit `--local` for the deployed database. Supply `--user <id>` when needed. Only add `--apply` after inspecting the preview and backing up the journal. Finish open sessions first. A reset appends a cutoff using the operator's clock. Events for that course dated at or before the cutoff remain stored but are excluded from replay, even if uploaded later. Check device clocks. Other subjects are untouched.
 - Before a rollback, ensure the target version understands course reset markers and account-scoped journals. Keep a database snapshot and the corresponding Worker version together. Avoid reverting to a client that can discard local databases.
+
+## Guided study and optional audio
+
+Oggi starts a guided round with up to one due review and one eligible topic. The time parameter in old links remains supported. Use Pausa to leave. The browser keeps the queue, current teaching step and typed answers locally per account. A changed event log or course version causes the planner to rebuild the queue. Graded answers are committed on Continua. Guided checks and repair attempts do not change the grade.
+
+Apply D1 migration 0004 before enabling speech. Set ELEVENLABS_API_KEY as a Worker secret and optionally ELEVENLABS_VOICE_ID to a voice available to that account. The authenticated endpoint allows 200 speech requests per account per UTC day, independently of grading. No device speech synthesis is used.
+
+Ascolta sends the displayed text to ElevenLabs Flash v2.5. Detta starts microphone capture. Trascrivi or the one-minute limit sends the recording to ElevenLabs Scribe v3. Review the transcript before submitting. Cancel or leave the screen to discard an unfinished recording. Diploma does not persist the audio. Provider retention settings apply. The text workflow works without audio credentials.
