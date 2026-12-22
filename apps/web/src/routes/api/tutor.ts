@@ -5,6 +5,7 @@ import { env } from "cloudflare:workers";
 import { Schema } from "effect";
 
 import { userIdOf } from "../../server/auth.ts";
+import { dialogueRequest } from "../../server/dialogue.ts";
 import { timed } from "../../server/voice-timing.ts";
 import {
   Decision,
@@ -34,6 +35,12 @@ const reserve = async (owner: string) => {
     null
   );
 };
+
+const validInput = (data: RequestData) =>
+  (data.mode !== "assess" || data.itemId !== undefined) &&
+  (data.mode === "open" || data.text.trim().length > 0) &&
+  data.text.length <= 3500 &&
+  data.history.length <= 6;
 
 const respond = async (request: Request) => {
   if (request.headers.get("x-diploma-speech") !== "1") {
@@ -69,7 +76,7 @@ const respond = async (request: Request) => {
   const { history, text } = data.value;
   const lesson = lessonFor(data.value);
 
-  if (!lesson || !text.trim() || text.length > 3500 || history.length > 6) {
+  if (!lesson || !validInput(data.value)) {
     return new Response(null, { status: 400 });
   }
 
@@ -84,23 +91,25 @@ const respond = async (request: Request) => {
       timeout: 15_000,
     });
 
+    // Already open tabs still use the original single-response contract.
+    const prompt = data.value.mode
+      ? dialogueRequest(lesson, data.value)
+      : {
+          system,
+          schema: format,
+          input: { lesson, history, text, followUp: data.value.followUp },
+          decode: Schema.decodeUnknownSync(Schema.fromJsonString(Decision)),
+        };
+
     const result = await client.messages.create(
       {
         model: env.TUTOR_MODEL ?? "claude-haiku-4-5",
         max_tokens: 600,
-        system,
-        messages: [
-          {
-            role: "user",
-            content: JSON.stringify({
-              lesson,
-              history,
-              text,
-              followUp: data.value.followUp,
-            }),
-          },
-        ],
-        output_config: { format: { type: "json_schema", schema: format } },
+        system: prompt.system,
+        messages: [{ role: "user", content: JSON.stringify(prompt.input) }],
+        output_config: {
+          format: { type: "json_schema", schema: prompt.schema },
+        },
       },
       { signal: request.signal }
     );
@@ -108,10 +117,9 @@ const respond = async (request: Request) => {
     const [first] = result.content;
 
     if (result.stop_reason === "end_turn" && first?.type === "text") {
-      return Response.json(
-        Schema.decodeUnknownSync(Schema.fromJsonString(Decision))(first.text),
-        { headers: { "x-voice-provider": "200" } }
-      );
+      return Response.json(prompt.decode(first.text), {
+        headers: { "x-voice-provider": "200" },
+      });
     }
   } catch (error) {
     return new Response(null, {

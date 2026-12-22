@@ -888,6 +888,9 @@ const RunningSession = (props: RunningProps) => {
       (activity._tag === "Reading" || activity._tag === "Card") ? (
         <VoiceStudy
           title={parts.topic.title}
+          upcoming={
+            progress.queue[1]?._tag === "Card" ? progress.queue[1] : undefined
+          }
           activity={activity}
           finish={(events) => {
             done(events, undefined, true);

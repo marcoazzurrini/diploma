@@ -3,7 +3,8 @@
   "name": "diploma",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
-  "main": "@tanstack/react-start/server-entry",
+  "main": "src/worker.ts",
+  "triggers": { "crons": ["17 * * * *"] },
   // The app is served from a custom domain, attached in the Cloudflare
   // dashboard so that the address stays out of this public repo.
   "workers_dev": false,

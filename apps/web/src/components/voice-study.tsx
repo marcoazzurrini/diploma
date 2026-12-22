@@ -6,9 +6,11 @@ import { Headphones, Mic, Square } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
-import { ownerKey } from "../app/account.ts";
+import { ownerId, ownerKey } from "../app/account.ts";
+import { readLearner, recordMany } from "../app/learner.ts";
 import {
   askTutor,
+  assessAnswer,
   microphone,
   playerFor,
   transcribe,
@@ -21,6 +23,7 @@ import { study } from "./study.stylex.ts";
 
 interface Props {
   activity: Extract<Activity, { _tag: "Reading" | "Card" }>;
+  upcoming: Props["activity"] | undefined;
   title: string;
   finish: (events: readonly LearnerEvent[]) => void;
   children: ReactNode;
@@ -52,7 +55,13 @@ const styles = stylex.create({
   indicator: { display: "flex", gap: 10, alignItems: "center" },
 });
 
-export const VoiceStudy = ({ activity, title, finish, children }: Props) => {
+export const VoiceStudy = ({
+  activity,
+  upcoming,
+  title,
+  finish,
+  children,
+}: Props) => {
   const [view, setView] = useState({
     status: "",
     teacher: "",
@@ -60,15 +69,16 @@ export const VoiceStudy = ({ activity, title, finish, children }: Props) => {
     opening: "",
   });
 
+  const [share, setShare] = useState(false);
   const [error, setError] = useState("");
   const [diagnostic, setDiagnostic] = useState<Trace>();
   const dispose = useRef<(() => void) | undefined>(undefined);
-  const current = useRef({ activity, finish });
+  const current = useRef({ activity, upcoming, finish });
   const active = useRef<Conversation | undefined>(undefined);
 
   useLayoutEffect(() => {
-    current.current = { activity, finish };
-  }, [activity, finish]);
+    current.current = { activity, upcoming, finish };
+  }, [activity, upcoming, finish]);
 
   useLayoutEffect(() => {
     active.current?.begin(activity);
@@ -95,7 +105,8 @@ export const VoiceStudy = ({ activity, title, finish, children }: Props) => {
       learner: "",
       opening: "",
     });
-    const trace = voiceTrace();
+    const trace = voiceTrace(share ? ownerId() : undefined);
+    setShare(false);
     setDiagnostic(trace);
     const { log } = trace;
     const controller = new AbortController();
@@ -117,6 +128,23 @@ export const VoiceStudy = ({ activity, title, finish, children }: Props) => {
       const session = new Conversation({
         log,
         ask: askTutor(log),
+        assess: assessAnswer(log),
+        upcoming: () => current.current.upcoming,
+        record: recordMany,
+        memory: (task) => {
+          const learner = readLearner();
+
+          if (task._tag === "Card" && learner.status === "ready") {
+            const reviews = learner.state.items.get(task.itemId)?.memory
+              ?.reviews;
+
+            if (reviews && reviews.length > 0) {
+              return reviews.at(-1)?.rating === "again" ? "relearn" : "review";
+            }
+          }
+
+          return "new";
+        },
         hear: transcribe(log),
         key: ownerKey,
         storage: localStorage,
@@ -228,6 +256,19 @@ export const VoiceStudy = ({ activity, title, finish, children }: Props) => {
             <Headphones size={18} aria-hidden />
             Studia a voce
           </Button>
+          <label {...stylex.props(styles.indicator)}>
+            <input
+              type="checkbox"
+              checked={share}
+              onChange={(event) => {
+                setShare(event.currentTarget.checked);
+              }}
+            />
+            <Text variant="small">
+              Condividi il dialogo di questa sessione con chi gestisce Diploma
+              per la diagnostica. Solo testo, 7 giorni.
+            </Text>
+          </label>
           {diagnostic && (
             <details>
               <summary>Diagnostica vocale</summary>
@@ -268,14 +309,20 @@ export const VoiceStudy = ({ activity, title, finish, children }: Props) => {
       <Text as="h1" variant="h2" style={study.title}>
         {title}
       </Text>
-      <Text variant="lesson" style={styles.passage}>
-        {view.opening}
-      </Text>
-      {view.teacher !== view.opening &&
-        !view.opening.endsWith(`\n\n${view.teacher}`) && (
-          <Text variant="lesson" style={study.divider}>
-            {view.teacher}
-          </Text>
+      {view.teacher && (
+        <Text variant="lesson" style={styles.passage}>
+          {view.teacher}
+        </Text>
+      )}
+      {view.opening &&
+        view.teacher !== view.opening &&
+        !view.opening.endsWith(view.teacher) && (
+          <details>
+            <summary>Domanda di partenza</summary>
+            <Text variant="body" style={styles.passage}>
+              {view.opening}
+            </Text>
+          </details>
         )}
       {view.learner && (
         <div {...stylex.props(study.divider)}>
@@ -283,7 +330,9 @@ export const VoiceStudy = ({ activity, title, finish, children }: Props) => {
         </div>
       )}
       <Text variant="small">
-        Puoi interrompermi. Prova “indietro”, “ripeti”, “più piano” o “pausa”.
+        Puoi interrompermi, chiedere un esempio o dire “ripeti la domanda”,
+        “continua” o “pausa”.
+        {diagnostic?.shared === true && " · Trascrizione condivisa"}
       </Text>
     </section>
   );

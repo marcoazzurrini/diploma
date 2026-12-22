@@ -1,4 +1,5 @@
-import type { Decision, RequestData } from "./lesson.ts";
+import type { Assessment, Reply } from "./dialogue.ts";
+import type { RequestData } from "./lesson.ts";
 import { LiveInput, cleanTranscript } from "./live.ts";
 import { playback } from "./playback.ts";
 import type { Log } from "./trace.ts";
@@ -8,13 +9,15 @@ export class VoiceError extends Error {
 }
 
 const post = async (
-  kind: "stt" | "tts" | "tutor" | "token",
+  kind: "stt" | "tts" | "tutor" | "token" | "assess",
   body: Blob | string,
   signal: AbortSignal,
   log: Log,
   profile?: string
 ) => {
-  const path = kind === "tutor" ? "/api/tutor" : "/api/speech";
+  const path =
+    kind === "tutor" || kind === "assess" ? "/api/tutor" : "/api/speech";
+
   const headers = new Headers({ "x-diploma-speech": "1" });
 
   if (kind === "token") {
@@ -74,8 +77,16 @@ const post = async (
 
 export const askTutor =
   (log: Log) =>
-  async (data: RequestData, signal: AbortSignal): Promise<Decision> => {
+  async (data: RequestData, signal: AbortSignal): Promise<Reply> => {
     const response = await post("tutor", JSON.stringify(data), signal, log);
+
+    return await response.json();
+  };
+
+export const assessAnswer =
+  (log: Log) =>
+  async (data: RequestData, signal: AbortSignal): Promise<Assessment> => {
+    const response = await post("assess", JSON.stringify(data), signal, log);
 
     return await response.json();
   };

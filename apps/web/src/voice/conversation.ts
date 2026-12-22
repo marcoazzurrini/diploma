@@ -5,15 +5,21 @@ import { normalizeText } from "@diploma/grading";
 import { curriculum } from "../app/courses.ts";
 import { VoiceError } from "./audio.ts";
 import {
+  evidenceFor,
+  speakable,
+  safeOpening,
+  shortExplanation,
+} from "./dialogue.ts";
+import type { Assessment, Reply } from "./dialogue.ts";
+import {
   commandFor,
   exactReply,
   hintKey,
   lessonFor,
-  resolveTurn,
   quickCheck,
   voiceEvents,
 } from "./lesson.ts";
-import type { Decision, RequestData, Lesson } from "./lesson.ts";
+import type { RequestData, Lesson } from "./lesson.ts";
 import { unexpectedScript } from "./live.ts";
 import type { Log } from "./trace.ts";
 
@@ -31,7 +37,11 @@ interface Ports {
     resume?: boolean
   ) => Promise<void>;
   hear: (blob: Blob, signal: AbortSignal) => Promise<string>;
-  ask: (data: RequestData, signal: AbortSignal) => Promise<Decision>;
+  ask: (data: RequestData, signal: AbortSignal) => Promise<Reply>;
+  assess: (data: RequestData, signal: AbortSignal) => Promise<Assessment>;
+  upcoming?: () => Task | undefined;
+  memory: (task: Task) => NonNullable<RequestData["memory"]>;
+  record: (events: readonly LearnerEvent[]) => void;
   update: (status: string, lines: Transcript, opening: string) => void;
   finish: (events: readonly LearnerEvent[]) => void;
   stop: (error?: Error) => void;
@@ -68,6 +78,11 @@ export class Conversation {
   private previous = "";
   private retries = 0;
   private started = 0;
+  private nudge: ReturnType<typeof setTimeout> | undefined;
+  private followUp = false;
+  private question = "";
+  private readonly openings = new Map<string, Promise<string>>();
+  private reviewId = 0;
 
   private readonly ports: Ports;
 
@@ -77,6 +92,7 @@ export class Conversation {
 
   close = () => {
     this.closed = true;
+    clearTimeout(this.nudge);
     this.recognition.abort();
     clearTimeout(this.timer);
     this.request.abort();
@@ -122,6 +138,7 @@ export class Conversation {
       return;
     }
 
+    clearTimeout(this.nudge);
     this.ports.log("interrupt", Number(this.speaking));
     this.interrupted ||= this.speaking;
     this.speaking = false;
@@ -150,11 +167,16 @@ export class Conversation {
     this.last = text;
     this.lines.teacher = text;
     this.status("Tutor");
+
+    if (this.pending && !this.followUp && !resume) {
+      this.prepareNext();
+    }
+
     await this.ports.say(text, this.speed, signal, resume);
     signal.throwIfAborted();
     this.speaking = false;
 
-    if (this.pending) {
+    if (this.pending && !this.followUp) {
       const advance = this.pending;
       this.pending = undefined;
       advance();
@@ -178,6 +200,9 @@ export class Conversation {
     }
 
     this.interrupted = false;
+    clearTimeout(this.nudge);
+    this.history = [];
+    this.followUp = false;
     this.previous = this.opening;
     this.retries = 0;
     this.task = task;
@@ -200,7 +225,11 @@ export class Conversation {
       return;
     }
 
+    const previousQuestion = this.question;
+    this.question = lesson.question;
     this.opening = lesson.opening;
+    this.last = this.opening;
+    this.lines.teacher = "";
     this.ports.log(
       "step",
       this.step,
@@ -208,8 +237,104 @@ export class Conversation {
       task._tag === "Card" ? task.itemId : task.topicId
     );
     this.run(async (signal) => {
-      await this.speak(lesson.opening, signal);
+      this.status("Preparo la domanda…");
+      this.speaking = true;
+
+      const opening = await this.prepare(task, lesson, previousQuestion);
+      signal.throwIfAborted();
+      this.opening = opening;
+      await this.speak(opening, signal);
     });
+  };
+
+  private readonly prepare = async (
+    task: Task,
+    lesson: Lesson,
+    previousQuestion: string
+  ) => {
+    const key = JSON.stringify(describe(task, lesson.step));
+    const cached = this.openings.get(key);
+
+    if (cached) {
+      return await cached;
+    }
+
+    const opening = this.introduce(
+      task,
+      lesson,
+      previousQuestion,
+      this.recognition.signal
+    );
+
+    this.openings.set(key, opening);
+
+    return await opening;
+  };
+
+  // Overlap the next opening with spoken feedback only once the learner
+  // has finished a goal. Playback and progress still wait for the current turn.
+  private readonly prepareNext = () => {
+    const { task } = this;
+
+    if (!task) {
+      return;
+    }
+
+    if (task._tag === "Reading") {
+      const next = lessonFor(describe(task, this.step + 1));
+
+      if (next) {
+        void this.prepare(task, next, this.question).catch(() => {
+          /* Handled when the step starts. */
+        });
+
+        return;
+      }
+    }
+
+    const nextTask = this.ports.upcoming?.();
+
+    if (nextTask?._tag === "Card") {
+      const next = lessonFor(describe(nextTask, 0));
+
+      if (next) {
+        void this.prepare(nextTask, next, this.question).catch(() => {
+          /* Handled when the card starts. */
+        });
+      }
+    }
+  };
+
+  private readonly introduce = async (
+    task: Task,
+    lesson: Lesson,
+    previousQuestion: string,
+    signal: AbortSignal
+  ) => {
+    try {
+      const result = await this.ports.ask(
+        {
+          ...describe(task, lesson.step),
+          mode: "open",
+          memory: this.ports.memory(task),
+          previousQuestion,
+          history: [],
+          text: "",
+        },
+        AbortSignal.any([signal, AbortSignal.timeout(4500)])
+      );
+
+      if (result.move === "ask" && safeOpening(lesson, result.speech)) {
+        return result.speech;
+      }
+    } catch {
+      signal.throwIfAborted();
+      // A prepared opener is optional. The course prompt is always available.
+    }
+
+    this.ports.log("opening-fallback");
+
+    return lesson.opening;
   };
 
   private readonly next = (
@@ -254,14 +379,14 @@ export class Conversation {
         return transcript;
       }
 
-      this.ports.log("script-mismatch", transcript.length);
+      this.ports.log("script-mismatch", transcript.length, 0, transcript);
     }
 
     this.ports.log("fallback");
     const recovered = await this.ports.hear(audio, this.recognition.signal);
 
     if (unexpectedScript(recovered)) {
-      this.ports.log("script-mismatch", recovered.length, 1);
+      this.ports.log("script-mismatch", recovered.length, 1, recovered);
 
       return null;
     }
@@ -293,6 +418,12 @@ export class Conversation {
 
       signal.throwIfAborted();
       this.clips = [];
+
+      for (const piece of pieces) {
+        if (piece !== null && piece) {
+          this.ports.log("recognized", piece.length, 0, piece);
+        }
+      }
 
       if (!this.interrupted && pieces.every((piece) => piece === null)) {
         await this.speak(
@@ -400,7 +531,7 @@ export class Conversation {
     }
 
     if (cmd === "back" || cmd === "question") {
-      this.pending = undefined;
+      this.followUp = this.pending !== undefined;
       this.lines.learner = "";
 
       if (cmd === "question") {
@@ -479,21 +610,71 @@ export class Conversation {
     }
   };
 
-  private readonly followUp = async (
-    data: RequestData,
-    signal: AbortSignal
-  ) => {
-    const follow = await this.ports.ask(data, signal);
-    signal.throwIfAborted();
-    this.fragment = "";
-    this.ports.log(follow.kind);
+  // Grading can finish before or after playback. Never stall the conversation,
+  // and never attach a late result to the next item or a different session.
+  private readonly review = (task: Task, lesson: Lesson, text: string) => {
+    const at = Date.now();
+    this.reviewId += 1;
+    const id = this.reviewId;
+    let advanced = false;
+    let correct: boolean | undefined;
+    this.ports.log("answer", this.step, id);
+    void this.ports
+      .assess(
+        {
+          ...describe(task, this.step),
+          mode: "assess",
+          history: [],
+          last: this.last,
+          text,
+        },
+        this.recognition.signal
+      )
+      .then((result) => {
+        if (this.closed) {
+          return false;
+        }
 
-    const useful =
-      follow.kind === "discuss" &&
-      follow.speech.trim().length > 0 &&
-      follow.speech.length <= 700;
+        const outcome = evidenceFor(lesson, text, result);
+        this.ports.log(outcome, result.points.length, id);
 
-    await this.speak(useful ? follow.speech : this.last, signal, !useful);
+        if (outcome === "correct" || outcome === "incorrect") {
+          correct = outcome === "correct";
+
+          if (advanced) {
+            this.ports.record(voiceEvents(task, correct, "model", at));
+          }
+        }
+
+        return true;
+      })
+      .catch(() => {
+        this.ports.log("no-credit", 0, id);
+      });
+
+    return () => {
+      advanced = true;
+      this.next(task, lesson.total, correct, "model");
+    };
+  };
+
+  private readonly waitForMore = () => {
+    this.status("Ti ascolto…");
+    this.nudge = setTimeout(() => {
+      this.run(async (signal) => {
+        await this.speak(
+          "Ti seguo. Vuoi finire il pensiero o ti do un indizio?",
+          signal
+        );
+      });
+    }, 5500);
+  };
+
+  private readonly remember = (text: string) => {
+    this.history = [
+      ...this.history,
+      { teacher: this.last.slice(-900), learner: text.slice(-900) },
+    ].slice(-4);
   };
 
   private readonly answer = async (
@@ -502,114 +683,151 @@ export class Conversation {
     words: string,
     signal: AbortSignal
   ) => {
-    const input = describe(task, this.step);
     const text = [this.fragment, words].join(" ").trim().slice(-3500);
     this.fragment = text;
     this.lines.learner = text;
     this.status("Ti ascolto…");
 
+    // Only the original question has a safe local answer key. A follow-up
+    // such as "why?" must be understood in the context in which it was asked.
+    const direct =
+      !this.pending &&
+      !text.includes("?") &&
+      (this.last === this.opening || this.last === lesson.question)
+        ? (exactReply(lesson.item, text) ?? quickCheck(lesson, text))
+        : undefined;
+
+    if (direct) {
+      this.fragment = "";
+      this.ports.log("direct");
+      this.ports.log(direct.kind);
+      this.remember(text);
+      const key = this.aidKey(task);
+      const credit = this.ports.storage.getItem(key) !== "1";
+
+      if (lesson.item) {
+        this.ports.storage.setItem(key, "1");
+      }
+
+      this.pending = () => {
+        this.next(
+          task,
+          lesson.total,
+          credit && lesson.item ? direct.kind === "correct" : undefined,
+          "code"
+        );
+      };
+
+      await this.speak(direct.speech, signal);
+
+      return;
+    }
+
+    const input = {
+      ...describe(task, this.step),
+      mode: "dialogue" as const,
+      text,
+      history: this.history,
+      memory: this.ports.memory(task),
+      last: this.last,
+      interrupted: this.interrupted,
+      struggles: this.retries,
+    };
+
+    const reply = await this.ports.ask(
+      this.pending ? { ...input, followUp: this.last } : input,
+      signal
+    );
+
+    signal.throwIfAborted();
+
+    if (reply.move === "wait") {
+      this.followUp = this.pending !== undefined;
+      this.ports.log("waiting");
+      this.waitForMore();
+
+      return;
+    }
+
+    this.fragment = "";
+
+    const valid =
+      speakable(reply.speech) && reply.speech.trim() !== this.last.trim();
+
+    const move = valid ? reply.move : "clarify";
+    this.ports.log(valid ? move : "invalid");
+    this.remember(text);
+
     if (this.pending) {
-      await this.followUp(
-        { ...input, text, history: this.history, followUp: this.last },
+      this.followUp = true;
+      await this.speak(
+        valid
+          ? reply.speech
+          : "Vuoi che lo spieghi con un esempio o andiamo avanti?",
         signal
       );
 
       return;
     }
 
-    const direct = exactReply(lesson.item, text) ?? quickCheck(lesson, text);
-
-    if (direct) {
-      this.ports.log("direct");
-    }
-
-    const decision =
-      direct ??
-      (await this.ports.ask({ ...input, text, history: this.history }, signal));
-
-    signal.throwIfAborted();
-
-    this.ports.log(
-      decision.kind,
-      decision.points.length,
-      decision.quote.length
-    );
-
-    if (decision.kind === "unfinished") {
-      this.status("Ti ascolto…");
-
-      return;
-    }
-
-    this.fragment = "";
-    const key = this.aidKey(task);
-
-    const result = resolveTurn(
+    await this.teach(
+      task,
       lesson,
       text,
-      decision,
-      this.ports.storage.getItem(key) === "1"
+      { move, speech: reply.speech },
+      signal
     );
+  };
 
-    if (
-      this.interrupted &&
-      result.advance &&
-      !direct &&
-      !decision.quote.trim()
-    ) {
-      this.ports.log("evidence");
-      await this.resume(signal);
+  private readonly teach = async (
+    task: Task,
+    lesson: Lesson,
+    text: string,
+    reply: Reply,
+    signal: AbortSignal
+  ) => {
+    const key = this.aidKey(task);
+    const { move } = reply;
 
-      return;
-    }
+    const difficulty =
+      move === "hint" || move === "clarify" || move === "probe";
 
-    if (result.reason) {
-      this.ports.log(result.reason);
+    if (difficulty) {
       this.retries += 1;
-
-      if (this.interrupted) {
-        await this.resume(signal);
-      } else if (this.retries === 1) {
-        await this.speak(result.speech, signal);
-      } else {
-        this.ports.log("retry", this.retries);
-        await this.speak(
-          "Possiamo ripartire dalla spiegazione. Di’ ripeti la domanda, oppure salta per proseguire.",
-          signal
-        );
-      }
-
-      return;
     }
 
-    this.retries = 0;
+    const park = move === "park" || (this.retries >= 2 && difficulty);
 
-    if (result.assisted) {
-      this.ports.log("assisted");
-    }
+    const wrap = move === "wrap" && !text.includes("?");
+    const assisted = this.ports.storage.getItem(key) === "1";
 
-    // If playback is interrupted after revealing the answer, a switch to
-    // text (or reload) must not turn it into an independent success.
-    if ((result.assisted || result.advance) && lesson.item) {
+    if (lesson.item && (park || ["hint", "explore", "wrap"].includes(move))) {
       this.ports.storage.setItem(key, "1");
+
+      if (!wrap) {
+        this.ports.log("assisted");
+      }
     }
 
-    this.history = [
-      ...this.history,
-      { teacher: this.lines.teacher, learner: text.slice(-900) },
-    ].slice(-4);
-
-    if (result.advance) {
-      this.pending = () => {
-        this.next(
-          task,
-          lesson.total,
-          result.correct,
-          direct ? "code" : "model"
-        );
-      };
+    if (park || wrap) {
+      this.pending =
+        wrap && lesson.item && !assisted
+          ? this.review(task, lesson, text)
+          : () => {
+              this.next(task, lesson.total, undefined, "model");
+            };
     }
 
-    await this.speak(result.speech, signal);
+    if (park && move !== "park") {
+      this.ports.log("park");
+      await this.speak(
+        `Teniamo a mente questo punto. ${shortExplanation(lesson.expected)}`,
+        signal
+      );
+    } else if (move === "clarify") {
+      await this.speak(`Riproviamo con la domanda. ${lesson.question}`, signal);
+    } else {
+      await this.speak(reply.speech, signal);
+    }
   };
 }

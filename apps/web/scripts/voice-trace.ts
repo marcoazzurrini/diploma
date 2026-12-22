@@ -1,11 +1,19 @@
 import { Schema } from "effect";
 
-import { Batch } from "../src/voice/trace.ts";
+import { SharedBatch } from "../src/voice/trace.ts";
 
-const id = process.argv.slice(2).find((arg) => arg !== "--local");
+const id = process.argv
+  .slice(2)
+  .find((arg) => arg !== "--local" && arg !== "--transcript");
 
 if (id !== undefined && !/^[a-f0-9-]{36}$/u.test(id)) {
   throw new Error("Provide the complete voice session UUID");
+}
+
+const includeText = process.argv.includes("--transcript");
+
+if (includeText && id === undefined) {
+  throw new Error("Specify a session UUID to view shared transcripts");
 }
 
 const filter =
@@ -13,7 +21,7 @@ const filter =
     ? "(SELECT session_id FROM voice_trace ORDER BY created DESC, rowid DESC LIMIT 1)"
     : `'${id}'`;
 
-const sql = `SELECT session_id as id, events FROM voice_trace WHERE created>=unixepoch()-604800 AND session_id=${filter} ORDER BY seq`;
+const sql = `SELECT session_id as id, ${includeText ? "events" : "(SELECT json_group_array(json_remove(value, '$.text')) FROM json_each(voice_trace.events)) AS events"} FROM voice_trace WHERE created>=unixepoch()-604800 AND session_id=${filter} ORDER BY seq`;
 
 const proc = Bun.spawn(
   [
@@ -43,7 +51,7 @@ const rows = Schema.decodeUnknownSync(
         results: Schema.Array(
           Schema.Struct({
             id: Schema.String,
-            events: Schema.fromJsonString(Batch.fields.events),
+            events: Schema.fromJsonString(SharedBatch.fields.events),
           })
         ),
       })
@@ -59,6 +67,6 @@ process.stdout.write(
 
 for (const event of batches.flatMap((batch) => batch.events)) {
   process.stdout.write(
-    `${String(event.ms).padStart(7)}  ${String(event.turn).padStart(4)}  ${event.name.padEnd(17)} ${String(event.value).padStart(6)}  ${event.ref}\n`
+    `${String(event.ms).padStart(7)}  ${String(event.turn).padStart(4)}  ${event.name.padEnd(17)} ${String(event.value).padStart(6)}  ${event.ref}${includeText && event.text !== undefined ? `  ${JSON.stringify(event.text)}` : ""}\n`
   );
 }

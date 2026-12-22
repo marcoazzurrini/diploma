@@ -18,6 +18,12 @@ export const RequestData = Schema.Struct({
   ),
   text: Schema.String,
   followUp: Schema.optionalKey(Schema.String),
+  mode: Schema.optionalKey(Schema.Literals(["open", "dialogue", "assess"])),
+  memory: Schema.optionalKey(Schema.Literals(["new", "review", "relearn"])),
+  last: Schema.optionalKey(Schema.String),
+  previousQuestion: Schema.optionalKey(Schema.String),
+  struggles: Schema.optionalKey(Schema.Int),
+  interrupted: Schema.optionalKey(Schema.Boolean),
 });
 
 export type RequestData = typeof RequestData.Type;
@@ -252,83 +258,6 @@ export const exactReply = (
         points: [],
       }
     : undefined;
-
-const rejectReason = (
-  decision: Decision,
-  missingCore: boolean,
-  unsupported: boolean
-) => {
-  if (decision.kind === "unclear") {
-    return "unclear" as const;
-  }
-
-  if (missingCore) {
-    return "rubric" as const;
-  }
-
-  if (unsupported) {
-    return "evidence" as const;
-  }
-
-  if (
-    (!decision.speech.trim() && decision.kind !== "unfinished") ||
-    decision.speech.length > 700
-  ) {
-    return "invalid" as const;
-  }
-
-  return null;
-};
-
-// Only evidence in this utterance can finish a review. The model cannot select
-// a card, change a due date or waive a required rubric point.
-export const resolveTurn = (
-  lesson: Lesson,
-  text: string,
-  decision: Decision,
-  assisted: boolean
-) => {
-  const { kind, quote, points, speech } = decision;
-  const input = normalizeText(text);
-  const evidence = normalizeText(quote);
-  const judged = kind === "correct" || kind === "incorrect";
-
-  const missingCore =
-    kind === "correct" &&
-    lesson.item?.rubric?.some(
-      (point) => point.core && !points.includes(point.id)
-    ) === true;
-
-  const unsupported =
-    judged &&
-    lesson.item !== undefined &&
-    (!evidence || !` ${input} `.includes(` ${evidence} `));
-
-  const reason = rejectReason(decision, missingCore, unsupported);
-
-  if (reason) {
-    return {
-      speech:
-        reason === "rubric"
-          ? `Resta un punto da chiarire. ${lesson.question}`
-          : lesson.question,
-      advance: false,
-      assisted,
-      correct: undefined,
-      reason,
-    };
-  }
-
-  const guided = assisted || kind === "hint" || kind === "discuss";
-
-  return {
-    speech: kind === "unfinished" ? "" : speech,
-    reason: null,
-    advance: judged,
-    assisted: guided,
-    correct: judged && lesson.item && !guided ? kind === "correct" : undefined,
-  };
-};
 
 export const hintKey = (itemId: ItemId) => `voice.hint:${itemId}`;
 

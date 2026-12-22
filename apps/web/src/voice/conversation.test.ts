@@ -5,8 +5,10 @@ import { CourseId, ItemId, TopicId } from "@diploma/course-format";
 
 import { curriculum } from "../app/courses.ts";
 import { Conversation } from "./conversation.ts";
-import { commandFor, lessonFor, resolveTurn } from "./lesson.ts";
-import type { Decision, RequestData } from "./lesson.ts";
+import { evidenceFor } from "./dialogue.ts";
+import type { Assessment, Reply } from "./dialogue.ts";
+import { commandFor, lessonFor } from "./lesson.ts";
+import type { RequestData } from "./lesson.ts";
 
 const reading = {
   _tag: "Reading",
@@ -20,9 +22,10 @@ const card = {
   itemId: ItemId.make("s00.borghesia.proletariato"),
 } as const;
 
-const verdict: Decision = {
+const verdict: Reply = { move: "wrap", speech: "Esatto." };
+
+const assessment: Assessment = {
   kind: "correct",
-  speech: "Esatto.",
   quote: "industriale",
   points: [],
 };
@@ -63,7 +66,7 @@ test("Every Storia step can be spoken and only owned items can be reviewed", () 
   ).toBeNull();
 });
 
-test("No success on invented quotes, missing core points or assisted answers", () => {
+test("No success on invented quotes or missing core points", () => {
   const lesson = lessonFor({
     ...card,
     step: 0,
@@ -75,18 +78,15 @@ test("No success on invented quotes, missing core points or assisted answers", (
   }
 
   const text = "Un industriale";
-  expect(resolveTurn(lesson, text, verdict, false).advance).toBe(false);
+  expect(evidenceFor(lesson, text, assessment)).toBe("rubric");
 
   const complete = {
-    ...verdict,
+    ...assessment,
     points: lesson.item?.rubric?.map((point) => point.id) ?? [],
   };
 
-  expect(resolveTurn(lesson, "Non ricordo", complete, false).advance).toBe(
-    false
-  );
-  expect(resolveTurn(lesson, text, complete, true).correct).toBeUndefined();
-  expect(resolveTurn(lesson, text, complete, false).correct).toBe(true);
+  expect(evidenceFor(lesson, "Non ricordo", complete)).toBe("evidence");
+  expect(evidenceFor(lesson, text, complete)).toBe("correct");
 });
 
 test("Commands are whole utterances, not keywords in a historical answer", () => {
@@ -96,7 +96,13 @@ test("Commands are whole utterances, not keywords in a historical answer", () =>
   expect(commandFor("Aspetta…")).toBe("wait");
 });
 
-const setup = (ask: (data: RequestData) => Decision | Promise<Decision>) => {
+const setup = (
+  ask: (data: RequestData) => Reply | Promise<Reply>,
+  assess: (data: RequestData) => Assessment | Promise<Assessment> = () =>
+    assessment,
+  open?: (data: RequestData) => Reply,
+  say?: (text: string) => Promise<void>
+) => {
   const memory = new Map<string, string>();
   const events: LearnerEvent[] = [];
   const spoken: string[] = [];
@@ -126,11 +132,19 @@ const setup = (ask: (data: RequestData) => Decision | Promise<Decision>) => {
       events.push(...batch);
     },
     hear: async (blob) => await blob.text(),
-    ask: async (data) => await ask(data),
+    record: (batch) => {
+      events.push(...batch);
+    },
+    memory: () => "review",
+    assess: async (data) => await assess(data),
+    ask: async (data) =>
+      data.mode === "open"
+        ? (open?.(data) ?? { move: "ask", speech: "" })
+        : await ask(data),
     say: async (text) => {
       spoken.push(text);
 
-      await Promise.resolve();
+      await say?.(text);
     },
   });
 
@@ -144,7 +158,7 @@ const setup = (ask: (data: RequestData) => Decision | Promise<Decision>) => {
   return { controller, events, memory, send, spoken, states };
 };
 
-test("A short independent spoken recall writes one existing FSRS event without calling the model", async () => {
+test("A short independent spoken recall writes one existing FSRS event without asking for a model verdict", async () => {
   const { controller, events, send } = setup(() => {
     throw new Error("unexpected model");
   });
@@ -165,7 +179,7 @@ test("A short independent spoken recall writes one existing FSRS event without c
 test("Hints survive resume and cannot yield independent credit", async () => {
   const { controller, events, send, memory } = setup(() => ({
     ...verdict,
-    kind: "hint",
+    move: "hint",
     speech: "Pensa al salario.",
   }));
 
@@ -180,7 +194,7 @@ test("Hints survive resume and cannot yield independent credit", async () => {
 });
 
 test("An interrupted request cannot advance, and the next fragment completes the thought", async () => {
-  const deferred = Promise.withResolvers<Decision>();
+  const deferred = Promise.withResolvers<Reply>();
   const prompts: string[] = [];
 
   const { controller, events, send, memory, spoken } = setup(async (data) => {
@@ -208,7 +222,7 @@ test("An interrupted request cannot advance, and the next fragment completes the
 test("Discussion, thinking and repetition stay on the same step. Only a completed reading logs exposure", async () => {
   const { controller, events, send, memory } = setup(() => ({
     ...verdict,
-    kind: "discuss",
+    move: "explore",
     speech: "Ripensiamo al voto.",
   }));
 
@@ -226,12 +240,10 @@ test("Discussion, thinking and repetition stay on the same step. Only a complete
 });
 
 test("A completed wrong answer schedules review, but an acknowledgement never does", async () => {
-  const { controller, events, send } = setup((data) => ({
-    ...verdict,
-    kind: "incorrect",
-    quote: data.text,
-    speech: "Era il proletariato.",
-  }));
+  const { controller, events, send } = setup(
+    () => ({ ...verdict, speech: "Era il proletariato." }),
+    (data) => ({ ...assessment, kind: "incorrect", quote: data.text })
+  );
 
   controller.begin(card);
   await send("Ah sì");
@@ -249,7 +261,7 @@ test("A completed wrong answer schedules review, but an acknowledgement never do
 test("An unfinished thought gets more time and no premature feedback", async () => {
   const { controller, send, events, spoken, states } = setup((data) =>
     data.text === "Direi un"
-      ? { ...verdict, kind: "unfinished", speech: "" }
+      ? { ...verdict, move: "wait", speech: "" }
       : verdict
   );
 
@@ -311,7 +323,7 @@ test("Empty noise, acknowledgments and throat clearing cannot advance a lesson",
 test("A teacher clarification stays anchored and 'repeat the question' recovers the original", async () => {
   const { controller, events, send, spoken } = setup(() => ({
     ...verdict,
-    kind: "discuss",
+    move: "explore",
     speech: "Il voto dipendeva dal reddito.",
   }));
 
@@ -389,7 +401,7 @@ test("when a live commit fails, the same turn is recovered from the clip", async
   expect(events[0]).toMatchObject({ correct: true });
 });
 
-test("the doctor's question accepts the name of the movement in either language without a model call", async () => {
+test("the doctor's question accepts the name of the movement in either language without a model verdict", async () => {
   const { controller, memory, send, states } = setup(() => {
     throw new Error("Unexpected tutor call");
   });
@@ -449,3 +461,214 @@ test("a second script mismatch cannot submit a grade or advance the lesson", asy
   expect(memory.get("guide.v2:s00.borghesia")).toBe("2");
   expect(events).toHaveLength(0);
 });
+
+const liberismo = { ...card, itemId: ItemId.make("s00.borghesia.liberismo") };
+
+test("Liberismo can move on even if the assessor quotes the previous proletariato answer", async () => {
+  const requests: RequestData[] = [];
+
+  const { controller, events, states, spoken, send } = setup(
+    (data) => {
+      requests.push(data);
+
+      return {
+        move: "wrap",
+        speech: "Il liberismo difende il libero scambio.",
+      };
+    },
+    (data) => {
+      requests.push(data);
+
+      return { ...assessment, quote: "il proletariato" };
+    }
+  );
+
+  controller.begin(card);
+  await send("Il proletariato.");
+  controller.begin(liberismo);
+  await send("Credo proprio che si chiami liberismo.");
+  controller.close();
+  expect(requests.map((request) => request.mode)).toEqual([
+    "dialogue",
+    "assess",
+  ]);
+  expect(
+    requests.every(
+      (request) =>
+        request.history.length === 0 && request.itemId === liberismo.itemId
+    )
+  ).toBe(true);
+  expect(states).toContain("evidence");
+  expect(states.filter((state) => state === "finish")).toHaveLength(2);
+  expect(events).toHaveLength(1);
+  expect(spoken.at(-1)).toBe("Il liberismo difende il libero scambio.");
+});
+
+test("An interrupted correction can be discussed without regrading or leaving the topic", async () => {
+  const blocked = Promise.withResolvers<undefined>();
+  const prompts: RequestData[] = [];
+
+  const { controller, events, send, spoken } = setup(
+    (data) => {
+      prompts.push(data);
+
+      return {
+        move: "explore",
+        speech: "I sindacati trattano sui salari. Vuoi continuare?",
+      };
+    },
+    undefined,
+    undefined,
+    async (line) => {
+      if (line.startsWith("Esatto")) {
+        await blocked.promise;
+      }
+    }
+  );
+
+  controller.begin({ ...card, itemId: ItemId.make("s00.borghesia.sindacati") });
+  await send("Sindacati");
+  await send("E la questione sociale?");
+  expect(prompts[0]?.followUp).toContain("Sindacati");
+  expect(events).toHaveLength(0);
+  blocked.resolve(undefined);
+  await send("Continua");
+  expect(events).toHaveLength(1);
+  controller.begin({ ...card, itemId: ItemId.make("s00.borghesia.societa") });
+  await send("Cosa intendi per valore?");
+  expect(prompts.at(-1)?.history).toHaveLength(0);
+  expect(prompts.at(-1)?.followUp).toBeUndefined();
+  expect(spoken.at(-1)).toContain("trattano");
+  controller.close();
+});
+
+test("Late independent evidence stays with the original item and cannot delay the conversation", async () => {
+  const grade = Promise.withResolvers<Assessment>();
+
+  const { controller, events, send, states } = setup(
+    () => verdict,
+    async () => await grade.promise
+  );
+
+  controller.begin(liberismo);
+  await send("Direi il liberismo.");
+  expect(states).toContain("finish");
+  expect(events).toHaveLength(0);
+  controller.begin(card);
+  grade.resolve({ ...assessment, quote: "il liberismo" });
+  await Bun.sleep(0);
+  expect(events).toHaveLength(1);
+  expect(events[0]).toMatchObject({ itemId: liberismo.itemId, correct: true });
+  controller.close();
+});
+
+test("Two unhelpful moves teach and move on without narrating the model or recording a failure", async () => {
+  const { controller, events, send, states, spoken } = setup(() => ({
+    move: "wrap",
+    speech: "Lo studente sta chiedendo chiarimento sulla domanda.",
+  }));
+
+  controller.begin(liberismo);
+  await send("Non ricordo");
+  await send("Non riesco a capirlo");
+  expect(spoken.join(" ")).not.toContain("Lo studente");
+  expect(spoken.at(-1)).toContain("Liberismo");
+  expect(states).toContain("park");
+  expect(states).toContain("finish");
+  expect(events).toHaveLength(0);
+  controller.close();
+});
+
+test("The tutor can probe an idea in context, while the assessor receives only the final attempt", async () => {
+  const calls: RequestData[] = [];
+
+  const { controller, events, send, spoken } = setup(
+    (data) => {
+      calls.push(data);
+
+      return data.history.length
+        ? verdict
+        : { move: "probe", speech: "Come chiameresti questa dottrina?" };
+    },
+    (data) => {
+      calls.push(data);
+
+      return { ...assessment, quote: "Liberismo" };
+    },
+    (data) => {
+      calls.push(data);
+
+      return {
+        move: "ask",
+        speech:
+          "Quale dottrina vuole ridurre gli interventi dello Stato in economia?",
+      };
+    }
+  );
+
+  controller.begin(liberismo);
+  await send("Ha a che fare con il commercio.");
+  await send("Liberismo.");
+  expect(spoken[0]).toBe(
+    "Quale dottrina vuole ridurre gli interventi dello Stato in economia?"
+  );
+  expect(calls[0]?.memory).toBe("review");
+  expect(calls[2]?.history[0]?.learner).toContain("commercio");
+  expect(calls[3]).toMatchObject({
+    mode: "assess",
+    history: [],
+    text: "Liberismo.",
+  });
+  expect(events[0]).toMatchObject({ correct: true, grader: "model" });
+  controller.close();
+});
+
+test("A silent assessor failure cannot interrupt playback or turn into an FSRS event", async () => {
+  const { controller, events, send, states, spoken } = setup(
+    () => verdict,
+    () => {
+      throw new Error("offline");
+    }
+  );
+
+  controller.begin(card);
+  await send("Si chiamava proletariato");
+  expect(spoken.at(-1)).toBe("Esatto.");
+  expect(states).toContain("no-credit");
+  expect(states).toContain("finish");
+  expect(events).toHaveLength(0);
+  controller.close();
+});
+
+test("A prepared opening that gives away an accepted synonym falls back to the original question", async () => {
+  const { controller, states, spoken } = setup(
+    () => verdict,
+    undefined,
+    () => ({ move: "ask", speech: "Quale dottrina difende il libero scambio?" })
+  );
+
+  controller.begin(liberismo);
+  await Bun.sleep(0);
+  controller.close();
+  expect(states).toContain("opening-fallback");
+  expect(spoken.at(0)).toBe(lessonFor({ ...liberismo, step: 0 })?.question);
+});
+
+test("An abandoned fragment gets one nudge, keeps the thought and earns no credit", async () => {
+  const calls: string[] = [];
+
+  const { controller, spoken, events, send } = setup((data) => {
+    calls.push(data.text);
+
+    return calls.length === 1 ? { move: "wait", speech: "" } : verdict;
+  });
+
+  controller.begin(reading);
+  await send("Direi un");
+  await Bun.sleep(5700);
+  expect(spoken.at(-1)).toContain("finire il pensiero");
+  await send("industriale");
+  controller.close();
+  expect(calls.at(-1)).toBe("Direi un industriale");
+  expect(events).toHaveLength(0);
+}, 8000);

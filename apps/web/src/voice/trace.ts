@@ -1,9 +1,17 @@
 import { Schema } from "effect";
 
-// Telemetry is an allowlist. The local export can include exact turns, but
-// there is deliberately no field for free-form text in the remote contract.
+// Normal diagnostics accept numeric metadata only.
 const names = [
   "open",
+  "opening-fallback",
+  "ask",
+  "probe",
+  "explore",
+  "clarify",
+  "wrap",
+  "park",
+  "recognized",
+  "assess",
   "close",
   "error",
   "step",
@@ -66,19 +74,58 @@ const names = [
 
 export type Name = (typeof names)[number];
 
+const eventFields = {
+  seq: Schema.Int,
+  ms: Schema.Int,
+  turn: Schema.Int,
+  name: Schema.Literals(names),
+  value: Schema.Int,
+  ref: Schema.Int,
+};
+
 export const Batch = Schema.Struct({
   id: Schema.String,
+  events: Schema.Array(Schema.Struct(eventFields)),
+});
+
+export const SharedBatch = Schema.Struct({
+  id: Schema.String,
   events: Schema.Array(
-    Schema.Struct({
-      seq: Schema.Int,
-      ms: Schema.Int,
-      turn: Schema.Int,
-      name: Schema.Literals(names),
-      value: Schema.Int,
-      ref: Schema.Int,
-    })
+    Schema.Struct({ ...eventFields, text: Schema.optionalKey(Schema.String) })
   ),
 });
+
+const sharedNames = new Set<Name>([
+  "speak",
+  "resume",
+  "recognized",
+  "script-mismatch",
+  "step",
+]);
+
+export const decodeTrace = (body: string, shared: boolean) => {
+  const decoded = shared
+    ? Schema.decodeUnknownOption(Schema.fromJsonString(SharedBatch))(body)
+    : Schema.decodeUnknownOption(Schema.fromJsonString(Batch))(body);
+
+  if (decoded._tag === "None") {
+    return null;
+  }
+
+  const batch: typeof SharedBatch.Type = decoded.value;
+
+  if (
+    batch.events.some(
+      (event) =>
+        event.text !== undefined &&
+        (!sharedNames.has(event.name) || event.text.length > 3500)
+    )
+  ) {
+    return null;
+  }
+
+  return batch;
+};
 
 export type Batch = typeof Batch.Type;
 
@@ -91,11 +138,12 @@ export type Log = (
   localText?: string
 ) => void;
 
-export const voiceTrace = () => {
+export const voiceTrace = (sharedBy?: string) => {
   const id = crypto.randomUUID();
   const start = performance.now();
   const details: { entry: Entry; text?: string }[] = [];
-  let pending: Entry[] = [];
+  let pending: (typeof SharedBatch.Type.events)[number][] = [];
+  let bytes = 0;
   let seq = 0;
   let turn = 0;
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -111,10 +159,18 @@ export const voiceTrace = () => {
 
     const body = JSON.stringify({ id, events: pending });
     pending = [];
+    bytes = 0;
     void fetch("/api/voice-trace", {
       method: "POST",
       body,
-      headers: { "x-diploma-speech": "1" },
+      headers:
+        sharedBy === undefined
+          ? { "x-diploma-speech": "1" }
+          : {
+              "x-diploma-speech": "1",
+              "x-diploma-transcript": "1",
+              "x-diploma-owner": sharedBy,
+            },
       keepalive: true,
     }).catch(() => {
       /* Best effort only. */
@@ -147,7 +203,19 @@ export const voiceTrace = () => {
       details.shift();
     }
 
-    pending.push(entry);
+    const remote =
+      sharedBy !== undefined && text !== undefined && sharedNames.has(name)
+        ? { ...entry, text: text.slice(0, 3500) }
+        : entry;
+
+    const size = new TextEncoder().encode(JSON.stringify(remote)).length + 1;
+
+    if (bytes + size > (sharedBy === undefined ? 7900 : 31_000)) {
+      flush();
+    }
+
+    bytes += size;
+    pending.push(remote);
 
     if (pending.length >= 40) {
       flush();
@@ -178,7 +246,7 @@ export const voiceTrace = () => {
     }, 1000);
   };
 
-  return { log, id, close, download };
+  return { log, id, close, download, shared: Boolean(sharedBy) };
 };
 
 export type Trace = ReturnType<typeof voiceTrace>;

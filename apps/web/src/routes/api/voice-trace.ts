@@ -1,11 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { env } from "cloudflare:workers";
-import { Schema } from "effect";
 
 import { userIdOf } from "../../server/auth.ts";
-import { Batch } from "../../voice/trace.ts";
-
-const decode = Schema.decodeUnknownOption(Schema.fromJsonString(Batch));
+import { decodeTrace } from "../../voice/trace.ts";
 
 const record = async (request: Request) => {
   if (request.headers.get("x-diploma-speech") !== "1") {
@@ -18,19 +15,25 @@ const record = async (request: Request) => {
     return new Response(null, { status: 401 });
   }
 
+  const shared = request.headers.get("x-diploma-transcript") === "1";
+
+  if (shared && request.headers.get("x-diploma-owner") !== owner) {
+    return new Response(null, { status: 403 });
+  }
+
   const bytes = Number(request.headers.get("content-length"));
 
-  if (!bytes || bytes > 8192) {
+  if (!bytes || bytes > (shared ? 32_000 : 8192)) {
     return new Response(null, { status: 413 });
   }
 
-  const decoded = decode(await request.text());
+  const decoded = decodeTrace(await request.text(), shared);
 
-  if (decoded._tag === "None") {
+  if (!decoded) {
     return new Response(null, { status: 400 });
   }
 
-  const { id, events } = decoded.value;
+  const { id, events } = decoded;
   const first = events.at(0);
 
   if (!first || events.length > 40 || !/^[a-f0-9-]{36}$/u.test(id)) {
