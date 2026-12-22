@@ -7,7 +7,7 @@ import * as stylex from "@stylexjs/stylex";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { courses, curriculum } from "../app/courses.ts";
-import { formatPercent } from "../app/format.ts";
+import { formatExamDay, formatPercent } from "../app/format.ts";
 import { useLearner } from "../app/learner.ts";
 import type { Learner } from "../app/learner.ts";
 import { CourseIcon } from "../components/course-icon.tsx";
@@ -113,6 +113,12 @@ const CourseCard = ({ course, learner, now }: CourseCardProps) => {
         </Text>
         <Text variant="title">{formatPercent(share)}</Text>
       </div>
+      {course.exams.map((exam) => (
+        <div key={exam.id} {...stylex.props(styles.row)}>
+          <span {...stylex.props(styles.rowLabel)}>{exam.title}</span>
+          <time dateTime={exam.date}>{formatExamDay(exam.date)}</time>
+        </div>
+      ))}
       <div aria-hidden {...stylex.props(styles.bar)}>
         <div
           {...stylex.props(

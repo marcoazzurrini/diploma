@@ -2851,6 +2851,19 @@
      }
     },
     {
+     "id": "8RgDJ",
+     "type": "text",
+     "name": "Type/Lesson",
+     "component": true,
+     "text": "Un operaio pagato a giornata perde il salario se si ferma. Versando piccole quote in una cassa comune, i lavoratori possono aiutare chi si ammala. È una prima forma di solidarietà organizzata.",
+     "style": {
+      "fontFamily": "var(--font-sans)",
+      "fontSize": "clamp(19px, 16px + .46vw, 24px)",
+      "lineHeight": 1.62,
+      "color": "var(--fg-body)"
+     }
+    },
+    {
      "id": "GUpMs",
      "type": "text",
      "name": "Type/Body",

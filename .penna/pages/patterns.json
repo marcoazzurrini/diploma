@@ -1461,7 +1461,7 @@
          "id": "CHKFd",
          "type": "ref",
          "ref": "UV4nZ",
-         "text": "New material arrives in short blocks: a few paragraphs, one key idea, one check question. The check turns reading into recall straight away.",
+         "text": "One short explanation and one question share the same reading column. A choice opens the next step immediately.",
          "name": "Type/Reading"
         }
        ],
@@ -1502,7 +1502,7 @@
           {
            "id": "X7kAA",
            "type": "text",
-           "text": "A block is at most ~150 words of Reading text before a check.",
+           "text": "Use Inter at 19–24 px with 1.62 line spacing. Keep the column within 864 px.",
            "style": {
             "flex": 1,
             "fontSize": 15,
@@ -1534,7 +1534,7 @@
           {
            "id": "a5SBQ",
            "type": "text",
-           "text": "Key terms in bold, once, where they are defined. No italics for emphasis.",
+           "text": "Place the speaker beside the title. Keep its position when playback starts.",
            "style": {
             "flex": 1,
             "fontSize": 15,
@@ -1566,7 +1566,7 @@
           {
            "id": "Hfj4k",
            "type": "text",
-           "text": "One callout per block at most: the idea to remember or a common trap.",
+           "text": "Show two large choices under the question. Stack them on narrow screens.",
            "style": {
             "flex": 1,
             "fontSize": 15,
@@ -1598,7 +1598,7 @@
           {
            "id": "2mghB",
            "type": "text",
-           "text": "Dates and names that matter become flashcards automatically (marked with a dotted underline).",
+           "text": "Carry the explanation into the next step. Leave it visible until the learner moves on.",
            "style": {
             "flex": 1,
             "fontSize": 15,
@@ -1630,7 +1630,7 @@
           {
            "id": "ZYGjn",
            "type": "text",
-           "text": "The check is answered before the solution is shown, with Conferma or Non lo so.",
+           "text": "Mostrami reveals the reasoning. Indietro returns to the previous step.",
            "style": {
             "flex": 1,
             "fontSize": 15,
@@ -1662,7 +1662,7 @@
           {
            "id": "GaaVQ",
            "type": "text",
-           "text": "Continua is disabled until the check is attempted.",
+           "text": "Keep manual progression for reading and worked examples without a choice.",
            "style": {
             "flex": 1,
             "fontSize": 15,
@@ -1692,233 +1692,333 @@
      },
      "children": [
       {
-       "id": "2adHi",
+       "id": "WNrUM",
        "type": "frame",
-       "class": "flex justify-center",
+       "name": "Studio guidato",
+       "style": {
+        "display": "flex",
+        "alignItems": "center",
+        "justifyContent": "center"
+       },
        "children": [
         {
-         "id": "5GBgg",
+         "id": "GHxga",
          "type": "frame",
-         "class": "flex flex-col gap-6",
+         "name": "Percorso",
          "style": {
-          "width": 760,
-          "padding": "40px 48px",
-          "borderRadius": "var(--r-lg)",
-          "background": "var(--bg)",
-          "boxShadow": "var(--shadow-ring), var(--shadow-1)"
+          "fontFamily": "var(--font-sans)",
+          "fontSize": "clamp(19px, 16px + .46vw, 24px)",
+          "lineHeight": 1.62,
+          "color": "var(--fg-body)",
+          "width": "100%",
+          "maxWidth": 864
          },
          "children": [
           {
-           "id": "n2XLm",
+           "id": "emihj",
            "type": "frame",
-           "class": "flex items-center justify-between",
+           "name": "Esito",
+           "style": {},
            "children": [
             {
-             "id": "nZ69E",
-             "type": "ref",
-             "ref": "FzvNp",
-             "overrides": {
-              "Label": {
-               "text": "Blocco 2 di 5"
-              }
-             },
-             "name": "Tag"
-            },
-            {
-             "id": "RhSg2",
-             "type": "text",
-             "text": "≈ 4 min",
-             "style": {
-              "fontSize": 13,
-              "color": "var(--fg-muted)"
-             },
-             "name": "≈ 4 min"
-            }
-           ],
-           "name": "Frame"
-          },
-          {
-           "id": "hExMQ",
-           "type": "ref",
-           "ref": "MqwzG",
-           "text": "L'Italia dalla neutralità all'intervento",
-           "name": "Type/H2"
-          },
-          {
-           "id": "fEUYS",
-           "type": "text",
-           "spans": [
-            {
-             "text": "Nel 1914 l'Italia era legata ad Austria e Germania dalla "
-            },
-            {
-             "text": "Triplice Alleanza",
-             "style": {
-              "fontWeight": 600
-             }
-            },
-            {
-             "text": ", ma il patto era difensivo. Il governo dichiarò la neutralità. Nei mesi seguenti il Paese si divise tra "
-            },
-            {
-             "text": "neutralisti",
-             "style": {
-              "fontWeight": 600
-             }
-            },
-            {
-             "text": " (giolittiani, socialisti, cattolici) e "
-            },
-            {
-             "text": "interventisti",
-             "style": {
-              "fontWeight": 600
-             }
-            },
-            {
-             "text": " (nazionalisti, irredentisti, Mussolini). Il "
-            },
-            {
-             "text": "26 aprile 1915",
-             "style": {
-              "textDecoration": "underline dotted",
-              "textUnderlineOffset": 4
-             }
-            },
-            {
-             "text": " il governo firmò in segreto il Patto di Londra."
-            }
-           ],
-           "style": {
-            "fontSize": 18,
-            "lineHeight": "30px",
-            "color": "var(--fg-body)"
-           },
-           "name": "Nel 1914 l'Italia era l…"
-          },
-          {
-           "id": "vyRkQ",
-           "type": "ref",
-           "ref": "jhxQh",
-           "style": {
-            "width": "100%"
-           },
-           "overrides": {
-            "Text": {
-             "text": "All'orale: neutralità e intervento si spiegano con il Patto di Londra, non con un \"cambio di alleanza\" improvviso."
-            }
-           },
-           "name": "Callout"
-          },
-          {
-           "id": "pnvdq",
-           "type": "frame",
-           "class": "flex flex-col gap-4",
-           "style": {
-            "paddingTop": 24,
-            "borderTop": "1px solid var(--border)"
-           },
-           "children": [
-            {
-             "id": "rpwUZ",
+             "id": "GPts9",
              "type": "frame",
-             "class": "flex items-center gap-2",
+             "name": "Passaggio 1",
+             "style": {
+              "gap": 22,
+              "display": "flex",
+              "flexDirection": "column"
+             },
              "children": [
               {
-               "id": "9z3EP",
-               "type": "icon",
-               "icon": "circle-help",
+               "id": "vjQ4C",
+               "type": "frame",
+               "name": "Titolo e voce",
                "style": {
-                "width": 20,
-                "height": 20,
-                "flexShrink": 0,
-                "color": "var(--accent-text)"
+                "display": "flex",
+                "alignItems": "center",
+                "justifyContent": "space-between",
+                "gap": 16
                },
-               "name": "circle-help"
-              },
-              {
-               "id": "DvDJV",
-               "type": "text",
-               "text": "Verifica",
-               "style": {
-                "fontSize": 15,
-                "fontWeight": 600,
-                "color": "var(--accent-text)"
-               },
-               "name": "Verifica"
-              }
-             ],
-             "name": "Frame"
-            },
-            {
-             "id": "6WLyj",
-             "type": "text",
-             "text": "Perché la Triplice Alleanza non obbligava l'Italia a entrare in guerra nel 1914?",
-             "style": {
-              "fontSize": 18,
-              "lineHeight": "28px",
-              "fontWeight": 600
-             },
-             "name": "Perché la Triplice Alle…"
-            },
-            {
-             "id": "RbczR",
-             "type": "ref",
-             "ref": "aa82u",
-             "style": {
-              "width": "100%"
-             },
-             "overrides": {
-              "Label": {
-               "hidden": true
-              },
-              "Help": {
-               "hidden": true
-              }
-             },
-             "name": "Input"
-            },
-            {
-             "id": "CSPWJ",
-             "type": "frame",
-             "class": "flex justify-between items-center",
-             "children": [
-              {
-               "id": "4vWYi",
-               "type": "ref",
-               "ref": "iX7yE",
-               "overrides": {
-                "Icon": {
-                 "hidden": true
+               "children": [
+                {
+                 "id": "S36xR",
+                 "type": "text",
+                 "text": "La società borghese e il movimento operaio",
+                 "style": {
+                  "fontSize": 17,
+                  "fontWeight": 500,
+                  "lineHeight": 1.45
+                 },
+                 "name": "La società borghese e i…"
                 },
-                "Label": {
-                 "text": "Non lo so"
+                {
+                 "id": "VWWAE",
+                 "type": "frame",
+                 "name": "Ascolta",
+                 "style": {
+                  "display": "flex",
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "width": 48,
+                  "height": 48,
+                  "flexShrink": 0,
+                  "borderRadius": 48,
+                  "background": "var(--bg-active)",
+                  "color": "var(--fg)"
+                 },
+                 "children": [
+                  {
+                   "id": "hTrGu",
+                   "type": "frame",
+                   "class": "group-data-[state=playing]/audio:hidden",
+                   "children": [
+                    {
+                     "id": "wgjGP",
+                     "type": "icon",
+                     "icon": "volume-2",
+                     "style": {
+                      "width": 24,
+                      "height": 24,
+                      "flexShrink": 0
+                     },
+                     "name": "volume-2"
+                    }
+                   ],
+                   "name": "Frame"
+                  },
+                  {
+                   "id": "gHRSu",
+                   "type": "frame",
+                   "class": "hidden group-data-[state=playing]/audio:block",
+                   "children": [
+                    {
+                     "id": "wpq26",
+                     "type": "icon",
+                     "icon": "square",
+                     "style": {
+                      "width": 20,
+                      "height": 20,
+                      "flexShrink": 0
+                     },
+                     "name": "square"
+                    }
+                   ],
+                   "name": "Frame"
+                  }
+                 ],
+                 "class": "group/audio cursor-pointer",
+                 "state": "idle",
+                 "on": {
+                  "click": [
+                   {
+                    "toggle": "playing"
+                   }
+                  ]
+                 }
                 }
-               },
-               "name": "Button/Ghost"
+               ]
               },
               {
-               "id": "Pe5S9",
-               "type": "ref",
-               "ref": "NEd7X",
-               "overrides": {
-                "Label": {
-                 "text": "Conferma"
-                }
+               "id": "Rkvsw",
+               "type": "text",
+               "text": "Chi può permettersi di ammalarsi?",
+               "style": {
+                "fontSize": "clamp(26.4px,19.2px + 1.25vw,40px)",
+                "lineHeight": 1.25,
+                "fontWeight": 600,
+                "color": "var(--fg)",
+                "textWrap": "balance"
                },
-               "name": "Button/Primary"
+               "name": "Chi può permettersi di …"
+              },
+              {
+               "id": "3dhzY",
+               "type": "ref",
+               "ref": "8RgDJ",
+               "text": "Un operaio pagato a giornata perde il salario se si ferma. Versando piccole quote in una cassa comune, i lavoratori possono aiutare chi si ammala. È una prima forma di solidarietà organizzata.",
+               "name": "Type/Lesson"
+              },
+              {
+               "id": "3ez4N",
+               "type": "ref",
+               "ref": "8RgDJ",
+               "text": "Nell’Europa del secondo Ottocento un industriale possiede la fabbrica. Un operaio riceve un salario per il suo lavoro. Il primo appartiene alla borghesia, il secondo al proletariato.",
+               "name": "Type/Lesson"
+              },
+              {
+               "id": "buAzk",
+               "type": "frame",
+               "name": "Verifica",
+               "style": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": 16,
+                "borderTop": "1px solid var(--border-strong)",
+                "paddingTop": 22
+               },
+               "children": [
+                {
+                 "id": "tHPdL",
+                 "type": "text",
+                 "text": "Per votare serve ricchezza. Chi ha più probabilità di poter votare?",
+                 "style": {
+                  "fontWeight": 600,
+                  "lineHeight": 1.45,
+                  "color": "var(--fg)"
+                 },
+                 "name": "Per votare serve ricche…"
+                },
+                {
+                 "id": "vRe3F",
+                 "type": "frame",
+                 "name": "Scelte",
+                 "style": {
+                  "display": "flex",
+                  "alignItems": "center",
+                  "flexWrap": "wrap",
+                  "gap": 12
+                 },
+                 "children": [
+                  {
+                   "id": "euRqK",
+                   "type": "frame",
+                   "name": "Un industriale",
+                   "style": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "flex": "1 1 272px",
+                    "background": "var(--bg-muted)",
+                    "borderRadius": 12,
+                    "boxShadow": "inset 0 0 0 1px var(--border-strong)",
+                    "padding": "16px 20px",
+                    "gap": 14,
+                    "fontWeight": 500,
+                    "lineHeight": 1.45,
+                    "color": "var(--fg)"
+                   },
+                   "children": [
+                    {
+                     "id": "898WT",
+                     "type": "frame",
+                     "name": "Lettera",
+                     "style": {
+                      "display": "flex",
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "width": 32,
+                      "height": 32,
+                      "flexShrink": 0,
+                      "fontWeight": 600,
+                      "fontSize": 16,
+                      "borderRadius": 8,
+                      "background": "var(--bg-active)"
+                     },
+                     "children": [
+                      {
+                       "id": "RGmQt",
+                       "type": "text",
+                       "text": "A",
+                       "name": "A"
+                      }
+                     ]
+                    },
+                    {
+                     "id": "raA86",
+                     "type": "text",
+                     "text": "Un industriale",
+                     "name": "Un industriale"
+                    }
+                   ]
+                  },
+                  {
+                   "id": "9qWcC",
+                   "type": "frame",
+                   "name": "Un operaio salariato",
+                   "style": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "flex": "1 1 272px",
+                    "background": "var(--bg-muted)",
+                    "borderRadius": 12,
+                    "boxShadow": "inset 0 0 0 1px var(--border-strong)",
+                    "padding": "16px 20px",
+                    "gap": 14,
+                    "fontWeight": 500,
+                    "lineHeight": 1.45,
+                    "color": "var(--fg)"
+                   },
+                   "children": [
+                    {
+                     "id": "WwzAF",
+                     "type": "frame",
+                     "name": "Lettera",
+                     "style": {
+                      "display": "flex",
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "width": 32,
+                      "height": 32,
+                      "flexShrink": 0,
+                      "fontWeight": 600,
+                      "fontSize": 16,
+                      "borderRadius": 8,
+                      "background": "var(--bg-active)"
+                     },
+                     "children": [
+                      {
+                       "id": "7LAgR",
+                       "type": "text",
+                       "text": "B",
+                       "name": "B"
+                      }
+                     ]
+                    },
+                    {
+                     "id": "fiFkD",
+                     "type": "text",
+                     "text": "Un operaio salariato",
+                     "name": "Un operaio salariato"
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "id": "cGhUb",
+               "type": "frame",
+               "name": "Aiuti",
+               "style": {
+                "display": "flex",
+                "alignItems": "center",
+                "gap": 32,
+                "padding": "6px 10px",
+                "color": "var(--fg-muted)",
+                "fontSize": 15,
+                "fontWeight": 500
+               },
+               "children": [
+                {
+                 "id": "xYeiB",
+                 "type": "text",
+                 "text": "Mostrami",
+                 "name": "Mostrami"
+                }
+               ]
               }
-             ],
-             "name": "Frame"
+             ]
             }
            ],
-           "name": "Frame"
+           "class": "group/result",
+           "state": "none"
           }
          ],
-         "name": "Frame"
+         "class": "group/path",
+         "state": "step0"
         }
-       ],
-       "name": "Frame"
+       ]
       }
      ]
     }

@@ -1,14 +1,62 @@
 import type { Topic } from "@diploma/course-format";
 import { caseFor, turnsFor } from "@diploma/courses";
-import { Button, Text, Callout } from "@diploma/ui";
+import { Button, Text } from "@diploma/ui";
+import { color, radius } from "@diploma/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { ownerKey } from "../app/account.ts";
 import { Blocks } from "./blocks.tsx";
 import { Speech } from "./speech.tsx";
+import { study } from "./study.stylex.ts";
 
 const styles = stylex.create({
+  question: {
+    display: "grid",
+    gap: 16,
+  },
+  prompt: { fontWeight: 600, lineHeight: 1.45, color: color.fg },
+  choice: {
+    flex: "1 1 17rem",
+    whiteSpace: "normal",
+    textAlign: "start",
+    justifyContent: "flex-start",
+    fontSize: "inherit",
+    lineHeight: 1.45,
+    borderRadius: radius.lg,
+    paddingBlock: 16,
+    paddingInline: 20,
+    boxShadow: `inset 0 0 0 1px ${color.borderStrong}`,
+    overflowWrap: "anywhere",
+  },
+  letter: {
+    fontSize: "1rem",
+    fontWeight: 600,
+    backgroundColor: color.bgActive,
+    display: "grid",
+    placeItems: "center",
+    borderRadius: radius.md,
+    inlineSize: 32,
+    blockSize: 32,
+    flexShrink: 0,
+    marginInlineEnd: 6,
+  },
+  result: {
+    paddingInline: 20,
+    paddingBlock: 14,
+    backgroundColor: color.accentSubtle,
+    borderRadius: radius.lg,
+    color: color.fgBody,
+    fontSize: "clamp(1.1875rem, 1rem + 0.46vw, 1.5rem)",
+    lineHeight: 1.55,
+  },
+  correct: { backgroundColor: color.successSubtle },
+  final: {
+    alignSelf: "center",
+    inlineSize: "min(54rem, 100%)",
+    marginBlockEnd: 22,
+    boxSizing: "border-box",
+  },
   prediction: { display: "flex", flexDirection: "column", gap: 8 },
   field: {
     fontSize: 18,
@@ -18,10 +66,9 @@ const styles = stylex.create({
     boxSizing: "border-box",
   },
   page: {
-    display: "flex",
-    flexDirection: "column",
-    gap: 22,
-    maxWidth: 680,
+    fontSize: "clamp(1.1875rem, 1rem + 0.46vw, 1.5rem)",
+    lineHeight: 1.55,
+    color: color.fgBody,
     width: "100%",
   },
   row: { display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" },
@@ -67,30 +114,62 @@ const savedStep = (key: string, length: number) => {
   return Number.isInteger(value) && value >= 0 && value < length ? value : 0;
 };
 
+export interface GuideResult {
+  readonly verdict: "Esatto." | "Rivediamolo." | "Ecco perché.";
+  readonly explanation: string;
+}
+
+export const Feedback = ({
+  result,
+  final = false,
+}: {
+  readonly result: GuideResult;
+  readonly final?: boolean;
+}) => (
+  <output
+    {...stylex.props(
+      styles.result,
+      result.verdict === "Esatto." && styles.correct,
+      final && styles.final
+    )}
+  >
+    <strong>{result.verdict}</strong> {result.explanation}
+  </output>
+);
+
 const Heading = ({
   topic,
   step,
+  spoken,
 }: {
   readonly topic: Topic;
   readonly step: number;
+  readonly spoken: string;
 }) => {
-  const intro = caseFor(topic.id);
-
-  if (!intro || step > 0) {
-    return (
-      <Text as="h1" variant="h2">
-        {topic.title}
-      </Text>
-    );
-  }
+  const intro = step === 0 ? caseFor(topic.id) : undefined;
 
   return (
     <>
-      <Text variant="small">{topic.title}</Text>
-      <Text as="h1" variant="h2">
-        {intro.prompt}
-      </Text>
-      <Text variant="reading">{intro.answer}</Text>
+      <div {...stylex.props(study.heading)}>
+        {intro ? (
+          <Text variant="label" style={study.topic}>
+            {topic.title}
+          </Text>
+        ) : (
+          <Text as="h1" variant="h2" style={study.title}>
+            {topic.title}
+          </Text>
+        )}
+        {spoken && <Speech key={step} text={spoken} />}
+      </div>
+      {intro && (
+        <>
+          <Text as="h1" variant="h2" style={study.title}>
+            {intro.prompt}
+          </Text>
+          <Text variant="lesson">{intro.answer}</Text>
+        </>
+      )}
     </>
   );
 };
@@ -128,16 +207,19 @@ const Preview = ({
   );
 
   return (
-    <section {...stylex.props(styles.page)}>
-      <Heading topic={topic} step={0} />
+    <section {...stylex.props(study.column, styles.page)}>
+      <Heading
+        topic={topic}
+        step={0}
+        spoken={[...narration(topic, 0), ...spoken].join(" ")}
+      />
       <Text variant="overline">Ora prova il primo passaggio</Text>
-      <Blocks blocks={prompt} boxedFormulas />
+      <Blocks blocks={prompt} lesson boxedFormulas />
       <Prediction storage={storage} step={0} next />
       <Button variant="primary" size="large" onClick={advance}>
         Confronta il primo passaggio
       </Button>
       <Method topic={topic} />
-      <Speech text={[...narration(topic, 0), ...spoken].join(" ")} />
     </section>
   );
 };
@@ -150,10 +232,12 @@ const Recall = ({
   readonly answer: string;
 }) => (
   <>
-    <Text variant="title">{prompt}</Text>
+    <Text variant="lesson" style={styles.prompt}>
+      {prompt}
+    </Text>
     <details>
       <summary>Mostra la risposta</summary>
-      <Text variant="reading">{answer}</Text>
+      <Text variant="lesson">{answer}</Text>
       <Speech text={answer} />
     </details>
   </>
@@ -163,7 +247,7 @@ const ExamplePrompt = ({ topic }: { readonly topic: Topic }) =>
   topic.kind === "skill" ? (
     <>
       <Text variant="overline">Esempio</Text>
-      <Blocks blocks={topic.workedExample.prompt} />
+      <Blocks blocks={topic.workedExample.prompt} lesson />
     </>
   ) : null;
 
@@ -172,12 +256,13 @@ export const Guided = ({
   finish,
 }: {
   readonly topic: Topic;
-  readonly finish: () => void;
+  readonly finish: (result?: GuideResult) => void;
 }) => {
   const turns = turnsFor(topic);
   const key = ownerKey(`guide.v2:${topic.id}`);
   const [at, setAt] = useState(() => savedStep(key, turns.length));
-  const [picked, setPicked] = useState<number>();
+  const [result, setResult] = useState<GuideResult>();
+  const page = useRef<HTMLElement>(null);
 
   const turn = turns.at(at);
 
@@ -187,8 +272,10 @@ export const Guided = ({
 
   const { check, blocks, example, recall } = turn;
 
-  const move = (index: number) => {
-    setPicked(undefined);
+  const move = (index: number, feedback?: GuideResult) => {
+    setResult(feedback);
+    page.current?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: "instant" });
 
     if (index >= turns.length) {
       localStorage.removeItem(key);
@@ -197,7 +284,7 @@ export const Guided = ({
         localStorage.removeItem(`${key}.${indexToClear}`);
       }
 
-      finish();
+      finish(feedback);
 
       return;
     }
@@ -218,14 +305,41 @@ export const Guided = ({
     );
   }
 
+  const choose = (index?: number) => {
+    if (!check) {
+      return;
+    }
+
+    let verdict: GuideResult["verdict"] = "Ecco perché.";
+
+    if (index !== undefined) {
+      verdict = index === check.correct ? "Esatto." : "Rivediamolo.";
+    }
+
+    move(at + 1, { verdict, explanation: check.feedback });
+  };
+
   const spoken = [
+    result?.verdict,
+    result?.explanation,
     ...narration(topic, at),
     ...blocks.flatMap((block) => (block._tag === "Text" ? [block.text] : [])),
-  ].join(" ");
+    recall?.prompt,
+    check?.prompt,
+    check?.choices.join(" oppure "),
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <section {...stylex.props(styles.page)}>
-      <Heading topic={topic} step={at} />
+    <section
+      ref={page}
+      tabIndex={-1}
+      aria-label={topic.title}
+      {...stylex.props(study.column, styles.page)}
+    >
+      <Heading topic={topic} step={at} spoken={spoken} />
+      {result && <Feedback result={result} />}
       {example === true && <ExamplePrompt topic={topic} />}
       <div aria-live="polite">
         <Blocks blocks={blocks} boxedFormulas lesson />
@@ -245,42 +359,27 @@ export const Guided = ({
         <Recall key={at} prompt={recall.prompt} answer={recall.answer} />
       )}
       {check && (
-        <>
-          <Text variant="title">{check.prompt}</Text>
-          {picked === undefined ? (
-            <div {...stylex.props(styles.row)}>
-              {check.choices.map((choice, index) => (
-                <Button
-                  key={choice}
-                  onClick={() => {
-                    setPicked(index);
-                  }}
-                >
-                  {choice}
-                </Button>
-              ))}
-            </div>
-          ) : (
-            <Callout tone="neutral">
-              {picked === check.correct ? "Esatto. " : "Rivediamolo. "}
-              {check.feedback}
-            </Callout>
-          )}
-        </>
-      )}
-      {spoken && (
-        <Speech
-          key={`${at}-${picked}`}
-          text={[
-            spoken,
-            recall?.prompt,
-            check?.prompt,
-            check?.choices.join(" oppure "),
-            picked !== undefined && check?.feedback,
-          ]
-            .filter(Boolean)
-            .join(" ")}
-        />
+        <div {...stylex.props(study.divider, styles.question)} key={at}>
+          <Text as="h2" variant="lesson" style={styles.prompt}>
+            {check.prompt}
+          </Text>
+          <div {...stylex.props(styles.row)}>
+            {check.choices.map((choice, index) => (
+              <Button
+                key={choice}
+                style={styles.choice}
+                onClick={() => {
+                  choose(index);
+                }}
+              >
+                <span aria-hidden {...stylex.props(styles.letter)}>
+                  {index === 0 ? "A" : "B"}
+                </span>
+                {choice}
+              </Button>
+            ))}
+          </div>
+        </div>
       )}
       <div {...stylex.props(styles.row)}>
         {at > 0 && (
@@ -293,7 +392,16 @@ export const Guided = ({
             Indietro
           </Button>
         )}
-        {!check || picked !== undefined ? (
+        {check ? (
+          <Button
+            variant="ghost"
+            onClick={() => {
+              choose();
+            }}
+          >
+            Mostrami
+          </Button>
+        ) : (
           <Button
             variant="primary"
             size="large"
@@ -302,15 +410,6 @@ export const Guided = ({
             }}
           >
             {at === turns.length - 1 ? "Prova senza aiuti" : "Avanti"}
-          </Button>
-        ) : (
-          <Button
-            variant="ghost"
-            onClick={() => {
-              setPicked(-1);
-            }}
-          >
-            Mostrami
           </Button>
         )}
       </div>

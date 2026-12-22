@@ -24,6 +24,7 @@ import { DiagramField, drawingReady } from "./diagram-field.tsx";
 import { ErDiagram, layOut } from "./er-diagram.tsx";
 import { FormulaField, formulaReads } from "./formula-field.tsx";
 import { Speech } from "./speech.tsx";
+import { study } from "./study.stylex.ts";
 
 type Slot = FlowSnapshot["context"]["slots"][number];
 
@@ -102,7 +103,7 @@ const styles = stylex.create({
     fontSize: 13,
     gap: 6,
   },
-  stack: { display: "flex", flexDirection: "column", gap: 20 },
+  stack: { display: "flex", flexDirection: "column", gap: 22 },
   step: { display: "flex", flexDirection: "column", gap: 14 },
   stepBody: {
     display: "flex",
@@ -121,9 +122,9 @@ const styles = stylex.create({
   stepTitle: {
     color: color.fg,
     flex: 1,
-    fontSize: 18,
+    fontSize: "clamp(1.1875rem, 1rem + 0.46vw, 1.5rem)",
     fontWeight: 600,
-    lineHeight: "26px",
+    lineHeight: 1.45,
   },
   stepTitleWait: { color: color.fgMuted, fontWeight: 500 },
   verdictText: {
@@ -270,7 +271,7 @@ const SlotVerdict = ({ onContest, showPrompt, slot }: SlotVerdictProps) => {
         </Button>
       </div>
       {slot.judgement?.reason !== undefined && (
-        <Text variant="reading">{slot.judgement.reason}</Text>
+        <Text variant="lesson">{slot.judgement.reason}</Text>
       )}
       {right ? null : (
         <div
@@ -395,7 +396,7 @@ const SelfMark = ({ onMark, slots }: SelfMarkProps) => {
                 type="checkbox"
                 {...stylex.props(styles.check)}
               />
-              <Text variant="reading">{point.text}</Text>
+              <Text variant="lesson">{point.text}</Text>
             </label>
           ))}
         </div>
@@ -502,6 +503,8 @@ export const draftKey = (questions: readonly Question[]) =>
   ownerKey(`draft:${JSON.stringify(questions.map((q) => [q.id, q.prompt]))}`);
 
 export interface AnswerFieldsProps {
+  readonly topic?: string | undefined;
+  readonly prompt?: ReactNode;
   readonly questions: readonly Question[];
   readonly stepPrompts: boolean;
   /** Locked while the answer is being graded. */
@@ -516,6 +519,8 @@ export interface AnswerFieldsProps {
  * actions: confirm, or "Non lo so".
  */
 export const AnswerFields = ({
+  topic,
+  prompt,
   grading,
   onConfirm,
   onGiveUp,
@@ -577,8 +582,19 @@ export const AnswerFields = ({
     }
   };
 
-  const asked = questions[at];
+  const asked = questions.at(at);
   const keys = asked === undefined ? undefined : SUBMIT_KEYS[formOf(asked)];
+
+  const speech = asked && formOf(asked) === "text" && !grading && (
+    <Speech
+      key={asked.id}
+      text={asked.prompt}
+      write={(transcript) => {
+        change(at, [current, transcript].filter(Boolean).join(" "));
+      }}
+    />
+  );
+
   let forwardLabel = last ? "Conferma" : "Avanti";
 
   if (grading) {
@@ -587,6 +603,15 @@ export const AnswerFields = ({
 
   return (
     <div {...stylex.props(styles.stack)}>
+      {topic !== undefined && (
+        <div {...stylex.props(study.heading)}>
+          <Text variant="label" style={study.topic}>
+            {topic}
+          </Text>
+          {speech}
+        </div>
+      )}
+      {prompt}
       {questions.map((question, index) => {
         const isCurrent = index === at;
         const value = answers[index] ?? "";
@@ -644,16 +669,9 @@ export const AnswerFields = ({
                 <span {...stylex.props(styles.stepTitle)}>
                   {question.prompt}
                 </span>
+                {topic === undefined && speech}
               </div>
             ) : null}
-            {formOf(question) === "text" && !grading && (
-              <Speech
-                text={question.prompt}
-                write={(transcript) => {
-                  change(index, [value, transcript].filter(Boolean).join(" "));
-                }}
-              />
-            )}
             <Field
               locked={grading}
               onChange={(next) => {
@@ -690,7 +708,23 @@ export const AnswerFields = ({
   );
 };
 
+const VerdictSpeech = ({ slot }: { readonly slot: Slot }) =>
+  formOf(slot.question) === "text" &&
+  !(
+    slot.question.long &&
+    !isRight(slot) &&
+    slot.judgement?.reason?.includes("?") === true
+  ) && (
+    <Speech
+      text={
+        slot.judgement?.reason ??
+        (isRight(slot) ? "Esatto." : slot.question.expected)
+      }
+    />
+  );
+
 export interface AnswerTaskProps {
+  readonly topic: string;
   readonly questions: readonly Question[];
   /**
    * Shows each question's own prompt beside its field and verdict. A problem
@@ -715,6 +749,7 @@ export interface AnswerTaskProps {
  * The flow decides who grades; this component only shows where it stands.
  */
 export const AnswerTask = ({
+  topic,
   afterVerdict,
   asking,
   headline,
@@ -785,8 +820,9 @@ export const AnswerTask = ({
   if (stage === "answering" || stage === "running" || stage === "grading") {
     return (
       <div {...stylex.props(styles.stack)}>
-        {asking}
         <AnswerFields
+          topic={stepPrompts ? undefined : topic}
+          prompt={asking}
           grading={stage !== "answering"}
           onConfirm={(answers) => {
             dispatch({ answers: [...answers], type: "CONFIRM" });
@@ -833,28 +869,22 @@ export const AnswerTask = ({
 
   return (
     <div {...stylex.props(styles.stack)}>
+      <div {...stylex.props(study.heading)}>
+        <Text variant="label" style={study.topic}>
+          {topic}
+        </Text>
+        {!stepPrompts && slots.length > 0 && <VerdictSpeech slot={slots[0]} />}
+      </div>
       {judgedHead}
       {headline === undefined ? null : (
-        <Text as="h1" variant="h2">
+        <Text as="h1" variant="h2" style={study.title}>
           {headline(wrong)}
         </Text>
       )}
       {slots.map((slot, index) => (
         <div key={slot.question.id} {...stylex.props(styles.step)}>
           {index === 0 ? null : <div {...stylex.props(styles.divider)} />}
-          {formOf(slot.question) === "text" &&
-            !(
-              slot.question.long &&
-              !isRight(slot) &&
-              slot.judgement?.reason?.includes("?") === true
-            ) && (
-              <Speech
-                text={
-                  slot.judgement?.reason ??
-                  (isRight(slot) ? "Esatto." : slot.question.expected)
-                }
-              />
-            )}
+          {stepPrompts && <VerdictSpeech slot={slot} />}
           <SlotVerdict
             onContest={() => {
               dispatch({ index, type: "CONTEST" });

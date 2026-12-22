@@ -55,11 +55,10 @@ const variants = stylex.create({
   // Lesson text, read at length: about 60 characters to a line.
   lesson: {
     color: color.fgBody,
-    fontFamily: font.reading,
-    fontSize: 20,
+    fontSize: "clamp(1.1875rem, 1rem + 0.46vw, 1.5rem)",
     fontWeight: 400,
-    lineHeight: "34px",
-    maxWidth: "31em",
+    lineHeight: 1.62,
+    overflowWrap: "anywhere",
   },
   literary: {
     color: color.fgBody,

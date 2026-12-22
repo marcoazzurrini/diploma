@@ -1,8 +1,17 @@
-import { CourseId } from "@diploma/course-format";
+import {
+  ItemId,
+  TopicId,
+  ProblemId,
+  MisconceptionId,
+  CourseId,
+} from "@diploma/course-format";
+import type { SessionProgress } from "@diploma/flows";
 import { Result, Schema } from "effect";
 import { useSyncExternalStore } from "react";
 
 import { ownerKey } from "./account.ts";
+import { curriculum } from "./courses.ts";
+import type { Learner } from "./learner.ts";
 
 export const OpenSession = Schema.Struct({
   /** When the last task of the session was finished. */
@@ -49,13 +58,7 @@ const subscribe = (listener: () => void) => {
 const getSnapshot = () => localStorage.getItem(ownerKey("open-session"));
 const getServerSnapshot = () => null;
 
-export const useOpenSession = (): OpenSession | undefined => {
-  const stored = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    getServerSnapshot
-  );
-
+const parse = (stored: string | null): OpenSession | undefined => {
   const parsed = stored === null ? undefined : decode(stored);
 
   if (parsed === undefined || Result.isFailure(parsed)) {
@@ -63,4 +66,80 @@ export const useOpenSession = (): OpenSession | undefined => {
   }
 
   return parsed.success;
+};
+
+export const useOpenSession = () =>
+  parse(useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot));
+
+export const readOpenSession = () => parse(getSnapshot());
+
+type Ready = Extract<Learner, { status: "ready" }>;
+
+export const revision = (learner: Ready) =>
+  JSON.stringify([
+    learner.events.length,
+    learner.events.at(-1),
+    Array.from(curriculum.courses.values(), (course) => course.version),
+  ]);
+
+const base = { courseId: CourseId, topicId: TopicId };
+
+const progressSchema = Schema.Struct({
+  minutes: Schema.Number,
+  startedAt: Schema.Number,
+  postponed: Schema.Number,
+  blocks: Schema.Array(
+    Schema.Struct({
+      courseId: CourseId,
+      minutes: Schema.Number,
+      total: Schema.Number,
+      done: Schema.Number,
+    })
+  ),
+  queue: Schema.Array(
+    Schema.Union([
+      Schema.Struct({ ...base, _tag: Schema.Literal("Reading") }),
+      Schema.Struct({ ...base, _tag: Schema.Literal("Example") }),
+      Schema.Struct({ ...base, _tag: Schema.Literal("Card"), itemId: ItemId }),
+      Schema.Struct({
+        ...base,
+        _tag: Schema.Literal("Practice"),
+        served: Schema.Number,
+      }),
+      Schema.Struct({
+        ...base,
+        _tag: Schema.Literal("Diagnostic"),
+        misconceptionId: MisconceptionId,
+      }),
+      Schema.Struct({
+        ...base,
+        _tag: Schema.Literal("Problem"),
+        problemId: ProblemId,
+        mode: Schema.Literals(["lesson", "review"]),
+      }),
+    ])
+  ),
+});
+
+export const restore = (
+  learner: Ready,
+  saved: OpenSession | undefined,
+  startedAt: number
+): SessionProgress | undefined => {
+  try {
+    if (saved?.revision !== revision(learner) || saved.progress === undefined) {
+      return undefined;
+    }
+
+    const progress = Schema.decodeUnknownSync(
+      Schema.fromJsonString(progressSchema)
+    )(saved.progress);
+
+    return progress.queue.length &&
+      progress.queue.every((item) => curriculum.topics.has(item.topicId))
+      ? { ...progress, startedAt }
+      : undefined;
+  } catch {
+    return undefined;
+  }
 };

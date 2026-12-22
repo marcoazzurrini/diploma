@@ -13,11 +13,14 @@ import { SaveNotice } from "./save-notice.tsx";
 const styles = stylex.create({
   bar: {
     alignItems: "center",
-    display: "flex",
+    display: { default: "flex", "@media (min-width: 64rem)": "grid" },
+    gridTemplateColumns:
+      "minmax(100px, 1fr) minmax(0, 54rem) minmax(100px, 1fr)",
+    justifyItems: "start",
     gap: 24,
     height: 72,
     justifyContent: "space-between",
-    paddingInline: 32,
+    paddingInline: "clamp(1rem, 4vw, 2rem)",
   },
   block: (minutes: number) => ({ flexBasis: 0, flexGrow: minutes }),
   blockBase: { display: "flex", flexDirection: "column", gap: 8, minWidth: 96 },
@@ -26,18 +29,20 @@ const styles = stylex.create({
     display: "flex",
     flex: 1,
     gap: 6,
-    maxWidth: 720,
+    justifySelf: "stretch",
+    minWidth: 0,
+    maxWidth: "54rem",
   },
   body: {
     display: "flex",
     flex: 1,
-    justifyContent: "center",
-    paddingBlockEnd: 96,
-    paddingBlockStart: { "@media (max-height: 900px)": 48, default: 112 },
-    paddingInline: 32,
+    flexDirection: "column",
+    alignItems: "center",
+    paddingBlock: 32,
+    "::before": { content: '""', flexGrow: 2 },
+    "::after": { content: '""', flexGrow: 3 },
+    paddingInline: "clamp(1rem, 4vw, 2rem)",
   },
-  // A lesson is a page of text, not a task: it starts right under the bar.
-  bodyReading: { paddingBlockStart: 32 },
   fill: (share: number) => ({ width: `${share * 100}%` }),
   fillBase: { height: "100%" },
   label: {
@@ -56,7 +61,7 @@ const styles = stylex.create({
     fontFamily: font.sans,
     minHeight: "100dvh",
   },
-  spacer: { width: 76 },
+  spacer: { width: "clamp(0px, 30vw - 130px, 76px)" },
   track: {
     backgroundColor: color.bgActive,
     borderRadius: radius.full,
@@ -80,8 +85,7 @@ export interface SessionChromeProps {
   /** The word on the way out. A session says "Esci". */
   readonly exitLabel?: string;
   readonly onExit: () => void;
-  /** Starts the content right under the bar, for a lesson read at length. */
-  readonly reading?: boolean;
+  readonly notice?: ReactNode;
   readonly children: ReactNode;
 }
 
@@ -95,7 +99,7 @@ export const SessionChrome = ({
   children,
   exitLabel = "Esci",
   onExit,
-  reading = false,
+  notice,
 }: SessionChromeProps) => (
   <div {...stylex.props(styles.page)}>
     <header {...stylex.props(styles.bar)}>
@@ -149,7 +153,8 @@ export const SessionChrome = ({
       <div {...stylex.props(styles.spacer)} />
     </header>
     <SaveNotice />
-    <main {...stylex.props(styles.body, reading && styles.bodyReading)}>
+    <main {...stylex.props(styles.body)}>
+      {notice}
       {children}
     </main>
   </div>

@@ -30,7 +30,7 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark light;
   /* The code font joins signs such as -> and <= into one drawing. Code is
      written by hand at the exam, so every sign must show as it is typed. */
   font-variant-ligatures: no-contextual;

@@ -7,8 +7,8 @@ import {
 import type { LearnerEvent } from "@diploma/core";
 import { CourseId } from "@diploma/course-format";
 import type { Course, Topic } from "@diploma/course-format";
-import { Button, Card, Kbd, Tag, Text } from "@diploma/ui";
-import { color, radius, shadow } from "@diploma/ui/tokens.stylex";
+import { Button, Kbd, Text } from "@diploma/ui";
+import { color } from "@diploma/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Check } from "lucide-react";
@@ -23,43 +23,27 @@ import { AnswerFields, draftKey } from "../components/answer-task.tsx";
 import { Blocks } from "../components/blocks.tsx";
 import { SessionChrome } from "../components/session-chrome.tsx";
 import { SetupTables, setupOf } from "../components/setup-tables.tsx";
+import { study } from "../components/study.stylex.ts";
 
 type Ready = Extract<Learner, { status: "ready" }>;
 
 const styles = stylex.create({
   actions: { alignItems: "center", display: "flex", gap: 12 },
-  card: { display: "flex", flexDirection: "column", gap: 24, padding: 40 },
-  column: { display: "flex", flexDirection: "column", gap: 20, width: "100%" },
   count: {
-    backgroundColor: color.bg,
-    borderRadius: radius.lg,
-    boxShadow: `${shadow.ring}, ${shadow["1"]}`,
     display: "flex",
     flex: 1,
     flexDirection: "column",
     gap: 2,
-    padding: 24,
   },
   counts: { alignItems: "stretch", display: "flex", gap: 16 },
-  fact: {
-    alignItems: "center",
-    color: color.fgMuted,
-    display: "flex",
-    gap: 14,
-  },
-  facts: { display: "flex", flexDirection: "column", gap: 14 },
-  grow: { flex: 1 },
   head: {
     display: "flex",
     flexDirection: "column",
     gap: 10,
     paddingBlockEnd: 8,
   },
-  intro: { maxWidth: 760 },
   known: { color: color.success },
-  list: { listStyle: "none", margin: 0, paddingBlock: 12, paddingInline: 28 },
-  question: { maxWidth: 860 },
-  result: { maxWidth: 900 },
+  list: { listStyle: "none", margin: 0, paddingBlock: 12, paddingInline: 0 },
   row: {
     alignItems: "center",
     borderBlockEndColor: color.border,
@@ -72,13 +56,9 @@ const styles = stylex.create({
   rowMark: { display: "flex", flexShrink: 0, width: 18 },
   start: {
     alignItems: "center",
-    backgroundColor: color.bg,
-    borderRadius: radius.xl,
-    boxShadow: `${shadow.ring}, ${shadow["1"]}`,
     display: "flex",
     gap: 12,
     paddingBlock: 20,
-    paddingInline: 28,
   },
   startText: { display: "flex", flex: 1, flexDirection: "column", gap: 4 },
 });
@@ -105,7 +85,6 @@ const useEnterKey = (handler: () => void) => {
 };
 
 interface QuestionProps {
-  readonly course: Course;
   readonly topic: Topic;
   readonly canGoBack: boolean;
   readonly onAnswer: (passed: boolean) => void;
@@ -116,13 +95,7 @@ interface QuestionProps {
  * One placement question. It gives no feedback: the verdict would turn a
  * short test into a lesson. "Non lo so" is always there, so nobody guesses.
  */
-const Question = ({
-  canGoBack,
-  course,
-  onAnswer,
-  onBack,
-  topic,
-}: QuestionProps) => {
+const Question = ({ canGoBack, onAnswer, onBack, topic }: QuestionProps) => {
   const asked = useMemo(() => placementQuestion(topic), [topic]);
 
   const questions = useMemo(() => {
@@ -144,45 +117,43 @@ const Question = ({
   return (
     <div
       data-task={asked._tag === "Item" ? asked.item.id : asked.problem.id}
-      {...stylex.props(styles.column, styles.question)}
+      {...stylex.props(study.column)}
     >
-      <Card kind="task" style={styles.card}>
+      <AnswerFields
+        topic={topic.title}
+        prompt={
+          asked._tag === "Item" ? (
+            <Text as="h1" style={study.title} variant="h2">
+              {asked.item.prompt}
+            </Text>
+          ) : (
+            <>
+              <Blocks blocks={asked.problem.prompt} lesson />
+              <SetupTables setup={setupOf(questions)} />
+            </>
+          )
+        }
+        grading={judging}
+        onConfirm={(answers) => {
+          localStorage.removeItem(draftKey(questions));
+          setJudging(true);
+          void judgeByCode(questions, answers).then(onAnswer);
+        }}
+        onGiveUp={() => {
+          localStorage.removeItem(draftKey(questions));
+          onAnswer(false);
+        }}
+        questions={questions}
+        stepPrompts={asked._tag === "Problem"}
+      />
+      {canGoBack ? (
         <div {...stylex.props(styles.actions)}>
-          <Tag color={course.color}>{topic.title}</Tag>
+          <Button onClick={onBack} variant="ghost">
+            <ArrowLeft aria-hidden size={16} />
+            Domanda precedente
+          </Button>
         </div>
-        {asked._tag === "Item" ? (
-          <Text as="h1" variant="h2">
-            {asked.item.prompt}
-          </Text>
-        ) : (
-          <>
-            <Blocks blocks={asked.problem.prompt} boxedFormulas />
-            <SetupTables setup={setupOf(questions)} />
-          </>
-        )}
-        <AnswerFields
-          grading={judging}
-          onConfirm={(answers) => {
-            localStorage.removeItem(draftKey(questions));
-            setJudging(true);
-            void judgeByCode(questions, answers).then(onAnswer);
-          }}
-          onGiveUp={() => {
-            localStorage.removeItem(draftKey(questions));
-            onAnswer(false);
-          }}
-          questions={questions}
-          stepPrompts={asked._tag === "Problem"}
-        />
-        {canGoBack ? (
-          <div {...stylex.props(styles.actions)}>
-            <Button onClick={onBack} variant="ghost">
-              <ArrowLeft aria-hidden size={16} />
-              Domanda precedente
-            </Button>
-          </div>
-        ) : null}
-      </Card>
+      ) : null}
     </div>
   );
 };
@@ -200,37 +171,41 @@ const Result = ({ course, known, onStudy }: ResultProps) => {
   useEnterKey(onStudy);
 
   return (
-    <div {...stylex.props(styles.column, styles.result)}>
+    <div {...stylex.props(study.column)}>
       <div {...stylex.props(styles.head)}>
         <div {...stylex.props(styles.actions)}>
-          <Tag color={course.color}>{course.title}</Tag>
+          <Text variant="label" style={study.topic}>
+            {course.title}
+          </Text>
         </div>
-        <Text variant="h1">Ecco da dove parti</Text>
+        <Text variant="h1" style={study.title}>
+          Ecco da dove parti
+        </Text>
       </div>
       <div {...stylex.props(styles.counts)}>
-        <div {...stylex.props(styles.count)}>
+        <div {...stylex.props(styles.count, study.divider)}>
           <Text variant="h1">{known.size}</Text>
           <Text variant="small">Già noti</Text>
         </div>
-        <div {...stylex.props(styles.count)}>
+        <div {...stylex.props(styles.count, study.divider)}>
           <Text variant="h1">{course.topics.length - known.size}</Text>
           <Text variant="small">Da imparare</Text>
         </div>
       </div>
-      <Card kind="task">
-        <ul {...stylex.props(styles.list)}>
-          {course.topics.map((topic) => (
-            <li key={topic.id} {...stylex.props(styles.row)}>
-              <span {...stylex.props(styles.rowMark, styles.known)}>
-                {known.has(topic.id) ? (
-                  <Check aria-label="Già noto" size={18} />
-                ) : null}
-              </span>
-              <Text variant="body">{topic.title}</Text>
-            </li>
-          ))}
-        </ul>
-      </Card>
+
+      <ul {...stylex.props(styles.list)}>
+        {course.topics.map((topic) => (
+          <li key={topic.id} {...stylex.props(styles.row)}>
+            <span {...stylex.props(styles.rowMark, styles.known)}>
+              {known.has(topic.id) ? (
+                <Check aria-label="Già noto" size={18} />
+              ) : null}
+            </span>
+            <Text variant="body">{topic.title}</Text>
+          </li>
+        ))}
+      </ul>
+
       <div {...stylex.props(styles.start)}>
         <div {...stylex.props(styles.startText)}>
           {first === undefined ? null : (
@@ -287,7 +262,7 @@ const Test = ({ course, learner }: TestProps) => {
     void navigate({ to: "/" });
   };
 
-  const study = (events: readonly LearnerEvent[]) => {
+  const startStudy = (events: readonly LearnerEvent[]) => {
     for (const event of events) {
       record(event);
     }
@@ -305,7 +280,7 @@ const Test = ({ course, learner }: TestProps) => {
           course={course}
           known={progress.known}
           onStudy={() => {
-            study(
+            startStudy(
               placed
                 ? []
                 : [
@@ -333,13 +308,12 @@ const Test = ({ course, learner }: TestProps) => {
       exitLabel="Interrompi"
       onExit={leave}
     >
-      <div {...stylex.props(styles.column, styles.question)}>
+      <div {...stylex.props(study.column)}>
         <Text variant="small">
           Questa domanda serve a saltare ciò che sai già.
         </Text>
         <Question
           canGoBack={answered}
-          course={course}
           key={topic.id}
           onAnswer={(passed) => {
             record({
@@ -357,7 +331,7 @@ const Test = ({ course, learner }: TestProps) => {
         <Button
           variant="ghost"
           onClick={() => {
-            study([
+            startStudy([
               {
                 ...stampFor(course.id),
                 _tag: "PlacementCompleted",

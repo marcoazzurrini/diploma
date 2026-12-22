@@ -1,5 +1,32 @@
-import { Button, Text } from "@diploma/ui";
+import { Button } from "@diploma/ui";
+import { color, radius } from "@diploma/ui/tokens.stylex";
+import * as stylex from "@stylexjs/stylex";
+import { Volume2, Square, Hourglass } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+
+const styles = stylex.create({
+  player: { display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" },
+  speaker: {
+    backgroundColor: {
+      default: color.bgActive,
+      "@media (hover: hover) and (pointer: fine)": {
+        ":hover": color.accentSubtle,
+      },
+      ":active": color.bgHover,
+    },
+    color: color.fg,
+    borderStyle: "none",
+    borderRadius: radius.full,
+    cursor: "pointer",
+    inlineSize: 48,
+    blockSize: 48,
+    display: "grid",
+    placeItems: "center",
+    outlineStyle: { default: null, ":focus-visible": "solid" },
+    outlineOffset: 3,
+    outlineColor: color.accentText,
+  },
+});
 
 export const Speech = ({
   text,
@@ -176,11 +203,16 @@ export const Speech = ({
       });
   };
 
+  const preparing = status === "Preparazione…";
+  const playing = status === "Riproduzione";
+  const label = preparing ? "Annulla preparazione audio" : "Interrompi audio";
+  const action = status ? label : "Ascolta";
+
   return (
-    <div>
-      {status ? (
+    <div {...stylex.props(styles.player)}>
+      {status && !playing && !preparing ? (
         <>
-          <output>{status} </output>
+          <output>{status}</output>
           {status === "In ascolto" && (
             <Button onClick={() => recorder.current?.stop()}>Trascrivi</Button>
           )}
@@ -188,30 +220,36 @@ export const Speech = ({
         </>
       ) : (
         <>
-          <Button
-            variant="ghost"
+          <button
+            type="button"
+            aria-label={action}
+            title={action}
+            {...stylex.props(styles.speaker)}
             onClick={() => {
-              void run(false);
+              if (status) {
+                stop();
+              } else {
+                void run(false);
+              }
             }}
           >
-            Ascolta
-          </Button>
-          {write && (
+            {preparing && <Hourglass aria-hidden size={22} />}
+            {playing && <Square aria-hidden size={19} fill="currentColor" />}
+            {!status && <Volume2 aria-hidden size={24} />}
+          </button>
+          {write && !status && (
             <Button
               variant="ghost"
               onClick={() => {
                 void run(true);
               }}
             >
-              Detta
+              <span title="Dettatura via ElevenLabs">Detta</span>
             </Button>
           )}
         </>
       )}
-      <Text variant="small">
-        {message ||
-          (write ? "Voce e dettatura via ElevenLabs" : "Voce via ElevenLabs")}
-      </Text>
+      {message && <output>{message}</output>}
     </div>
   );
 };

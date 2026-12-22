@@ -4,24 +4,20 @@ import {
   courseReadiness,
   placementShare,
 } from "@diploma/core";
-import type { SessionLength, Task } from "@diploma/core";
+import type { SessionLength } from "@diploma/core";
 import type { Course, CourseId } from "@diploma/course-format";
-import { caseFor } from "@diploma/courses";
+import { currentActivity } from "@diploma/flows";
 import { Button, IconTile, Text } from "@diploma/ui";
 import { color, radius } from "@diploma/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 
 import { courses, curriculum } from "../app/courses.ts";
-import {
-  formatDay,
-  formatExamDay,
-  formatMinutes,
-  formatPercent,
-} from "../app/format.ts";
+import { formatDay, formatMinutes, formatPercent } from "../app/format.ts";
 import { useLearner } from "../app/learner.ts";
 import type { Learner } from "../app/learner.ts";
-import { useOpenSession } from "../app/open-session.ts";
+import { restore, useOpenSession } from "../app/open-session.ts";
 import { CourseIcon } from "../components/course-icon.tsx";
 import { subjectFill } from "../components/level-scale.tsx";
 import { Shell } from "../components/shell.tsx";
@@ -32,73 +28,84 @@ const styles = stylex.create({
   column: {
     display: "flex",
     flexDirection: "column",
-    gap: 48,
-    maxWidth: 1240,
     width: "100%",
+    maxWidth: "64rem",
+    minWidth: 0,
+    gap: "clamp(2rem, 5dvh, 4rem)",
+    paddingBlockStart: "clamp(0px, 8dvh - 60px, 4rem)",
   },
-  examDay: { color: color.fgMuted, fontSize: 14, lineHeight: "20px" },
-  examName: { flex: 1, fontSize: 14, fontWeight: 500, lineHeight: "20px" },
-  examRow: { alignItems: "center", display: "flex", gap: 12, height: 32 },
-  grid: {
-    alignItems: "start",
-    columnGap: 60,
-    display: "grid",
-    gridTemplateColumns: {
-      "@media (max-width: 1320px)": "1fr",
-      default: "minmax(0, 840px) 340px",
-    },
-    rowGap: 48,
+  head: {
+    display: "flex",
+    alignItems: "baseline",
+    justifyContent: "space-between",
+    flexWrap: "wrap",
+    gap: 12,
   },
-  head: { display: "flex", flexDirection: "column", gap: 4 },
-  hidden: { display: "none" },
-  panel: {
-    backgroundColor: color.bgSubtle,
-    borderRadius: radius.lg,
+  date: { fontSize: "1.0625rem", color: color.fgBody },
+  focus: {
     display: "flex",
     flexDirection: "column",
-    gap: 16,
-    padding: 20,
+    alignItems: "flex-start",
+    gap: 24,
+    borderBlockColor: color.borderStrong,
+    borderBlockStyle: "solid",
+    borderBlockWidth: 1,
+    paddingBlock: "clamp(2rem, 5.5dvh, 4.5rem)",
   },
-  panelTitle: {
-    color: color.fgMuted,
-    fontSize: 12,
-    fontWeight: 600,
-    letterSpacing: "0.04em",
-    lineHeight: "16px",
-    textTransform: "uppercase",
+  context: { display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" },
+  kind: { color: color.fgBody, fontSize: "1.0625rem" },
+  title: {
+    fontSize: "clamp(1.75rem, 1.3rem + 1.35vw, 2.875rem)",
+    lineHeight: 1.24,
+    letterSpacing: "normal",
+    maxWidth: "32ch",
+    textWrap: "balance",
+    overflowWrap: "anywhere",
   },
-  pick: { alignItems: "center", display: "flex", gap: 6 },
-  readyBar: {
-    backgroundColor: color.bgActive,
-    borderRadius: radius.full,
-    height: 6,
-    overflow: "hidden",
+  launch: {
+    height: 54,
+    paddingInline: 26,
+    fontSize: "1.125rem",
+    gap: 14,
+    marginBlockStart: 6,
   },
-  readyFill: (share: number) => ({ width: `${share * 100}%` }),
-  readyFillBase: { borderRadius: radius.full, height: "100%" },
-  readyHead: { alignItems: "center", display: "flex", gap: 12 },
-  readyItem: { display: "flex", flexDirection: "column", gap: 8 },
-  readyName: { flex: 1, fontSize: 14, fontWeight: 500, lineHeight: "20px" },
-  readyValue: { fontSize: 14, fontWeight: 600, lineHeight: "20px" },
-  resume: {
-    alignItems: "center",
-    display: "flex",
-    gap: 16,
-    justifyContent: "space-between",
-  },
+  section: { display: "flex", flexDirection: "column", gap: 12 },
+  list: { listStyle: "none", margin: 0, padding: 0 },
   row: {
+    display: "flex",
     alignItems: "center",
+    gap: "clamp(.75rem, 2vw, 1.5rem)",
+    minHeight: 96,
+    paddingBlock: 16,
     borderBlockEndColor: color.border,
     borderBlockEndStyle: "solid",
     borderBlockEndWidth: 1,
-    display: "flex",
-    gap: 16,
-    minHeight: 72,
   },
-  rowText: { display: "flex", flex: 1, flexDirection: "column", minWidth: 0 },
-  section: { display: "flex", flexDirection: "column", gap: 14 },
-  sectionTight: { display: "flex", flexDirection: "column", gap: 6 },
-  side: { marginBlockStart: { "@media (max-width: 1320px)": 0, default: 40 } },
+  rowText: {
+    display: "flex",
+    flex: 1,
+    flexDirection: "column",
+    gap: 5,
+    minWidth: 0,
+    overflowWrap: "anywhere",
+  },
+  status: { fontSize: "1rem", lineHeight: 1.5 },
+  readiness: {
+    display: { default: "flex", "@media (max-width: 760px)": "none" },
+    flexDirection: "column",
+    gap: 8,
+    width: "clamp(8rem, 14vw, 11rem)",
+    marginInlineEnd: 12,
+  },
+  readyBar: {
+    backgroundColor: color.bgActive,
+    borderRadius: radius.full,
+    height: 5,
+    overflow: "clip",
+  },
+  readyFill: (share: number) => ({ width: `${share * 100}%` }),
+  readyFillBase: { borderRadius: radius.full, height: "100%" },
+  action: { minWidth: 100 },
 });
 
 const inputsOf = (learner: Ready) => ({
@@ -162,8 +169,13 @@ const CourseRow = ({
     status = `Test di ingresso · ${formatPercent(share)}`;
   }
 
+  const share = load.started
+    ? courseReadiness(curriculum, learner.state, course.id, now)
+    : undefined;
+
   let action = (
     <Button
+      style={styles.action}
       disabled={idle}
       onClick={() => {
         onStudy(course.id, 15);
@@ -176,11 +188,12 @@ const CourseRow = ({
   if (!load.started) {
     action = (
       <Button
+        style={styles.action}
         onClick={() => {
           onTest(course.id);
         }}
       >
-        {testing ? "Riprendi il test" : "Inizia"}
+        {testing ? "Riprendi il test" : "Fai il test"}
       </Button>
     );
   }
@@ -192,40 +205,90 @@ const CourseRow = ({
       </IconTile>
       <div {...stylex.props(styles.rowText)}>
         <Text variant="title">{course.title}</Text>
-        <Text variant="small">{status}</Text>
+        <Text variant="small" style={styles.status}>
+          {status}
+        </Text>
       </div>
+      {share !== undefined && (
+        <div {...stylex.props(styles.readiness)}>
+          <div {...stylex.props(styles.head)}>
+            <Text variant="small">Prontezza</Text>
+            <Text variant="label">{formatPercent(share)}</Text>
+          </div>
+          <div aria-hidden {...stylex.props(styles.readyBar)}>
+            <div
+              {...stylex.props(
+                styles.readyFillBase,
+                subjectFill(course.color),
+                styles.readyFill(share)
+              )}
+            />
+          </div>
+        </div>
+      )}
       {action}
     </li>
   );
 };
 
-const exams = courses
-  .flatMap((course) =>
-    course.exams.map((exam) => ({ ...exam, course: course.title }))
-  )
-  .toSorted((first, second) => first.date.localeCompare(second.date));
+const nextStudy = (
+  learner: Ready,
+  saved: ReturnType<typeof useOpenSession>,
+  now: number
+) => {
+  const loads = courses.map((course) =>
+    courseLoad(inputsOf(learner), course.id, now)
+  );
 
-const list = stylex.create({
-  root: { listStyle: "none", margin: 0, padding: 0 },
-});
+  const progress = restore(learner, saved, now);
 
-const taskTitle = (first: Task | undefined): string | undefined => {
-  if (!first) {
-    return undefined;
+  const resumed =
+    progress && currentActivity(curriculum, learner.state, progress).activity;
+
+  const open = resumed ? saved : undefined;
+
+  const first = buildSession(inputsOf(learner), {
+    guided: true,
+    minutes: 15,
+    now,
+  })
+    .blocks.at(0)
+    ?.tasks.at(0);
+
+  const placement =
+    courses.find(
+      (course, index) =>
+        learner.state.placements.has(course.id) && !loads[index]?.started
+    ) ?? courses.find((_, index) => !loads[index]?.started);
+
+  const task = resumed ?? first;
+  const featured = task ? curriculum.courses.get(task.courseId) : placement;
+  const topic = task && curriculum.topics.get(task.topicId);
+
+  const continuing = Boolean(
+    open ?? (!task && placement && learner.state.placements.has(placement.id))
+  );
+
+  let kind = "Test di ingresso";
+
+  if (task) {
+    kind = first?._tag === "Lesson" ? "Lezione" : "Ripasso";
   }
 
-  const title = curriculum.topics.get(first.topicId)?.title;
+  if (open) {
+    kind = "Sessione in pausa";
+  }
 
-  return first._tag === "Lesson"
-    ? (caseFor(first.topicId)?.prompt ?? title)
-    : title;
+  const action = continuing ? "Riprendi" : "Inizia";
+
+  return { open, first, placement, task, featured, topic, kind, action };
 };
 
 const Today = () => {
   const learner = useLearner();
   const navigate = useNavigate();
   const { now } = Route.useLoaderData();
-  const open = useOpenSession();
+  const saved = useOpenSession();
 
   if (learner.status !== "ready") {
     return (
@@ -251,28 +314,8 @@ const Today = () => {
     });
   };
 
-  const loads = courses.map((course) =>
-    courseLoad(inputsOf(learner), course.id, now)
-  );
-
-  const anyStarted = loads.some((load) => load.started);
-
-  const first = buildSession(inputsOf(learner), {
-    guided: true,
-    minutes: 15,
-    now,
-  })
-    .blocks.at(0)
-    ?.tasks.at(0);
-
-  const placement =
-    courses.find(
-      (course) =>
-        learner.state.placements.has(course.id) &&
-        !courseLoad(inputsOf(learner), course.id, now).started
-    ) ?? courses.find((_, index) => !loads[index]?.started);
-
-  const suggestion = taskTitle(first);
+  const { open, first, placement, task, featured, topic, kind, action } =
+    nextStudy(learner, saved, now);
 
   const launch = () => {
     if (open) {
@@ -291,115 +334,66 @@ const Today = () => {
     <Shell learner={learner} now={now}>
       <div {...stylex.props(styles.column)}>
         <div {...stylex.props(styles.head)}>
-          <Text variant="small">{formatDay(now)}</Text>
           <Text variant="h1">Oggi</Text>
+          <Text variant="small" style={styles.date}>
+            {formatDay(now)}
+          </Text>
         </div>
-        <div {...stylex.props(styles.grid)}>
-          <section {...stylex.props(styles.section)}>
-            <Text as="h2" variant="title">
-              {open
-                ? "Da dove eri rimasto"
-                : (suggestion ?? (placement ? placement.title : "Sei in pari"))}
-            </Text>
-            {open || first || placement ? (
-              <>
-                <Text variant="body">
-                  {open || first
-                    ? "Una domanda alla volta. Puoi fermarti quando vuoi."
-                    : "Partiamo da una domanda per capire cosa sai già."}
+        <section {...stylex.props(styles.focus)}>
+          {featured ? (
+            <>
+              <div {...stylex.props(styles.context)}>
+                <IconTile color={featured.color} size={40}>
+                  <CourseIcon icon={featured.icon} size={22} />
+                </IconTile>
+                <Text variant="title">{featured.title}</Text>
+                <Text variant="body" style={styles.kind}>
+                  · {kind}
                 </Text>
-                <div>
-                  <Button size="large" variant="primary" onClick={launch}>
-                    {open ||
-                    (!first &&
-                      placement &&
-                      learner.state.placements.has(placement.id))
-                      ? "Riprendi"
-                      : "Inizia"}
-                  </Button>
-                </div>
-              </>
-            ) : null}
-          </section>
-          <aside
-            {...stylex.props(
-              styles.panel,
-              styles.side,
-              !anyStarted && styles.hidden
-            )}
-          >
-            <span {...stylex.props(styles.panelTitle)}>Prontezza</span>
-            {courses.map((course) => {
-              const share = courseReadiness(
-                curriculum,
-                learner.state,
-                course.id,
-                now
-              );
-
-              return (
-                <div key={course.id} {...stylex.props(styles.readyItem)}>
-                  <div {...stylex.props(styles.readyHead)}>
-                    <span {...stylex.props(styles.readyName)}>
-                      {course.title}
-                    </span>
-                    <span {...stylex.props(styles.readyValue)}>
-                      {formatPercent(share)}
-                    </span>
-                  </div>
-                  <div {...stylex.props(styles.readyBar)}>
-                    <div
-                      {...stylex.props(
-                        styles.readyFillBase,
-                        subjectFill(course.color),
-                        styles.readyFill(share)
-                      )}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </aside>
-          <section {...stylex.props(styles.sectionTight)}>
-            <Text as="h2" variant="title">
-              Materie
+              </div>
+              <Text as="h2" variant="h2" style={styles.title}>
+                {topic?.title ?? "Scopri da dove partire"}
+              </Text>
+              <Button
+                style={styles.launch}
+                size="large"
+                variant="primary"
+                onClick={launch}
+              >
+                {task ? action : `${action} il test`}{" "}
+                <ArrowRight size={20} aria-hidden />
+              </Button>
+            </>
+          ) : (
+            <Text as="h2" variant="h2" style={styles.title}>
+              Sei in pari
             </Text>
-            <ul {...stylex.props(list.root)}>
-              {courses.map((course) => (
-                <CourseRow
-                  course={course}
-                  key={course.id}
-                  learner={learner}
-                  now={now}
-                  onStudy={(courseId, minutes) => {
-                    start(minutes, courseId);
-                  }}
-                  onTest={(courseId) => {
-                    void navigate({
-                      params: { courseId },
-                      to: "/test/$courseId",
-                    });
-                  }}
-                />
-              ))}
-            </ul>
-          </section>
-          <aside {...stylex.props(styles.panel, styles.side)}>
-            <span {...stylex.props(styles.panelTitle)}>Esami</span>
-            <div>
-              {exams.map((exam) => (
-                <div key={exam.id} {...stylex.props(styles.examRow)}>
-                  <span {...stylex.props(styles.examName)}>
-                    {exam.title} · {exam.course}
-                  </span>
-                  <span {...stylex.props(styles.examDay)}>
-                    {formatExamDay(exam.date)}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </aside>
-        </div>
+          )}
+        </section>
+        <section {...stylex.props(styles.section)}>
+          <Text as="h2" variant="h3">
+            Materie
+          </Text>
+          <ul {...stylex.props(styles.list)}>
+            {courses.map((course) => (
+              <CourseRow
+                course={course}
+                key={course.id}
+                learner={learner}
+                now={now}
+                onStudy={(courseId, minutes) => {
+                  start(minutes, courseId);
+                }}
+                onTest={(courseId) => {
+                  void navigate({
+                    params: { courseId },
+                    to: "/test/$courseId",
+                  });
+                }}
+              />
+            ))}
+          </ul>
+        </section>
       </div>
     </Shell>
   );

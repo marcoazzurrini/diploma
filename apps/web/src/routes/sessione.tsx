@@ -6,13 +6,7 @@ import {
   SESSION_LENGTHS,
 } from "@diploma/core";
 import type { LearnerEvent, SessionLength } from "@diploma/core";
-import {
-  CourseId,
-  ItemId,
-  TopicId,
-  ProblemId,
-  MisconceptionId,
-} from "@diploma/course-format";
+import { CourseId } from "@diploma/course-format";
 import type {
   Course,
   Misconception,
@@ -27,21 +21,22 @@ import {
   startSession,
 } from "@diploma/flows";
 import type { Activity, FlowOutput, SessionProgress } from "@diploma/flows";
-import { Button, Callout, Card, IconTile, Tag, Text } from "@diploma/ui";
-import { color, radius, shadow } from "@diploma/ui/tokens.stylex";
+import { Button, Callout, IconTile, Text } from "@diploma/ui";
+import { color } from "@diploma/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Schema } from "effect";
 import { Search as SearchIcon } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { ownerKey } from "../app/account.ts";
 import { curriculum } from "../app/courses.ts";
 import { formatLevel, formatMinutes } from "../app/format.ts";
 import { readLearner, recordMany, useLearner } from "../app/learner.ts";
 import type { Learner } from "../app/learner.ts";
 import {
-  OpenSession,
+  readOpenSession,
+  restore,
+  revision,
   markSessionClosed,
   markSessionOpen,
 } from "../app/open-session.ts";
@@ -54,10 +49,12 @@ import {
 import { AnswerTask } from "../components/answer-task.tsx";
 import { Blocks } from "../components/blocks.tsx";
 import { CourseIcon } from "../components/course-icon.tsx";
-import { Guided } from "../components/guided.tsx";
+import type { GuideResult } from "../components/guided.tsx";
+import { Feedback, Guided } from "../components/guided.tsx";
 import { LevelScale } from "../components/level-scale.tsx";
 import { SessionChrome } from "../components/session-chrome.tsx";
 import { SetupTables, setupOf } from "../components/setup-tables.tsx";
+import { study } from "../components/study.stylex.ts";
 
 type Ready = Extract<Learner, { status: "ready" }>;
 
@@ -74,22 +71,14 @@ const decodeSearch = Schema.decodeUnknownSync(Search);
 
 const styles = stylex.create({
   actions: { alignItems: "center", display: "flex", gap: 12 },
-  card: { display: "flex", flexDirection: "column", gap: 24, padding: 40 },
-  cardInRow: { flex: 1, minWidth: 0 },
-  cardHead: { alignItems: "center", display: "flex", gap: 12 },
-  column: { display: "flex", flexDirection: "column", gap: 20, width: "100%" },
-  endCard: {
-    backgroundColor: color.bg,
-    borderRadius: radius.lg,
-    boxShadow: `${shadow.ring}, ${shadow["1"]}`,
+  summary: {
     display: "flex",
-    flex: 1,
     flexDirection: "column",
     gap: 16,
+    flex: "1 1 19rem",
     minWidth: 0,
-    padding: 24,
   },
-  endCards: { alignItems: "stretch", display: "flex", gap: 16 },
+  summaries: { display: "flex", flexWrap: "wrap", gap: 24 },
   endHead: { alignItems: "center", display: "flex", gap: 12 },
   endName: { flex: 1 },
   endRow: { alignItems: "baseline", display: "flex", gap: 12, paddingBlock: 4 },
@@ -115,68 +104,16 @@ const styles = stylex.create({
     paddingBlockEnd: 8,
   },
   grow: { flex: 1 },
-  level: { paddingBlockStart: 4, paddingInline: 40 },
-  muted: { color: color.fgMuted },
-  narrow: { maxWidth: 860 },
-  number: {
-    alignItems: "center",
-    backgroundColor: color.bgMuted,
-    borderRadius: radius.full,
-    color: color.fgMuted,
-    display: "flex",
-    flexShrink: 0,
-    fontSize: 13,
-    fontWeight: 600,
-    height: 26,
-    justifyContent: "center",
-    width: 26,
+  level: { paddingBlockStart: 8 },
+  wide: { maxWidth: "87.5rem" },
+  tables: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 34rem), 1fr))",
+    alignItems: "start",
+    gap: 36,
   },
-  panes: {
-    alignItems: "stretch",
-    display: "flex",
-    flexDirection: { "@media (max-width: 1100px)": "column", default: "row" },
-    gap: 16,
-  },
-  lessonEnd: {
-    display: "flex",
-    justifyContent: "flex-end",
-    paddingBlockStart: 12,
-  },
-  lessonTitle: { paddingBlockEnd: 8 },
-  // A lesson sits on the page itself, as wide as one line of its text.
-  reading: { maxWidth: 620 },
-  regular: { maxWidth: 900 },
-  statement: {
-    display: "flex",
-    flexDirection: "column",
-    flexShrink: 0,
-    gap: 20,
-    padding: 32,
-    width: { "@media (max-width: 1100px)": "auto", default: 520 },
-  },
-  steps: {
-    display: "flex",
-    flex: 1,
-    flexDirection: "column",
-    gap: 20,
-    minWidth: 0,
-    padding: 32,
-  },
-  wide: { maxWidth: 1400 },
-  // The answer stays in sight while the learner scrolls through the tables.
-  besideTables: {
-    alignSelf: { "@media (max-width: 1100px)": "auto", default: "flex-start" },
-    insetBlockStart: 24,
-    position: { "@media (max-width: 1100px)": "static", default: "sticky" },
-  },
-  // As wide as its widest table, with room left for the answer.
-  withTables: {
-    maxWidth: { "@media (max-width: 1100px)": "none", default: "58%" },
-    minWidth: { "@media (max-width: 1100px)": 0, default: 520 },
-    width: { "@media (max-width: 1100px)": "auto", default: "min-content" },
-  },
-  worked: { display: "flex", flexDirection: "column", gap: 16 },
-  workedStep: { alignItems: "flex-start", display: "flex", gap: 14 },
+  steps: { minWidth: 0 },
+  besideTables: { position: "sticky", insetBlockStart: 24 },
 });
 
 interface Parts {
@@ -197,11 +134,14 @@ interface TaskProps extends Parts {
   readonly activity: Activity;
   readonly learner: Ready;
   /** Records what the task produced and moves the session on. */
-  readonly onDone: (events: readonly LearnerEvent[]) => void;
+  readonly onDone: (
+    events: readonly LearnerEvent[],
+    result?: GuideResult
+  ) => void;
 }
 
 /** A knowledge item: one question, one field. */
-const CardTask = ({ activity, course, onDone, topic }: TaskProps) => {
+const CardTask = ({ activity, onDone, topic }: TaskProps) => {
   const item =
     activity._tag === "Card" && topic.kind === "knowledge"
       ? topic.items.find((entry) => entry.id === activity.itemId)
@@ -227,33 +167,20 @@ const CardTask = ({ activity, course, onDone, topic }: TaskProps) => {
     return null;
   }
 
-  const tag = <Tag color={course.color}>{topic.title}</Tag>;
-
   return (
-    <div data-task={item.id} {...stylex.props(styles.column, styles.narrow)}>
-      <Card kind="task" style={styles.card}>
-        <AnswerTask
-          asking={
-            <>
-              <div {...stylex.props(styles.cardHead)}>{tag}</div>
-              <Text as="h1" variant="h2">
-                {item.prompt}
-              </Text>
-            </>
-          }
-          judgedHead={
-            <>
-              <div {...stylex.props(styles.cardHead)}>{tag}</div>
-              <Text style={styles.muted} variant="reading">
-                {item.prompt}
-              </Text>
-            </>
-          }
-          onFinished={finish}
-          questions={questions}
-          stepPrompts={false}
-        />
-      </Card>
+    <div data-task={item.id} {...stylex.props(study.column)}>
+      <AnswerTask
+        topic={topic.title}
+        asking={
+          <Text as="h1" variant="h2" style={study.title}>
+            {item.prompt}
+          </Text>
+        }
+        judgedHead={<Text variant="lesson">{item.prompt}</Text>}
+        onFinished={finish}
+        questions={questions}
+        stepPrompts={false}
+      />
     </div>
   );
 };
@@ -266,7 +193,7 @@ const headline = (wrong: number): string => {
   return wrong === 1 ? "Un passo da rivedere" : `${wrong} passi da rivedere`;
 };
 
-/** A problem of a skill topic: the statement on one side, its steps on the other. */
+/** Only table exercises need a separate reference column. */
 const ProblemTask = ({
   activity,
   course,
@@ -312,14 +239,16 @@ const ProblemTask = ({
 
   const statement = (
     <>
-      <div {...stylex.props(styles.cardHead)}>
-        <Tag color={course.color}>{topic.title}</Tag>
+      <div {...stylex.props(study.heading)}>
+        <Text variant="label" style={study.topic}>
+          {topic.title}
+        </Text>
         <span {...stylex.props(styles.grow)} />
         <Text variant="caption">
           Difficoltà {formatLevel(problem.difficulty)}
         </Text>
       </div>
-      <Blocks blocks={problem.prompt} boxedFormulas />
+      <Blocks blocks={problem.prompt} lesson />
       <SetupTables setup={setup} />
     </>
   );
@@ -334,42 +263,33 @@ const ProblemTask = ({
       </div>
     ) : null;
 
+  const tables = !judging && setup !== "";
+
   return (
     <div
       data-task={problem.id}
-      {...stylex.props(styles.column, judging ? styles.regular : styles.wide)}
+      {...stylex.props(study.column, tables && styles.wide)}
     >
-      <div {...stylex.props(styles.panes)}>
-        {judging ? null : (
-          <Card
-            kind="task"
-            style={[styles.statement, setup !== "" && styles.withTables]}
-          >
-            {statement}
-          </Card>
-        )}
-        <Card
-          kind="task"
-          style={
-            judging
-              ? [styles.card, styles.cardInRow]
-              : [styles.steps, setup !== "" && styles.besideTables]
-          }
+      <div {...stylex.props(tables ? styles.tables : study.column)}>
+        {!judging && <div {...stylex.props(study.column)}>{statement}</div>}
+        <div
+          {...stylex.props(
+            styles.steps,
+            !judging && !tables && study.divider,
+            tables && styles.besideTables
+          )}
         >
           <AnswerTask
+            topic={topic.title}
             asking={null}
             headline={headline}
-            judgedHead={
-              <div {...stylex.props(styles.cardHead)}>
-                <Tag color={course.color}>{topic.title}</Tag>
-              </div>
-            }
+            judgedHead={null}
             onJudging={showVerdict}
             onFinished={finish}
             questions={questions}
             stepPrompts
           />
-        </Card>
+        </div>
       </div>
       {level}
     </div>
@@ -379,15 +299,18 @@ const ProblemTask = ({
 const ReadingTask = ({ activity, onDone, topic }: TaskProps) => (
   <Guided
     topic={topic}
-    finish={() => {
-      onDone([
-        {
-          _tag: "LessonRead",
-          at: Date.now(),
-          courseId: activity.courseId,
-          topicId: topic.id,
-        },
-      ]);
+    finish={(result) => {
+      onDone(
+        [
+          {
+            _tag: "LessonRead",
+            at: Date.now(),
+            courseId: activity.courseId,
+            topicId: topic.id,
+          },
+        ],
+        result
+      );
     }}
   />
 );
@@ -395,14 +318,14 @@ const ReadingTask = ({ activity, onDone, topic }: TaskProps) => (
 const ExampleTask = ({ topic, onDone }: TaskProps) => (
   <Guided
     topic={topic}
-    finish={() => {
-      onDone([]);
+    finish={(result) => {
+      onDone([], result);
     }}
   />
 );
 
 /** The follow-up question of a misconception. A wrong answer confirms it. */
-const DiagnosticTask = ({ activity, course, onDone, topic }: TaskProps) => {
+const DiagnosticTask = ({ activity, onDone, topic }: TaskProps) => {
   const misconception =
     activity._tag === "Diagnostic" && topic.kind === "skill"
       ? topic.misconceptions.find(
@@ -447,37 +370,23 @@ const DiagnosticTask = ({ activity, course, onDone, topic }: TaskProps) => {
     return null;
   }
 
-  const tag = <Tag color={course.color}>{topic.title}</Tag>;
-
   return (
-    <div
-      data-task={misconception.id}
-      {...stylex.props(styles.column, styles.narrow)}
-    >
-      <Card kind="task" style={styles.card}>
-        <AnswerTask
-          afterVerdict={noteIfWrong}
-          asking={
-            <>
-              <div {...stylex.props(styles.cardHead)}>{tag}</div>
-              <Text as="h1" variant="h2">
-                {misconception.diagnostic.prompt}
-              </Text>
-            </>
-          }
-          judgedHead={
-            <>
-              <div {...stylex.props(styles.cardHead)}>{tag}</div>
-              <Text style={styles.muted} variant="reading">
-                {misconception.diagnostic.prompt}
-              </Text>
-            </>
-          }
-          onFinished={finish}
-          questions={questions}
-          stepPrompts={false}
-        />
-      </Card>
+    <div data-task={misconception.id} {...stylex.props(study.column)}>
+      <AnswerTask
+        topic={topic.title}
+        afterVerdict={noteIfWrong}
+        asking={
+          <Text as="h1" variant="h2" style={study.title}>
+            {misconception.diagnostic.prompt}
+          </Text>
+        }
+        judgedHead={
+          <Text variant="lesson">{misconception.diagnostic.prompt}</Text>
+        }
+        onFinished={finish}
+        questions={questions}
+        stepPrompts={false}
+      />
     </div>
   );
 };
@@ -609,18 +518,21 @@ const End = ({ empty, learner, onHome, onMore, progress, spent }: EndProps) => {
   );
 
   return (
-    <div {...stylex.props(styles.column, styles.regular)}>
+    <div {...stylex.props(study.column)}>
       <div {...stylex.props(styles.endTitle)}>
         {empty ? null : (
           <Text variant="small">{formatMinutes(totalMinutes)}</Text>
         )}
-        <Text variant="h1">
+        <Text variant="h1" style={study.title}>
           {empty ? "Niente da studiare adesso" : "Sessione finita"}
         </Text>
       </div>
-      <div {...stylex.props(styles.endCards)}>
+      <div {...stylex.props(styles.summaries)}>
         {summaries.map((summary) => (
-          <div key={summary.course.id} {...stylex.props(styles.endCard)}>
+          <div
+            key={summary.course.id}
+            {...stylex.props(styles.summary, study.divider)}
+          >
             <div {...stylex.props(styles.endHead)}>
               <IconTile color={summary.course.color} size={36}>
                 <CourseIcon icon={summary.course.icon} />
@@ -721,79 +633,6 @@ const offersMore = (
     { courseId, minutes: 15, now }
   ).blocks.length > 0;
 
-const revision = (learner: Ready) =>
-  JSON.stringify([
-    learner.events.length,
-    learner.events.at(-1),
-    Array.from(curriculum.courses.values(), (course) => course.version),
-  ]);
-
-const base = { courseId: CourseId, topicId: TopicId };
-
-const progressSchema = Schema.Struct({
-  minutes: Schema.Number,
-  startedAt: Schema.Number,
-  postponed: Schema.Number,
-  blocks: Schema.Array(
-    Schema.Struct({
-      courseId: CourseId,
-      minutes: Schema.Number,
-      total: Schema.Number,
-      done: Schema.Number,
-    })
-  ),
-  queue: Schema.Array(
-    Schema.Union([
-      Schema.Struct({ ...base, _tag: Schema.Literal("Reading") }),
-      Schema.Struct({ ...base, _tag: Schema.Literal("Example") }),
-      Schema.Struct({ ...base, _tag: Schema.Literal("Card"), itemId: ItemId }),
-      Schema.Struct({
-        ...base,
-        _tag: Schema.Literal("Practice"),
-        served: Schema.Number,
-      }),
-      Schema.Struct({
-        ...base,
-        _tag: Schema.Literal("Diagnostic"),
-        misconceptionId: MisconceptionId,
-      }),
-      Schema.Struct({
-        ...base,
-        _tag: Schema.Literal("Problem"),
-        problemId: ProblemId,
-        mode: Schema.Literals(["lesson", "review"]),
-      }),
-    ])
-  ),
-});
-
-const restore = (
-  learner: Ready,
-  courseId: CourseId | undefined,
-  startedAt: number
-): SessionProgress | undefined => {
-  try {
-    const saved = Schema.decodeUnknownSync(Schema.fromJsonString(OpenSession))(
-      localStorage.getItem(ownerKey("open-session"))
-    );
-
-    if (saved.revision !== revision(learner) || saved.courseId !== courseId) {
-      return undefined;
-    }
-
-    const progress = Schema.decodeUnknownSync(
-      Schema.fromJsonString(progressSchema)
-    )(saved.progress);
-
-    return progress.queue.length &&
-      progress.queue.every((item) => curriculum.topics.has(item.topicId))
-      ? { ...progress, startedAt }
-      : undefined;
-  } catch {
-    return undefined;
-  }
-};
-
 const begin = ({
   courseId,
   learner,
@@ -813,9 +652,14 @@ const begin = ({
     now: startedAt,
   });
 
+  const saved = readOpenSession();
+
   const begun =
-    restore(learner, courseId, startedAt) ??
-    startSession(curriculum, plan, minutes, startedAt);
+    restore(
+      learner,
+      saved?.courseId === courseId ? saved : undefined,
+      startedAt
+    ) ?? startSession(curriculum, plan, minutes, startedAt);
 
   const first = currentActivity(curriculum, learner.state, begun);
 
@@ -871,8 +715,12 @@ const RunningSession = (props: RunningProps) => {
     }
   }, [activity, progress, courseId, props.minutes, learner]);
 
+  const [result, setResult] = useState<GuideResult>();
+  const notice = result && <Feedback result={result} final />;
+
   const done = useCallback(
-    (events: readonly LearnerEvent[]) => {
+    (events: readonly LearnerEvent[], feedback?: GuideResult) => {
+      setResult(feedback);
       const now = Date.now();
 
       const elapsed = Math.max(
@@ -945,7 +793,7 @@ const RunningSession = (props: RunningProps) => {
 
   if (activity === undefined || parts === undefined) {
     return (
-      <SessionChrome blocks={progress.blocks} onExit={exit}>
+      <SessionChrome notice={notice} blocks={progress.blocks} onExit={exit}>
         <End
           empty={turn === 0}
           learner={learner}
@@ -978,7 +826,7 @@ const RunningSession = (props: RunningProps) => {
       blocks={progress.blocks}
       onExit={exit}
       exitLabel="Pausa"
-      reading={activity._tag === "Reading"}
+      notice={notice}
     >
       <TaskView
         activity={activity}
