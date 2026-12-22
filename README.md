@@ -22,7 +22,7 @@ A study app built as a harness: it knows the format of a course, never its conte
 | `packages/db` | Drizzle schema and migrations for D1 |
 | `packages/auth` | Better Auth configuration |
 | `packages/ui` | Design tokens and components (Base UI, StyleX) |
-| `courses` | Course packages. The two here are short demonstrations |
+| `courses` | Course packages for informatica, matematica and storia |
 | `.penna` | The design canvas the screens were built from |
 
 ## Commands
@@ -52,3 +52,18 @@ The OAuth client is of type "Web application". Its authorised redirect URI is `<
 A passkey is bound to the host name it was created on, so the deployed app and `localhost` each need their own, and a passkey stops working if the app moves to another address.
 
 The database is D1. Apply migrations with `bunx wrangler d1 migrations apply diploma --remote`.
+
+## Upgrading existing installations
+
+Run `bun run check` and `bun run build` before release. Back up D1, retain the original browser profiles and apply the D1 migrations before deploying the Worker. Migration 0003 adds the grading allowance table. Refresh all open tabs after deployment. Older clients lack the owner header and cannot sync with this release.
+
+The first visit per account on each browser requires a network connection. The app restores server history before showing the learner state. Later navigation in an open session can work offline. In **Impostazioni → Progressi**, the last server contact and outstanding upload count refer to this tab. The JSON export contains active learning events, including any pending local saves. It is a readable copy, not a complete journal backup. Keep exports private.
+
+The old browser database did not identify its owner. The new app preserves it and never assumes that the current account owns it. If work exists only in the old browser, temporarily set the Worker variable `LEGACY_LOG_OWNER_ID` to the verified original user's D1 ID. Reload that account on the original device and choose **Recupera progressi precedenti** in settings. Only do this on a profile used exclusively by that learner. It reuses original entry IDs, so duplicate uploads are safe. A generation mismatch blocks automatic recovery of superseded logs. Keep those profiles for manual reconciliation. Verify the recovered history on a second device, then remove the variable.
+
+## Operations
+
+- The grader reserves up to 100 requests per account per UTC day by default. Change `GRADER_DAILY_LIMIT` to set a different count or use zero to disable paid calls. Failed provider calls consume a reservation. The cap counts requests, not currency. Tasks exceeding 25 items or 64,000 serialized characters use the existing fallback.
+- The email allowlist controls registration. To revoke access, remove the address and revoke existing sessions and login methods. Local browser data survives sign-out. Use separate OS profiles on shared machines.
+- For a course reset, run `bun scripts/reset-course.ts <courseId> --local` from `apps/web` to preview a local reset. Omit `--local` for the deployed database. Supply `--user <id>` when needed. Only add `--apply` after inspecting the preview and backing up the journal. Finish open sessions first. A reset appends a cutoff using the operator's clock. Events for that course dated at or before the cutoff remain stored but are excluded from replay, even if uploaded later. Check device clocks. Other subjects are untouched.
+- Before a rollback, ensure the target version understands course reset markers and account-scoped journals. Keep a database snapshot and the corresponding Worker version together. Avoid reverting to a client that can discard local databases.

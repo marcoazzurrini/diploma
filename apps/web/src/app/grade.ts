@@ -3,6 +3,7 @@ import Anthropic, {
   APIError,
   RateLimitError,
 } from "@anthropic-ai/sdk";
+import { reserveGradingRequest } from "@diploma/db";
 import {
   GRADER_SYSTEM,
   GradingRequest,
@@ -78,7 +79,9 @@ export const gradeAnswers = createServerFn({ method: "POST" })
   .validator((data: GradingRequest) => decodeRequest(data))
   .handler(async ({ data }): Promise<GradeReply> => {
     // Grading spends money, so only a signed-in learner may ask for it.
-    if ((await userIdOf(getRequest())) === undefined) {
+    const owner = await userIdOf(getRequest());
+
+    if (owner === undefined) {
       return unavailable("not signed in");
     }
 
@@ -89,6 +92,24 @@ export const gradeAnswers = createServerFn({ method: "POST" })
     }
 
     try {
+      if (data.asked.length > 25 || JSON.stringify(data).length > 64_000) {
+        return unavailable("request too large");
+      }
+
+      const limit = Number(env.GRADER_DAILY_LIMIT ?? 100);
+
+      if (!Number.isSafeInteger(limit) || limit < 1) {
+        return unavailable("grading disabled");
+      }
+
+      const usage = await env.DB.prepare(reserveGradingRequest)
+        .bind(owner, limit)
+        .first();
+
+      if (usage === null) {
+        return unavailable("daily limit");
+      }
+
       return await ask(apiKey, data);
     } catch (error) {
       if (error instanceof RateLimitError) {

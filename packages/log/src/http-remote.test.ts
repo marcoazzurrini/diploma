@@ -5,7 +5,8 @@ import { Effect, Layer, Schema } from "effect";
 import { EventJournal } from "effect/eventlog";
 
 import { AnswerLog, answerLogLayer, identityLayer } from "./answer-log.ts";
-import { httpRemoteLayer } from "./http-remote.ts";
+import { resetEntry } from "./history.ts";
+import { httpRemoteLayer, upload, restoreJournal } from "./http-remote.ts";
 import type { SyncTransport, WireEntry } from "./http-remote.ts";
 
 const decode = Schema.decodeUnknownSync(LearnerEvent);
@@ -148,4 +149,61 @@ test("an answer written while the server is unreachable is kept and sent later",
 
   expect(whileDown).toEqual([answer("a1", 1)]);
   expect(server.rows.length).toBe(2);
+});
+
+test("a course reset survives late offline uploads without losing other subjects", async () => {
+  const server = makeServer();
+  const other = decode({ ...answer("other", 1), courseId: "matematica" });
+  await Effect.runPromise(upload(server.transport, [resetEntry("storia", 10)]));
+
+  const late = Effect.gen(function* () {
+    const log = yield* AnswerLog;
+    yield* log.recordMany([answer("before", 5), other, answer("after", 11)]);
+    yield* Effect.sleep("200 millis");
+  });
+
+  await Effect.runPromise(late.pipe(Effect.provide(device(server.transport))));
+  expect(server.rows).toHaveLength(4);
+
+  const restored = await Effect.runPromise(
+    readAfter("300 millis").pipe(Effect.provide(device(server.transport)))
+  );
+
+  expect(restored).toEqual([other, answer("after", 11)]);
+});
+
+test("first restore waits for all pages and resumes from the committed cursor", async () => {
+  const server = makeServer();
+  await Effect.runPromise(
+    upload(server.transport, [
+      resetEntry("storia", 10),
+      resetEntry("matematica", 11),
+    ])
+  );
+  const cursors: number[] = [];
+
+  const paged = {
+    ...server.transport,
+    pull: async (from: number) => {
+      cursors.push(from);
+      const page = await server.transport.pull(from);
+
+      return page.slice(0, 1);
+    },
+  };
+
+  const program = Effect.gen(function* () {
+    yield* restoreJournal(paged);
+    yield* restoreJournal(paged);
+    const journal = yield* EventJournal.EventJournal;
+
+    return yield* journal.entries;
+  });
+
+  const restored = await Effect.runPromise(
+    program.pipe(Effect.provide(EventJournal.layerMemory))
+  );
+
+  expect(restored).toHaveLength(2);
+  expect(cursors).toEqual([0, 2, 3, 3]);
 });

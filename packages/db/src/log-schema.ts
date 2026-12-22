@@ -42,3 +42,12 @@ export const logGeneration = sqliteTable("log_generation", {
     .primaryKey()
     .references(() => user.id, { onDelete: "cascade" }),
 });
+
+/** One rolling UTC day per account, reserved atomically before paid requests. */
+export const gradingUsage = sqliteTable("grading_usage", {
+  userId: text("user_id")
+    .primaryKey()
+    .references(() => user.id, { onDelete: "cascade" }),
+  day: integer("day").notNull(),
+  requests: integer("requests").notNull(),
+});

@@ -45,7 +45,11 @@ const ask = async (request: SandboxRequest): Promise<SandboxReply> => {
   lastId += 1;
   const id = lastId;
   const { promise, reject, resolve } = Promise.withResolvers<SandboxReply>();
-  let timer: ReturnType<typeof setTimeout> | undefined;
+
+  let timer = setTimeout(() => {
+    dropWorker();
+    reject(new Error("Sandbox startup timed out."));
+  }, 30_000);
 
   const onMessage = ({ data }: MessageEvent<WorkerReply>) => {
     if (data.id !== id) {
@@ -53,6 +57,7 @@ const ask = async (request: SandboxRequest): Promise<SandboxReply> => {
     }
 
     if (data._tag === "Ready") {
+      clearTimeout(timer);
       timer = setTimeout(() => {
         dropWorker();
         reject(new TooSlow());
@@ -60,6 +65,7 @@ const ask = async (request: SandboxRequest): Promise<SandboxReply> => {
     } else if (data._tag === "Result") {
       resolve(data.reply);
     } else {
+      dropWorker();
       reject(new Error(data.reason));
     }
   };

@@ -1,17 +1,15 @@
 /**
- * Removes one course from a learner's log on the server, so the course starts
- * again from its placement test. Every browser then drops its own copy of the
- * log and reads the server's, because the log's generation goes up.
+ * Appends a course cutoff. Original answers remain available for recovery.
  *
  * Run it from `apps/web`:
  *
  *   bun scripts/reset-course.ts <courseId>            shows what would go
- *   bun scripts/reset-course.ts <courseId> --apply    removes it
+ *   bun scripts/reset-course.ts <courseId> --apply    resets it
  *
  * Add `--user <id>` when more than one user has a log, and `--local` to work
  * on the local development database instead of the deployed one.
  */
-import { Recorded } from "@diploma/log";
+import { readHistory, resetEntry } from "@diploma/log";
 import { Effect, Schema } from "effect";
 import { EventJournal } from "effect/eventlog";
 
@@ -74,13 +72,9 @@ const say = (line: string) => {
   process.stdout.write(`${line}\n`);
 };
 
-const payloadSchema = Recorded.events.LearnerEvent?.payloadSchemaBinary;
-
-if (courseId === undefined || payloadSchema === undefined) {
+if (!courseId) {
   throw new Error("usage: bun scripts/reset-course.ts <courseId> [--apply]");
 }
-
-const decodePayload = Schema.decodeUnknownEffect(payloadSchema);
 
 const users = readUsers(await query("SELECT DISTINCT user_id FROM log_entry"));
 
@@ -99,36 +93,26 @@ const rows = readEntries(
 
 const events = await Effect.runPromise(
   EventJournal.Entry.decodeArray(rows.map((row) => bytesOf(row.data))).pipe(
-    Effect.flatMap((entries) =>
-      Effect.all(entries.map((entry) => decodePayload(entry.payload)))
-    )
+    Effect.flatMap(readHistory)
   )
 );
 
-const doomed = rows.flatMap((row, index) => {
-  const event = events[index];
+const count = events.filter((event) => event.courseId === courseId).length;
 
-  return event?.courseId === courseId ? [{ event, row }] : [];
-});
+say(
+  `Reset would hide ${count} events for ${courseId}. Other subjects are unchanged.`
+);
 
-for (const { event, row } of doomed) {
-  say(
-    `remove  ${row.sequence}  ${event._tag}  ${new Date(event.at).toISOString()}`
+if (apply && count > 0) {
+  const entry = resetEntry(courseId, Date.now());
+
+  const [encoded] = await Effect.runPromise(
+    EventJournal.Entry.encodeArray([entry])
   );
-}
 
-say(`${doomed.length} of ${rows.length} entries belong to ${courseId}.`);
-
-if (apply && doomed.length > 0) {
-  const sequences = doomed.map(({ row }) => row.sequence).join(",");
-
+  const data = Buffer.from(encoded).toString("base64");
   await query(
-    `DELETE FROM log_entry WHERE user_id = '${userId}' AND sequence IN (${sequences});
-     INSERT INTO log_generation (user_id, generation) VALUES ('${userId}', 1)
-       ON CONFLICT (user_id) DO UPDATE SET generation = generation + 1`
+    `INSERT INTO log_entry(user_id,entry_id,data) VALUES ('${userId}','${entry.idString}','${data}')`
   );
-
-  say("Removed. Browsers follow at their next sync.");
-} else if (!apply) {
-  say("Nothing was changed. Add --apply to remove them.");
+  say("Reset recorded. Devices follow at their next sync.");
 }

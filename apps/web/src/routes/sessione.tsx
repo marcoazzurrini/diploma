@@ -33,7 +33,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { curriculum } from "../app/courses.ts";
 import { formatLevel, formatMinutes } from "../app/format.ts";
-import { readLearner, record, useLearner } from "../app/learner.ts";
+import { readLearner, recordMany, useLearner } from "../app/learner.ts";
 import type { Learner } from "../app/learner.ts";
 import { markSessionClosed, markSessionOpen } from "../app/open-session.ts";
 import {
@@ -812,22 +812,6 @@ const begin = ({
   };
 };
 
-/** Writes the time studied per subject to the log. */
-const logTime = (spent: ReadonlyMap<string, number>) => {
-  for (const [id, ms] of spent) {
-    const course = curriculum.courses.get(CourseId.make(id));
-
-    if (course !== undefined && ms > 0) {
-      record({
-        _tag: "StudyTimeLogged",
-        at: Date.now(),
-        courseId: course.id,
-        minutes: ms / 60_000,
-      });
-    }
-  }
-};
-
 /**
  * A running session. The activity on screen is fixed when it starts: the next
  * one is chosen only after it ends, from the state its answer left behind.
@@ -836,18 +820,36 @@ const RunningSession = (props: RunningProps) => {
   const { courseId, learner, startedAt } = props;
   const navigate = useNavigate();
   const since = useRef(startedAt);
-  const logged = useRef(false);
+  const hidden = useRef(0);
+  useEffect(() => {
+    const visibility = () => {
+      if (document.hidden) {
+        hidden.current = Date.now();
+      } else if (hidden.current) {
+        since.current += Date.now() - hidden.current;
+        hidden.current = 0;
+      }
+    };
+
+    visibility();
+    document.addEventListener("visibilitychange", visibility);
+
+    return () => {
+      document.removeEventListener("visibilitychange", visibility);
+    };
+  }, []);
   const [running, setRunning] = useState<Running>(() => begin(props));
   const { activity, more, progress, spent, turn } = running;
 
   const done = useCallback(
     (events: readonly LearnerEvent[]) => {
-      for (const event of events) {
-        record(event);
-      }
-
       const now = Date.now();
-      const elapsed = Math.min(now - since.current, DAY_MS);
+
+      const elapsed = Math.max(
+        0,
+        Math.min((hidden.current || now) - since.current, DAY_MS)
+      );
+
       const nextSpent = new Map(spent);
 
       if (activity !== undefined) {
@@ -858,6 +860,24 @@ const RunningSession = (props: RunningProps) => {
       }
 
       since.current = now;
+
+      if (hidden.current) {
+        hidden.current = now;
+      }
+
+      recordMany(
+        activity && elapsed > 0
+          ? [
+              ...events,
+              {
+                _tag: "StudyTimeLogged",
+                at: now,
+                courseId: activity.courseId,
+                minutes: elapsed / 60_000,
+              },
+            ]
+          : events
+      );
 
       const latest = readLearner();
       const state = latest.status === "ready" ? latest.state : learner.state;
@@ -899,11 +919,6 @@ const RunningSession = (props: RunningProps) => {
         );
       }
 
-      if (next.activity === undefined && !logged.current) {
-        logged.current = true;
-        logTime(nextSpent);
-      }
-
       // While tasks remain, remember the session so it can be offered again
       // if the tab closes. Once it is over there is nothing to resume.
       if (next.activity === undefined) {
@@ -929,11 +944,6 @@ const RunningSession = (props: RunningProps) => {
 
   const exit = () => {
     markSessionClosed();
-
-    if (!logged.current) {
-      logged.current = true;
-      logTime(spent);
-    }
 
     void navigate({ to: "/" });
   };

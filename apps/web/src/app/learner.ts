@@ -25,15 +25,17 @@ export type Learner =
       readonly scheduler: MemoryScheduler;
       /** An answer could not be written to the log yet. It is kept and retried. */
       readonly saveFailed: boolean;
+      readonly refreshFailed: boolean;
     };
 
 const LOADING: Learner = { status: "loading" };
 
 let learner: Learner = LOADING;
 let scheduler: MemoryScheduler | undefined;
-let logged: readonly LearnerEvent[] = [];
+let logged: LearnerEvent[] = [];
 let unsaved: readonly LearnerEvent[] = [];
 let saveFailed = false;
+let refreshFailed = false;
 let retries = 0;
 let started = false;
 const listeners = new Set<() => void>();
@@ -45,6 +47,7 @@ const publish = () => {
     learner = {
       events,
       saveFailed,
+      refreshFailed,
       scheduler,
       state: replay(curriculum, scheduler, events),
       status: "ready",
@@ -62,75 +65,120 @@ const readEvents = Effect.gen(function* () {
   return yield* log.events;
 });
 
-const writeEvent = (event: LearnerEvent) =>
-  Effect.gen(function* () {
-    const log = yield* AnswerLog;
+let busy = false;
+let dirty = false;
+let timer: ReturnType<typeof setTimeout> | undefined;
 
-    yield* log.record(event);
-  });
-
-const listen = (listener: () => void) =>
-  Effect.gen(function* () {
-    const log = yield* AnswerLog;
-
-    return log.onArrival(listener);
-  });
-
-const readLog = async () => await appRuntime().runPromise(readEvents);
-
-const reload = async () => {
-  logged = await readLog();
-  publish();
+const warn = (event: BeforeUnloadEvent) => {
+  event.preventDefault();
 };
 
-const save = async (event: LearnerEvent) => {
+// One writer and one reader share a queue. Once an append commits, a failed
+// projection refresh must never enqueue the same events for another append.
+const drain = async () => {
+  if (busy || !scheduler) {
+    return;
+  }
+
+  busy = true;
+  clearTimeout(timer);
+
   try {
-    await appRuntime().runPromise(writeEvent(event));
-    unsaved = unsaved.filter((entry) => entry !== event);
-    saveFailed = unsaved.length > 0 && saveFailed;
+    while (unsaved.length || dirty) {
+      if (unsaved.length) {
+        const batch = unsaved;
+        // oxlint-disable-next-line no-await-in-loop -- preserve the journal order
+        await appRuntime().runPromise(
+          Effect.gen(function* () {
+            const log = yield* AnswerLog;
+            yield* log.recordMany(batch);
+          })
+        );
+        logged.push(...batch);
+        unsaved = unsaved.slice(batch.length);
+        saveFailed = false;
+
+        if (!unsaved.length) {
+          globalThis.removeEventListener("beforeunload", warn);
+        }
+      } else {
+        dirty = false;
+        // oxlint-disable-next-line no-await-in-loop -- only read after the preceding commit
+        const fresh = await appRuntime().runPromise(readEvents);
+        logged = [...fresh];
+        refreshFailed = false;
+        publish();
+      }
+    }
+
     retries = 0;
-    await reload();
+
+    if (
+      learner.status === "ready" &&
+      (learner.saveFailed || learner.refreshFailed)
+    ) {
+      publish();
+    }
   } catch {
-    saveFailed = true;
-    publish();
+    if (unsaved.length) {
+      saveFailed = true;
+    } else {
+      refreshFailed = true;
+    }
+
+    dirty = true;
 
     if (retries < MAX_RETRIES) {
       retries += 1;
-      setTimeout(retrySaves, RETRY_MS);
+      timer = setTimeout(retrySaves, RETRY_MS);
     }
+
+    publish();
+  } finally {
+    busy = false;
   }
 };
 
-/** Tries again to write every answer that is not in the log yet. */
 export const retrySaves = () => {
-  for (const event of unsaved) {
-    void save(event);
-  }
+  void drain();
 };
 
-/**
- * Adds an event. The screen sees it at once; the write to the log follows,
- * and an answer is never dropped if that write fails.
- */
-export const record = (event: LearnerEvent) => {
-  unsaved = [...unsaved, event];
+export const recordMany = (events: readonly LearnerEvent[]) => {
+  if (!events.length) {
+    return;
+  }
+
+  globalThis.addEventListener("beforeunload", warn);
+  unsaved = [...unsaved, ...events];
   publish();
-  void save(event);
+  retrySaves();
+};
+
+export const record = (event: LearnerEvent) => {
+  recordMany([event]);
 };
 
 const start = async () => {
   try {
-    scheduler = await createMemoryScheduler();
-    logged = await readLog();
-
-    await appRuntime().runPromise(
-      listen(() => {
-        void reload();
+    const ready = await createMemoryScheduler();
+    const runtime = appRuntime();
+    await runtime.runPromise(
+      Effect.gen(function* () {
+        const log = yield* AnswerLog;
+        log.onArrival((source) => {
+          if (source === "remote") {
+            dirty = true;
+            retrySaves();
+          }
+        });
       })
     );
-
+    logged = [...(await runtime.runPromise(readEvents))];
+    scheduler = ready;
     publish();
+    retrySaves();
   } catch {
+    scheduler = undefined;
     learner = { status: "failed" };
     publish();
   }

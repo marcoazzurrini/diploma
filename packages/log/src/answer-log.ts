@@ -1,23 +1,11 @@
-import { LearnerEvent } from "@diploma/core";
-import { Context, Data, Effect, Layer, Schema } from "effect";
-import type { EventJournal } from "effect/eventlog";
-import { EventGroup, EventLog, EventLogEncryption } from "effect/eventlog";
+import type { LearnerEvent } from "@diploma/core";
+import type { Schema } from "effect";
+import { Context, Data, Effect, Layer } from "effect";
+import { EventJournal, EventLog, EventLogEncryption } from "effect/eventlog";
 
-/**
- * Key that tells two log entries apart. Every learner event gets its own key,
- * so entries written on different devices never count as a conflict.
- */
-const keyOf = (event: LearnerEvent): string =>
-  "answerId" in event && event._tag !== "VerdictOverruled"
-    ? event.answerId
-    : `${event._tag}:${event.courseId}:${event.at}`;
+import { Recorded, readHistory } from "./history.ts";
 
-/** The one kind of entry in the journal: a learner event, stored whole. */
-export const Recorded = EventGroup.empty.add({
-  payload: LearnerEvent,
-  primaryKey: keyOf,
-  tag: "LearnerEvent",
-});
+export { Recorded } from "./history.ts";
 
 export const logSchema = EventLog.schema(Recorded);
 
@@ -37,27 +25,23 @@ export class AnswerLog extends Context.Service<
     readonly record: (
       event: LearnerEvent
     ) => Effect.Effect<void, AnswerLogError>;
+    readonly recordMany: (
+      events: readonly LearnerEvent[]
+    ) => Effect.Effect<void, AnswerLogError>;
     /** Every event in the log, oldest first. */
     readonly events: Effect.Effect<readonly LearnerEvent[], AnswerLogError>;
     /** Calls `listener` after an event arrives, from this device or another. */
-    readonly onArrival: (listener: () => void) => () => void;
+    readonly onArrival: (listener: (source: Source) => void) => () => void;
   }
 >()("@diploma/log/AnswerLog") {}
 
-const { LearnerEvent: recordedEvent } = Recorded.events;
-
-if (recordedEvent === undefined) {
-  throw new Error("the event group lost its LearnerEvent definition");
-}
-
-const decodePayload = Schema.decodeUnknownEffect(
-  recordedEvent.payloadSchemaBinary
-);
-
 /** Functions to call when an entry is committed. Shared by the handler and the service. */
-class Listeners extends Context.Service<Listeners, Set<() => void>>()(
-  "@diploma/log/Listeners"
-) {}
+type Source = "local" | "remote";
+
+class Listeners extends Context.Service<
+  Listeners,
+  Set<(source: Source) => void>
+>()("@diploma/log/Listeners") {}
 
 const make = Effect.gen(function* () {
   const log = yield* EventLog.EventLog;
@@ -66,12 +50,7 @@ const make = Effect.gen(function* () {
 
   return AnswerLog.of({
     events: log.entries.pipe(
-      Effect.flatMap((entries) =>
-        Effect.forEach(
-          entries.filter((entry) => entry.event === "LearnerEvent"),
-          (entry) => decodePayload(entry.payload)
-        )
-      ),
+      Effect.flatMap(readHistory),
       Effect.mapError((cause) => new AnswerLogError({ cause }))
     ),
     onArrival: (listener) => {
@@ -81,6 +60,24 @@ const make = Effect.gen(function* () {
         listeners.delete(listener);
       };
     },
+    recordMany: ([first, ...rest]) =>
+      first === undefined
+        ? Effect.void
+        : log
+            .writeMany({
+              schema: logSchema,
+              events: [
+                { event: "LearnerEvent", payload: first },
+                ...rest.map((payload) => ({
+                  event: "LearnerEvent" as const,
+                  payload,
+                })),
+              ],
+            })
+            .pipe(
+              Effect.asVoid,
+              Effect.mapError((cause) => new AnswerLogError({ cause }))
+            ),
     record: (event) =>
       write({ event: "LearnerEvent", payload: event }).pipe(
         Effect.mapError((cause) => new AnswerLogError({ cause })),
@@ -89,17 +86,35 @@ const make = Effect.gen(function* () {
   });
 });
 
-/** The journal runs this for every committed entry, local or remote. */
 const handlers = EventLog.group(Recorded, (group) =>
-  group.handle("LearnerEvent", () =>
-    Effect.gen(function* () {
-      const listeners = yield* Listeners;
+  group
+    .handle("LearnerEvent", () => Effect.void)
+    .handle("CourseReset", () => Effect.void)
+);
 
-      for (const listener of listeners) {
-        listener();
-      }
-    })
-  )
+// Event handlers run before the underlying IndexedDB transaction. Invalidate
+// once the transaction succeeds, including when a remote batch lands.
+const observe = Layer.effect(
+  EventJournal.EventJournal,
+  Effect.gen(function* () {
+    const journal = yield* EventJournal.EventJournal;
+    const listeners = yield* Listeners;
+
+    const notify = (source: Source) =>
+      Effect.sync(() => {
+        for (const listener of listeners) {
+          listener(source);
+        }
+      });
+
+    return EventJournal.EventJournal.of({
+      ...journal,
+      writeMany: (options) =>
+        journal.writeMany(options).pipe(Effect.tap(notify("local"))),
+      writeFromRemote: (options) =>
+        journal.writeFromRemote(options).pipe(Effect.tap(notify("remote"))),
+    });
+  })
 );
 
 /**
@@ -131,10 +146,13 @@ export const identityLayer = (
 export const answerLogLayer = <E, R>(
   journal: Layer.Layer<EventJournal.EventJournal, E, R>
 ) => {
-  const listeners = Layer.sync(Listeners, () => new Set<() => void>());
+  const listeners = Layer.sync(
+    Listeners,
+    () => new Set<(source: Source) => void>()
+  );
 
   const eventLog = EventLog.layer(logSchema, handlers).pipe(
-    Layer.provide(journal),
+    Layer.provide(observe.pipe(Layer.provide(journal))),
     Layer.provideMerge(listeners)
   );
 

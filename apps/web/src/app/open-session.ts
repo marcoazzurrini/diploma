@@ -2,7 +2,7 @@ import { CourseId } from "@diploma/course-format";
 import { Result, Schema } from "effect";
 import { useSyncExternalStore } from "react";
 
-const KEY = "diploma.open-session";
+import { ownerKey } from "./account.ts";
 
 /** A session left open is offered again for this long. */
 const OFFERED_FOR_MS = 30 * 60_000;
@@ -29,13 +29,13 @@ const notify = () => {
 
 /** Remembers that a session is running, so it can be offered again if the tab closes. */
 export const markSessionOpen = (session: OpenSession) => {
-  localStorage.setItem(KEY, encode(session));
+  localStorage.setItem(ownerKey("open-session"), encode(session));
   notify();
 };
 
 /** Forgets the running session: it ended, or the learner left it on purpose. */
 export const markSessionClosed = () => {
-  localStorage.removeItem(KEY);
+  localStorage.removeItem(ownerKey("open-session"));
   notify();
 };
 
@@ -47,7 +47,7 @@ const subscribe = (listener: () => void) => {
   };
 };
 
-const getSnapshot = () => localStorage.getItem(KEY);
+const getSnapshot = () => localStorage.getItem(ownerKey("open-session"));
 const getServerSnapshot = () => null;
 
 /**

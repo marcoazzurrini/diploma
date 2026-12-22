@@ -1,103 +1,136 @@
 import type { SyncTransport } from "@diploma/log";
 import { Schema } from "effect";
+import { useSyncExternalStore } from "react";
 
-import { mayTalkToServer } from "./account.ts";
-
-const PushReply = Schema.Struct({
-  acks: Schema.Array(
-    Schema.Struct({ entryId: Schema.String, sequence: Schema.Number })
-  ),
-});
-
-const StaleReply = Schema.Struct({ generation: Schema.Number });
-
-const PullReply = Schema.Struct({
-  entries: Schema.Array(
-    Schema.Struct({
-      data: Schema.String,
-      entryId: Schema.String,
-      sequence: Schema.Number,
-    })
-  ),
-  generation: Schema.Number,
-});
+import { MAX_BATCH, PullReply, PushReply } from "./log-contract.ts";
 
 const readPush = Schema.decodeUnknownSync(PushReply);
 const readPull = Schema.decodeUnknownSync(PullReply);
-const readStale = Schema.decodeUnknownSync(StaleReply);
+const listeners = new Set<() => void>();
 
-const GENERATION_KEY = "diploma.log.generation";
-const STALE_STATUS = 409;
-
-/**
- * The generation of the log copy this browser holds. The server raises its
- * own number when it removes entries; the two differ until this browser
- * starts a fresh copy.
- */
-export const localGeneration = (): number =>
-  Number(localStorage.getItem(GENERATION_KEY) ?? "0");
-
-/**
- * Follows the server after it removed entries: this browser's copy of the log
- * is left behind, and the page loads again to read the server's log from the
- * start. The server has the last word on what the log holds.
- */
-const startOver = (generation: number): never => {
-  localStorage.setItem(GENERATION_KEY, String(generation));
-  globalThis.location.reload();
-
-  throw new Error("the log on this device was out of date");
+let status = {
+  pending: 0,
+  upload: false,
+  download: false,
+  auth: false,
+  last: 0,
 };
 
-const guard = () => {
-  if (!mayTalkToServer() || !navigator.onLine) {
-    throw new Error("sync is off");
+const update = (patch: Partial<typeof status>) => {
+  status = { ...status, ...patch };
+
+  for (const fn of listeners) {
+    fn();
   }
 };
 
-const ensureOk = (response: Response) => {
-  if (!response.ok) {
-    throw new Error(`sync failed with status ${response.status}`);
-  }
+const subscribe = (fn: () => void) => {
+  listeners.add(fn);
+
+  return () => {
+    listeners.delete(fn);
+  };
 };
 
-/**
- * The sync requests of this app. While nobody is signed in, or the device is
- * offline, they fail at once without touching the network; the log simply
- * tries again later.
- */
-export const syncTransport: SyncTransport = {
-  pull: async (fromSequence) => {
-    guard();
+export const useSyncStatus = () =>
+  useSyncExternalStore(
+    subscribe,
+    () => status,
+    () => status
+  );
 
-    const response = await fetch(`/api/log?from=${fromSequence}`);
+type Send = (path: string, init: RequestInit) => Promise<Response>;
 
-    ensureOk(response);
-
-    const body: unknown = await response.json();
-    const { entries, generation } = readPull(body);
-
-    return generation === localGeneration() ? entries : startOver(generation);
-  },
-  push: async (entries) => {
-    guard();
-
-    const response = await fetch("/api/log", {
-      body: JSON.stringify({ entries, generation: localGeneration() }),
-      headers: { "content-type": "application/json" },
-      method: "POST",
-    });
-
-    if (response.status === STALE_STATUS) {
-      const stale: unknown = await response.json();
-
-      return startOver(readStale(stale).generation);
+export const syncTransport = (
+  owner: string,
+  send: Send = fetch,
+  online: () => boolean = () => navigator.onLine
+): SyncTransport => {
+  const request = async (path: string, body?: string): Promise<Response> => {
+    if (owner === "local" || !online()) {
+      throw new Error("Offline");
     }
 
-    ensureOk(response);
+    const response = await send(path, {
+      method: body === undefined ? "GET" : "POST",
+      body: body ?? null,
+      signal: AbortSignal.timeout(20_000),
+      headers: { "x-diploma-owner": owner, "content-type": "application/json" },
+    });
 
-    const body: unknown = await response.json();
+    if (!response.ok) {
+      if (response.status === 401 || response.status === 403) {
+        update({ auth: true });
+      }
 
-    return readPush(body).acks;
-  },
+      throw new Error("Sync failed");
+    }
+
+    update({ auth: false });
+
+    return response;
+  };
+
+  return {
+    pull: async (from) => {
+      try {
+        const response = await request(`/api/log?from=${from}`);
+        const { entries } = readPull(await response.json());
+
+        update({ download: false, last: Date.now() });
+
+        return entries;
+      } catch (error) {
+        if (owner !== "local") {
+          update({ download: true });
+        }
+
+        throw error;
+      }
+    },
+    push: async (entries) => {
+      const acks: { entryId: string; sequence: number }[] = [];
+
+      if (owner !== "local") {
+        update({ pending: entries.length });
+      }
+
+      try {
+        for (let i = 0; i < entries.length; i += MAX_BATCH) {
+          const batch = entries.slice(i, i + MAX_BATCH);
+
+          // oxlint-disable-next-line no-await-in-loop -- ordered batches, stop at first missing acknowledgement
+          const response = await request(
+            "/api/log",
+            JSON.stringify({ entries: batch })
+          );
+
+          // oxlint-disable-next-line no-await-in-loop -- validate before advancing
+          const reply = readPush(await response.json());
+          const ids = new Set(reply.acks.map((a) => a.entryId));
+
+          if (
+            reply.acks.length !== batch.length ||
+            ids.size !== batch.length ||
+            !batch.every((e) => ids.has(e.entryId))
+          ) {
+            throw new Error("Incomplete acknowledgement");
+          }
+
+          acks.push(...reply.acks);
+          update({ pending: entries.length - acks.length });
+        }
+
+        update({ upload: false, last: Date.now() });
+
+        return acks;
+      } catch (error) {
+        if (owner !== "local") {
+          update({ upload: true });
+        }
+
+        throw error;
+      }
+    },
+  };
 };

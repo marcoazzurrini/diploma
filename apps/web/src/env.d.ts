@@ -13,5 +13,7 @@ declare namespace Cloudflare {
     ALLOWED_EMAILS?: string;
     /** Overrides the model that grades answers. */
     GRADER_MODEL?: string;
+    GRADER_DAILY_LIMIT?: string;
+    LEGACY_LOG_OWNER_ID?: string;
   }
 }

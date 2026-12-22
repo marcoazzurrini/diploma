@@ -27,6 +27,7 @@ export const authFor = (request: Request): Auth | undefined => {
 
 /** What the app shows about the person who is signed in. */
 export interface Viewer {
+  readonly legacyGeneration?: number;
   readonly id: string;
   readonly email: string;
   readonly name: string;
@@ -35,7 +36,8 @@ export interface Viewer {
 
 /** The signed-in user who sent the request, if there is one. */
 export const viewerOf = async (
-  request: Request
+  request: Request,
+  includeLegacy = false
 ): Promise<Viewer | undefined> => {
   const session = await authFor(request)?.api.getSession({
     headers: request.headers,
@@ -47,7 +49,19 @@ export const viewerOf = async (
 
   const { email, id, image, name } = session.user;
 
-  return { email, id, image: image ?? undefined, name };
+  const viewer = { email, id, image: image ?? undefined, name };
+
+  if (includeLegacy && id === env.LEGACY_LOG_OWNER_ID) {
+    const row = await env.DB.prepare(
+      "SELECT generation FROM log_generation WHERE user_id=?"
+    )
+      .bind(id)
+      .first<{ generation: number }>();
+
+    return { ...viewer, legacyGeneration: row?.generation ?? 0 };
+  }
+
+  return viewer;
 };
 
 /** The id of the signed-in user who sent the request, if there is one. */

@@ -125,3 +125,23 @@ test("a table right after a query in a lesson is the result of that query", asyn
     }
   }
 });
+
+test("course packages cannot overwrite each other's global curriculum keys", () => {
+  const keys: string[] = [];
+
+  for (const course of courses) {
+    keys.push(course.id);
+
+    for (const topic of course.topics) {
+      keys.push(topic.id);
+
+      if (topic.kind === "knowledge") {
+        keys.push(...topic.items.map((item) => item.id));
+      } else {
+        keys.push(...topic.problems.map((problem) => problem.id));
+      }
+    }
+  }
+
+  expect(new Set(keys).size).toBe(keys.length);
+});

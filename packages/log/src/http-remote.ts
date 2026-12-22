@@ -60,7 +60,7 @@ const SERVER_ID = Schema.decodeUnknownSync(EventJournal.RemoteId)(
 const remoteError = (method: string) => (cause: unknown) =>
   new EventLogRemote.EventLogRemoteError({ cause, method });
 
-const upload = (
+export const upload = (
   transport: SyncTransport,
   entries: readonly EventJournal.Entry[]
 ) =>
@@ -160,3 +160,29 @@ export const httpRemoteLayer = (
       });
     })
   );
+
+// A new browser must finish its first pull before offering placement tests.
+// Commit each page separately so an interrupted download resumes at the
+// journal checkpoint. The regular remote starts after this effect completes.
+export const restoreJournal = (transport: SyncTransport) =>
+  Effect.gen(function* () {
+    const journal = yield* EventJournal.EventJournal;
+    let cursor = yield* journal.nextRemoteSequence(SERVER_ID);
+    let page = yield* download(transport, cursor);
+
+    while (page.length > 0) {
+      const next = (page.at(-1)?.remoteSequence ?? cursor) + 1;
+
+      if (next <= cursor) {
+        throw new Error("Sync cursor did not advance");
+      }
+
+      yield* journal.writeFromRemote({
+        remoteId: SERVER_ID,
+        entries: page,
+        effect: () => Effect.void,
+      });
+      cursor = next;
+      page = yield* download(transport, cursor);
+    }
+  });

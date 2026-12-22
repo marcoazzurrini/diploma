@@ -31,7 +31,7 @@ const askViewer = createServerFn({ method: "GET" }).handler(
       return LOCAL_VIEWER;
     }
 
-    return (await viewerOf(request)) ?? null;
+    return (await viewerOf(request, true)) ?? null;
   }
 );
 
@@ -138,16 +138,66 @@ export const deletePasskey = async (id: string): Promise<boolean> => {
 
 /** Signs out and reloads on the login page, so nothing of the session stays in memory. */
 export const signOut = async (): Promise<void> => {
-  await authClient.signOut();
+  const { error } = await authClient.signOut();
+
+  if (error) {
+    throw new Error("Sign out failed");
+  }
+
+  localStorage.removeItem(ACTIVE);
   known = undefined;
   globalThis.location.assign(LOGIN_PATH);
 };
 
-let signedIn = false;
+const ACTIVE = "diploma.active-owner";
+let owner: string | undefined;
 
-/** Whether sync requests may be sent. It follows the login state. */
-export const mayTalkToServer = (): boolean => signedIn;
+export const bindViewer = (viewer: Viewer | undefined) => {
+  if (typeof document === "undefined" || !viewer) {
+    return;
+  }
 
-export const setSignedIn = (value: boolean) => {
-  signedIn = value;
+  if (owner !== undefined && owner !== viewer.id) {
+    globalThis.location.reload();
+
+    return;
+  }
+
+  if (owner === viewer.id) {
+    return;
+  }
+
+  owner = viewer.id;
+  known = viewer;
+
+  if (localStorage.getItem(ACTIVE) !== owner) {
+    localStorage.setItem(ACTIVE, owner);
+  }
+};
+
+export const ownerId = () => {
+  if (owner === undefined) {
+    throw new Error("No active learner");
+  }
+
+  return owner;
+};
+
+export const ownerKey = (name: string) =>
+  `diploma.v2.${encodeURIComponent(ownerId())}:${name}`;
+
+const changed = () => {
+  if (owner !== undefined && localStorage.getItem(ACTIVE) !== owner) {
+    globalThis.location.reload();
+  }
+};
+
+export const observeOwner = () => {
+  globalThis.addEventListener("storage", changed);
+  globalThis.addEventListener("pageshow", changed);
+
+  return () => {
+    globalThis.removeEventListener("storage", changed);
+    globalThis.removeEventListener("pageshow", changed);
+  };
 };

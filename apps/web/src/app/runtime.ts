@@ -5,44 +5,19 @@ import {
   RunnerUnavailable,
 } from "@diploma/grading";
 import type { Judgement } from "@diploma/grading";
-import { answerLogLayer, httpRemoteLayer, identityLayer } from "@diploma/log";
+import {
+  answerLogLayer,
+  httpRemoteLayer,
+  identityLayer,
+  restoreJournal,
+} from "@diploma/log";
 import { Effect, Layer, ManagedRuntime } from "effect";
 import { EventJournal } from "effect/eventlog";
 
+import { ownerId, ownerKey } from "./account.ts";
 import { gradeAnswers } from "./grade.ts";
 import { runInSandbox, TooSlow } from "./sandbox.ts";
-import { localGeneration, syncTransport } from "./sync.ts";
-
-const IDENTITY_KEY = "diploma.identity";
-const LOG_DATABASE = "diploma-log";
-
-/**
- * The IndexedDB database of the current copy of the log. Each generation has
- * its own, so a copy the server has overruled is never read again.
- */
-const logDatabase = (): string => {
-  const generation = localGeneration();
-
-  return generation === 0 ? LOG_DATABASE : `${LOG_DATABASE}-${generation}`;
-};
-
-/**
- * Deletes the copies of the log that the server has overruled. The log is
- * right without this, so a browser that cannot list its databases skips it.
- */
-const dropOldLogs = async (current: string) => {
-  const databases = await indexedDB.databases().catch(() => []);
-
-  for (const { name } of databases) {
-    if (
-      name !== undefined &&
-      name !== current &&
-      name.startsWith(LOG_DATABASE)
-    ) {
-      indexedDB.deleteDatabase(name);
-    }
-  }
-};
+import { syncTransport } from "./sync.ts";
 
 const unreachable = (reason: string) => new ModelUnavailable({ reason });
 
@@ -98,23 +73,35 @@ const codeRunner = Layer.succeed(CodeRunner, {
 
 const makeRuntime = () => {
   const identity = identityLayer(
-    localStorage.getItem(IDENTITY_KEY) ?? undefined,
+    localStorage.getItem(ownerKey("identity")) ?? undefined,
     (encoded) => {
-      localStorage.setItem(IDENTITY_KEY, encoded);
+      localStorage.setItem(ownerKey("identity"), encoded);
     }
   );
 
-  const database = logDatabase();
+  const database = ownerKey("log");
 
-  void dropOldLogs(database);
+  const transport = syncTransport(ownerId());
+  const journal = EventJournal.layerIndexedDb({ database });
+  const readyKey = ownerKey("restored");
 
-  const answerLog = answerLogLayer(
-    EventJournal.layerIndexedDb({ database })
-  ).pipe(Layer.provide(identity));
+  const prepared = Layer.effect(
+    EventJournal.EventJournal,
+    Effect.gen(function* () {
+      const store = yield* EventJournal.EventJournal;
 
-  // Entries reach the server within this long of being written, and entries
-  // from another device arrive within the same time.
-  const synced = httpRemoteLayer(syncTransport, "15 seconds").pipe(
+      if (ownerId() !== "local" && localStorage.getItem(readyKey) !== "yes") {
+        yield* restoreJournal(transport);
+        localStorage.setItem(readyKey, "yes");
+      }
+
+      return store;
+    })
+  ).pipe(Layer.provide(journal));
+
+  const answerLog = answerLogLayer(prepared).pipe(Layer.provide(identity));
+
+  const synced = httpRemoteLayer(transport, "15 seconds").pipe(
     Layer.provideMerge(answerLog)
   );
 

@@ -13,6 +13,8 @@ import {
 } from "../app/account.ts";
 import type { Viewer } from "../app/account.ts";
 import { useLearner } from "../app/learner.ts";
+import { recoverLegacy } from "../app/recovery.ts";
+import { useSyncStatus } from "../app/sync.ts";
 import { usePasskeySupport } from "../app/use-passkey-support.ts";
 import { Shell } from "../components/shell.tsx";
 
@@ -92,6 +94,7 @@ const Avatar = ({ viewer }: { viewer: Viewer }) =>
   );
 
 const Account = ({ viewer }: { viewer: Viewer }) => {
+  const [failed, setFailed] = useState(false);
   const [leaving, setLeaving] = useState(false);
 
   return (
@@ -105,11 +108,14 @@ const Account = ({ viewer }: { viewer: Viewer }) => {
         disabled={leaving}
         onClick={() => {
           setLeaving(true);
-          void signOut();
+          void signOut().catch(() => {
+            setFailed(true);
+            setLeaving(false);
+          });
         }}
       >
         <LogOut aria-hidden size={16} />
-        Esci
+        {failed ? "Riprova a uscire" : "Esci"}
       </Button>
     </div>
   );
@@ -201,7 +207,50 @@ const Passkeys = () => {
   );
 };
 
+const Recover = ({ generation }: { generation: number }) => {
+  const [state, setState] = useState<"idle" | "busy" | "done" | "failed">(
+    "idle"
+  );
+
+  const recover = async () => {
+    setState("busy");
+
+    try {
+      await recoverLegacy(generation);
+      setState("done");
+    } catch {
+      setState("failed");
+    }
+  };
+
+  return (
+    <div>
+      <p>
+        Solo se questo browser era usato da te, recupera i progressi locali
+        della versione precedente.
+      </p>
+      <Button
+        disabled={state === "busy" || state === "done"}
+        onClick={() => {
+          void recover();
+        }}
+      >
+        Recupera progressi precedenti
+      </Button>
+      {state === "done" ? (
+        <p>Recupero completato. Attendi la sincronizzazione.</p>
+      ) : null}
+      {state === "failed" ? (
+        <p role="alert">
+          Recupero non riuscito. La copia originale è conservata.
+        </p>
+      ) : null}
+    </div>
+  );
+};
+
 const Settings = () => {
+  const sync = useSyncStatus();
   const learner = useLearner();
   const { now } = Route.useLoaderData();
   const { viewer } = Route.useRouteContext();
@@ -219,6 +268,42 @@ const Settings = () => {
             <Account viewer={viewer} />
           </section>
         )}
+        <section {...stylex.props(styles.section)}>
+          <Text as="h2" style={styles.heading} variant="title">
+            Progressi
+          </Text>
+          <p>
+            {sync.last === 0
+              ? "Nessun contatto con il server in questa sessione."
+              : `Ultimo contatto: ${new Date(sync.last).toLocaleString("it-IT")}`}
+          </p>
+          {viewer?.legacyGeneration === undefined ? null : (
+            <Recover generation={viewer.legacyGeneration} />
+          )}
+          {sync.pending > 0 ? (
+            <p>Eventi in attesa di invio: {sync.pending}</p>
+          ) : null}
+          {learner.status === "ready" ? (
+            <Button
+              onClick={() => {
+                const link = document.createElement("a");
+                link.href = URL.createObjectURL(
+                  new Blob(
+                    [JSON.stringify({ version: 1, events: learner.events })],
+                    { type: "application/json" }
+                  )
+                );
+                link.download = "diploma-progressi.json";
+                link.click();
+                setTimeout(() => {
+                  URL.revokeObjectURL(link.href);
+                }, 1000);
+              }}
+            >
+              Esporta progressi
+            </Button>
+          ) : null}
+        </section>
         {viewer !== undefined && passkeys ? <Passkeys /> : null}
       </div>
     </Shell>

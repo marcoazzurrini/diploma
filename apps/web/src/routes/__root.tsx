@@ -10,7 +10,12 @@ import {
 import { useEffect } from "react";
 import type { ReactNode } from "react";
 
-import { LOGIN_PATH, readViewer, setSignedIn } from "../app/account.ts";
+import {
+  LOGIN_PATH,
+  readViewer,
+  bindViewer,
+  observeOwner,
+} from "../app/account.ts";
 
 import appCss from "../styles.css?url";
 
@@ -35,17 +40,11 @@ const RootDocument = ({ children }: { children: ReactNode }) => (
   </html>
 );
 
-/**
- * Lets sync run only while someone is signed in. It draws nothing; it keeps
- * the sync transport informed of the login state.
- */
 const Root = () => {
   const { viewer } = Route.useRouteContext();
-  const signedIn = viewer !== undefined;
-
-  useEffect(() => {
-    setSignedIn(signedIn);
-  }, [signedIn]);
+  // Hydration can reuse the server's route data without calling readViewer.
+  bindViewer(viewer);
+  useEffect(observeOwner, []);
 
   return <Outlet />;
 };
