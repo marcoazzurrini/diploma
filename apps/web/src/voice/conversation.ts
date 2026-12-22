@@ -402,7 +402,18 @@ export class Conversation {
     if (cmd === "back" || cmd === "question") {
       this.pending = undefined;
       this.lines.learner = "";
-      const current = this.last !== this.opening || cmd === "question";
+
+      if (cmd === "question") {
+        const question =
+          lessonFor(describe(task, this.step))?.question ?? this.opening;
+
+        this.ports.log("replay", 1);
+        await this.speak(question, signal);
+
+        return;
+      }
+
+      const current = this.last !== this.opening;
 
       if (!current && task._tag === "Reading" && this.step > 0) {
         this.ports.storage.setItem(this.guideKey(task), String(this.step - 1));

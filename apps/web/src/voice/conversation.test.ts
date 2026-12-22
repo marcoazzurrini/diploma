@@ -319,7 +319,8 @@ test("A teacher clarification stays anchored and 'repeat the question' recovers 
   await send("Can you explain why?");
   await send("Repeat the question.");
   controller.close();
-  expect(spoken.at(-1)).toBe(spoken[0]);
+  expect(spoken.at(-1)).toBe(lessonFor({ ...reading, step: 0 })?.question);
+  expect(spoken.at(-1)).not.toBe(spoken[0]);
   expect(events).toHaveLength(0);
 });
 

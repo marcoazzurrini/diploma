@@ -11,7 +11,8 @@ const post = async (
   kind: "stt" | "tts" | "tutor" | "token",
   body: Blob | string,
   signal: AbortSignal,
-  log: Log
+  log: Log,
+  profile?: string
 ) => {
   const path = kind === "tutor" ? "/api/tutor" : "/api/speech";
   const headers = new Headers({ "x-diploma-speech": "1" });
@@ -22,6 +23,10 @@ const post = async (
 
   if (kind === "tts") {
     headers.set("x-voice-stream", "1");
+
+    if (profile !== undefined) {
+      headers.set("x-voice-profile", profile);
+    }
   }
 
   const started = performance.now();
@@ -87,13 +92,23 @@ export const playerFor = (
   context: AudioContext,
   log: Log,
   session: AbortSignal
-) =>
-  playback(
-    context,
-    log,
-    session,
-    async (text, signal) => await post("tts", text, signal, log)
-  );
+) => {
+  // Keep the same speaker for subsequent turns if the library voice was unavailable.
+  let profile: string | undefined;
+
+  return playback(context, log, session, async (text, signal) => {
+    const response = await post("tts", text, signal, log, profile);
+    signal.throwIfAborted();
+    profile = response.headers.get("x-voice-profile") ?? undefined;
+    log(
+      "voice-profile",
+      Number(profile ?? 0),
+      Number(response.headers.get("x-voice-rejected"))
+    );
+
+    return response;
+  });
+};
 
 interface Listener {
   interrupt: () => void;

@@ -27,6 +27,7 @@ const names = [
   "server",
   "token",
   "tts",
+  "voice-profile",
   "stt",
   "tutor",
   "direct",

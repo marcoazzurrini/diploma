@@ -32,7 +32,7 @@ const respond = async (request: Request) => {
   return await speechRequest(
     request,
     env.ELEVENLABS_API_KEY,
-    env.ELEVENLABS_VOICE_ID ?? "JBFqnCBsd6RMkjVDRZzb"
+    env.ELEVENLABS_VOICE_ID
   );
 };
 

@@ -23,6 +23,7 @@ export const RequestData = Schema.Struct({
 export type RequestData = typeof RequestData.Type;
 
 const readingQuestion = (turn: ReturnType<typeof turnsFor>[number]) =>
+  turn.check?.spokenPrompt ??
   turn.check?.prompt ??
   turn.recall?.prompt ??
   "Come lo spiegheresti con parole tue?";
@@ -75,7 +76,7 @@ export const lessonFor = ({
     question,
     expected,
     check: item ? undefined : turn.check,
-    opening: item ? question : [passage, question].join(" "),
+    opening: item ? question : [passage, question].join("\n\n"),
     source: topic.lesson
       .flatMap((block) => (block._tag === "Text" ? [block.text] : []))
       .join(" "),

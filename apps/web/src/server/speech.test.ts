@@ -122,3 +122,99 @@ test("the tutor forwards PCM chunks without waiting for the end of the utterance
   expect(result.headers.get("x-voice-format")).toBe("pcm_24000");
   expect(await result.text()).toBe("audio");
 });
+
+test("the spoken lesson cues the question separately from the example in one Italian stream", async () => {
+  const text =
+    "La fiducia nel progresso.\n\nImmagina un medico. Come si chiama questa corrente?";
+
+  const request = requestFor(text, "text/plain");
+  request.headers.set("x-voice-stream", "1");
+
+  const result = await speechRequest(
+    request,
+    "key",
+    undefined,
+    async (url, init) => {
+      expect(url).toContain("/uScy1bXtKz8vPzfdFsFw/stream?");
+      expect(await new Request(url, init).json()).toMatchObject({
+        model_id: "eleven_v3",
+        language_code: "it",
+        text: "La fiducia nel progresso. [short pause]\nImmagina un medico. [short pause]\n[curious] Come si chiama questa corrente?",
+      });
+
+      return new Response("pcm");
+    }
+  );
+
+  expect(result.headers.get("x-voice-profile")).toBe("1");
+});
+
+test("restricted community voices fall back once and subsequent turns keep the same speaker", async () => {
+  const urls: string[] = [];
+
+  const play = async (profile: string) => {
+    const request = requestFor("Chi vota?", "text/plain");
+    request.headers.set("x-voice-stream", "1");
+    request.headers.set("x-voice-profile", profile);
+
+    return await speechRequest(request, "key", undefined, async (url, init) => {
+      urls.push(url);
+      expect(await new Request(url, init).json()).toMatchObject({
+        text: "[curious] Chi vota?",
+      });
+
+      return new Response("pcm", { status: urls.length === 1 ? 403 : 200 });
+    });
+  };
+
+  const result = await play("unexpected");
+  expect(result.headers.get("x-voice-rejected")).toBe("403");
+  const selected = result.headers.get("x-voice-profile") ?? "";
+  expect(selected).toBe("2");
+  await play(selected);
+  expect(urls).toHaveLength(3);
+  expect(urls[2]).toBe(urls[1]);
+});
+
+test("a rate limit does not cause a second synthesis request", async () => {
+  const request = requestFor("Ciao", "text/plain");
+  request.headers.set("x-voice-stream", "1");
+  let calls = 0;
+
+  const response = await speechRequest(request, "key", undefined, async () => {
+    calls += 1;
+
+    return await Promise.resolve(new Response(null, { status: 429 }));
+  });
+
+  expect(calls).toBe(1);
+  expect(response.status).toBe(502);
+});
+
+test("the Flash fallback uses a timed break without speaking v3 stage directions", async () => {
+  const request = requestFor("Un esempio.\n\nChi vota?", "text/plain");
+  request.headers.set("x-voice-stream", "1");
+  let calls = 0;
+
+  const result = await speechRequest(
+    request,
+    "key",
+    undefined,
+    async (url, init) => {
+      calls += 1;
+
+      if (calls < 3) {
+        return new Response(null, { status: 404 });
+      }
+
+      expect(await new Request(url, init).json()).toMatchObject({
+        model_id: "eleven_flash_v2_5",
+        text: 'Un esempio. <break time="0.55s" />\nChi vota?',
+      });
+
+      return new Response("pcm");
+    }
+  );
+
+  expect(result.headers.get("x-voice-profile")).toBe("3");
+});

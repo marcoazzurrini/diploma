@@ -48,6 +48,7 @@ const styles = stylex.create({
     maxWidth: "54rem",
     width: "100%",
   },
+  passage: { whiteSpace: "pre-line" },
   indicator: { display: "flex", gap: 10, alignItems: "center" },
 });
 
@@ -267,12 +268,15 @@ export const VoiceStudy = ({ activity, title, finish, children }: Props) => {
       <Text as="h1" variant="h2" style={study.title}>
         {title}
       </Text>
-      <Text variant="lesson">{view.opening}</Text>
-      {view.teacher !== view.opening && (
-        <Text variant="lesson" style={study.divider}>
-          {view.teacher}
-        </Text>
-      )}
+      <Text variant="lesson" style={styles.passage}>
+        {view.opening}
+      </Text>
+      {view.teacher !== view.opening &&
+        !view.opening.endsWith(`\n\n${view.teacher}`) && (
+          <Text variant="lesson" style={study.divider}>
+            {view.teacher}
+          </Text>
+        )}
       {view.learner && (
         <div {...stylex.props(study.divider)}>
           <Text variant="body">Tu · {view.learner}</Text>
