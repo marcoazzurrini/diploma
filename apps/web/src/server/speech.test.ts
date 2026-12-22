@@ -59,3 +59,22 @@ test("unexpected input is rejected before contacting the provider", async () => 
 
   expect(response.status).toBe(415);
 });
+
+test("hands-free speech sends a PCM wave to the Italian transcription endpoint", async () => {
+  const result = await speechRequest(
+    requestFor("data", "audio/wav"),
+    "secret",
+    "voice",
+    async (url, init) => {
+      const form = await new Request(url, init).formData();
+      const file = form.get("file");
+      expect(file instanceof File && file.name).toBe("answer.wav");
+      expect(form.get("model_id")).toBe("scribe_v2");
+      expect(form.get("language_code")).toBe("ita");
+
+      return Response.json({ text: "Ripeti" });
+    }
+  );
+
+  expect(await result.json()).toEqual({ text: "Ripeti" });
+});

@@ -29,6 +29,7 @@ import { Schema } from "effect";
 import { Search as SearchIcon } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { ownerKey } from "../app/account.ts";
 import { curriculum } from "../app/courses.ts";
 import { formatLevel, formatMinutes } from "../app/format.ts";
 import { readLearner, recordMany, useLearner } from "../app/learner.ts";
@@ -55,6 +56,8 @@ import { LevelScale } from "../components/level-scale.tsx";
 import { SessionChrome } from "../components/session-chrome.tsx";
 import { SetupTables, setupOf } from "../components/setup-tables.tsx";
 import { study } from "../components/study.stylex.ts";
+import { VoiceStudy } from "../components/voice-study.tsx";
+import { hintKey } from "../voice/lesson.ts";
 
 type Ready = Extract<Learner, { status: "ready" }>;
 
@@ -154,6 +157,17 @@ const CardTask = ({ activity, onDone, topic }: TaskProps) => {
 
   const finish = useCallback(
     (output: FlowOutput) => {
+      if (activity._tag === "Card" && activity.courseId === "storia") {
+        const key = ownerKey(hintKey(activity.itemId));
+
+        if (localStorage.getItem(key) === "1") {
+          localStorage.removeItem(key);
+          onDone([]);
+
+          return;
+        }
+      }
+
       onDone(
         output._tag === "Graded" && activity._tag === "Card"
           ? eventsOf(activity, undefined, output, Date.now())
@@ -719,13 +733,17 @@ const RunningSession = (props: RunningProps) => {
   const notice = result && <Feedback result={result} final />;
 
   const done = useCallback(
-    (events: readonly LearnerEvent[], feedback?: GuideResult) => {
+    (
+      events: readonly LearnerEvent[],
+      feedback?: GuideResult,
+      voice = false
+    ) => {
       setResult(feedback);
       const now = Date.now();
 
       const elapsed = Math.max(
         0,
-        Math.min((hidden.current || now) - since.current, DAY_MS)
+        Math.min((voice ? now : hidden.current || now) - since.current, DAY_MS)
       );
 
       const nextSpent = new Map(spent);
@@ -773,7 +791,34 @@ const RunningSession = (props: RunningProps) => {
         }
       }
 
-      const next = currentActivity(curriculum, state, finished);
+      let next = currentActivity(curriculum, state, finished);
+
+      // Stay hands-free across the short guided blocks. Never switch subject
+      // or loop directly into a review that the learner just skipped.
+      if (voice && activity && !next.activity) {
+        const plan = buildSession(
+          { curriculum, scheduler: learner.scheduler, state },
+          { courseId: activity.courseId, guided: true, minutes: 15, now }
+        );
+
+        const following = currentActivity(
+          curriculum,
+          state,
+          startSession(curriculum, plan, 15, now)
+        );
+
+        if (
+          following.activity &&
+          !(
+            activity._tag === "Card" &&
+            following.activity._tag === "Card" &&
+            following.activity.itemId === activity.itemId
+          )
+        ) {
+          next = following;
+        }
+      }
+
       setRunning({
         activity: next.activity,
         more: offersMore(learner, state, courseId, now),
@@ -821,6 +866,17 @@ const RunningSession = (props: RunningProps) => {
 
   const TaskView = tasks[activity._tag];
 
+  const content = (
+    <TaskView
+      activity={activity}
+      course={parts.course}
+      key={turn}
+      learner={learner}
+      onDone={done}
+      topic={parts.topic}
+    />
+  );
+
   return (
     <SessionChrome
       blocks={progress.blocks}
@@ -828,14 +884,20 @@ const RunningSession = (props: RunningProps) => {
       exitLabel="Pausa"
       notice={notice}
     >
-      <TaskView
-        activity={activity}
-        course={parts.course}
-        key={turn}
-        learner={learner}
-        onDone={done}
-        topic={parts.topic}
-      />
+      {activity.courseId === "storia" &&
+      (activity._tag === "Reading" || activity._tag === "Card") ? (
+        <VoiceStudy
+          title={parts.topic.title}
+          activity={activity}
+          finish={(events) => {
+            done(events, undefined, true);
+          }}
+        >
+          {content}
+        </VoiceStudy>
+      ) : (
+        content
+      )}
     </SessionChrome>
   );
 };

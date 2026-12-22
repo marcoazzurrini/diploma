@@ -30,7 +30,7 @@ export const speechRequest = async (
       text,
     });
   } else {
-    if (!/^audio\/(?:webm|mp4|ogg)(?:;|$)/u.test(type)) {
+    if (!/^audio\/(?:webm|mp4|ogg|wav)(?:;|$)/u.test(type)) {
       return new Response(null, { status: 415 });
     }
 
@@ -40,7 +40,7 @@ export const speechRequest = async (
       await request.blob(),
       `answer.${type.split(";")[0]?.split("/")[1]}`
     );
-    body.set("model_id", "scribe_v3");
+    body.set("model_id", type === "audio/wav" ? "scribe_v2" : "scribe_v3");
     body.set("language_code", "ita");
   }
 

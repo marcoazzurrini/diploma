@@ -1,0 +1,235 @@
+import type { LearnerEvent } from "@diploma/core";
+import type { Activity } from "@diploma/flows";
+import { Button, Text } from "@diploma/ui";
+import * as stylex from "@stylexjs/stylex";
+import { Headphones, Mic, Square } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
+
+import { ownerKey } from "../app/account.ts";
+import {
+  askTutor,
+  microphone,
+  playerFor,
+  transcribe,
+  VoiceError,
+} from "../voice/audio.ts";
+import { Conversation } from "../voice/conversation.ts";
+import { study } from "./study.stylex.ts";
+
+interface Props {
+  activity: Extract<Activity, { _tag: "Reading" | "Card" }>;
+  title: string;
+  finish: (events: readonly LearnerEvent[]) => void;
+  children: ReactNode;
+}
+
+const message = (error: Error) => {
+  if (error instanceof VoiceError) {
+    return error.message;
+  }
+
+  if (error instanceof DOMException && error.name === "NotAllowedError") {
+    return "Consenti l’accesso al microfono per conversare.";
+  }
+
+  return "Audio interrotto. Riprova o continua con il testo.";
+};
+
+const styles = stylex.create({
+  launch: {
+    display: "flex",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: 12,
+    marginBlockEnd: 20,
+    maxWidth: "54rem",
+    width: "100%",
+  },
+  indicator: { display: "flex", gap: 10, alignItems: "center" },
+});
+
+export const VoiceStudy = ({ activity, title, finish, children }: Props) => {
+  const [view, setView] = useState({ status: "", teacher: "", learner: "" });
+  const [error, setError] = useState("");
+  const dispose = useRef<(() => void) | undefined>(undefined);
+  const current = useRef({ activity, finish });
+  const active = useRef<Conversation | undefined>(undefined);
+
+  useLayoutEffect(() => {
+    current.current = { activity, finish };
+  }, [activity, finish]);
+
+  useLayoutEffect(() => {
+    active.current?.begin(activity);
+  }, [activity]);
+  useLayoutEffect(
+    () => () => {
+      dispose.current?.();
+    },
+    []
+  );
+
+  const stop = (reason?: Error) => {
+    dispose.current?.();
+    setView({ status: "", teacher: "", learner: "" });
+    setError(reason ? message(reason) : "");
+  };
+
+  const start = async () => {
+    dispose.current?.();
+    setError("");
+    setView({ status: "Preparo il microfono…", teacher: "", learner: "" });
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    const fail = (reason?: Error) => {
+      if (!signal.aborted) {
+        stop(reason);
+      }
+    };
+
+    try {
+      const context = new AudioContext();
+
+      const session = new Conversation({
+        ask: askTutor,
+        hear: transcribe,
+        key: ownerKey,
+        storage: localStorage,
+        say: playerFor(context),
+        update: (status, lines) => {
+          setView({ status, ...lines });
+        },
+        stop: fail,
+        finish: (events) => {
+          current.current.finish(events);
+        },
+      });
+
+      dispose.current = () => {
+        active.current = undefined;
+        session.close();
+        controller.abort();
+        void context.close();
+        dispose.current = undefined;
+      };
+
+      globalThis.addEventListener(
+        "pagehide",
+        () => {
+          fail();
+        },
+        { signal }
+      );
+      await context.resume();
+      await microphone(
+        context,
+        { heard: session.heard, interrupt: session.interrupt, fail },
+        signal
+      );
+
+      if (!signal.aborted) {
+        active.current = session;
+        session.begin(current.current.activity);
+      }
+    } catch (error_) {
+      fail(error_ instanceof Error ? error_ : new Error("Audio"));
+    }
+  };
+
+  const live = Boolean(view.status);
+  useEffect(() => {
+    let lock: WakeLockSentinel | undefined;
+    let closed = false;
+
+    const wake = async () => {
+      if (document.hidden || closed) {
+        return;
+      }
+
+      let handle: WakeLockSentinel;
+
+      try {
+        handle = await navigator.wakeLock.request("screen");
+      } catch {
+        return;
+      }
+
+      if (closed) {
+        await handle.release();
+      } else {
+        lock = handle;
+      }
+    };
+
+    const visible = () => {
+      void wake();
+    };
+
+    if (live && "wakeLock" in navigator) {
+      visible();
+      document.addEventListener("visibilitychange", visible);
+    }
+
+    return () => {
+      closed = true;
+      document.removeEventListener("visibilitychange", visible);
+      void lock?.release();
+    };
+  }, [live]);
+
+  if (!view.status) {
+    return (
+      <>
+        <div {...stylex.props(styles.launch)}>
+          <Button
+            onClick={() => {
+              void start();
+            }}
+          >
+            <Headphones size={18} aria-hidden />
+            Studia a voce
+          </Button>
+          <Text variant="small">
+            Audio a ElevenLabs · Risposte e contesto a Claude
+          </Text>
+          {error && <output>{error}</output>}
+        </div>
+        {children}
+      </>
+    );
+  }
+
+  return (
+    <section aria-label="Conversazione" {...stylex.props(study.column)}>
+      <div {...stylex.props(study.heading)}>
+        <output {...stylex.props(styles.indicator)}>
+          <Mic size={20} aria-hidden />
+          {view.status}
+        </output>
+        <Button
+          onClick={() => {
+            stop();
+          }}
+        >
+          <Square size={16} aria-hidden />
+          Torna al testo
+        </Button>
+      </div>
+      <Text as="h1" variant="h2" style={study.title}>
+        {title}
+      </Text>
+      <Text variant="lesson">{view.teacher}</Text>
+      {view.learner && (
+        <div {...stylex.props(study.divider)}>
+          <Text variant="body">Tu · {view.learner}</Text>
+        </div>
+      )}
+      <Text variant="small">
+        Puoi interrompermi. Prova “ripeti”, “più piano”, “fammi un esempio” o
+        “pausa”.
+      </Text>
+    </section>
+  );
+};
