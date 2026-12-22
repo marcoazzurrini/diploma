@@ -18,6 +18,7 @@ import { Route as UiRouteImport } from './routes/ui'
 import { Route as ApiLogRouteImport } from './routes/api/log'
 import { Route as ApiSpeechRouteImport } from './routes/api/speech'
 import { Route as ApiTutorRouteImport } from './routes/api/tutor'
+import { Route as ApiVoiceTraceRouteImport } from './routes/api/voice-trace'
 import { Route as ArgomentoTopicIdRouteImport } from './routes/argomento.$topicId'
 import { Route as MateriaCourseIdRouteImport } from './routes/materia.$courseId'
 import { Route as TestCourseIdRouteImport } from './routes/test.$courseId'
@@ -68,6 +69,11 @@ const ApiTutorRoute = ApiTutorRouteImport.update({
   path: '/api/tutor',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiVoiceTraceRoute = ApiVoiceTraceRouteImport.update({
+  id: '/api/voice-trace',
+  path: '/api/voice-trace',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArgomentoTopicIdRoute = ArgomentoTopicIdRouteImport.update({
   id: '/argomento/$topicId',
   path: '/argomento/$topicId',
@@ -99,6 +105,7 @@ export interface FileRoutesByFullPath {
   '/api/log': typeof ApiLogRoute
   '/api/speech': typeof ApiSpeechRoute
   '/api/tutor': typeof ApiTutorRoute
+  '/api/voice-trace': typeof ApiVoiceTraceRoute
   '/argomento/$topicId': typeof ArgomentoTopicIdRoute
   '/materia/$courseId': typeof MateriaCourseIdRoute
   '/test/$courseId': typeof TestCourseIdRoute
@@ -114,6 +121,7 @@ export interface FileRoutesByTo {
   '/api/log': typeof ApiLogRoute
   '/api/speech': typeof ApiSpeechRoute
   '/api/tutor': typeof ApiTutorRoute
+  '/api/voice-trace': typeof ApiVoiceTraceRoute
   '/argomento/$topicId': typeof ArgomentoTopicIdRoute
   '/materia/$courseId': typeof MateriaCourseIdRoute
   '/test/$courseId': typeof TestCourseIdRoute
@@ -130,6 +138,7 @@ export interface FileRoutesById {
   '/api/log': typeof ApiLogRoute
   '/api/speech': typeof ApiSpeechRoute
   '/api/tutor': typeof ApiTutorRoute
+  '/api/voice-trace': typeof ApiVoiceTraceRoute
   '/argomento/$topicId': typeof ArgomentoTopicIdRoute
   '/materia/$courseId': typeof MateriaCourseIdRoute
   '/test/$courseId': typeof TestCourseIdRoute
@@ -147,6 +156,7 @@ export interface FileRouteTypes {
     | '/api/log'
     | '/api/speech'
     | '/api/tutor'
+    | '/api/voice-trace'
     | '/argomento/$topicId'
     | '/materia/$courseId'
     | '/test/$courseId'
@@ -162,6 +172,7 @@ export interface FileRouteTypes {
     | '/api/log'
     | '/api/speech'
     | '/api/tutor'
+    | '/api/voice-trace'
     | '/argomento/$topicId'
     | '/materia/$courseId'
     | '/test/$courseId'
@@ -177,6 +188,7 @@ export interface FileRouteTypes {
     | '/api/log'
     | '/api/speech'
     | '/api/tutor'
+    | '/api/voice-trace'
     | '/argomento/$topicId'
     | '/materia/$courseId'
     | '/test/$courseId'
@@ -193,6 +205,7 @@ export interface RootRouteChildren {
   ApiLogRoute: typeof ApiLogRoute
   ApiSpeechRoute: typeof ApiSpeechRoute
   ApiTutorRoute: typeof ApiTutorRoute
+  ApiVoiceTraceRoute: typeof ApiVoiceTraceRoute
   ArgomentoTopicIdRoute: typeof ArgomentoTopicIdRoute
   MateriaCourseIdRoute: typeof MateriaCourseIdRoute
   TestCourseIdRoute: typeof TestCourseIdRoute
@@ -264,6 +277,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiTutorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/voice-trace': {
+      id: '/api/voice-trace'
+      path: '/api/voice-trace'
+      fullPath: '/api/voice-trace'
+      preLoaderRoute: typeof ApiVoiceTraceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/argomento/$topicId': {
       id: '/argomento/$topicId'
       path: '/argomento/$topicId'
@@ -305,6 +325,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiLogRoute: ApiLogRoute,
   ApiSpeechRoute: ApiSpeechRoute,
   ApiTutorRoute: ApiTutorRoute,
+  ApiVoiceTraceRoute: ApiVoiceTraceRoute,
   ArgomentoTopicIdRoute: ArgomentoTopicIdRoute,
   MateriaCourseIdRoute: MateriaCourseIdRoute,
   TestCourseIdRoute: TestCourseIdRoute,

@@ -103,6 +103,9 @@ const setup = (ask: (data: RequestData) => Decision | Promise<Decision>) => {
   const states: string[] = [];
 
   const controller = new Conversation({
+    log: (name) => {
+      states.push(name);
+    },
     key: (name) => name,
     storage: {
       getItem: (name) => memory.get(name) ?? null,
@@ -132,6 +135,7 @@ const setup = (ask: (data: RequestData) => Decision | Promise<Decision>) => {
   });
 
   const send = async (text: string) => {
+    await Bun.sleep(0);
     controller.interrupt();
     controller.heard(new Blob([text]));
     await Bun.sleep(0);
@@ -188,11 +192,11 @@ test("An interrupted request cannot advance, and the next fragment completes the
   });
 
   controller.begin(reading);
-  await send("Un");
+  await send("Direi un");
   await send("industriale");
   deferred.resolve(verdict);
   await Bun.sleep(0);
-  expect(prompts).toEqual(["Un", "Un industriale"]);
+  expect(prompts).toEqual(["Direi un", "Direi un industriale"]);
   expect(spoken.filter((line) => line === "Esatto.")).toHaveLength(1);
   expect(memory.get("guide.v2:s00.borghesia")).toBe("1");
   await send("Pausa");
@@ -244,17 +248,142 @@ test("A completed wrong answer schedules review, but an acknowledgement never do
 
 test("An unfinished thought gets more time and no premature feedback", async () => {
   const { controller, send, events, spoken, states } = setup((data) =>
-    data.text === "Un"
+    data.text === "Direi un"
       ? { ...verdict, kind: "unfinished", speech: "" }
       : verdict
   );
 
   controller.begin(reading);
-  await send("Un");
+  await send("Direi un");
   expect(states.at(-1)).toBe("Ti ascolto…");
   expect(spoken).toHaveLength(1);
   await send("industriale");
   controller.close();
   expect(spoken).toContain("Esatto.");
   expect(events).toHaveLength(0);
+});
+
+test("English and Italian back commands restore the actual guided step without grading", async () => {
+  const { controller, events, send, memory, spoken } = setup(() => {
+    throw new Error("Unexpected tutor call");
+  });
+
+  controller.begin(reading);
+  await send("L’industriale.");
+  expect(memory.get("guide.v2:s00.borghesia")).toBe("1");
+  await send("No, go back!");
+  expect(memory.get("guide.v2:s00.borghesia")).toBe("0");
+  expect(spoken.at(-1)).toBe(spoken[0]);
+  await send("Avanti");
+  await send("Puoi tornare indietro, per favore?");
+  expect(memory.get("guide.v2:s00.borghesia")).toBe("0");
+  controller.close();
+  expect(events).toHaveLength(0);
+});
+
+test("Empty noise, acknowledgments and throat clearing cannot advance a lesson", async () => {
+  const { controller, events, send, memory, spoken } = setup(() => {
+    throw new Error("Unexpected tutor call");
+  });
+
+  controller.begin(reading);
+
+  for (const line of [
+    "",
+    "Hmm.",
+    "Ok.",
+    "Tosse",
+    "Ah",
+    "Yes",
+    "Ehm",
+    "va bene",
+  ]) {
+    // oxlint-disable-next-line no-await-in-loop -- each utterance follows a completed turn
+    await send(line);
+  }
+
+  controller.close();
+  expect(spoken).toHaveLength(1);
+  expect(memory.size).toBe(0);
+  expect(events).toHaveLength(0);
+});
+
+test("A teacher clarification stays anchored and 'repeat the question' recovers the original", async () => {
+  const { controller, events, send, spoken } = setup(() => ({
+    ...verdict,
+    kind: "discuss",
+    speech: "Il voto dipendeva dal reddito.",
+  }));
+
+  controller.begin(reading);
+  await send("Can you explain why?");
+  await send("Repeat the question.");
+  controller.close();
+  expect(spoken.at(-1)).toBe(spoken[0]);
+  expect(events).toHaveLength(0);
+});
+
+test("A committed realtime transcript bypasses the WAV fallback and an interrupted opening resumes on noise", async () => {
+  const { controller, states, events } = setup(() => {
+    throw new Error("Unexpected tutor call");
+  });
+
+  controller.begin(card);
+  controller.interrupt();
+  controller.heard(new Blob(["Proletariato"]), Promise.resolve(""));
+  await Bun.sleep(0);
+  expect(states).toContain("resume");
+  expect(states).not.toContain("fallback");
+  expect(events).toHaveLength(0);
+  controller.interrupt();
+  controller.heard(new Blob(["wrong"]), Promise.resolve("Il proletariato"));
+  await Bun.sleep(0);
+  controller.close();
+  expect(events[0]).toMatchObject({ correct: true });
+});
+
+test("PCM audio survives odd network packet boundaries", async () => {
+  const { pcmDecoder } = await import("./playback.ts");
+  const decode = pcmDecoder();
+  expect([...decode(new Uint8Array([0, 128, 0]))]).toEqual([-1]);
+  expect([...decode(new Uint8Array([64, 0, 0]))]).toEqual([0.5, 0]);
+});
+
+test("remote voice diagnostics strip extra text and reject arbitrary event names", async () => {
+  const { Schema } = await import("effect");
+  const { Batch } = await import("./trace.ts");
+  const decode = Schema.decodeUnknownSync(Batch);
+
+  const event = {
+    seq: 1,
+    ms: 10,
+    turn: 1,
+    name: "talk",
+    value: 30,
+    ref: 4,
+  } as const;
+
+  const id = crypto.randomUUID();
+  expect(decode({ id, events: [{ ...event, text: "private" }] })).toEqual({
+    id,
+    events: [event],
+  });
+  expect(() =>
+    decode({ id, events: [{ ...event, name: "private" }] })
+  ).toThrow();
+});
+
+test("when a live commit fails, the same turn is recovered from the clip", async () => {
+  const { controller, states, events } = setup(() => {
+    throw new Error("Unexpected tutor call");
+  });
+
+  controller.begin(card);
+  controller.interrupt();
+  controller.heard(new Blob(["Il proletariato"]), Promise.resolve(undefined));
+  await Bun.sleep(0);
+  controller.close();
+  expect(states).toContain("fallback");
+  expect(events).toHaveLength(1);
+  expect(events[0]).toMatchObject({ correct: true });
 });

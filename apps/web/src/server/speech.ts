@@ -1,13 +1,40 @@
+const base = "https://api.elevenlabs.io/v1";
+
+type Send = (url: string, init: RequestInit) => Promise<Response>;
+
+const tokenFor = async (send: Send, headers: Headers) => {
+  const response = await send(
+    `${base}/single-use-token/realtime_scribe?max_session_duration_seconds=1800`,
+    { method: "POST", headers, signal: AbortSignal.timeout(4500) }
+  );
+
+  const timing = {
+    "x-voice-provider": String(response.status),
+    "cache-control": "no-store",
+  };
+
+  if (!response.ok) {
+    return new Response(null, { status: 502, headers: timing });
+  }
+
+  const { token }: { token: string } = await response.json();
+
+  return Response.json({ token }, { headers: timing });
+};
+
 export const speechRequest = async (
   request: Request,
   key: string,
   voice: string,
-  send: (url: string, init: RequestInit) => Promise<Response> = fetch
+  send: Send = fetch
 ) => {
   const headers = new Headers({ "xi-api-key": key });
-  const base = "https://api.elevenlabs.io/v1";
   const type = request.headers.get("content-type") ?? "";
   const length = Number(request.headers.get("content-length"));
+
+  if (request.headers.get("x-voice-token") === "1") {
+    return await tokenFor(send, headers);
+  }
 
   if (!length || length > 4_000_000) {
     return new Response(null, { status: 413 });
@@ -41,30 +68,49 @@ export const speechRequest = async (
       `answer.${type.split(";")[0]?.split("/")[1]}`
     );
     body.set("model_id", type === "audio/wav" ? "scribe_v2" : "scribe_v3");
-    body.set("language_code", "ita");
+
+    if (type !== "audio/wav") {
+      body.set("language_code", "ita");
+    }
   }
+
+  const streaming = speaking && request.headers.get("x-voice-stream") === "1";
+  const suffix = streaming ? "/stream?output_format=pcm_24000" : "";
 
   const result = await send(
     speaking
-      ? `${base}/text-to-speech/${encodeURIComponent(voice)}`
+      ? `${base}/text-to-speech/${encodeURIComponent(voice)}${suffix}`
       : `${base}/speech-to-text`,
-    { body, headers, method: "POST", signal: AbortSignal.timeout(25_000) }
+    {
+      body,
+      headers,
+      method: "POST",
+      signal: AbortSignal.any([request.signal, AbortSignal.timeout(25_000)]),
+    }
   );
 
+  const timing = {
+    "x-voice-provider": String(result.status),
+    "cache-control": "no-store",
+  };
+
   if (!result.ok) {
-    return new Response(null, { status: 502 });
+    return new Response(null, { status: 502, headers: timing });
   }
 
   if (speaking) {
     return new Response(result.body, {
-      headers: { "cache-control": "no-store", "content-type": "audio/mpeg" },
+      headers: streaming
+        ? {
+            ...timing,
+            "content-type": "application/octet-stream",
+            "x-voice-format": "pcm_24000",
+          }
+        : { ...timing, "content-type": "audio/mpeg" },
     });
   }
 
   const data: { text?: string } = await result.json();
 
-  return Response.json(
-    { text: data.text ?? "" },
-    { headers: { "cache-control": "no-store" } }
-  );
+  return Response.json({ text: data.text ?? "" }, { headers: timing });
 };

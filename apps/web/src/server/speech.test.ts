@@ -60,7 +60,7 @@ test("unexpected input is rejected before contacting the provider", async () => 
   expect(response.status).toBe(415);
 });
 
-test("hands-free speech sends a PCM wave to the Italian transcription endpoint", async () => {
+test("hands-free speech sends a PCM wave with automatic language detection", async () => {
   const result = await speechRequest(
     requestFor("data", "audio/wav"),
     "secret",
@@ -70,11 +70,54 @@ test("hands-free speech sends a PCM wave to the Italian transcription endpoint",
       const file = form.get("file");
       expect(file instanceof File && file.name).toBe("answer.wav");
       expect(form.get("model_id")).toBe("scribe_v2");
-      expect(form.get("language_code")).toBe("ita");
+      expect(form.has("language_code")).toBe(false);
 
       return Response.json({ text: "Ripeti" });
     }
   );
 
   expect(await result.json()).toEqual({ text: "Ripeti" });
+});
+
+test("a realtime connection receives a limited single-use token and no credentials", async () => {
+  const request = requestFor("", "text/plain");
+  request.headers.set("x-voice-token", "1");
+
+  const result = await speechRequest(
+    request,
+    "private",
+    "voice",
+    async (url, init) => {
+      expect(url).toEndWith(
+        "/single-use-token/realtime_scribe?max_session_duration_seconds=1800"
+      );
+      expect(new Headers(init.headers).get("xi-api-key")).toBe("private");
+
+      return await Promise.resolve(
+        Response.json({ token: "once", private: "secret" })
+      );
+    }
+  );
+
+  expect(result.headers.get("cache-control")).toBe("no-store");
+  expect(await result.json()).toEqual({ token: "once" });
+});
+
+test("the tutor forwards PCM chunks without waiting for the end of the utterance", async () => {
+  const request = requestFor("Ciao", "text/plain");
+  request.headers.set("x-voice-stream", "1");
+
+  const result = await speechRequest(
+    request,
+    "private",
+    "voice",
+    async (url) => {
+      expect(url).toEndWith("/voice/stream?output_format=pcm_24000");
+
+      return await Promise.resolve(new Response("audio"));
+    }
+  );
+
+  expect(result.headers.get("x-voice-format")).toBe("pcm_24000");
+  expect(await result.text()).toBe("audio");
 });

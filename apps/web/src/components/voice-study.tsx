@@ -15,6 +15,8 @@ import {
   VoiceError,
 } from "../voice/audio.ts";
 import { Conversation } from "../voice/conversation.ts";
+import { voiceTrace } from "../voice/trace.ts";
+import type { Trace } from "../voice/trace.ts";
 import { study } from "./study.stylex.ts";
 
 interface Props {
@@ -50,8 +52,15 @@ const styles = stylex.create({
 });
 
 export const VoiceStudy = ({ activity, title, finish, children }: Props) => {
-  const [view, setView] = useState({ status: "", teacher: "", learner: "" });
+  const [view, setView] = useState({
+    status: "",
+    teacher: "",
+    learner: "",
+    opening: "",
+  });
+
   const [error, setError] = useState("");
+  const [diagnostic, setDiagnostic] = useState<Trace>();
   const dispose = useRef<(() => void) | undefined>(undefined);
   const current = useRef({ activity, finish });
   const active = useRef<Conversation | undefined>(undefined);
@@ -72,19 +81,31 @@ export const VoiceStudy = ({ activity, title, finish, children }: Props) => {
 
   const stop = (reason?: Error) => {
     dispose.current?.();
-    setView({ status: "", teacher: "", learner: "" });
+    setView({ status: "", teacher: "", learner: "", opening: "" });
     setError(reason ? message(reason) : "");
   };
 
   const start = async () => {
     dispose.current?.();
     setError("");
-    setView({ status: "Preparo il microfono…", teacher: "", learner: "" });
+    setView({
+      status: "Preparo il microfono…",
+      teacher: "",
+      learner: "",
+      opening: "",
+    });
+    const trace = voiceTrace();
+    setDiagnostic(trace);
+    const { log } = trace;
     const controller = new AbortController();
     const { signal } = controller;
 
     const fail = (reason?: Error) => {
       if (!signal.aborted) {
+        if (reason) {
+          log("failed");
+        }
+
         stop(reason);
       }
     };
@@ -93,13 +114,14 @@ export const VoiceStudy = ({ activity, title, finish, children }: Props) => {
       const context = new AudioContext();
 
       const session = new Conversation({
-        ask: askTutor,
-        hear: transcribe,
+        log,
+        ask: askTutor(log),
+        hear: transcribe(log),
         key: ownerKey,
         storage: localStorage,
-        say: playerFor(context),
-        update: (status, lines) => {
-          setView({ status, ...lines });
+        say: playerFor(context, log, signal),
+        update: (status, lines, opening) => {
+          setView({ status, ...lines, opening });
         },
         stop: fail,
         finish: (events) => {
@@ -109,12 +131,20 @@ export const VoiceStudy = ({ activity, title, finish, children }: Props) => {
 
       dispose.current = () => {
         active.current = undefined;
+        trace.close();
         session.close();
         controller.abort();
         void context.close();
         dispose.current = undefined;
       };
 
+      document.addEventListener(
+        "visibilitychange",
+        () => {
+          log(document.hidden ? "hidden" : "visible");
+        },
+        { signal }
+      );
       globalThis.addEventListener(
         "pagehide",
         () => {
@@ -125,7 +155,13 @@ export const VoiceStudy = ({ activity, title, finish, children }: Props) => {
       await context.resume();
       await microphone(
         context,
-        { heard: session.heard, interrupt: session.interrupt, fail },
+        {
+          heard: session.heard,
+          interrupt: session.interrupt,
+          fail,
+          partial: session.partial,
+          log,
+        },
         signal
       );
 
@@ -191,9 +227,20 @@ export const VoiceStudy = ({ activity, title, finish, children }: Props) => {
             <Headphones size={18} aria-hidden />
             Studia a voce
           </Button>
-          <Text variant="small">
-            Audio a ElevenLabs · Risposte e contesto a Claude
-          </Text>
+          {diagnostic && (
+            <details>
+              <summary>Diagnostica vocale</summary>
+              <Text variant="small">Sessione {diagnostic.id}</Text>
+              <Button
+                variant="ghost"
+                onClick={() => {
+                  diagnostic.download();
+                }}
+              >
+                Scarica registro con trascrizioni
+              </Button>
+            </details>
+          )}
           {error && <output>{error}</output>}
         </div>
         {children}
@@ -220,15 +267,19 @@ export const VoiceStudy = ({ activity, title, finish, children }: Props) => {
       <Text as="h1" variant="h2" style={study.title}>
         {title}
       </Text>
-      <Text variant="lesson">{view.teacher}</Text>
+      <Text variant="lesson">{view.opening}</Text>
+      {view.teacher !== view.opening && (
+        <Text variant="lesson" style={study.divider}>
+          {view.teacher}
+        </Text>
+      )}
       {view.learner && (
         <div {...stylex.props(study.divider)}>
           <Text variant="body">Tu · {view.learner}</Text>
         </div>
       )}
       <Text variant="small">
-        Puoi interrompermi. Prova “ripeti”, “più piano”, “fammi un esempio” o
-        “pausa”.
+        Puoi interrompermi. Prova “indietro”, “ripeti”, “più piano” o “pausa”.
       </Text>
     </section>
   );

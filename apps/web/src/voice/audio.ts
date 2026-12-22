@@ -1,16 +1,52 @@
 import type { Decision, RequestData } from "./lesson.ts";
+import { LiveInput, cleanTranscript } from "./live.ts";
+import { playback } from "./playback.ts";
+import type { Log } from "./trace.ts";
 
 export class VoiceError extends Error {
   override name = "VoiceError";
 }
 
-const post = async (path: string, body: Blob | string, signal: AbortSignal) => {
-  const response = await fetch(path, {
-    method: "POST",
-    body,
-    headers: { "x-diploma-speech": "1" },
-    signal: AbortSignal.any([signal, AbortSignal.timeout(30_000)]),
-  });
+const post = async (
+  kind: "stt" | "tts" | "tutor" | "token",
+  body: Blob | string,
+  signal: AbortSignal,
+  log: Log
+) => {
+  const path = kind === "tutor" ? "/api/tutor" : "/api/speech";
+  const headers = new Headers({ "x-diploma-speech": "1" });
+
+  if (kind === "token") {
+    headers.set("x-voice-token", "1");
+  }
+
+  if (kind === "tts") {
+    headers.set("x-voice-stream", "1");
+  }
+
+  const started = performance.now();
+  log(kind);
+
+  let response: Response;
+
+  try {
+    response = await fetch(path, {
+      method: "POST",
+      body,
+      headers,
+      signal: AbortSignal.any([signal, AbortSignal.timeout(30_000)]),
+    });
+  } catch (error) {
+    log(signal.aborted ? "abort" : "failed", performance.now() - started);
+    throw error;
+  }
+
+  log(
+    "server",
+    Number(response.headers.get("x-voice-server-ms")),
+    Number(response.headers.get("x-voice-provider"))
+  );
+  log(kind, performance.now() - started, response.status);
 
   if (response.status === 429) {
     throw new VoiceError(
@@ -31,74 +67,72 @@ const post = async (path: string, body: Blob | string, signal: AbortSignal) => {
   return response;
 };
 
-export const askTutor = async (
-  data: RequestData,
-  signal: AbortSignal
-): Promise<Decision> => {
-  const response = await post("/api/tutor", JSON.stringify(data), signal);
+export const askTutor =
+  (log: Log) =>
+  async (data: RequestData, signal: AbortSignal): Promise<Decision> => {
+    const response = await post("tutor", JSON.stringify(data), signal, log);
 
-  return await response.json();
-};
-
-export const transcribe = async (blob: Blob, signal: AbortSignal) => {
-  const response = await post("/api/speech", blob, signal);
-  const result: { text: string } = await response.json();
-
-  return result.text.replaceAll(/\[[^\]]*\]|\([^)]*\)/gu, " ").trim();
-};
-
-// Keep only the last clip in memory. Repeating or slowing the same
-// explanation should start immediately without spending another request.
-export const playerFor = (context: AudioContext) => {
-  let recent: { text: string; buffer: AudioBuffer } | undefined;
-
-  const load = async (text: string, signal: AbortSignal) => {
-    if (recent?.text === text) {
-      return recent.buffer;
-    }
-
-    const audio = await post("/api/speech", text, signal);
-    const buffer = await context.decodeAudioData(await audio.arrayBuffer());
-    signal.throwIfAborted();
-    recent = { text, buffer };
-
-    return buffer;
+    return await response.json();
   };
 
-  return async (text: string, speed: number, signal: AbortSignal) => {
-    const buffer = await load(text, signal);
-    signal.throwIfAborted();
-    const source = context.createBufferSource();
-    source.buffer = buffer;
-    source.playbackRate.value = speed;
-    source.connect(context.destination);
-    const ended = Promise.withResolvers<undefined>();
-    source.addEventListener(
-      "ended",
-      () => {
-        ended.resolve(undefined);
-      },
-      { once: true }
-    );
+export const transcribe =
+  (log: Log) => async (blob: Blob, signal: AbortSignal) => {
+    const response = await post("stt", blob, signal, log);
+    const result: { text: string } = await response.json();
 
-    const cancel = () => {
-      source.stop();
-      ended.resolve(undefined);
-    };
-
-    signal.addEventListener("abort", cancel);
-    source.start();
-    await ended.promise;
-    signal.removeEventListener("abort", cancel);
-    source.disconnect();
+    return cleanTranscript(result.text);
   };
-};
+
+export const playerFor = (
+  context: AudioContext,
+  log: Log,
+  session: AbortSignal
+) =>
+  playback(
+    context,
+    log,
+    session,
+    async (text, signal) => await post("tts", text, signal, log)
+  );
 
 interface Listener {
   interrupt: () => void;
-  heard: (audio: Blob) => void;
+  heard: (audio: Blob, live?: Promise<string | undefined | null>) => void;
+  partial: (text: string) => void;
+  log: Log;
   fail: (error: Error) => void;
 }
+
+const connect = async (listener: Listener, signal: AbortSignal) => {
+  try {
+    const response = await post("token", "", signal, listener.log);
+    const { token }: { token: string } = await response.json();
+
+    if (!token || signal.aborted) {
+      return null;
+    }
+
+    const url = new URL("wss://api.elevenlabs.io/v1/speech-to-text/realtime");
+    url.search = new URLSearchParams({
+      model_id: "scribe_v2_realtime",
+      audio_format: "pcm_16000",
+      commit_strategy: "manual",
+      token,
+    }).toString();
+    const socket = new WebSocket(url);
+    const input = new LiveInput(socket, listener.log, listener.partial);
+    signal.addEventListener("abort", input.close, { once: true });
+    socket.addEventListener("close", (event) => {
+      listener.log("socket", event.code);
+    });
+
+    return input;
+  } catch {
+    listener.log("failed");
+
+    return null;
+  }
+};
 
 export const microphone = async (
   context: AudioContext,
@@ -119,6 +153,8 @@ export const microphone = async (
   signal.addEventListener("abort", close, { once: true });
   const base = new URL("/voice/", location.origin).href;
 
+  let live: LiveInput | null = null;
+
   const detector = await Detector.new({
     audioContext: context,
     baseAssetPath: base,
@@ -127,8 +163,8 @@ export const microphone = async (
     ortConfig: (ort) => {
       ort.env.wasm.numThreads = 1;
     },
-    minSpeechMs: 160,
-    redemptionMs: 1450,
+    minSpeechMs: 224,
+    redemptionMs: 640,
     preSpeechPadMs: 400,
     getStream: async () => {
       signal.throwIfAborted();
@@ -160,13 +196,23 @@ export const microphone = async (
 
       return stream;
     },
-    onSpeechRealStart: listener.interrupt,
+    onFrameProcessed: (_prob, frame) => {
+      live?.frame(frame);
+    },
+    onVADMisfire: () => {
+      listener.log("misfire");
+    },
+    onSpeechRealStart: () => {
+      listener.interrupt();
+      live?.start();
+    },
     onSpeechEnd: (samples) => {
       if (!signal.aborted) {
         listener.heard(
           new Blob([utils.encodeWAV(samples, 1, 16_000, 1, 16)], {
             type: "audio/wav",
-          })
+          }),
+          live?.commit()
         );
       }
     },
@@ -180,5 +226,11 @@ export const microphone = async (
     release();
   } else {
     signal.addEventListener("abort", release, { once: true });
+
+    const open = async () => {
+      live = await connect(listener, signal);
+    };
+
+    void open();
   }
 };
