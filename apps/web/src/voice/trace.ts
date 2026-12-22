@@ -4,6 +4,11 @@ import { Schema } from "effect";
 const names = [
   "open",
   "opening-fallback",
+  "teach",
+  "defer",
+  "revisit",
+  "model",
+  "unknown",
   "ask",
   "probe",
   "explore",

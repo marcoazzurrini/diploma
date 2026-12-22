@@ -39,7 +39,7 @@ test("Worker builds separate prompts and never forwards earlier answers to the a
   expect(() => silent.decode('{"move":"wrap","speech":"Sì"}')).toThrow();
 });
 
-test("Default telemetry cannot carry words. Opt-in is per launch and limited to dialogue events", () => {
+test("Only designated account diagnostics carry words and only for dialogue events", () => {
   const event = {
     seq: 1,
     turn: 1,
@@ -70,4 +70,49 @@ test("Default telemetry cannot carry words. Opt-in is per launch and limited to 
   expect(shared.shared).toBe(true);
   normal.close();
   shared.close();
+});
+
+test("Opus can return thinking blocks before the only speakable text", async () => {
+  const { responseText, tutorModel } = await import("../server/dialogue.ts");
+  expect(tutorModel).toBe("claude-opus-5-6");
+  expect(
+    responseText([{ type: "thinking" }, { type: "text", text: "ciao" }])
+  ).toBe("ciao");
+  expect(responseText([{ type: "thinking" }])).toBeUndefined();
+});
+
+test("A deferred card returns once after two other activities, including across automatically planned blocks", async () => {
+  const { VoicePlan, needsAnswer } = await import("./teaching.ts");
+  const { CourseId } = await import("@diploma/course-format");
+  const courseId = CourseId.make("storia");
+
+  const card = {
+    _tag: "Card",
+    courseId,
+    topicId: TopicId.make("s00.borghesia"),
+    itemId: ItemId.make("s00.borghesia.societa"),
+  } as const;
+
+  const other = { ...card, itemId: ItemId.make("s00.borghesia.movimento") };
+  const last = { ...card, itemId: ItemId.make("s00.borghesia.sindacati") };
+
+  const block = {
+    queue: [card, other, last],
+    blocks: [{ courseId, total: 3, done: 0, minutes: 15 }],
+    minutes: 15,
+    startedAt: 0,
+    postponed: 0,
+  };
+
+  const plan = new VoicePlan();
+  plan.complete(card, true);
+  expect(plan.arrange(block, true).queue).toEqual([other, last]);
+  plan.complete(other, false);
+  expect(plan.arrange(block, true).queue).toEqual([last]);
+  plan.complete(last, false);
+  expect(plan.arrange(block, true).queue).toEqual([card]);
+  plan.complete(card, true);
+  expect(plan.arrange(block, true).queue).toHaveLength(0);
+  expect(needsAnswer("Non so se fosse un sindacato")).toBe(false);
+  expect(needsAnswer("Non lo so, puoi darmi un indizio?")).toBe(false);
 });

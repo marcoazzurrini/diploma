@@ -94,13 +94,14 @@ test("Commands are whole utterances, not keywords in a historical answer", () =>
   expect(commandFor("Più lentamente!")).toBe("slow");
   expect(commandFor("Una pausa durante lo sciopero")).toBe("talk");
   expect(commandFor("Aspetta…")).toBe("wait");
+  expect(commandFor("Mh, mh.")).toBe("noise");
 });
 
 const setup = (
   ask: (data: RequestData) => Reply | Promise<Reply>,
   assess: (data: RequestData) => Assessment | Promise<Assessment> = () =>
     assessment,
-  open?: (data: RequestData) => Reply,
+  phase: "new" | "review" | "relearn" = "review",
   say?: (text: string) => Promise<void>
 ) => {
   const memory = new Map<string, string>();
@@ -135,12 +136,9 @@ const setup = (
     record: (batch) => {
       events.push(...batch);
     },
-    memory: () => "review",
+    memory: () => phase,
     assess: async (data) => await assess(data),
-    ask: async (data) =>
-      data.mode === "open"
-        ? (open?.(data) ?? { move: "ask", speech: "" })
-        : await ask(data),
+    ask: async (data) => await ask(data),
     say: async (text) => {
       spoken.push(text);
 
@@ -190,7 +188,8 @@ test("Hints survive resume and cannot yield independent credit", async () => {
   await send("Proletariato.");
   controller.close();
   expect(events).toHaveLength(0);
-  expect(memory.size).toBe(0);
+  expect(memory.has(`voice.hint:${card.itemId}`)).toBe(false);
+  expect(memory.get(`voice.taught:${card.itemId}`)).toBe("1");
 });
 
 test("An interrupted request cannot advance, and the next fragment completes the thought", async () => {
@@ -562,18 +561,17 @@ test("Late independent evidence stays with the original item and cannot delay th
   controller.close();
 });
 
-test("Two unhelpful moves teach and move on without narrating the model or recording a failure", async () => {
+test("A third-person model response is replaced by a direct example and never graded", async () => {
   const { controller, events, send, states, spoken } = setup(() => ({
     move: "wrap",
     speech: "Lo studente sta chiedendo chiarimento sulla domanda.",
   }));
 
   controller.begin(liberismo);
-  await send("Non ricordo");
   await send("Non riesco a capirlo");
   expect(spoken.join(" ")).not.toContain("Lo studente");
-  expect(spoken.at(-1)).toContain("Liberismo");
-  expect(states).toContain("park");
+  expect(spoken.at(-1)).toContain("liberismo");
+  expect(states).toContain("invalid");
   expect(states).toContain("finish");
   expect(events).toHaveLength(0);
   controller.close();
@@ -594,27 +592,16 @@ test("The tutor can probe an idea in context, while the assessor receives only t
       calls.push(data);
 
       return { ...assessment, quote: "Liberismo" };
-    },
-    (data) => {
-      calls.push(data);
-
-      return {
-        move: "ask",
-        speech:
-          "Quale dottrina vuole ridurre gli interventi dello Stato in economia?",
-      };
     }
   );
 
   controller.begin(liberismo);
   await send("Ha a che fare con il commercio.");
   await send("Liberismo.");
-  expect(spoken[0]).toBe(
-    "Quale dottrina vuole ridurre gli interventi dello Stato in economia?"
-  );
+  expect(spoken.at(0)).toBe(lessonFor({ ...liberismo, step: 0 })?.question);
   expect(calls[0]?.memory).toBe("review");
-  expect(calls[2]?.history[0]?.learner).toContain("commercio");
-  expect(calls[3]).toMatchObject({
+  expect(calls[1]?.history[0]?.learner).toContain("commercio");
+  expect(calls[2]).toMatchObject({
     mode: "assess",
     history: [],
     text: "Liberismo.",
@@ -640,18 +627,17 @@ test("A silent assessor failure cannot interrupt playback or turn into an FSRS e
   controller.close();
 });
 
-test("A prepared opening that gives away an accepted synonym falls back to the original question", async () => {
-  const { controller, states, spoken } = setup(
-    () => verdict,
-    undefined,
-    () => ({ move: "ask", speech: "Quale dottrina difende il libero scambio?" })
-  );
+test("The question always belongs to the active card, even immediately after movimento", async () => {
+  const { controller, spoken, send } = setup(() => {
+    throw new Error("No generated opening");
+  });
 
+  controller.begin({ ...card, itemId: ItemId.make("s00.borghesia.movimento") });
+  await send("Eh, non lo so.");
+  expect(spoken.at(-1)).toContain("sciopero");
   controller.begin(liberismo);
-  await Bun.sleep(0);
+  expect(spoken.at(-1)).toBe(lessonFor({ ...liberismo, step: 0 })?.question);
   controller.close();
-  expect(states).toContain("opening-fallback");
-  expect(spoken.at(0)).toBe(lessonFor({ ...liberismo, step: 0 })?.question);
 });
 
 test("An abandoned fragment gets one nudge, keeps the thought and earns no credit", async () => {
@@ -672,3 +658,66 @@ test("An abandoned fragment gets one nudge, keeps the thought and earns no credi
   expect(calls.at(-1)).toBe("Direi un industriale");
   expect(events).toHaveLength(0);
 }, 8000);
+
+test("The recorded non lo so exchanges teach both required points immediately without another question", async () => {
+  for (const words of [
+    "Non lo so.",
+    "Eh, non lo so.",
+    "Ti ho già detto che non so rispondere alla domanda.",
+    "Non me l’hai mai spiegato. Forse la borghesia?",
+    "I don't know.",
+  ]) {
+    const { controller, events, states, spoken, send } = setup(() => {
+      throw new Error("Unexpected model call");
+    });
+
+    controller.begin({ ...card, itemId: ItemId.make("s00.borghesia.societa") });
+    // oxlint-disable-next-line no-await-in-loop -- independent voice sessions
+    await send(words);
+    expect(spoken).toHaveLength(2);
+    expect(spoken[1]).toContain("borghesia");
+    expect(spoken[1]).toContain("proprietà privata");
+    expect(spoken[1]).not.toContain("?");
+    expect(states).toContain("defer");
+    expect(events).toHaveLength(0);
+    controller.close();
+  }
+});
+
+test("An unseen card is explained before recall. A later independent attempt earns exactly one grade", async () => {
+  const { controller, events, states, spoken, send } = setup(
+    () => verdict,
+    undefined,
+    "new"
+  );
+
+  controller.begin(liberismo);
+  await Bun.sleep(0);
+  expect(states).toContain("teach");
+  expect(spoken.at(0)).toContain("dazi");
+  expect(spoken.at(0)).not.toContain("?");
+  expect(events).toHaveLength(0);
+  controller.begin(liberismo);
+  await send("Liberismo");
+  expect(states).toContain("revisit");
+  expect(events).toHaveLength(1);
+  controller.close();
+});
+
+test("A missed reading question comes back without its explanation after two steps, then resumes in place", async () => {
+  const { controller, events, states, spoken, send, memory } = setup(
+    () => verdict
+  );
+
+  controller.begin(reading);
+  await send("Non lo so");
+  await send("Avanti");
+  await send("Avanti");
+  expect(states).toContain("revisit");
+  expect(spoken.at(-1)).toBe(lessonFor({ ...reading, step: 0 })?.question);
+  await send("L’industriale.");
+  expect(memory.get("guide.v2:s00.borghesia")).toBe("3");
+  expect(spoken.at(-1)).toBe(lessonFor({ ...reading, step: 3 })?.opening);
+  expect(events).toHaveLength(0);
+  controller.close();
+});

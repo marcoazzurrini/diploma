@@ -80,7 +80,7 @@ export const evidenceFor = (
   return review.kind;
 };
 
-export const speakable = (line: string) =>
+const speakable = (line: string) =>
   line.trim().length > 0 &&
   line.length <= 340 &&
   line.trim().split(/\s+/u).length <= 50 &&
@@ -97,31 +97,7 @@ export const assessmentInput = (lesson: Lesson, data: RequestData) => ({
   answer: data.text,
 });
 
-export const safeOpening = (lesson: Lesson, line: string) => {
-  if (!speakable(line) || !line.trim().endsWith("?")) {
-    return false;
-  }
-
-  const check = lesson.item?.check;
-
-  if (check?._tag !== "Exact") {
-    return true;
-  }
-
-  const words = ` ${normalizeText(line)} `;
-
-  return !check.accept.some((answer) =>
-    words.includes(` ${normalizeText(answer)} `)
-  );
-};
-
-export const shortExplanation = (text: string) => {
-  const sentences = text.match(/[^.!?]+[.!?]?/gu) ?? [text];
-  const first = sentences.slice(0, 2).join("").trim();
-
-  if (first.length <= 260) {
-    return first;
-  }
-
-  return `${first.split(/\s+/u).slice(0, 30).join(" ")}…`;
-};
+export const validReply = (reply: Reply, last: string) =>
+  speakable(reply.speech) &&
+  reply.speech.trim() !== last.trim() &&
+  (reply.move !== "wrap" || !reply.speech.includes("?"));

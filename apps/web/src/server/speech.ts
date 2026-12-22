@@ -78,6 +78,7 @@ const synthesize = async (
           ? {
               stability: expressive ? 0.5 : 0.32,
               similarity_boost: 0.75,
+              speed: 1.12,
             }
           : undefined,
       }),

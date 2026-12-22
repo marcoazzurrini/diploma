@@ -131,6 +131,9 @@ export const commandFor = (text: string) => {
 
   if (
     !words ||
+    /^(?:(?:mh+|mm+|hm+|eh+|uh+|ehm+) )+(?:mh+|mm+|hm+|eh+|uh+|ehm+)$/u.test(
+      words
+    ) ||
     /^(?:eh+|ehm+|hm+|mm+|mh+|ah+|uh+|um+|cough|tosse|rumore|clears throat|si schiarisce la voce|music|musica|silenzio|ok|okay|no|va bene|ho capito|ah si|ah ok|yeah|yes|si|giusto|esatto|capito)$/u.test(
       words
     )

@@ -56,6 +56,10 @@ const post = async (
   );
   log(kind, performance.now() - started, response.status);
 
+  if (response.headers.get("x-voice-model") === "claude-opus-5-6") {
+    log("model", 56, Number(kind === "assess"));
+  }
+
   if (response.status === 429) {
     throw new VoiceError(
       "Limite giornaliero raggiunto. Puoi proseguire con il testo."

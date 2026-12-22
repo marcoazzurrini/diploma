@@ -183,6 +183,11 @@ export const ownerId = () => {
   return owner;
 };
 
+export const voiceTraceOwner = () =>
+  known?.voiceDiagnostics === true && known.id === ownerId()
+    ? known.id
+    : undefined;
+
 export const ownerKey = (name: string) =>
   `diploma.v2.${encodeURIComponent(ownerId())}:${name}`;
 

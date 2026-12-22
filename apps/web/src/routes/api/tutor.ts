@@ -5,7 +5,11 @@ import { env } from "cloudflare:workers";
 import { Schema } from "effect";
 
 import { userIdOf } from "../../server/auth.ts";
-import { dialogueRequest } from "../../server/dialogue.ts";
+import {
+  dialogueRequest,
+  tutorModel,
+  responseText,
+} from "../../server/dialogue.ts";
 import { timed } from "../../server/voice-timing.ts";
 import {
   Decision,
@@ -103,22 +107,23 @@ const respond = async (request: Request) => {
 
     const result = await client.messages.create(
       {
-        model: env.TUTOR_MODEL ?? "claude-haiku-4-5",
-        max_tokens: 600,
+        model: tutorModel,
+        max_tokens: 1200,
         system: prompt.system,
         messages: [{ role: "user", content: JSON.stringify(prompt.input) }],
         output_config: {
+          effort: "low",
           format: { type: "json_schema", schema: prompt.schema },
         },
       },
       { signal: request.signal }
     );
 
-    const [first] = result.content;
+    const textResult = responseText(result.content);
 
-    if (result.stop_reason === "end_turn" && first?.type === "text") {
-      return Response.json(prompt.decode(first.text), {
-        headers: { "x-voice-provider": "200" },
+    if (result.stop_reason === "end_turn" && textResult !== undefined) {
+      return Response.json(prompt.decode(textResult), {
+        headers: { "x-voice-provider": "200", "x-voice-model": result.model },
       });
     }
   } catch (error) {

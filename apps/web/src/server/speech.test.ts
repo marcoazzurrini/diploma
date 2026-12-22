@@ -138,6 +138,7 @@ test("the spoken lesson cues the question separately from the example in one Ita
       expect(url).toContain("/uScy1bXtKz8vPzfdFsFw/stream?");
       expect(await new Request(url, init).json()).toMatchObject({
         model_id: "eleven_v3",
+        voice_settings: { speed: 1.12 },
         language_code: "it",
         text: "La fiducia nel progresso. [short pause]\nImmagina un medico. [short pause]\n[curious] Come si chiama questa corrente?",
       });

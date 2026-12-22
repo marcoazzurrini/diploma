@@ -6,7 +6,7 @@ import { Headphones, Mic, Square } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
-import { ownerId, ownerKey } from "../app/account.ts";
+import { voiceTraceOwner, ownerKey } from "../app/account.ts";
 import { readLearner, recordMany } from "../app/learner.ts";
 import {
   askTutor,
@@ -17,15 +17,15 @@ import {
   VoiceError,
 } from "../voice/audio.ts";
 import { Conversation } from "../voice/conversation.ts";
+import type { VoicePlan } from "../voice/teaching.ts";
 import { voiceTrace } from "../voice/trace.ts";
 import type { Trace } from "../voice/trace.ts";
 import { study } from "./study.stylex.ts";
 
 interface Props {
   activity: Extract<Activity, { _tag: "Reading" | "Card" }>;
-  upcoming: Props["activity"] | undefined;
   title: string;
-  finish: (events: readonly LearnerEvent[]) => void;
+  finish: (events: readonly LearnerEvent[], plan: VoicePlan) => void;
   children: ReactNode;
 }
 
@@ -55,13 +55,7 @@ const styles = stylex.create({
   indicator: { display: "flex", gap: 10, alignItems: "center" },
 });
 
-export const VoiceStudy = ({
-  activity,
-  upcoming,
-  title,
-  finish,
-  children,
-}: Props) => {
+export const VoiceStudy = ({ activity, title, finish, children }: Props) => {
   const [view, setView] = useState({
     status: "",
     teacher: "",
@@ -69,16 +63,15 @@ export const VoiceStudy = ({
     opening: "",
   });
 
-  const [share, setShare] = useState(false);
   const [error, setError] = useState("");
   const [diagnostic, setDiagnostic] = useState<Trace>();
   const dispose = useRef<(() => void) | undefined>(undefined);
-  const current = useRef({ activity, upcoming, finish });
+  const current = useRef({ activity, finish });
   const active = useRef<Conversation | undefined>(undefined);
 
   useLayoutEffect(() => {
-    current.current = { activity, upcoming, finish };
-  }, [activity, upcoming, finish]);
+    current.current = { activity, finish };
+  }, [activity, finish]);
 
   useLayoutEffect(() => {
     active.current?.begin(activity);
@@ -105,8 +98,7 @@ export const VoiceStudy = ({
       learner: "",
       opening: "",
     });
-    const trace = voiceTrace(share ? ownerId() : undefined);
-    setShare(false);
+    const trace = voiceTrace(voiceTraceOwner());
     setDiagnostic(trace);
     const { log } = trace;
     const controller = new AbortController();
@@ -129,7 +121,6 @@ export const VoiceStudy = ({
         log,
         ask: askTutor(log),
         assess: assessAnswer(log),
-        upcoming: () => current.current.upcoming,
         record: recordMany,
         memory: (task) => {
           const learner = readLearner();
@@ -153,8 +144,8 @@ export const VoiceStudy = ({
           setView({ status, ...lines, opening });
         },
         stop: fail,
-        finish: (events) => {
-          current.current.finish(events);
+        finish: (events, plan) => {
+          current.current.finish(events, plan);
         },
       });
 
@@ -256,19 +247,6 @@ export const VoiceStudy = ({
             <Headphones size={18} aria-hidden />
             Studia a voce
           </Button>
-          <label {...stylex.props(styles.indicator)}>
-            <input
-              type="checkbox"
-              checked={share}
-              onChange={(event) => {
-                setShare(event.currentTarget.checked);
-              }}
-            />
-            <Text variant="small">
-              Condividi il dialogo di questa sessione con chi gestisce Diploma
-              per la diagnostica. Solo testo, 7 giorni.
-            </Text>
-          </label>
           {diagnostic && (
             <details>
               <summary>Diagnostica vocale</summary>
@@ -332,7 +310,8 @@ export const VoiceStudy = ({
       <Text variant="small">
         Puoi interrompermi, chiedere un esempio o dire “ripeti la domanda”,
         “continua” o “pausa”.
-        {diagnostic?.shared === true && " · Trascrizione condivisa"}
+        {diagnostic?.shared === true &&
+          " · Trascrizione diagnostica per 7 giorni"}
       </Text>
     </section>
   );

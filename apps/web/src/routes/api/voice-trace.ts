@@ -17,7 +17,11 @@ const record = async (request: Request) => {
 
   const shared = request.headers.get("x-diploma-transcript") === "1";
 
-  if (shared && request.headers.get("x-diploma-owner") !== owner) {
+  if (
+    shared &&
+    (owner !== env.VOICE_TRACE_OWNER_ID ||
+      request.headers.get("x-diploma-owner") !== owner)
+  ) {
     return new Response(null, { status: 403 });
   }
 

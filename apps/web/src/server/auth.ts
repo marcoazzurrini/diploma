@@ -27,6 +27,7 @@ export const authFor = (request: Request): Auth | undefined => {
 
 /** What the app shows about the person who is signed in. */
 export interface Viewer {
+  readonly voiceDiagnostics?: boolean;
   readonly legacyGeneration?: number;
   readonly id: string;
   readonly email: string;
@@ -49,7 +50,13 @@ export const viewerOf = async (
 
   const { email, id, image, name } = session.user;
 
-  const viewer = { email, id, image: image ?? undefined, name };
+  const viewer = {
+    email,
+    id,
+    image: image ?? undefined,
+    name,
+    voiceDiagnostics: id === env.VOICE_TRACE_OWNER_ID,
+  };
 
   if (includeLegacy && id === env.LEGACY_LOG_OWNER_ID) {
     const row = await env.DB.prepare(

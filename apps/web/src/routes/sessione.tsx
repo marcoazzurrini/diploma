@@ -58,6 +58,7 @@ import { SetupTables, setupOf } from "../components/setup-tables.tsx";
 import { study } from "../components/study.stylex.ts";
 import { VoiceStudy } from "../components/voice-study.tsx";
 import { hintKey } from "../voice/lesson.ts";
+import type { VoicePlan } from "../voice/teaching.ts";
 
 type Ready = Extract<Learner, { status: "ready" }>;
 
@@ -736,7 +737,7 @@ const RunningSession = (props: RunningProps) => {
     (
       events: readonly LearnerEvent[],
       feedback?: GuideResult,
-      voice = false
+      voice?: VoicePlan
     ) => {
       setResult(feedback);
       const now = Date.now();
@@ -791,7 +792,11 @@ const RunningSession = (props: RunningProps) => {
         }
       }
 
-      let next = currentActivity(curriculum, state, finished);
+      let next = currentActivity(
+        curriculum,
+        state,
+        voice?.arrange(finished) ?? finished
+      );
 
       // Stay hands-free across the short guided blocks. Never switch subject
       // or loop directly into a review that the learner just skipped.
@@ -804,7 +809,7 @@ const RunningSession = (props: RunningProps) => {
         const following = currentActivity(
           curriculum,
           state,
-          startSession(curriculum, plan, 15, now)
+          voice.arrange(startSession(curriculum, plan, 15, now), true)
         );
 
         if (
@@ -888,12 +893,9 @@ const RunningSession = (props: RunningProps) => {
       (activity._tag === "Reading" || activity._tag === "Card") ? (
         <VoiceStudy
           title={parts.topic.title}
-          upcoming={
-            progress.queue[1]?._tag === "Card" ? progress.queue[1] : undefined
-          }
           activity={activity}
-          finish={(events) => {
-            done(events, undefined, true);
+          finish={(events, plan) => {
+            done(events, undefined, plan);
           }}
         >
           {content}
