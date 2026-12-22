@@ -219,7 +219,11 @@ export const quickCheck = (
   }
 
   const answer = clean(text);
-  const index = check.choices.findIndex((choice) => clean(choice) === answer);
+
+  const index =
+    check.acceptedAnswers?.some((choice) => clean(choice) === answer) === true
+      ? check.correct
+      : check.choices.findIndex((choice) => clean(choice) === answer);
 
   if (index === -1) {
     return undefined;

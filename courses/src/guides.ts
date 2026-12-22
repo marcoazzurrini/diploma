@@ -7,6 +7,7 @@ interface Checkpoint {
   readonly prompt: string;
   readonly choices: readonly [string, string];
   readonly correct: number;
+  readonly acceptedAnswers?: readonly string[];
   readonly feedback: string;
 }
 
@@ -33,6 +34,11 @@ const checks = new Map<string, readonly Checkpoint[]>(
         prompt:
           "Un medico crede che la ricerca possa migliorare la società. Che cosa esprime?",
         choices: ["Fiducia nel progresso", "Difesa del libero scambio"],
+        acceptedAnswers: [
+          "Positivismo",
+          "Positivism",
+          "Fiducia nella scienza e nel progresso",
+        ],
         correct: 0,
         feedback:
           "La fiducia nella scienza e nel progresso caratterizza il positivismo.",

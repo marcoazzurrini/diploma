@@ -14,6 +14,7 @@ const names = [
   "commit",
   "ready",
   "fallback",
+  "script-mismatch",
   "socket",
   "resume",
   "speak",

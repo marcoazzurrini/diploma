@@ -14,6 +14,7 @@ import {
   voiceEvents,
 } from "./lesson.ts";
 import type { Decision, RequestData, Lesson } from "./lesson.ts";
+import { unexpectedScript } from "./live.ts";
 import type { Log } from "./trace.ts";
 
 export interface Transcript {
@@ -55,7 +56,7 @@ export class Conversation {
   private readonly lines = { teacher: "", learner: "" };
   private speed = 1;
   private fragment = "";
-  private clips: Promise<string>[] = [];
+  private clips: Promise<string | null>[] = [];
   private readonly recognition = new AbortController();
   private timer: ReturnType<typeof setTimeout> | undefined;
   private closed = false;
@@ -249,12 +250,23 @@ export class Conversation {
     this.recognition.signal.throwIfAborted();
 
     if (transcript !== undefined && transcript !== null) {
-      return transcript;
+      if (!unexpectedScript(transcript)) {
+        return transcript;
+      }
+
+      this.ports.log("script-mismatch", transcript.length);
     }
 
     this.ports.log("fallback");
+    const recovered = await this.ports.hear(audio, this.recognition.signal);
 
-    return await this.ports.hear(audio, this.recognition.signal);
+    if (unexpectedScript(recovered)) {
+      this.ports.log("script-mismatch", recovered.length, 1);
+
+      return null;
+    }
+
+    return recovered;
   };
 
   heard = (audio: Blob, live?: Promise<string | undefined | null>) => {
@@ -281,6 +293,16 @@ export class Conversation {
 
       signal.throwIfAborted();
       this.clips = [];
+
+      if (!this.interrupted && pieces.every((piece) => piece === null)) {
+        await this.speak(
+          "La trascrizione è in un’altra lingua. Puoi ripetere la risposta?",
+          signal
+        );
+
+        return;
+      }
+
       const last = pieces.at(-1) ?? "";
       await this.respond(
         commandFor(last) !== "talk" && commandFor(last) !== "noise"

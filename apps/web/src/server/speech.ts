@@ -67,10 +67,11 @@ export const speechRequest = async (
       await request.blob(),
       `answer.${type.split(";")[0]?.split("/")[1]}`
     );
-    body.set("model_id", type === "audio/wav" ? "scribe_v2" : "scribe_v3");
+    body.set("model_id", "scribe_v3");
+    body.set("language_code", "ita");
 
-    if (type !== "audio/wav") {
-      body.set("language_code", "ita");
+    if (type === "audio/wav") {
+      body.append("secondary_language_codes", "eng");
     }
   }
 

@@ -14,6 +14,11 @@ const decode = Schema.decodeUnknownSync(
 export const cleanTranscript = (text: string) =>
   text.replaceAll(/\[[^\]]*\]|\([^)]*\)/gu, " ").trim();
 
+// Both supported languages use Latin letters. Ignore punctuation, digits
+// and combining accents when deciding whether to recover the original audio.
+export const unexpectedScript = (text: string) =>
+  /\p{Letter}/u.test(text.replaceAll(/\p{Script=Latin}/gu, ""));
+
 // Send only confirmed speech and a short pre-roll. Keep the local WAV until
 // finalization so a disconnected socket can fall back without losing a turn.
 export class LiveInput {
@@ -61,7 +66,11 @@ export class LiveInput {
           this.first = false;
         }
 
-        this.partial(cleanTranscript(msg.text));
+        const text = cleanTranscript(msg.text);
+
+        if (!unexpectedScript(text)) {
+          this.partial(text);
+        }
       } else if (msg.message_type === "committed_transcript") {
         if (!this.pending) {
           this.close();

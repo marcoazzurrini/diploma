@@ -387,3 +387,64 @@ test("when a live commit fails, the same turn is recovered from the clip", async
   expect(events).toHaveLength(1);
   expect(events[0]).toMatchObject({ correct: true });
 });
+
+test("the doctor's question accepts the name of the movement in either language without a model call", async () => {
+  const { controller, memory, send, states } = setup(() => {
+    throw new Error("Unexpected tutor call");
+  });
+
+  for (const answer of [
+    "Positivismo.",
+    "Il positivismo",
+    "Positivism",
+    "Fiducia nel progresso",
+  ]) {
+    memory.set("guide.v2:s00.borghesia", "2");
+    controller.begin(reading);
+    // oxlint-disable-next-line no-await-in-loop -- reset the checkpoint between attempts
+    await send(answer);
+    expect(memory.get("guide.v2:s00.borghesia")).toBe("3");
+  }
+
+  controller.close();
+  expect(states.filter((name) => name === "correct")).toHaveLength(4);
+});
+
+test("a Cyrillic result retries the original audio and grades only the recovered answer", async () => {
+  const { controller, memory, states } = setup(() => {
+    throw new Error("Unexpected tutor call");
+  });
+
+  memory.set("guide.v2:s00.borghesia", "2");
+  controller.begin(reading);
+  await Bun.sleep(0);
+  controller.interrupt();
+  controller.heard(
+    new Blob(["Il positivismo."]),
+    Promise.resolve("Позитивізм.")
+  );
+  await Bun.sleep(0);
+  controller.close();
+  expect(states).toContain("script-mismatch");
+  expect(states).toContain("fallback");
+  expect(states).toContain("direct");
+  expect(memory.get("guide.v2:s00.borghesia")).toBe("3");
+});
+
+test("a second script mismatch cannot submit a grade or advance the lesson", async () => {
+  const { controller, memory, states, events } = setup(() => {
+    throw new Error("Unexpected tutor call");
+  });
+
+  memory.set("guide.v2:s00.borghesia", "2");
+  controller.begin(reading);
+  await Bun.sleep(0);
+  controller.interrupt();
+  controller.heard(new Blob(["Позитивізм."]), Promise.resolve("Позитивізм."));
+  await Bun.sleep(0);
+  controller.close();
+  expect(states.filter((name) => name === "script-mismatch")).toHaveLength(2);
+  expect(states).not.toContain("error");
+  expect(memory.get("guide.v2:s00.borghesia")).toBe("2");
+  expect(events).toHaveLength(0);
+});

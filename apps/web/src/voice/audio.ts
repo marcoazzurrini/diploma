@@ -115,6 +115,8 @@ const connect = async (listener: Listener, signal: AbortSignal) => {
     const url = new URL("wss://api.elevenlabs.io/v1/speech-to-text/realtime");
     url.search = new URLSearchParams({
       model_id: "scribe_v2_realtime",
+      language_code: "it",
+      secondary_languages: "en",
       audio_format: "pcm_16000",
       commit_strategy: "manual",
       token,
