@@ -5,10 +5,8 @@ import { connections } from "./storia/connections.ts";
 
 interface Checkpoint {
   readonly prompt: string;
-  readonly spokenPrompt?: string;
   readonly choices: readonly [string, string];
   readonly correct: number;
-  readonly acceptedAnswers?: readonly string[];
   readonly feedback: string;
 }
 
@@ -18,8 +16,6 @@ const checks = new Map<string, readonly Checkpoint[]>(
       {
         prompt:
           "Per votare serve ricchezza. Chi ha più probabilità di poter votare?",
-        spokenPrompt:
-          "Se per votare serve un certo reddito, chi ha più probabilità di votare, l’industriale o l’operaio?",
         choices: ["Un industriale", "Un operaio salariato"],
         correct: 0,
         feedback:
@@ -28,8 +24,6 @@ const checks = new Map<string, readonly Checkpoint[]>(
       {
         prompt:
           "Un avvocato lavora in proprio. A quale gruppo appartiene nella società descritta?",
-        spokenPrompt:
-          "Pensa a un avvocato che lavora in proprio. Tu in quale classe sociale lo collocheresti?",
         choices: ["Al proletariato", "Alla borghesia"],
         correct: 1,
         feedback:
@@ -38,14 +32,7 @@ const checks = new Map<string, readonly Checkpoint[]>(
       {
         prompt:
           "Un medico crede che la ricerca possa migliorare la società. Che cosa esprime?",
-        spokenPrompt:
-          "Immagina un medico convinto che la ricerca possa migliorare la società. Come si chiama questa corrente di pensiero?",
         choices: ["Fiducia nel progresso", "Difesa del libero scambio"],
-        acceptedAnswers: [
-          "Positivismo",
-          "Positivism",
-          "Fiducia nella scienza e nel progresso",
-        ],
         correct: 0,
         feedback:
           "La fiducia nella scienza e nel progresso caratterizza il positivismo.",
@@ -53,8 +40,6 @@ const checks = new Map<string, readonly Checkpoint[]>(
       {
         prompt:
           "Se un operaio si ammala e non può lavorare, cosa rischia di perdere?",
-        spokenPrompt:
-          "Un operaio si ammala e non può andare in fabbrica. Che cosa rischia di perdere?",
         choices: ["La fabbrica", "Il salario"],
         correct: 1,
         feedback:
@@ -63,8 +48,6 @@ const checks = new Map<string, readonly Checkpoint[]>(
       {
         prompt:
           "Gli operai vogliono ridurre l’orario di lavoro. Chi tratta con il padrone?",
-        spokenPrompt:
-          "Gli operai vogliono un orario più breve. Chi può trattare con il padrone per conto loro?",
         choices: ["Il sindacato", "La società di mutuo soccorso"],
         correct: 0,
         feedback:
@@ -73,8 +56,6 @@ const checks = new Map<string, readonly Checkpoint[]>(
       {
         prompt:
           "Quale organizzazione porta le richieste degli operai in politica?",
-        spokenPrompt:
-          "E se gli operai vogliono cambiare una legge, chi porta le loro richieste in politica?",
         choices: ["La cassa comune", "Il partito socialista"],
         correct: 1,
         feedback:

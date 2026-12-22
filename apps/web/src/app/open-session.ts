@@ -1,3 +1,4 @@
+import { AnswerId, LearnerEvent } from "@diploma/core";
 import {
   ItemId,
   TopicId,
@@ -5,6 +6,7 @@ import {
   MisconceptionId,
   CourseId,
 } from "@diploma/course-format";
+import { RoundResult, Verdict } from "@diploma/flows";
 import type { SessionProgress } from "@diploma/flows";
 import { Result, Schema } from "effect";
 import { useSyncExternalStore } from "react";
@@ -75,16 +77,33 @@ export const readOpenSession = () => parse(getSnapshot());
 
 type Ready = Extract<Learner, { status: "ready" }>;
 
+// Journal decoding can reorder fields. Do not lose a checkpoint on that alone.
+const encodeEvent = Schema.encodeSync(LearnerEvent);
+
+const lastEvent = (learner: Ready) => {
+  const event = learner.events.at(-1);
+
+  return event && encodeEvent(event);
+};
+
 export const revision = (learner: Ready) =>
   JSON.stringify([
     learner.events.length,
-    learner.events.at(-1),
+    lastEvent(learner),
     Array.from(curriculum.courses.values(), (course) => course.version),
   ]);
 
 const base = { courseId: CourseId, topicId: TopicId };
 
 const progressSchema = Schema.Struct({
+  round: Schema.optionalKey(Schema.Array(RoundResult)),
+  attempt: Schema.optionalKey(
+    Schema.Struct({
+      id: AnswerId,
+      verdict: Verdict,
+      problemId: Schema.optionalKey(ProblemId),
+    })
+  ),
   minutes: Schema.Number,
   startedAt: Schema.Number,
   postponed: Schema.Number,
@@ -98,7 +117,11 @@ const progressSchema = Schema.Struct({
   ),
   queue: Schema.Array(
     Schema.Union([
-      Schema.Struct({ ...base, _tag: Schema.Literal("Reading") }),
+      Schema.Struct({
+        ...base,
+        _tag: Schema.Literal("Reading"),
+        section: Schema.optionalKey(Schema.Number),
+      }),
       Schema.Struct({ ...base, _tag: Schema.Literal("Example") }),
       Schema.Struct({ ...base, _tag: Schema.Literal("Card"), itemId: ItemId }),
       Schema.Struct({
@@ -123,8 +146,7 @@ const progressSchema = Schema.Struct({
 
 export const restore = (
   learner: Ready,
-  saved: OpenSession | undefined,
-  startedAt: number
+  saved: OpenSession | undefined
 ): SessionProgress | undefined => {
   try {
     if (saved?.revision !== revision(learner) || saved.progress === undefined) {
@@ -137,7 +159,7 @@ export const restore = (
 
     return progress.queue.length &&
       progress.queue.every((item) => curriculum.topics.has(item.topicId))
-      ? { ...progress, startedAt }
+      ? progress
       : undefined;
   } catch {
     return undefined;

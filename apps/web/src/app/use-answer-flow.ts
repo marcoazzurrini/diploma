@@ -1,3 +1,4 @@
+import type { Verdict } from "@diploma/flows";
 import { answerFlow } from "@diploma/flows";
 import type { Question } from "@diploma/grading";
 import { createEffectActor, send, snapshots } from "@xstate/effect";
@@ -21,6 +22,7 @@ type FlowActor = Effect.Success<
  */
 const runFlow = (
   questions: readonly Question[],
+  previous: Verdict | undefined,
   onActor: (actor: FlowActor | undefined) => void,
   onSnapshot: (snapshot: FlowSnapshot) => void
 ) => {
@@ -34,6 +36,10 @@ const runFlow = (
         });
 
         onActor(actor);
+
+        if (previous) {
+          yield* send(actor, { type: "RESTORE", ...previous });
+        }
 
         yield* Stream.runForEach(snapshots(actor), (next) =>
           Effect.sync(() => {
@@ -54,7 +60,11 @@ const runFlow = (
  * Runs one answer flow for the given questions and mirrors its state into
  * React. The questions must keep their identity for the life of the task.
  */
-export const useAnswerFlow = (questions: readonly Question[]) => {
+export const useAnswerFlow = (
+  questions: readonly Question[],
+  saved?: Verdict
+) => {
+  const initial = useRef(saved);
   const [snapshot, setSnapshot] = useState<FlowSnapshot>();
   const actorRef = useRef<FlowActor>(undefined);
 
@@ -62,6 +72,7 @@ export const useAnswerFlow = (questions: readonly Question[]) => {
     () =>
       runFlow(
         questions,
+        initial.current,
         (actor) => {
           actorRef.current = actor;
         },

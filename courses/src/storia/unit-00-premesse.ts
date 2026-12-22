@@ -59,7 +59,7 @@ export const premesse = [
       ),
       explain(
         "s00.borghesia.societa",
-        "Chi guidava la società borghese dell’Ottocento? Indica anche un valore importante per questa classe.",
+        "Quale classe guidava la società industriale dell’Ottocento? Indica che cosa possedeva e un suo valore.",
         "È la società dell’Europa industriale del secondo Ottocento, guidata dalla borghesia. La borghesia è la classe di chi possiede fabbriche, banche e commerci o esercita le professioni. Ha il potere economico e, dove il voto dipende dalla ricchezza, anche quello politico. I suoi valori sono il lavoro, il risparmio, la famiglia, la proprietà privata e la fiducia nel progresso. In economia sostiene il liberismo. Di fronte ha il proletariato, che vive in condizioni molto dure.",
         [
           [
@@ -79,14 +79,21 @@ export const premesse = [
       ),
       explain(
         "s00.borghesia.movimento",
-        "Perché nasce il movimento operaio e con quali forme si organizza?",
+        "Quali condizioni spingono gli operai a unirsi? Indica chi tratta con il padrone e quale azione possono intraprendere se la trattativa fallisce.",
         "Nasce dalle condizioni degli operai nelle fabbriche: giornate di lavoro lunghissime, salari bassi, lavoro di donne e bambini, nessuna tutela. È la questione sociale. Da solo l’operaio non può trattare con il padrone, così i lavoratori si uniscono. Prima nascono le società di mutuo soccorso, poi i sindacati, che usano lo sciopero per ottenere salari più alti e orari più brevi. Infine nascono i partiti socialisti, che portano le richieste degli operai in politica.",
         [
           [
             "condizioni",
             "Collega il movimento operaio alle dure condizioni di lavoro nelle fabbriche",
           ],
-          ["sindacati", "Nomina i sindacati e lo sciopero"],
+          [
+            "sindacati",
+            "Indica i sindacati come organizzazioni dei lavoratori",
+          ],
+          [
+            "sciopero",
+            "Nomina lo sciopero o descrive la sospensione collettiva del lavoro",
+          ],
         ],
         [
           ["mutuo", "Nomina le società di mutuo soccorso"],
@@ -161,7 +168,7 @@ export const premesse = [
       ),
       explain(
         "s00.marx.pensiero",
-        "Spiega le idee principali di Marx.",
+        "Quali classi si scontrano secondo Marx? Quale rivoluzione propone e che cosa dovrebbe abolire?",
         "Marx espone le sue idee nel «Manifesto del Partito comunista» (1848) e nel «Capitale». Per lui la storia è storia di lotte di classe. Nella società industriale si scontrano la borghesia, che possiede i mezzi di produzione, e il proletariato, che possiede solo il proprio lavoro. Il capitalista sfrutta l’operaio: gli paga meno del valore che produce e tiene per sé la differenza, il plusvalore. I proletari devono unirsi e fare la rivoluzione, che abolirà la proprietà privata dei mezzi di produzione. Nascerà così il comunismo, una società senza classi.",
         [
           ["lotta", "Parla di lotta di classe tra borghesia e proletariato"],
@@ -178,7 +185,7 @@ export const premesse = [
       ),
       explain(
         "s00.marx.internazionali",
-        "Che cosa fu la Prima Internazionale e perché si sciolse?",
+        "Chi riuniva la Prima Internazionale, quando nacque e quale scontro interno portò al suo scioglimento?",
         "La Prima Internazionale è l’Associazione internazionale dei lavoratori, nata a Londra nel 1864. Riunisce le organizzazioni operaie di diversi paesi, perché gli operai hanno gli stessi interessi ovunque. Al suo interno lo scontro più forte è tra Marx e l’anarchico Bakunin. Marx vuole un partito operaio che conquisti il potere, Bakunin vuole abolire subito ogni Stato. Queste divisioni portano allo scioglimento nel 1876. Nel 1889 nasce la Seconda Internazionale, formata dai partiti socialisti.",
         [
           [
@@ -230,7 +237,7 @@ export const premesse = [
       ),
       explain(
         "s00.destra.problemi",
-        "Quali problemi ha l’Italia appena unita?",
+        "Descrivi un problema economico o di istruzione e una divisione interna dell’Italia appena unita.",
         "L’Italia del 1861 è un paese povero e agricolo. Circa tre italiani su quattro sono analfabeti e quasi tutti parlano solo il dialetto. Gli antichi Stati avevano leggi, monete e dogane diverse, e le ferrovie sono poche. Lo Stato ha un forte debito, dovuto alle guerre d’indipendenza. Vota solo il 2% circa della popolazione. Inoltre l’unità non è completa: mancano il Veneto e Roma. C’è infine un grande divario tra Nord e Sud.",
         [
           [

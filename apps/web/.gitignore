@@ -12,4 +12,3 @@ dist-ssr
 __unconfig*
 todos.json
 worker-configuration.d.ts
-/public/voice/

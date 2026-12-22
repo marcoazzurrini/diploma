@@ -109,9 +109,9 @@ export const eventsOf = (
   activity: Extract<Activity, { _tag: "Card" | "Problem" }>,
   problem: Problem | undefined,
   output: Graded,
-  at: number
+  at: number,
+  answerId = AnswerId.make(crypto.randomUUID())
 ): readonly LearnerEvent[] => {
-  const answerId = AnswerId.make(crypto.randomUUID());
   const base = { at, courseId: activity.courseId };
   const events: LearnerEvent[] = [];
 

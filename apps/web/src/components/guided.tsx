@@ -251,6 +251,27 @@ const ExamplePrompt = ({ topic }: { readonly topic: Topic }) =>
     </>
   ) : null;
 
+const describeTurn = (
+  topic: Topic,
+  at: number,
+  turn: ReturnType<typeof turnsFor>[number],
+  result: GuideResult | undefined
+) => {
+  const { blocks, check } = turn;
+
+  return [
+    result?.verdict,
+    result?.explanation,
+    ...narration(topic, at),
+    ...blocks.flatMap((block) => (block._tag === "Text" ? [block.text] : [])),
+
+    check?.prompt,
+    check?.choices.join(" oppure "),
+  ]
+    .filter(Boolean)
+    .join(" ");
+};
+
 export const Guided = ({
   topic,
   finish,
@@ -262,6 +283,7 @@ export const Guided = ({
   const key = ownerKey(`guide.v2:${topic.id}`);
   const [at, setAt] = useState(() => savedStep(key, turns.length));
   const [result, setResult] = useState<GuideResult>();
+  const [testing, setTesting] = useState(false);
   const page = useRef<HTMLElement>(null);
 
   const turn = turns.at(at);
@@ -273,6 +295,7 @@ export const Guided = ({
   const { check, blocks, example, recall } = turn;
 
   const move = (index: number, feedback?: GuideResult) => {
+    setTesting(false);
     setResult(feedback);
     page.current?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -319,17 +342,7 @@ export const Guided = ({
     move(at + 1, { verdict, explanation: check.feedback });
   };
 
-  const spoken = [
-    result?.verdict,
-    result?.explanation,
-    ...narration(topic, at),
-    ...blocks.flatMap((block) => (block._tag === "Text" ? [block.text] : [])),
-    recall?.prompt,
-    check?.prompt,
-    check?.choices.join(" oppure "),
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const spoken = describeTurn(topic, at, turn, result);
 
   return (
     <section
@@ -338,10 +351,14 @@ export const Guided = ({
       aria-label={topic.title}
       {...stylex.props(study.column, styles.page)}
     >
-      <Heading topic={topic} step={at} spoken={spoken} />
-      {result && <Feedback result={result} />}
+      <Heading
+        topic={topic}
+        step={at}
+        spoken={testing && recall ? recall.prompt : spoken}
+      />
+      {!testing && result && <Feedback result={result} />}
       {example === true && <ExamplePrompt topic={topic} />}
-      <div aria-live="polite">
+      <div aria-live="polite" hidden={testing}>
         <Blocks blocks={blocks} boxedFormulas lesson />
       </div>
       {example === true && (
@@ -356,6 +373,15 @@ export const Guided = ({
         </>
       )}
       {recall && (
+        <Button
+          onClick={() => {
+            setTesting(!testing);
+          }}
+        >
+          {testing ? "Rileggi" : "Prova a ricordare"}
+        </Button>
+      )}
+      {recall && testing && (
         <Recall key={at} prompt={recall.prompt} answer={recall.answer} />
       )}
       {check && (

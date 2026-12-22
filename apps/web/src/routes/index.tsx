@@ -6,7 +6,8 @@ import {
 } from "@diploma/core";
 import type { SessionLength } from "@diploma/core";
 import type { Course, CourseId } from "@diploma/course-format";
-import { currentActivity } from "@diploma/flows";
+import { sectionsFor } from "@diploma/courses";
+import { currentActivity, roundSize } from "@diploma/flows";
 import { Button, IconTile, Text } from "@diploma/ui";
 import { color, radius } from "@diploma/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
@@ -47,10 +48,9 @@ const styles = stylex.create({
     flexDirection: "column",
     alignItems: "flex-start",
     gap: 24,
-    borderBlockColor: color.borderStrong,
-    borderBlockStyle: "solid",
-    borderBlockWidth: 1,
-    paddingBlock: "clamp(2rem, 5.5dvh, 4.5rem)",
+    backgroundColor: color.bgMuted,
+    borderRadius: radius.lg,
+    padding: "clamp(1.375rem, 3.5vw, 3rem)",
   },
   context: { display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" },
   kind: { color: color.fgBody, fontSize: "1.0625rem" },
@@ -231,36 +231,88 @@ const CourseRow = ({
   );
 };
 
+const invitation = (
+  count: number | undefined,
+  feedback: boolean,
+  kind?: string
+) => {
+  if (feedback) {
+    return "Riparti dalla correzione. La prima risposta è salvata.";
+  }
+
+  if (kind === "Diagnostic") {
+    return "Una verifica mirata.";
+  }
+
+  if (count === 1 || kind === "ItemReview" || kind === "ProblemReview") {
+    return "Una domanda, poi scegli se continuare.";
+  }
+
+  return "Fino a due esercizi. Puoi fermarti dopo il primo.";
+};
+
+const objectiveFor = (
+  resumed: ReturnType<typeof currentActivity>["activity"],
+  lesson: ReturnType<typeof sectionsFor>,
+  newLesson: boolean
+) => {
+  if (resumed?._tag === "Reading") {
+    return lesson?.[resumed.section ?? 0]?.title;
+  }
+
+  if (resumed?._tag === "Card") {
+    return lesson?.find((section) =>
+      section.cards.some((id) => resumed.itemId === `${resumed.topicId}.${id}`)
+    )?.title;
+  }
+
+  return newLesson && !resumed ? lesson?.[0]?.title : undefined;
+};
+
+const nextPlacement = (learner: Ready, now: number) => {
+  const loads = courses.map((course) =>
+    courseLoad(inputsOf(learner), course.id, now)
+  );
+
+  return (
+    courses.find(
+      (course, index) =>
+        learner.state.placements.has(course.id) && !loads[index]?.started
+    ) ?? courses.find((_, index) => !loads[index]?.started)
+  );
+};
+
+const studyLabel = (task: boolean, open: boolean, lesson: boolean) => {
+  if (open) {
+    return "Sessione in pausa";
+  }
+
+  if (!task) {
+    return "Test di ingresso";
+  }
+
+  return lesson ? "Lezione" : "Ripasso";
+};
+
+const firstTask = (learner: Ready, now: number) =>
+  buildSession(inputsOf(learner), { guided: true, minutes: 15, now })
+    .blocks.at(0)
+    ?.tasks.at(0);
+
 const nextStudy = (
   learner: Ready,
   saved: ReturnType<typeof useOpenSession>,
   now: number
 ) => {
-  const loads = courses.map((course) =>
-    courseLoad(inputsOf(learner), course.id, now)
-  );
-
-  const progress = restore(learner, saved, now);
+  const progress = restore(learner, saved);
 
   const resumed =
     progress && currentActivity(curriculum, learner.state, progress).activity;
 
   const open = resumed ? saved : undefined;
 
-  const first = buildSession(inputsOf(learner), {
-    guided: true,
-    minutes: 15,
-    now,
-  })
-    .blocks.at(0)
-    ?.tasks.at(0);
-
-  const placement =
-    courses.find(
-      (course, index) =>
-        learner.state.placements.has(course.id) && !loads[index]?.started
-    ) ?? courses.find((_, index) => !loads[index]?.started);
-
+  const first = firstTask(learner, now);
+  const placement = nextPlacement(learner, now);
   const task = resumed ?? first;
   const featured = task ? curriculum.courses.get(task.courseId) : placement;
   const topic = task && curriculum.topics.get(task.topicId);
@@ -269,19 +321,25 @@ const nextStudy = (
     open ?? (!task && placement && learner.state.placements.has(placement.id))
   );
 
-  let kind = "Test di ingresso";
-
-  if (task) {
-    kind = first?._tag === "Lesson" ? "Lezione" : "Ripasso";
-  }
-
-  if (open) {
-    kind = "Sessione in pausa";
-  }
+  const kind = studyLabel(
+    Boolean(task),
+    Boolean(open),
+    first?._tag === "Lesson"
+  );
 
   const action = continuing ? "Riprendi" : "Inizia";
 
-  return { open, first, placement, task, featured, topic, kind, action };
+  const count = progress ? roundSize(progress) : undefined;
+  const lesson = topic && sectionsFor(topic.id);
+
+  const title =
+    objectiveFor(resumed, lesson, first?._tag === "Lesson") ??
+    topic?.title ??
+    "Scopri da dove partire";
+
+  const hint = invitation(count, progress?.attempt !== undefined, task?._tag);
+
+  return { open, first, placement, task, featured, title, hint, kind, action };
 };
 
 const Today = () => {
@@ -314,7 +372,7 @@ const Today = () => {
     });
   };
 
-  const { open, first, placement, task, featured, topic, kind, action } =
+  const { open, first, placement, task, featured, title, hint, kind, action } =
     nextStudy(learner, saved, now);
 
   const launch = () => {
@@ -352,8 +410,9 @@ const Today = () => {
                 </Text>
               </div>
               <Text as="h2" variant="h2" style={styles.title}>
-                {topic?.title ?? "Scopri da dove partire"}
+                {title}
               </Text>
+              {task && <Text variant="body">{hint}</Text>}
               <Button
                 style={styles.launch}
                 size="large"

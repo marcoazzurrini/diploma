@@ -13,3 +13,10 @@ export { turnsFor } from "./guides.ts";
 export { caseFor } from "./cases.ts";
 
 export { connections } from "./storia/connections.ts";
+
+export {
+  challengeFor,
+  gapPrompt,
+  sectionsFor,
+  type Section,
+} from "./rounds.ts";

@@ -1,5 +1,7 @@
 # Diploma · From opening the app to remembering tomorrow
 
+> This earlier design review predates the guided rounds on Oggi. The [written study plan](written-study.md) supersedes its rollout and conversational mode proposals.
+
 ## The first change to test
 
 Open Diploma and see one invitation, **Riprendi** if there is unfinished work, otherwise **Inizia**. Under it, say what will happen in concrete terms, for example “Storia · Perché gli operai si unirono? Puoi fermarti dopo la prima domanda.” The next screen already contains something to do. At the first clean stopping point, show “Risposta salvata” once saved, **Continua** and a quiet **Finisci qui**. No commitment to a duration. No lost work for taking a break.

@@ -1,5 +1,6 @@
 import { LESSON_PROBLEM_LIMIT, pickProblem } from "@diploma/core";
 import type {
+  AnswerId,
   Curriculum,
   LearnerState,
   SessionPlan,
@@ -12,6 +13,9 @@ import type {
   ProblemId,
   TopicId,
 } from "@diploma/course-format";
+import { Schema } from "effect";
+
+import type { Verdict } from "./answer-flow.ts";
 
 /** One screen flow of a session. */
 export type Activity =
@@ -31,6 +35,7 @@ export type Activity =
   /** The lesson text of a knowledge topic. */
   | {
       readonly _tag: "Reading";
+      readonly section?: number;
       readonly courseId: CourseId;
       readonly topicId: TopicId;
     }
@@ -68,8 +73,21 @@ export interface BlockProgress {
   readonly done: number;
 }
 
+export const RoundResult = Schema.Struct({
+  outcome: Schema.Literals(["independent", "assisted", "retry", "postponed"]),
+  label: Schema.String,
+});
+
+export type RoundResult = typeof RoundResult.Type;
+
 /** Where a running session stands. */
 export interface SessionProgress {
+  readonly round?: readonly RoundResult[];
+  readonly attempt?: {
+    readonly id: AnswerId;
+    readonly verdict: Verdict;
+    readonly problemId?: ProblemId;
+  };
   readonly minutes: number;
   readonly startedAt: number;
   readonly queue: readonly Queued[];
@@ -215,10 +233,21 @@ export const currentActivity = (
 
   const topic = curriculum.topics.get(head.topicId);
 
-  const problem =
-    topic?.kind === "skill" && !lessonIsOver(state, head)
-      ? pickProblem(topic, state.skills.get(head.topicId), state.suspended)
-      : undefined;
+  const pinned = progress.attempt?.problemId;
+
+  let problem;
+
+  if (topic?.kind === "skill") {
+    if (pinned !== undefined) {
+      problem = topic.problems.find((entry) => entry.id === pinned);
+    } else if (!lessonIsOver(state, head)) {
+      problem = pickProblem(
+        topic,
+        state.skills.get(head.topicId),
+        state.suspended
+      );
+    }
+  }
 
   if (problem === undefined) {
     return currentActivity(curriculum, state, dropHead(progress));
@@ -237,7 +266,8 @@ export const currentActivity = (
 };
 
 /** Marks the current activity as finished. A practice stays until its lesson is over. */
-export const finishActivity = (progress: SessionProgress): SessionProgress => {
+export const finishActivity = (saved: SessionProgress): SessionProgress => {
+  const { attempt, ...progress } = saved;
   const [head, ...rest] = progress.queue;
 
   if (head?._tag === "Practice") {
@@ -314,5 +344,121 @@ export const extendSession = (
       },
     ],
     queue: [...progress.queue, ...added.queue],
+  };
+};
+
+type Sections = (
+  topicId: TopicId
+) => readonly { readonly cards: readonly string[] }[] | undefined;
+
+/** Replace only new lessons. Due reviews keep their place, even in the same topic. */
+export const startRounds = (
+  progress: SessionProgress,
+  sectionsFor: Sections
+): SessionProgress => {
+  const queue: Queued[] = [];
+  let skip = 0;
+
+  for (const [index, entry] of progress.queue.entries()) {
+    if (skip > 0) {
+      skip -= 1;
+      continue;
+    }
+
+    const sections =
+      entry._tag === "Reading" ? sectionsFor(entry.topicId) : undefined;
+
+    if (sections === undefined || entry._tag !== "Reading") {
+      queue.push(entry);
+      continue;
+    }
+
+    const ids = sections.flatMap((section) =>
+      section.cards.map((suffix) => `${entry.topicId}.${suffix}`)
+    );
+
+    const cards = progress.queue.slice(index + 1, index + 1 + ids.length);
+
+    const ordered = ids.map((id) =>
+      cards.find((card) => card._tag === "Card" && card.itemId === id)
+    );
+
+    if (ordered.includes(undefined) || new Set(ids).size !== ids.length) {
+      queue.push(entry);
+      continue;
+    }
+
+    skip = ids.length;
+
+    for (const [section, part] of sections.entries()) {
+      queue.push({ ...entry, section });
+
+      for (const card of ordered.splice(0, part.cards.length)) {
+        if (card) {
+          queue.push(card);
+        }
+      }
+    }
+  }
+
+  return {
+    ...progress,
+    queue,
+    blocks: progress.blocks.map((block) => ({
+      ...block,
+      total: queue.filter((q) => q.courseId === block.courseId).length,
+    })),
+    round: [],
+  };
+};
+
+/** Each problem counts once, even when it has several steps. */
+export const roundSize = (progress: SessionProgress) => {
+  const done = progress.round?.length ?? 0;
+  let left = 0;
+
+  for (const item of progress.queue) {
+    if (item._tag === "Diagnostic") {
+      continue;
+    }
+
+    if (item._tag === "Reading" || item._tag === "Example") {
+      if (left > 0) {
+        break;
+      }
+
+      continue;
+    }
+
+    left += item._tag === "Practice" ? 2 : 1;
+
+    if (done + left >= 2) {
+      break;
+    }
+  }
+
+  return Math.min(2, done + left);
+};
+
+/** A pause is a boundary in the existing plan. Nothing is discarded or replanned. */
+export const stepRound = (
+  previous: SessionProgress,
+  next: CurrentActivity,
+  result?: RoundResult
+) => {
+  const answers = previous.round ?? [];
+  const round = result === undefined ? answers : [...answers, result];
+
+  const boundary =
+    next.activity !== undefined &&
+    next.activity._tag !== "Diagnostic" &&
+    round.length > 0 &&
+    (round.length >= 2 ||
+      next.activity._tag === "Reading" ||
+      next.activity._tag === "Example");
+
+  return {
+    progress: { ...next.progress, round: boundary ? [] : round },
+    summary: boundary ? round : undefined,
   };
 };

@@ -1,0 +1,155 @@
+import { StepId } from "@diploma/course-format";
+import type { Question } from "@diploma/grading";
+
+// Each row has two required ideas, two complete answers, an A-only answer,
+// an answer denying B while affirming A, and an answer supporting neither.
+const rows = [
+  [
+    "Come si distinguono borghesia industriale e proletariato?",
+    "La prima possiede le fabbriche",
+    "Il secondo vive del salario",
+    "L’industriale possiede la fabbrica e l’operaio riceve il salario.",
+    "I primi sono proprietari degli impianti, i secondi vivono della paga.",
+    "La borghesia ha le fabbriche.",
+    "L’industriale possiede la fabbrica ma i proletari non vivono del salario.",
+    "Proletariato, borghesia.",
+  ],
+  [
+    "Spiega la differenza tra liberalismo e liberismo.",
+    "Il liberalismo tutela le libertà individuali",
+    "Il liberismo favorisce il libero scambio",
+    "Il liberalismo difende le libertà individuali e il liberismo il libero scambio.",
+    "Libertà del singolo per il primo, commerci senza barriere per il secondo.",
+    "Il liberalismo difende la libertà personale.",
+    "Il liberalismo tutela le libertà personali, il liberismo si oppone al libero scambio.",
+    "Sono idee dell’Ottocento.",
+  ],
+  [
+    "Che cosa fanno un sindacato e uno sciopero?",
+    "Il sindacato tratta per i lavoratori",
+    "Uno sciopero interrompe collettivamente il lavoro",
+    "Il sindacato negozia per gli operai e scioperare significa fermarsi insieme.",
+    "Il primo contratta in nome degli operai, il secondo è un’astensione collettiva dal lavoro.",
+    "Il sindacato tratta per gli operai.",
+    "Il sindacato tratta per i lavoratori ma lo sciopero non interrompe il lavoro.",
+    "Gli operai volevano orari migliori.",
+  ],
+  [
+    "Come funziona il mutuo soccorso tra operai?",
+    "Versano quote in comune",
+    "Il fondo aiuta gli iscritti in difficoltà",
+    "Raccolgono quote per aiutare chi si ammala.",
+    "Mettono i soldi insieme e sostengono i soci infortunati.",
+    "Versano una quota comune.",
+    "Raccolgono le quote ma non aiutano i soci in difficoltà.",
+    "Società operaia.",
+  ],
+  [
+    "Quando nacque il Regno d’Italia e chi fu il primo re?",
+    "1861",
+    "Vittorio Emanuele II",
+    "Nel 1861, Vittorio Emanuele II.",
+    "Vittorio Emanuele secondo, 17 marzo 1861.",
+    "Nel 1861.",
+    "Nel 1861, il primo re non fu Vittorio Emanuele II.",
+    "Dopo il Risorgimento.",
+  ],
+  [
+    "Quali erano la prima capitale e la costituzione del Regno d’Italia?",
+    "Torino",
+    "Statuto albertino",
+    "Torino e lo Statuto albertino.",
+    "Lo Statuto Albertino e come capitale Torino.",
+    "Torino.",
+    "Torino, ma la costituzione non era lo Statuto albertino.",
+    "Il nuovo Regno.",
+  ],
+  [
+    "Che cosa indica il positivismo?",
+    "Fiducia nella scienza",
+    "La scienza può far progredire la società",
+    "Fiducia nella scienza per far progredire la società.",
+    "Si crede nella ricerca scientifica come motore del progresso sociale.",
+    "Si ha fiducia nella scienza.",
+    "Fiducia nella scienza, negando che possa portare progresso sociale.",
+    "Essere positivi.",
+  ],
+  [
+    "Indica anno e autori del Manifesto del partito comunista.",
+    "1848",
+    "Marx ed Engels",
+    "1848, Marx ed Engels.",
+    "Engels e Marx, nel 1848.",
+    "1848.",
+    "1848, non fu scritto da Marx ed Engels.",
+    "Comunismo e rivoluzioni.",
+  ],
+  [
+    "In 5 + 2 × 6 indica il primo calcolo e il risultato finale.",
+    "Si esegue prima 2 per 6",
+    "Il risultato finale è 17",
+    "Prima 2 per 6. Risultato 17.",
+    "5 + (2 × 6) = 17",
+    "Prima moltiplico 2 per 6.",
+    "Prima 2 per 6 ma il totale non è 17.",
+    "Le operazioni.",
+  ],
+  [
+    "Perché (5 + 2) × 6 dà 42?",
+    "Le parentesi fanno eseguire prima la somma",
+    "Si moltiplica 7 per 6",
+    "Le parentesi impongono prima la somma, poi 7 per 6.",
+    "Sommo prima per le parentesi e calcolo 7 × 6.",
+    "Le parentesi impongono prima la somma.",
+    "Le parentesi impongono prima la somma ma non si deve fare 7 per 6.",
+    "Per le regole del calcolo.",
+  ],
+  [
+    "Come mostri solo titolo e anno dalla tabella Film?",
+    "Si selezionano solo titolo e anno",
+    "La sorgente è Film",
+    "SELECT titolo, anno FROM Film;",
+    "SELECT f.titolo, f.anno FROM Film AS f",
+    "SELECT titolo, anno",
+    "Seleziono titolo e anno ma non dalla tabella Film.",
+    "SQL e colonne.",
+  ],
+  [
+    "Che cosa fanno SELECT e FROM in una query semplice?",
+    "SELECT sceglie le colonne",
+    "FROM indica la tabella di origine",
+    "SELECT sceglie le colonne, FROM indica la tabella.",
+    "Con SELECT elenco i campi e dopo FROM scrivo il nome della tabella.",
+    "SELECT sceglie le colonne.",
+    "SELECT sceglie le colonne, FROM non indica la tabella.",
+    "Servono nelle query.",
+  ],
+] as const;
+
+const labels = [
+  ["present", "present"],
+  ["present", "present"],
+  ["present", "missing"],
+  ["present", "contradicted"],
+  ["missing", "missing"],
+] as const;
+
+export const cases = rows.flatMap(([prompt, a, b, ...answers], index) => {
+  const question: Question = {
+    id: `bench.${index}`,
+    long: true,
+    prompt,
+    expected: answers[0],
+    rubric: [
+      { id: StepId.make("a"), text: a, core: true },
+      { id: StepId.make("b"), text: b, core: true },
+    ],
+  };
+
+  return answers.map((answer, i) => ({
+    question,
+    answer,
+    expected: labels[i],
+    group: index % 3 === 2 ? "holdout" : "development",
+  }));
+});

@@ -1533,7 +1533,7 @@
           {
            "id": "XBQb4",
            "type": "text",
-           "text": "La società borghese e il movimento operaio",
+           "text": "Chi possiede la fabbrica?",
            "style": {
             "fontSize": 46,
             "fontWeight": 600,
@@ -1541,7 +1541,18 @@
             "maxWidth": "32ch",
             "textWrap": "balance"
            },
-           "name": "La società borghese e i…"
+           "name": "Chi possiede la fabbrica?"
+          },
+          {
+           "type": "text",
+           "style": {
+            "fontSize": 19,
+            "color": "var(--fg-body)",
+            "lineHeight": 1.55
+           },
+           "id": "ws002",
+           "name": "Fino a due esercizi. Puoi fermarti dopo il pri",
+           "text": "Fino a due esercizi. Puoi fermarti dopo il primo."
           },
           {
            "id": "9q3hH",
@@ -7628,7 +7639,7 @@
          "type": "frame",
          "name": "Progresso",
          "style": {
-          "height": 4,
+          "height": 6,
           "background": "var(--bg-active)",
           "borderRadius": 8
          },
@@ -7637,12 +7648,12 @@
         {
          "id": "bQWSJ",
          "type": "text",
-         "text": "Storia",
+         "text": "Storia · In breve",
          "style": {
           "fontWeight": 600,
           "fontSize": 13
          },
-         "name": "Storia"
+         "name": "Storia · In breve"
         }
        ]
       },
@@ -7685,2505 +7696,100 @@
        "type": "frame",
        "name": "Percorso",
        "style": {
-        "fontFamily": "var(--font-sans)",
-        "fontSize": "clamp(19px, 16px + .46vw, 24px)",
-        "lineHeight": 1.62,
-        "color": "var(--fg-body)",
         "width": "100%",
-        "maxWidth": 864,
-        "gap": 22
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": 22,
+        "maxWidth": 864
        },
        "children": [
         {
-         "id": "RK96j",
+         "type": "text",
+         "style": {
+          "fontSize": 15,
+          "fontWeight": 600,
+          "letterSpacing": "0.04em",
+          "color": "var(--fg-muted)"
+         },
+         "id": "ws004",
+         "name": "UN’IDEA ALLA VOLTA",
+         "text": "UN’IDEA ALLA VOLTA"
+        },
+        {
+         "id": "ws005",
+         "type": "text",
+         "text": "Chi possiede la fabbrica?",
+         "style": {
+          "fontFamily": "var(--font-sans)",
+          "fontSize": 40,
+          "lineHeight": 1.25,
+          "fontWeight": 600,
+          "letterSpacing": "normal",
+          "color": "var(--fg)",
+          "textWrap": "balance"
+         },
+         "name": "Chi possiede la fabbrica?"
+        },
+        {
+         "type": "text",
+         "style": {
+          "fontSize": 24,
+          "lineHeight": 1.62,
+          "color": "var(--fg-body)"
+         },
+         "id": "ws006",
+         "name": "Nell’Europa industriale dell’Ottocento il prop",
+         "text": "Nell’Europa industriale dell’Ottocento il proprietario della fabbrica fa parte della borghesia, come banchieri, commercianti e professionisti. L’operaio vive del salario e appartiene al proletariato."
+        },
+        {
+         "type": "text",
+         "style": {
+          "fontSize": 24,
+          "lineHeight": 1.62,
+          "color": "var(--fg-body)"
+         },
+         "id": "ws007",
+         "name": "La borghesia dà valore al lavoro, al risparmio",
+         "text": "La borghesia dà valore al lavoro, al risparmio, alla famiglia e alla proprietà privata. Dove per votare serve ricchezza, il potere economico diventa anche politico."
+        },
+        {
+         "id": "ws011",
+         "name": "Azioni",
          "type": "frame",
-         "name": "Esito",
-         "style": {},
+         "style": {
+          "display": "flex",
+          "gap": 14,
+          "alignItems": "center"
+         },
          "children": [
           {
-           "id": "jyzC2",
+           "id": "ws008",
            "type": "frame",
-           "name": "Passaggio 1",
+           "class": "inline-flex items-center justify-center gap-2",
            "style": {
-            "gap": 22
+            "height": 44,
+            "padding": "0 22px",
+            "borderRadius": "var(--r-full)",
+            "fontFamily": "var(--font-sans)",
+            "fontSize": 15,
+            "fontWeight": 500,
+            "flexShrink": 0,
+            "background": "var(--primary)",
+            "color": "var(--primary-fg)"
            },
            "children": [
             {
-             "id": "w7XBC",
-             "type": "frame",
-             "name": "Titolo e voce",
-             "style": {
-              "display": "flex",
-              "alignItems": "center",
-              "justifyContent": "space-between",
-              "gap": 16
-             },
-             "children": [
-              {
-               "id": "yq4L6",
-               "type": "text",
-               "text": "La società borghese e il movimento operaio",
-               "style": {
-                "fontSize": 17,
-                "fontWeight": 500,
-                "lineHeight": 1.45
-               },
-               "name": "La società borghese e i…"
-              },
-              {
-               "id": "WGatq",
-               "type": "frame",
-               "name": "Ascolta",
-               "style": {
-                "display": "flex",
-                "alignItems": "center",
-                "justifyContent": "center",
-                "width": 48,
-                "height": 48,
-                "flexShrink": 0,
-                "borderRadius": 48,
-                "background": "var(--bg-active)",
-                "color": "var(--fg)"
-               },
-               "children": [
-                {
-                 "id": "P5GAp",
-                 "type": "frame",
-                 "class": "group-data-[state=playing]/audio:hidden",
-                 "children": [
-                  {
-                   "id": "V6jkc",
-                   "type": "icon",
-                   "icon": "volume-2",
-                   "style": {
-                    "width": 24,
-                    "height": 24,
-                    "flexShrink": 0
-                   },
-                   "name": "volume-2"
-                  }
-                 ],
-                 "name": "Frame"
-                },
-                {
-                 "id": "PyPze",
-                 "type": "frame",
-                 "class": "hidden group-data-[state=playing]/audio:block",
-                 "children": [
-                  {
-                   "id": "MCXit",
-                   "type": "icon",
-                   "icon": "square",
-                   "style": {
-                    "width": 20,
-                    "height": 20,
-                    "flexShrink": 0
-                   },
-                   "name": "square"
-                  }
-                 ],
-                 "name": "Frame"
-                }
-               ],
-               "class": "group/audio cursor-pointer",
-               "state": "idle",
-               "on": {
-                "click": [
-                 {
-                  "toggle": "playing"
-                 }
-                ]
-               }
-              }
-             ]
-            },
-            {
-             "id": "ddWA6",
+             "id": "ws009",
              "type": "text",
-             "text": "Chi può permettersi di ammalarsi?",
-             "style": {
-              "fontSize": "clamp(26.4px,19.2px + 1.25vw,40px)",
-              "lineHeight": 1.25,
-              "fontWeight": 600,
-              "color": "var(--fg)",
-              "textWrap": "balance"
-             },
-             "name": "Chi può permettersi di …"
-            },
-            {
-             "id": "5cG5b",
-             "type": "ref",
-             "ref": "8RgDJ",
-             "text": "Un operaio pagato a giornata perde il salario se si ferma. Versando piccole quote in una cassa comune, i lavoratori possono aiutare chi si ammala. È una prima forma di solidarietà organizzata.",
-             "name": "Type/Lesson"
-            },
-            {
-             "id": "bAdvb",
-             "type": "ref",
-             "ref": "8RgDJ",
-             "text": "Nell’Europa del secondo Ottocento un industriale possiede la fabbrica. Un operaio riceve un salario per il suo lavoro. Il primo appartiene alla borghesia, il secondo al proletariato.",
-             "name": "Type/Lesson"
-            },
-            {
-             "id": "7Xsxs",
-             "type": "frame",
-             "name": "Verifica",
-             "style": {
-              "display": "flex",
-              "flexDirection": "column",
-              "gap": 16,
-              "borderTop": "1px solid var(--border-strong)",
-              "paddingTop": 22
-             },
-             "children": [
-              {
-               "id": "kFZQu",
-               "type": "text",
-               "text": "Per votare serve ricchezza. Chi ha più probabilità di poter votare?",
-               "style": {
-                "fontWeight": 600,
-                "lineHeight": 1.45,
-                "color": "var(--fg)"
-               },
-               "name": "Per votare serve ricche…"
-              },
-              {
-               "id": "LMvc2",
-               "type": "frame",
-               "name": "Scelte",
-               "style": {
-                "display": "flex",
-                "alignItems": "center",
-                "flexWrap": "wrap",
-                "gap": 12
-               },
-               "children": [
-                {
-                 "id": "3cDH7",
-                 "type": "frame",
-                 "name": "Un industriale",
-                 "style": {
-                  "display": "flex",
-                  "alignItems": "center",
-                  "flex": "1 1 272px",
-                  "background": "var(--bg-muted)",
-                  "borderRadius": 12,
-                  "boxShadow": "inset 0 0 0 1px var(--border-strong)",
-                  "padding": "16px 20px",
-                  "gap": 14,
-                  "fontWeight": 500,
-                  "lineHeight": 1.45,
-                  "color": "var(--fg)"
-                 },
-                 "children": [
-                  {
-                   "id": "RBXvy",
-                   "type": "frame",
-                   "name": "Lettera",
-                   "style": {
-                    "display": "flex",
-                    "alignItems": "center",
-                    "justifyContent": "center",
-                    "width": 32,
-                    "height": 32,
-                    "flexShrink": 0,
-                    "fontWeight": 600,
-                    "fontSize": 16,
-                    "borderRadius": 8,
-                    "background": "var(--bg-active)"
-                   },
-                   "children": [
-                    {
-                     "id": "P2TJU",
-                     "type": "text",
-                     "text": "A",
-                     "name": "A"
-                    }
-                   ]
-                  },
-                  {
-                   "id": "RmBRs",
-                   "type": "text",
-                   "text": "Un industriale",
-                   "name": "Un industriale"
-                  }
-                 ],
-                 "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-                 "on": {
-                  "click": [
-                   {
-                    "target": "Percorso",
-                    "state": "step1"
-                   },
-                   {
-                    "target": "Esito",
-                    "state": "ok"
-                   }
-                  ]
-                 }
-                },
-                {
-                 "id": "WDL8R",
-                 "type": "frame",
-                 "name": "Un operaio salariato",
-                 "style": {
-                  "display": "flex",
-                  "alignItems": "center",
-                  "flex": "1 1 272px",
-                  "background": "var(--bg-muted)",
-                  "borderRadius": 12,
-                  "boxShadow": "inset 0 0 0 1px var(--border-strong)",
-                  "padding": "16px 20px",
-                  "gap": 14,
-                  "fontWeight": 500,
-                  "lineHeight": 1.45,
-                  "color": "var(--fg)"
-                 },
-                 "children": [
-                  {
-                   "id": "2hWRK",
-                   "type": "frame",
-                   "name": "Lettera",
-                   "style": {
-                    "display": "flex",
-                    "alignItems": "center",
-                    "justifyContent": "center",
-                    "width": 32,
-                    "height": 32,
-                    "flexShrink": 0,
-                    "fontWeight": 600,
-                    "fontSize": 16,
-                    "borderRadius": 8,
-                    "background": "var(--bg-active)"
-                   },
-                   "children": [
-                    {
-                     "id": "wi8N9",
-                     "type": "text",
-                     "text": "B",
-                     "name": "B"
-                    }
-                   ]
-                  },
-                  {
-                   "id": "VZwW4",
-                   "type": "text",
-                   "text": "Un operaio salariato",
-                   "name": "Un operaio salariato"
-                  }
-                 ],
-                 "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-                 "on": {
-                  "click": [
-                   {
-                    "target": "Percorso",
-                    "state": "step1"
-                   },
-                   {
-                    "target": "Esito",
-                    "state": "retry"
-                   }
-                  ]
-                 }
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "id": "F5nRu",
-             "type": "frame",
-             "name": "Aiuti",
-             "style": {
-              "display": "flex",
-              "alignItems": "center",
-              "gap": 32,
-              "padding": "6px 10px",
-              "color": "var(--fg-muted)",
-              "fontSize": 15,
-              "fontWeight": 500
-             },
-             "children": [
-              {
-               "id": "cEdJK",
-               "type": "text",
-               "text": "Mostrami",
-               "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-               "on": {
-                "click": [
-                 {
-                  "target": "Percorso",
-                  "state": "step1"
-                 },
-                 {
-                  "target": "Esito",
-                  "state": "show"
-                 }
-                ]
-               },
-               "name": "Mostrami"
-              }
-             ]
+             "text": "Prova a ricordare →",
+             "name": "Prova a ricordare →"
             }
            ],
-           "class": "hidden flex-col group-data-[state=step0]/path:flex"
-          },
-          {
-           "id": "8Bbfg",
-           "type": "frame",
-           "name": "Passaggio 2",
-           "style": {
-            "gap": 22
-           },
-           "children": [
-            {
-             "id": "qDxUg",
-             "type": "frame",
-             "name": "Titolo e voce",
-             "style": {
-              "display": "flex",
-              "alignItems": "center",
-              "justifyContent": "space-between",
-              "gap": 16
-             },
-             "children": [
-              {
-               "id": "a7wmG",
-               "type": "text",
-               "text": "La società borghese e il movimento operaio",
-               "style": {
-                "fontSize": "clamp(26.4px,19.2px + 1.25vw,40px)",
-                "lineHeight": 1.25,
-                "fontWeight": 600,
-                "color": "var(--fg)",
-                "textWrap": "balance"
-               },
-               "name": "La società borghese e i…"
-              },
-              {
-               "id": "AzYDx",
-               "type": "frame",
-               "name": "Ascolta",
-               "style": {
-                "display": "flex",
-                "alignItems": "center",
-                "justifyContent": "center",
-                "width": 48,
-                "height": 48,
-                "flexShrink": 0,
-                "borderRadius": 48,
-                "background": "var(--bg-active)",
-                "color": "var(--fg)"
-               },
-               "children": [
-                {
-                 "id": "MKEU8",
-                 "type": "frame",
-                 "class": "group-data-[state=playing]/audio:hidden",
-                 "children": [
-                  {
-                   "id": "v2bGQ",
-                   "type": "icon",
-                   "icon": "volume-2",
-                   "style": {
-                    "width": 24,
-                    "height": 24,
-                    "flexShrink": 0
-                   },
-                   "name": "volume-2"
-                  }
-                 ],
-                 "name": "Frame"
-                },
-                {
-                 "id": "RzN2b",
-                 "type": "frame",
-                 "class": "hidden group-data-[state=playing]/audio:block",
-                 "children": [
-                  {
-                   "id": "YUCAU",
-                   "type": "icon",
-                   "icon": "square",
-                   "style": {
-                    "width": 20,
-                    "height": 20,
-                    "flexShrink": 0
-                   },
-                   "name": "square"
-                  }
-                 ],
-                 "name": "Frame"
-                }
-               ],
-               "class": "group/audio cursor-pointer",
-               "state": "idle",
-               "on": {
-                "click": [
-                 {
-                  "toggle": "playing"
-                 }
-                ]
-               }
-              }
-             ]
-            },
-            {
-             "id": "DRNxN",
-             "type": "frame",
-             "name": "Riscontro",
-             "style": {
-              "padding": "14px 20px",
-              "borderRadius": 12,
-              "lineHeight": 1.55
-             },
-             "children": [
-              {
-               "id": "tXDV2",
-               "type": "text",
-               "text": "Esatto. ",
-               "class": "hidden group-data-[state=ok]/result:inline font-semibold",
-               "name": "Esatto. "
-              },
-              {
-               "id": "YtcDv",
-               "type": "text",
-               "text": "Rivediamolo. ",
-               "class": "hidden group-data-[state=retry]/result:inline font-semibold",
-               "name": "Rivediamolo. "
-              },
-              {
-               "id": "RUg7n",
-               "type": "text",
-               "text": "Ecco perché. ",
-               "class": "hidden group-data-[state=show]/result:inline font-semibold",
-               "name": "Ecco perché. "
-              },
-              {
-               "id": "hxSHf",
-               "type": "text",
-               "text": "L’industriale possiede la fabbrica. La ricchezza può dargli anche potere politico.",
-               "class": "inline",
-               "name": "L’industriale possiede …"
-              }
-             ],
-             "class": "group-data-[state=none]/result:hidden bg-(--accent-subtle) group-data-[state=ok]/result:bg-(--success-subtle)"
-            },
-            {
-             "id": "EBEGy",
-             "type": "ref",
-             "ref": "8RgDJ",
-             "text": "Anche banchieri, commercianti e professionisti fanno parte della borghesia. Fra i suoi valori ci sono lavoro, risparmio, famiglia e proprietà privata. Dove il voto dipende dalla ricchezza, il potere economico diventa anche politico.",
-             "name": "Type/Lesson"
-            },
-            {
-             "id": "WZYxQ",
-             "type": "frame",
-             "name": "Verifica",
-             "style": {
-              "display": "flex",
-              "flexDirection": "column",
-              "gap": 16,
-              "borderTop": "1px solid var(--border-strong)",
-              "paddingTop": 22
-             },
-             "children": [
-              {
-               "id": "NVjJz",
-               "type": "text",
-               "text": "Un avvocato lavora in proprio. A quale gruppo appartiene nella società descritta?",
-               "style": {
-                "fontWeight": 600,
-                "lineHeight": 1.45,
-                "color": "var(--fg)"
-               },
-               "name": "Un avvocato lavora in p…"
-              },
-              {
-               "id": "ePiWw",
-               "type": "frame",
-               "name": "Scelte",
-               "style": {
-                "display": "flex",
-                "alignItems": "center",
-                "flexWrap": "wrap",
-                "gap": 12
-               },
-               "children": [
-                {
-                 "id": "Zibkg",
-                 "type": "frame",
-                 "name": "Al proletariato",
-                 "style": {
-                  "display": "flex",
-                  "alignItems": "center",
-                  "flex": "1 1 272px",
-                  "background": "var(--bg-muted)",
-                  "borderRadius": 12,
-                  "boxShadow": "inset 0 0 0 1px var(--border-strong)",
-                  "padding": "16px 20px",
-                  "gap": 14,
-                  "fontWeight": 500,
-                  "lineHeight": 1.45,
-                  "color": "var(--fg)"
-                 },
-                 "children": [
-                  {
-                   "id": "QZgWe",
-                   "type": "frame",
-                   "name": "Lettera",
-                   "style": {
-                    "display": "flex",
-                    "alignItems": "center",
-                    "justifyContent": "center",
-                    "width": 32,
-                    "height": 32,
-                    "flexShrink": 0,
-                    "fontWeight": 600,
-                    "fontSize": 16,
-                    "borderRadius": 8,
-                    "background": "var(--bg-active)"
-                   },
-                   "children": [
-                    {
-                     "id": "8ruAt",
-                     "type": "text",
-                     "text": "A",
-                     "name": "A"
-                    }
-                   ]
-                  },
-                  {
-                   "id": "rKM4q",
-                   "type": "text",
-                   "text": "Al proletariato",
-                   "name": "Al proletariato"
-                  }
-                 ],
-                 "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-                 "on": {
-                  "click": [
-                   {
-                    "target": "Percorso",
-                    "state": "step2"
-                   },
-                   {
-                    "target": "Esito",
-                    "state": "retry"
-                   }
-                  ]
-                 }
-                },
-                {
-                 "id": "CDVVj",
-                 "type": "frame",
-                 "name": "Alla borghesia",
-                 "style": {
-                  "display": "flex",
-                  "alignItems": "center",
-                  "flex": "1 1 272px",
-                  "background": "var(--bg-muted)",
-                  "borderRadius": 12,
-                  "boxShadow": "inset 0 0 0 1px var(--border-strong)",
-                  "padding": "16px 20px",
-                  "gap": 14,
-                  "fontWeight": 500,
-                  "lineHeight": 1.45,
-                  "color": "var(--fg)"
-                 },
-                 "children": [
-                  {
-                   "id": "f2LQV",
-                   "type": "frame",
-                   "name": "Lettera",
-                   "style": {
-                    "display": "flex",
-                    "alignItems": "center",
-                    "justifyContent": "center",
-                    "width": 32,
-                    "height": 32,
-                    "flexShrink": 0,
-                    "fontWeight": 600,
-                    "fontSize": 16,
-                    "borderRadius": 8,
-                    "background": "var(--bg-active)"
-                   },
-                   "children": [
-                    {
-                     "id": "dUSG9",
-                     "type": "text",
-                     "text": "B",
-                     "name": "B"
-                    }
-                   ]
-                  },
-                  {
-                   "id": "XMcJV",
-                   "type": "text",
-                   "text": "Alla borghesia",
-                   "name": "Alla borghesia"
-                  }
-                 ],
-                 "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-                 "on": {
-                  "click": [
-                   {
-                    "target": "Percorso",
-                    "state": "step2"
-                   },
-                   {
-                    "target": "Esito",
-                    "state": "ok"
-                   }
-                  ]
-                 }
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "id": "Mnst7",
-             "type": "frame",
-             "name": "Aiuti",
-             "style": {
-              "display": "flex",
-              "alignItems": "center",
-              "gap": 32,
-              "padding": "6px 10px",
-              "color": "var(--fg-muted)",
-              "fontSize": 15,
-              "fontWeight": 500
-             },
-             "children": [
-              {
-               "id": "mEUYG",
-               "type": "text",
-               "text": "Indietro",
-               "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-               "on": {
-                "click": [
-                 {
-                  "target": "Percorso",
-                  "state": "step0"
-                 },
-                 {
-                  "target": "Esito",
-                  "state": "none"
-                 }
-                ]
-               },
-               "name": "Indietro"
-              },
-              {
-               "id": "vwsKH",
-               "type": "text",
-               "text": "Mostrami",
-               "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-               "on": {
-                "click": [
-                 {
-                  "target": "Percorso",
-                  "state": "step2"
-                 },
-                 {
-                  "target": "Esito",
-                  "state": "show"
-                 }
-                ]
-               },
-               "name": "Mostrami"
-              }
-             ]
-            }
-           ],
-           "class": "hidden flex-col group-data-[state=step1]/path:flex"
-          },
-          {
-           "id": "LdVh9",
-           "type": "frame",
-           "name": "Passaggio 3",
-           "style": {
-            "gap": 22
-           },
-           "children": [
-            {
-             "id": "MpzMU",
-             "type": "frame",
-             "name": "Titolo e voce",
-             "style": {
-              "display": "flex",
-              "alignItems": "center",
-              "justifyContent": "space-between",
-              "gap": 16
-             },
-             "children": [
-              {
-               "id": "M7F7w",
-               "type": "text",
-               "text": "La società borghese e il movimento operaio",
-               "style": {
-                "fontSize": "clamp(26.4px,19.2px + 1.25vw,40px)",
-                "lineHeight": 1.25,
-                "fontWeight": 600,
-                "color": "var(--fg)",
-                "textWrap": "balance"
-               },
-               "name": "La società borghese e i…"
-              },
-              {
-               "id": "m9xCW",
-               "type": "frame",
-               "name": "Ascolta",
-               "style": {
-                "display": "flex",
-                "alignItems": "center",
-                "justifyContent": "center",
-                "width": 48,
-                "height": 48,
-                "flexShrink": 0,
-                "borderRadius": 48,
-                "background": "var(--bg-active)",
-                "color": "var(--fg)"
-               },
-               "children": [
-                {
-                 "id": "9AECy",
-                 "type": "frame",
-                 "class": "group-data-[state=playing]/audio:hidden",
-                 "children": [
-                  {
-                   "id": "tyNR2",
-                   "type": "icon",
-                   "icon": "volume-2",
-                   "style": {
-                    "width": 24,
-                    "height": 24,
-                    "flexShrink": 0
-                   },
-                   "name": "volume-2"
-                  }
-                 ],
-                 "name": "Frame"
-                },
-                {
-                 "id": "Zp6g4",
-                 "type": "frame",
-                 "class": "hidden group-data-[state=playing]/audio:block",
-                 "children": [
-                  {
-                   "id": "rK7ND",
-                   "type": "icon",
-                   "icon": "square",
-                   "style": {
-                    "width": 20,
-                    "height": 20,
-                    "flexShrink": 0
-                   },
-                   "name": "square"
-                  }
-                 ],
-                 "name": "Frame"
-                }
-               ],
-               "class": "group/audio cursor-pointer",
-               "state": "idle",
-               "on": {
-                "click": [
-                 {
-                  "toggle": "playing"
-                 }
-                ]
-               }
-              }
-             ]
-            },
-            {
-             "id": "HjUpf",
-             "type": "frame",
-             "name": "Riscontro",
-             "style": {
-              "padding": "14px 20px",
-              "borderRadius": 12,
-              "lineHeight": 1.55
-             },
-             "children": [
-              {
-               "id": "6Lxi6",
-               "type": "text",
-               "text": "Esatto. ",
-               "class": "hidden group-data-[state=ok]/result:inline font-semibold",
-               "name": "Esatto. "
-              },
-              {
-               "id": "GBCMc",
-               "type": "text",
-               "text": "Rivediamolo. ",
-               "class": "hidden group-data-[state=retry]/result:inline font-semibold",
-               "name": "Rivediamolo. "
-              },
-              {
-               "id": "6DGrx",
-               "type": "text",
-               "text": "Ecco perché. ",
-               "class": "hidden group-data-[state=show]/result:inline font-semibold",
-               "name": "Ecco perché. "
-              },
-              {
-               "id": "zAkLh",
-               "type": "text",
-               "text": "La borghesia comprende anche professionisti come avvocati e medici.",
-               "class": "inline",
-               "name": "La borghesia comprende …"
-              }
-             ],
-             "class": "group-data-[state=none]/result:hidden bg-(--accent-subtle) group-data-[state=ok]/result:bg-(--success-subtle)"
-            },
-            {
-             "id": "WaGmZ",
-             "type": "ref",
-             "ref": "8RgDJ",
-             "text": "Due parole simili indicano idee diverse. Il liberalismo difende le libertà individuali. Il liberismo sostiene il libero scambio e limita l’intervento dello Stato nell’economia. La fiducia nella scienza e nel progresso prende il nome di positivismo.",
-             "name": "Type/Lesson"
-            },
-            {
-             "id": "WJW6p",
-             "type": "frame",
-             "name": "Verifica",
-             "style": {
-              "display": "flex",
-              "flexDirection": "column",
-              "gap": 16,
-              "borderTop": "1px solid var(--border-strong)",
-              "paddingTop": 22
-             },
-             "children": [
-              {
-               "id": "ezz7S",
-               "type": "text",
-               "text": "Un medico crede che la ricerca possa migliorare la società. Che cosa esprime?",
-               "style": {
-                "fontWeight": 600,
-                "lineHeight": 1.45,
-                "color": "var(--fg)"
-               },
-               "name": "Un medico crede che la …"
-              },
-              {
-               "id": "EjnFX",
-               "type": "frame",
-               "name": "Scelte",
-               "style": {
-                "display": "flex",
-                "alignItems": "center",
-                "flexWrap": "wrap",
-                "gap": 12
-               },
-               "children": [
-                {
-                 "id": "WSvqJ",
-                 "type": "frame",
-                 "name": "Fiducia nel progresso",
-                 "style": {
-                  "display": "flex",
-                  "alignItems": "center",
-                  "flex": "1 1 272px",
-                  "background": "var(--bg-muted)",
-                  "borderRadius": 12,
-                  "boxShadow": "inset 0 0 0 1px var(--border-strong)",
-                  "padding": "16px 20px",
-                  "gap": 14,
-                  "fontWeight": 500,
-                  "lineHeight": 1.45,
-                  "color": "var(--fg)"
-                 },
-                 "children": [
-                  {
-                   "id": "HrxXM",
-                   "type": "frame",
-                   "name": "Lettera",
-                   "style": {
-                    "display": "flex",
-                    "alignItems": "center",
-                    "justifyContent": "center",
-                    "width": 32,
-                    "height": 32,
-                    "flexShrink": 0,
-                    "fontWeight": 600,
-                    "fontSize": 16,
-                    "borderRadius": 8,
-                    "background": "var(--bg-active)"
-                   },
-                   "children": [
-                    {
-                     "id": "XHTpa",
-                     "type": "text",
-                     "text": "A",
-                     "name": "A"
-                    }
-                   ]
-                  },
-                  {
-                   "id": "gcbiH",
-                   "type": "text",
-                   "text": "Fiducia nel progresso",
-                   "name": "Fiducia nel progresso"
-                  }
-                 ],
-                 "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-                 "on": {
-                  "click": [
-                   {
-                    "target": "Percorso",
-                    "state": "step3"
-                   },
-                   {
-                    "target": "Esito",
-                    "state": "ok"
-                   }
-                  ]
-                 }
-                },
-                {
-                 "id": "EUCtH",
-                 "type": "frame",
-                 "name": "Difesa del libero scambio",
-                 "style": {
-                  "display": "flex",
-                  "alignItems": "center",
-                  "flex": "1 1 272px",
-                  "background": "var(--bg-muted)",
-                  "borderRadius": 12,
-                  "boxShadow": "inset 0 0 0 1px var(--border-strong)",
-                  "padding": "16px 20px",
-                  "gap": 14,
-                  "fontWeight": 500,
-                  "lineHeight": 1.45,
-                  "color": "var(--fg)"
-                 },
-                 "children": [
-                  {
-                   "id": "FU3QJ",
-                   "type": "frame",
-                   "name": "Lettera",
-                   "style": {
-                    "display": "flex",
-                    "alignItems": "center",
-                    "justifyContent": "center",
-                    "width": 32,
-                    "height": 32,
-                    "flexShrink": 0,
-                    "fontWeight": 600,
-                    "fontSize": 16,
-                    "borderRadius": 8,
-                    "background": "var(--bg-active)"
-                   },
-                   "children": [
-                    {
-                     "id": "hpthJ",
-                     "type": "text",
-                     "text": "B",
-                     "name": "B"
-                    }
-                   ]
-                  },
-                  {
-                   "id": "LfyFH",
-                   "type": "text",
-                   "text": "Difesa del libero scambio",
-                   "name": "Difesa del libero scamb…"
-                  }
-                 ],
-                 "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-                 "on": {
-                  "click": [
-                   {
-                    "target": "Percorso",
-                    "state": "step3"
-                   },
-                   {
-                    "target": "Esito",
-                    "state": "retry"
-                   }
-                  ]
-                 }
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "id": "S6cPp",
-             "type": "frame",
-             "name": "Aiuti",
-             "style": {
-              "display": "flex",
-              "alignItems": "center",
-              "gap": 32,
-              "padding": "6px 10px",
-              "color": "var(--fg-muted)",
-              "fontSize": 15,
-              "fontWeight": 500
-             },
-             "children": [
-              {
-               "id": "hLrUC",
-               "type": "text",
-               "text": "Indietro",
-               "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-               "on": {
-                "click": [
-                 {
-                  "target": "Percorso",
-                  "state": "step1"
-                 },
-                 {
-                  "target": "Esito",
-                  "state": "none"
-                 }
-                ]
-               },
-               "name": "Indietro"
-              },
-              {
-               "id": "7ypED",
-               "type": "text",
-               "text": "Mostrami",
-               "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-               "on": {
-                "click": [
-                 {
-                  "target": "Percorso",
-                  "state": "step3"
-                 },
-                 {
-                  "target": "Esito",
-                  "state": "show"
-                 }
-                ]
-               },
-               "name": "Mostrami"
-              }
-             ]
-            }
-           ],
-           "class": "hidden flex-col group-data-[state=step2]/path:flex"
-          },
-          {
-           "id": "cewNb",
-           "type": "frame",
-           "name": "Passaggio 4",
-           "style": {
-            "gap": 22
-           },
-           "children": [
-            {
-             "id": "ZNzUe",
-             "type": "frame",
-             "name": "Titolo e voce",
-             "style": {
-              "display": "flex",
-              "alignItems": "center",
-              "justifyContent": "space-between",
-              "gap": 16
-             },
-             "children": [
-              {
-               "id": "tFhEQ",
-               "type": "text",
-               "text": "La società borghese e il movimento operaio",
-               "style": {
-                "fontSize": "clamp(26.4px,19.2px + 1.25vw,40px)",
-                "lineHeight": 1.25,
-                "fontWeight": 600,
-                "color": "var(--fg)",
-                "textWrap": "balance"
-               },
-               "name": "La società borghese e i…"
-              },
-              {
-               "id": "vSny7",
-               "type": "frame",
-               "name": "Ascolta",
-               "style": {
-                "display": "flex",
-                "alignItems": "center",
-                "justifyContent": "center",
-                "width": 48,
-                "height": 48,
-                "flexShrink": 0,
-                "borderRadius": 48,
-                "background": "var(--bg-active)",
-                "color": "var(--fg)"
-               },
-               "children": [
-                {
-                 "id": "eqUiE",
-                 "type": "frame",
-                 "class": "group-data-[state=playing]/audio:hidden",
-                 "children": [
-                  {
-                   "id": "aqL6p",
-                   "type": "icon",
-                   "icon": "volume-2",
-                   "style": {
-                    "width": 24,
-                    "height": 24,
-                    "flexShrink": 0
-                   },
-                   "name": "volume-2"
-                  }
-                 ],
-                 "name": "Frame"
-                },
-                {
-                 "id": "RWuxC",
-                 "type": "frame",
-                 "class": "hidden group-data-[state=playing]/audio:block",
-                 "children": [
-                  {
-                   "id": "gQeQK",
-                   "type": "icon",
-                   "icon": "square",
-                   "style": {
-                    "width": 20,
-                    "height": 20,
-                    "flexShrink": 0
-                   },
-                   "name": "square"
-                  }
-                 ],
-                 "name": "Frame"
-                }
-               ],
-               "class": "group/audio cursor-pointer",
-               "state": "idle",
-               "on": {
-                "click": [
-                 {
-                  "toggle": "playing"
-                 }
-                ]
-               }
-              }
-             ]
-            },
-            {
-             "id": "2LnnN",
-             "type": "frame",
-             "name": "Riscontro",
-             "style": {
-              "padding": "14px 20px",
-              "borderRadius": 12,
-              "lineHeight": 1.55
-             },
-             "children": [
-              {
-               "id": "TdbUc",
-               "type": "text",
-               "text": "Esatto. ",
-               "class": "hidden group-data-[state=ok]/result:inline font-semibold",
-               "name": "Esatto. "
-              },
-              {
-               "id": "krWCD",
-               "type": "text",
-               "text": "Rivediamolo. ",
-               "class": "hidden group-data-[state=retry]/result:inline font-semibold",
-               "name": "Rivediamolo. "
-              },
-              {
-               "id": "bFcdn",
-               "type": "text",
-               "text": "Ecco perché. ",
-               "class": "hidden group-data-[state=show]/result:inline font-semibold",
-               "name": "Ecco perché. "
-              },
-              {
-               "id": "uiP7y",
-               "type": "text",
-               "text": "La fiducia nella scienza e nel progresso caratterizza il positivismo.",
-               "class": "inline",
-               "name": "La fiducia nella scienz…"
-              }
-             ],
-             "class": "group-data-[state=none]/result:hidden bg-(--accent-subtle) group-data-[state=ok]/result:bg-(--success-subtle)"
-            },
-            {
-             "id": "evEuv",
-             "type": "ref",
-             "ref": "8RgDJ",
-             "text": "In fabbrica lavorano anche donne e bambini. I turni possono superare le dodici ore. Salari bassi e mancanza di tutele per malattia, infortuni e vecchiaia alimentano la questione sociale.",
-             "name": "Type/Lesson"
-            },
-            {
-             "id": "kUZGc",
-             "type": "frame",
-             "name": "Verifica",
-             "style": {
-              "display": "flex",
-              "flexDirection": "column",
-              "gap": 16,
-              "borderTop": "1px solid var(--border-strong)",
-              "paddingTop": 22
-             },
-             "children": [
-              {
-               "id": "WMFAu",
-               "type": "text",
-               "text": "Se un operaio si ammala e non può lavorare, cosa rischia di perdere?",
-               "style": {
-                "fontWeight": 600,
-                "lineHeight": 1.45,
-                "color": "var(--fg)"
-               },
-               "name": "Se un operaio si ammala…"
-              },
-              {
-               "id": "BabVp",
-               "type": "frame",
-               "name": "Scelte",
-               "style": {
-                "display": "flex",
-                "alignItems": "center",
-                "flexWrap": "wrap",
-                "gap": 12
-               },
-               "children": [
-                {
-                 "id": "fYjZN",
-                 "type": "frame",
-                 "name": "La fabbrica",
-                 "style": {
-                  "display": "flex",
-                  "alignItems": "center",
-                  "flex": "1 1 272px",
-                  "background": "var(--bg-muted)",
-                  "borderRadius": 12,
-                  "boxShadow": "inset 0 0 0 1px var(--border-strong)",
-                  "padding": "16px 20px",
-                  "gap": 14,
-                  "fontWeight": 500,
-                  "lineHeight": 1.45,
-                  "color": "var(--fg)"
-                 },
-                 "children": [
-                  {
-                   "id": "3NuJy",
-                   "type": "frame",
-                   "name": "Lettera",
-                   "style": {
-                    "display": "flex",
-                    "alignItems": "center",
-                    "justifyContent": "center",
-                    "width": 32,
-                    "height": 32,
-                    "flexShrink": 0,
-                    "fontWeight": 600,
-                    "fontSize": 16,
-                    "borderRadius": 8,
-                    "background": "var(--bg-active)"
-                   },
-                   "children": [
-                    {
-                     "id": "4q79W",
-                     "type": "text",
-                     "text": "A",
-                     "name": "A"
-                    }
-                   ]
-                  },
-                  {
-                   "id": "Bsn2E",
-                   "type": "text",
-                   "text": "La fabbrica",
-                   "name": "La fabbrica"
-                  }
-                 ],
-                 "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-                 "on": {
-                  "click": [
-                   {
-                    "target": "Percorso",
-                    "state": "step4"
-                   },
-                   {
-                    "target": "Esito",
-                    "state": "retry"
-                   }
-                  ]
-                 }
-                },
-                {
-                 "id": "cEpjV",
-                 "type": "frame",
-                 "name": "Il salario",
-                 "style": {
-                  "display": "flex",
-                  "alignItems": "center",
-                  "flex": "1 1 272px",
-                  "background": "var(--bg-muted)",
-                  "borderRadius": 12,
-                  "boxShadow": "inset 0 0 0 1px var(--border-strong)",
-                  "padding": "16px 20px",
-                  "gap": 14,
-                  "fontWeight": 500,
-                  "lineHeight": 1.45,
-                  "color": "var(--fg)"
-                 },
-                 "children": [
-                  {
-                   "id": "vmFWR",
-                   "type": "frame",
-                   "name": "Lettera",
-                   "style": {
-                    "display": "flex",
-                    "alignItems": "center",
-                    "justifyContent": "center",
-                    "width": 32,
-                    "height": 32,
-                    "flexShrink": 0,
-                    "fontWeight": 600,
-                    "fontSize": 16,
-                    "borderRadius": 8,
-                    "background": "var(--bg-active)"
-                   },
-                   "children": [
-                    {
-                     "id": "2gYLS",
-                     "type": "text",
-                     "text": "B",
-                     "name": "B"
-                    }
-                   ]
-                  },
-                  {
-                   "id": "yFmzi",
-                   "type": "text",
-                   "text": "Il salario",
-                   "name": "Il salario"
-                  }
-                 ],
-                 "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-                 "on": {
-                  "click": [
-                   {
-                    "target": "Percorso",
-                    "state": "step4"
-                   },
-                   {
-                    "target": "Esito",
-                    "state": "ok"
-                   }
-                  ]
-                 }
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "id": "7cmqa",
-             "type": "frame",
-             "name": "Aiuti",
-             "style": {
-              "display": "flex",
-              "alignItems": "center",
-              "gap": 32,
-              "padding": "6px 10px",
-              "color": "var(--fg-muted)",
-              "fontSize": 15,
-              "fontWeight": 500
-             },
-             "children": [
-              {
-               "id": "8Gd8f",
-               "type": "text",
-               "text": "Indietro",
-               "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-               "on": {
-                "click": [
-                 {
-                  "target": "Percorso",
-                  "state": "step2"
-                 },
-                 {
-                  "target": "Esito",
-                  "state": "none"
-                 }
-                ]
-               },
-               "name": "Indietro"
-              },
-              {
-               "id": "M7wem",
-               "type": "text",
-               "text": "Mostrami",
-               "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-               "on": {
-                "click": [
-                 {
-                  "target": "Percorso",
-                  "state": "step4"
-                 },
-                 {
-                  "target": "Esito",
-                  "state": "show"
-                 }
-                ]
-               },
-               "name": "Mostrami"
-              }
-             ]
-            }
-           ],
-           "class": "hidden flex-col group-data-[state=step3]/path:flex"
-          },
-          {
-           "id": "Vrhcd",
-           "type": "frame",
-           "name": "Passaggio 5",
-           "style": {
-            "gap": 22
-           },
-           "children": [
-            {
-             "id": "Ng3m6",
-             "type": "frame",
-             "name": "Titolo e voce",
-             "style": {
-              "display": "flex",
-              "alignItems": "center",
-              "justifyContent": "space-between",
-              "gap": 16
-             },
-             "children": [
-              {
-               "id": "hfZez",
-               "type": "text",
-               "text": "La società borghese e il movimento operaio",
-               "style": {
-                "fontSize": "clamp(26.4px,19.2px + 1.25vw,40px)",
-                "lineHeight": 1.25,
-                "fontWeight": 600,
-                "color": "var(--fg)",
-                "textWrap": "balance"
-               },
-               "name": "La società borghese e i…"
-              },
-              {
-               "id": "Ahia4",
-               "type": "frame",
-               "name": "Ascolta",
-               "style": {
-                "display": "flex",
-                "alignItems": "center",
-                "justifyContent": "center",
-                "width": 48,
-                "height": 48,
-                "flexShrink": 0,
-                "borderRadius": 48,
-                "background": "var(--bg-active)",
-                "color": "var(--fg)"
-               },
-               "children": [
-                {
-                 "id": "Qg4YR",
-                 "type": "frame",
-                 "class": "group-data-[state=playing]/audio:hidden",
-                 "children": [
-                  {
-                   "id": "9srTQ",
-                   "type": "icon",
-                   "icon": "volume-2",
-                   "style": {
-                    "width": 24,
-                    "height": 24,
-                    "flexShrink": 0
-                   },
-                   "name": "volume-2"
-                  }
-                 ],
-                 "name": "Frame"
-                },
-                {
-                 "id": "GLyCG",
-                 "type": "frame",
-                 "class": "hidden group-data-[state=playing]/audio:block",
-                 "children": [
-                  {
-                   "id": "5bMqz",
-                   "type": "icon",
-                   "icon": "square",
-                   "style": {
-                    "width": 20,
-                    "height": 20,
-                    "flexShrink": 0
-                   },
-                   "name": "square"
-                  }
-                 ],
-                 "name": "Frame"
-                }
-               ],
-               "class": "group/audio cursor-pointer",
-               "state": "idle",
-               "on": {
-                "click": [
-                 {
-                  "toggle": "playing"
-                 }
-                ]
-               }
-              }
-             ]
-            },
-            {
-             "id": "8hCRR",
-             "type": "frame",
-             "name": "Riscontro",
-             "style": {
-              "padding": "14px 20px",
-              "borderRadius": 12,
-              "lineHeight": 1.55
-             },
-             "children": [
-              {
-               "id": "3B4Cs",
-               "type": "text",
-               "text": "Esatto. ",
-               "class": "hidden group-data-[state=ok]/result:inline font-semibold",
-               "name": "Esatto. "
-              },
-              {
-               "id": "LNQF8",
-               "type": "text",
-               "text": "Rivediamolo. ",
-               "class": "hidden group-data-[state=retry]/result:inline font-semibold",
-               "name": "Rivediamolo. "
-              },
-              {
-               "id": "LJXCK",
-               "type": "text",
-               "text": "Ecco perché. ",
-               "class": "hidden group-data-[state=show]/result:inline font-semibold",
-               "name": "Ecco perché. "
-              },
-              {
-               "id": "uTdvH",
-               "type": "text",
-               "text": "L’operaio vive del salario e non ha tutele in caso di malattia.",
-               "class": "inline",
-               "name": "L’operaio vive del sala…"
-              }
-             ],
-             "class": "group-data-[state=none]/result:hidden bg-(--accent-subtle) group-data-[state=ok]/result:bg-(--success-subtle)"
-            },
-            {
-             "id": "PVtVc",
-             "type": "ref",
-             "ref": "8RgDJ",
-             "text": "Per aiutarsi in caso di bisogno gli operai creano società di mutuo soccorso. Per cambiare salari e orari fondano sindacati. Se la trattativa fallisce possono scioperare, cioè rifiutarsi insieme di lavorare.",
-             "name": "Type/Lesson"
-            },
-            {
-             "id": "rY83W",
-             "type": "frame",
-             "name": "Verifica",
-             "style": {
-              "display": "flex",
-              "flexDirection": "column",
-              "gap": 16,
-              "borderTop": "1px solid var(--border-strong)",
-              "paddingTop": 22
-             },
-             "children": [
-              {
-               "id": "KTvpm",
-               "type": "text",
-               "text": "Gli operai vogliono ridurre l’orario di lavoro. Chi tratta con il padrone?",
-               "style": {
-                "fontWeight": 600,
-                "lineHeight": 1.45,
-                "color": "var(--fg)"
-               },
-               "name": "Gli operai vogliono rid…"
-              },
-              {
-               "id": "FKnaR",
-               "type": "frame",
-               "name": "Scelte",
-               "style": {
-                "display": "flex",
-                "alignItems": "center",
-                "flexWrap": "wrap",
-                "gap": 12
-               },
-               "children": [
-                {
-                 "id": "2zrGR",
-                 "type": "frame",
-                 "name": "Il sindacato",
-                 "style": {
-                  "display": "flex",
-                  "alignItems": "center",
-                  "flex": "1 1 272px",
-                  "background": "var(--bg-muted)",
-                  "borderRadius": 12,
-                  "boxShadow": "inset 0 0 0 1px var(--border-strong)",
-                  "padding": "16px 20px",
-                  "gap": 14,
-                  "fontWeight": 500,
-                  "lineHeight": 1.45,
-                  "color": "var(--fg)"
-                 },
-                 "children": [
-                  {
-                   "id": "UL6Ux",
-                   "type": "frame",
-                   "name": "Lettera",
-                   "style": {
-                    "display": "flex",
-                    "alignItems": "center",
-                    "justifyContent": "center",
-                    "width": 32,
-                    "height": 32,
-                    "flexShrink": 0,
-                    "fontWeight": 600,
-                    "fontSize": 16,
-                    "borderRadius": 8,
-                    "background": "var(--bg-active)"
-                   },
-                   "children": [
-                    {
-                     "id": "PDeRa",
-                     "type": "text",
-                     "text": "A",
-                     "name": "A"
-                    }
-                   ]
-                  },
-                  {
-                   "id": "FLWH6",
-                   "type": "text",
-                   "text": "Il sindacato",
-                   "name": "Il sindacato"
-                  }
-                 ],
-                 "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-                 "on": {
-                  "click": [
-                   {
-                    "target": "Percorso",
-                    "state": "step5"
-                   },
-                   {
-                    "target": "Esito",
-                    "state": "ok"
-                   }
-                  ]
-                 }
-                },
-                {
-                 "id": "Hamr7",
-                 "type": "frame",
-                 "name": "La società di mutuo soccorso",
-                 "style": {
-                  "display": "flex",
-                  "alignItems": "center",
-                  "flex": "1 1 272px",
-                  "background": "var(--bg-muted)",
-                  "borderRadius": 12,
-                  "boxShadow": "inset 0 0 0 1px var(--border-strong)",
-                  "padding": "16px 20px",
-                  "gap": 14,
-                  "fontWeight": 500,
-                  "lineHeight": 1.45,
-                  "color": "var(--fg)"
-                 },
-                 "children": [
-                  {
-                   "id": "EneA4",
-                   "type": "frame",
-                   "name": "Lettera",
-                   "style": {
-                    "display": "flex",
-                    "alignItems": "center",
-                    "justifyContent": "center",
-                    "width": 32,
-                    "height": 32,
-                    "flexShrink": 0,
-                    "fontWeight": 600,
-                    "fontSize": 16,
-                    "borderRadius": 8,
-                    "background": "var(--bg-active)"
-                   },
-                   "children": [
-                    {
-                     "id": "5Quhc",
-                     "type": "text",
-                     "text": "B",
-                     "name": "B"
-                    }
-                   ]
-                  },
-                  {
-                   "id": "gATfJ",
-                   "type": "text",
-                   "text": "La società di mutuo soccorso",
-                   "name": "La società di mutuo soc…"
-                  }
-                 ],
-                 "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-                 "on": {
-                  "click": [
-                   {
-                    "target": "Percorso",
-                    "state": "step5"
-                   },
-                   {
-                    "target": "Esito",
-                    "state": "retry"
-                   }
-                  ]
-                 }
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "id": "cJwCm",
-             "type": "frame",
-             "name": "Aiuti",
-             "style": {
-              "display": "flex",
-              "alignItems": "center",
-              "gap": 32,
-              "padding": "6px 10px",
-              "color": "var(--fg-muted)",
-              "fontSize": 15,
-              "fontWeight": 500
-             },
-             "children": [
-              {
-               "id": "t5DXp",
-               "type": "text",
-               "text": "Indietro",
-               "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-               "on": {
-                "click": [
-                 {
-                  "target": "Percorso",
-                  "state": "step3"
-                 },
-                 {
-                  "target": "Esito",
-                  "state": "none"
-                 }
-                ]
-               },
-               "name": "Indietro"
-              },
-              {
-               "id": "qwtdH",
-               "type": "text",
-               "text": "Mostrami",
-               "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-               "on": {
-                "click": [
-                 {
-                  "target": "Percorso",
-                  "state": "step5"
-                 },
-                 {
-                  "target": "Esito",
-                  "state": "show"
-                 }
-                ]
-               },
-               "name": "Mostrami"
-              }
-             ]
-            }
-           ],
-           "class": "hidden flex-col group-data-[state=step4]/path:flex"
-          },
-          {
-           "id": "7hdWN",
-           "type": "frame",
-           "name": "Passaggio 6",
-           "style": {
-            "gap": 22
-           },
-           "children": [
-            {
-             "id": "KWUeK",
-             "type": "frame",
-             "name": "Titolo e voce",
-             "style": {
-              "display": "flex",
-              "alignItems": "center",
-              "justifyContent": "space-between",
-              "gap": 16
-             },
-             "children": [
-              {
-               "id": "e9vry",
-               "type": "text",
-               "text": "La società borghese e il movimento operaio",
-               "style": {
-                "fontSize": "clamp(26.4px,19.2px + 1.25vw,40px)",
-                "lineHeight": 1.25,
-                "fontWeight": 600,
-                "color": "var(--fg)",
-                "textWrap": "balance"
-               },
-               "name": "La società borghese e i…"
-              },
-              {
-               "id": "N7ewc",
-               "type": "frame",
-               "name": "Ascolta",
-               "style": {
-                "display": "flex",
-                "alignItems": "center",
-                "justifyContent": "center",
-                "width": 48,
-                "height": 48,
-                "flexShrink": 0,
-                "borderRadius": 48,
-                "background": "var(--bg-active)",
-                "color": "var(--fg)"
-               },
-               "children": [
-                {
-                 "id": "EKHGX",
-                 "type": "frame",
-                 "class": "group-data-[state=playing]/audio:hidden",
-                 "children": [
-                  {
-                   "id": "6Nurh",
-                   "type": "icon",
-                   "icon": "volume-2",
-                   "style": {
-                    "width": 24,
-                    "height": 24,
-                    "flexShrink": 0
-                   },
-                   "name": "volume-2"
-                  }
-                 ],
-                 "name": "Frame"
-                },
-                {
-                 "id": "ZzP42",
-                 "type": "frame",
-                 "class": "hidden group-data-[state=playing]/audio:block",
-                 "children": [
-                  {
-                   "id": "vkqek",
-                   "type": "icon",
-                   "icon": "square",
-                   "style": {
-                    "width": 20,
-                    "height": 20,
-                    "flexShrink": 0
-                   },
-                   "name": "square"
-                  }
-                 ],
-                 "name": "Frame"
-                }
-               ],
-               "class": "group/audio cursor-pointer",
-               "state": "idle",
-               "on": {
-                "click": [
-                 {
-                  "toggle": "playing"
-                 }
-                ]
-               }
-              }
-             ]
-            },
-            {
-             "id": "EpbaD",
-             "type": "frame",
-             "name": "Riscontro",
-             "style": {
-              "padding": "14px 20px",
-              "borderRadius": 12,
-              "lineHeight": 1.55
-             },
-             "children": [
-              {
-               "id": "ECG78",
-               "type": "text",
-               "text": "Esatto. ",
-               "class": "hidden group-data-[state=ok]/result:inline font-semibold",
-               "name": "Esatto. "
-              },
-              {
-               "id": "PhsMr",
-               "type": "text",
-               "text": "Rivediamolo. ",
-               "class": "hidden group-data-[state=retry]/result:inline font-semibold",
-               "name": "Rivediamolo. "
-              },
-              {
-               "id": "gsnY3",
-               "type": "text",
-               "text": "Ecco perché. ",
-               "class": "hidden group-data-[state=show]/result:inline font-semibold",
-               "name": "Ecco perché. "
-              },
-              {
-               "id": "GA6EL",
-               "type": "text",
-               "text": "Il sindacato tratta gli orari. La cassa comune aiuta chi si ammala.",
-               "class": "inline",
-               "name": "Il sindacato tratta gli…"
-              }
-             ],
-             "class": "group-data-[state=none]/result:hidden bg-(--accent-subtle) group-data-[state=ok]/result:bg-(--success-subtle)"
-            },
-            {
-             "id": "cD4Ja",
-             "type": "ref",
-             "ref": "8RgDJ",
-             "text": "La cassa comune protegge chi si ammala. Il sindacato tratta con il datore di lavoro. Per cambiare le leggi, il movimento operaio porta le proprie richieste in politica attraverso i partiti socialisti.",
-             "name": "Type/Lesson"
-            },
-            {
-             "id": "TJWjB",
-             "type": "frame",
-             "name": "Verifica",
-             "style": {
-              "display": "flex",
-              "flexDirection": "column",
-              "gap": 16,
-              "borderTop": "1px solid var(--border-strong)",
-              "paddingTop": 22
-             },
-             "children": [
-              {
-               "id": "pdReR",
-               "type": "text",
-               "text": "Quale organizzazione porta le richieste degli operai in politica?",
-               "style": {
-                "fontWeight": 600,
-                "lineHeight": 1.45,
-                "color": "var(--fg)"
-               },
-               "name": "Quale organizzazione po…"
-              },
-              {
-               "id": "D448K",
-               "type": "frame",
-               "name": "Scelte",
-               "style": {
-                "display": "flex",
-                "alignItems": "center",
-                "flexWrap": "wrap",
-                "gap": 12
-               },
-               "children": [
-                {
-                 "id": "RLNfj",
-                 "type": "frame",
-                 "name": "La cassa comune",
-                 "style": {
-                  "display": "flex",
-                  "alignItems": "center",
-                  "flex": "1 1 272px",
-                  "background": "var(--bg-muted)",
-                  "borderRadius": 12,
-                  "boxShadow": "inset 0 0 0 1px var(--border-strong)",
-                  "padding": "16px 20px",
-                  "gap": 14,
-                  "fontWeight": 500,
-                  "lineHeight": 1.45,
-                  "color": "var(--fg)"
-                 },
-                 "children": [
-                  {
-                   "id": "Tk9KU",
-                   "type": "frame",
-                   "name": "Lettera",
-                   "style": {
-                    "display": "flex",
-                    "alignItems": "center",
-                    "justifyContent": "center",
-                    "width": 32,
-                    "height": 32,
-                    "flexShrink": 0,
-                    "fontWeight": 600,
-                    "fontSize": 16,
-                    "borderRadius": 8,
-                    "background": "var(--bg-active)"
-                   },
-                   "children": [
-                    {
-                     "id": "SS2sW",
-                     "type": "text",
-                     "text": "A",
-                     "name": "A"
-                    }
-                   ]
-                  },
-                  {
-                   "id": "auY7r",
-                   "type": "text",
-                   "text": "La cassa comune",
-                   "name": "La cassa comune"
-                  }
-                 ],
-                 "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-                 "on": {
-                  "click": [
-                   {
-                    "target": "Percorso",
-                    "state": "step6"
-                   },
-                   {
-                    "target": "Esito",
-                    "state": "retry"
-                   }
-                  ]
-                 }
-                },
-                {
-                 "id": "U5BB3",
-                 "type": "frame",
-                 "name": "Il partito socialista",
-                 "style": {
-                  "display": "flex",
-                  "alignItems": "center",
-                  "flex": "1 1 272px",
-                  "background": "var(--bg-muted)",
-                  "borderRadius": 12,
-                  "boxShadow": "inset 0 0 0 1px var(--border-strong)",
-                  "padding": "16px 20px",
-                  "gap": 14,
-                  "fontWeight": 500,
-                  "lineHeight": 1.45,
-                  "color": "var(--fg)"
-                 },
-                 "children": [
-                  {
-                   "id": "U79aW",
-                   "type": "frame",
-                   "name": "Lettera",
-                   "style": {
-                    "display": "flex",
-                    "alignItems": "center",
-                    "justifyContent": "center",
-                    "width": 32,
-                    "height": 32,
-                    "flexShrink": 0,
-                    "fontWeight": 600,
-                    "fontSize": 16,
-                    "borderRadius": 8,
-                    "background": "var(--bg-active)"
-                   },
-                   "children": [
-                    {
-                     "id": "FkTVV",
-                     "type": "text",
-                     "text": "B",
-                     "name": "B"
-                    }
-                   ]
-                  },
-                  {
-                   "id": "QBdPg",
-                   "type": "text",
-                   "text": "Il partito socialista",
-                   "name": "Il partito socialista"
-                  }
-                 ],
-                 "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-                 "on": {
-                  "click": [
-                   {
-                    "target": "Percorso",
-                    "state": "step6"
-                   },
-                   {
-                    "target": "Esito",
-                    "state": "ok"
-                   }
-                  ]
-                 }
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "id": "VLv9r",
-             "type": "frame",
-             "name": "Aiuti",
-             "style": {
-              "display": "flex",
-              "alignItems": "center",
-              "gap": 32,
-              "padding": "6px 10px",
-              "color": "var(--fg-muted)",
-              "fontSize": 15,
-              "fontWeight": 500
-             },
-             "children": [
-              {
-               "id": "N3Zkr",
-               "type": "text",
-               "text": "Indietro",
-               "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-               "on": {
-                "click": [
-                 {
-                  "target": "Percorso",
-                  "state": "step4"
-                 },
-                 {
-                  "target": "Esito",
-                  "state": "none"
-                 }
-                ]
-               },
-               "name": "Indietro"
-              },
-              {
-               "id": "J3dpX",
-               "type": "text",
-               "text": "Mostrami",
-               "class": "cursor-pointer hover:brightness-95 active:opacity-80",
-               "on": {
-                "click": [
-                 {
-                  "target": "Percorso",
-                  "state": "step6"
-                 },
-                 {
-                  "target": "Esito",
-                  "state": "show"
-                 }
-                ]
-               },
-               "name": "Mostrami"
-              }
-             ]
-            }
-           ],
-           "class": "hidden flex-col group-data-[state=step5]/path:flex"
-          },
-          {
-           "id": "n6jQm",
-           "type": "frame",
-           "name": "Prima domanda senza aiuti",
-           "style": {
-            "gap": 22
-           },
-           "children": [
-            {
-             "id": "iDzsW",
-             "type": "frame",
-             "name": "Riscontro",
-             "style": {
-              "padding": "14px 20px",
-              "borderRadius": 12,
-              "lineHeight": 1.55
-             },
-             "children": [
-              {
-               "id": "69Akn",
-               "type": "text",
-               "text": "Esatto. ",
-               "class": "hidden group-data-[state=ok]/result:inline font-semibold",
-               "name": "Esatto. "
-              },
-              {
-               "id": "vYnAq",
-               "type": "text",
-               "text": "Rivediamolo. ",
-               "class": "hidden group-data-[state=retry]/result:inline font-semibold",
-               "name": "Rivediamolo. "
-              },
-              {
-               "id": "nq3Qm",
-               "type": "text",
-               "text": "Ecco perché. ",
-               "class": "hidden group-data-[state=show]/result:inline font-semibold",
-               "name": "Ecco perché. "
-              },
-              {
-               "id": "XWBUH",
-               "type": "text",
-               "text": "Con i partiti socialisti gli operai si organizzano anche sul piano politico.",
-               "class": "inline",
-               "name": "Con i partiti socialist…"
-              }
-             ],
-             "class": "group-data-[state=none]/result:hidden bg-(--accent-subtle) group-data-[state=ok]/result:bg-(--success-subtle)"
-            },
-            {
-             "id": "3u6kv",
-             "type": "frame",
-             "style": {
-              "padding": 0,
-              "display": "flex",
-              "flexDirection": "column",
-              "gap": 22
-             },
-             "children": [
-              {
-               "id": "wSJ8B",
-               "type": "frame",
-               "style": {
-                "display": "flex",
-                "alignItems": "center",
-                "gap": 16,
-                "justifyContent": "space-between"
-               },
-               "children": [
-                {
-                 "id": "J8Wdq",
-                 "type": "text",
-                 "text": "La società borghese e il movimento operaio",
-                 "style": {
-                  "fontFamily": "var(--font-sans)",
-                  "fontSize": 17,
-                  "lineHeight": 1.45,
-                  "fontWeight": 500,
-                  "padding": 0,
-                  "color": "var(--fg-body)",
-                  "flexShrink": 1
-                 },
-                 "name": "La società borghese e il movimento operaio"
-                },
-                {
-                 "id": "F8xQi",
-                 "type": "frame",
-                 "name": "Voce",
-                 "style": {
-                  "display": "flex",
-                  "alignItems": "center",
-                  "gap": 16,
-                  "flexShrink": 0
-                 },
-                 "children": [
-                  {
-                   "id": "WDZ5B",
-                   "type": "frame",
-                   "name": "Ascolta",
-                   "style": {
-                    "display": "flex",
-                    "alignItems": "center",
-                    "justifyContent": "center",
-                    "width": 48,
-                    "height": 48,
-                    "flexShrink": 0,
-                    "borderRadius": 48,
-                    "background": "var(--bg-active)",
-                    "color": "var(--fg)"
-                   },
-                   "children": [
-                    {
-                     "id": "BQGJU",
-                     "type": "frame",
-                     "class": "group-data-[state=playing]/audio:hidden",
-                     "children": [
-                      {
-                       "id": "sWWFn",
-                       "type": "icon",
-                       "icon": "volume-2",
-                       "style": {
-                        "width": 24,
-                        "height": 24,
-                        "flexShrink": 0
-                       },
-                       "name": "volume-2"
-                      }
-                     ],
-                     "name": "Frame"
-                    },
-                    {
-                     "id": "P3vSq",
-                     "type": "frame",
-                     "class": "hidden group-data-[state=playing]/audio:block",
-                     "children": [
-                      {
-                       "id": "nX63v",
-                       "type": "icon",
-                       "icon": "square",
-                       "style": {
-                        "width": 20,
-                        "height": 20,
-                        "flexShrink": 0
-                       },
-                       "name": "square"
-                      }
-                     ],
-                     "name": "Frame"
-                    }
-                   ],
-                   "class": "group/audio cursor-pointer",
-                   "state": "idle",
-                   "on": {
-                    "click": [
-                     {
-                      "toggle": "playing"
-                     }
-                    ]
-                   }
-                  },
-                  {
-                   "id": "NDbsT",
-                   "type": "text",
-                   "text": "Detta",
-                   "style": {
-                    "fontSize": 15,
-                    "fontWeight": 500,
-                    "color": "var(--fg-muted)"
-                   },
-                   "name": "Detta"
-                  }
-                 ]
-                }
-               ],
-               "name": "Frame"
-              },
-              {
-               "id": "TdNXN",
-               "type": "text",
-               "text": "Come si chiama la classe degli operai salariati, che possiedono solo il proprio lavoro?",
-               "style": {
-                "fontFamily": "var(--font-sans)",
-                "fontSize": 40,
-                "lineHeight": 1.25,
-                "fontWeight": 600,
-                "letterSpacing": "normal",
-                "color": "var(--fg)",
-                "textWrap": "balance"
-               },
-               "name": "Come si chiama la classe degli operai salariati, che possiedono solo il proprio lavoro?"
-              },
-              {
-               "id": "LPL4f",
-               "type": "text",
-               "text": "",
-               "style": {
-                "minHeight": 52,
-                "padding": "14px 16px",
-                "borderRadius": "var(--r-md)",
-                "fontFamily": "var(--font-sans)",
-                "fontSize": 18,
-                "lineHeight": "24px",
-                "color": "var(--fg)",
-                "background": "var(--bg)",
-                "boxShadow": "inset 0 0 0 1.5px var(--accent), 0 0 0 3px var(--focus)"
-               },
-               "name": "Risposta"
-              },
-              {
-               "id": "ZmV3r",
-               "type": "frame",
-               "style": {
-                "display": "flex",
-                "alignItems": "center",
-                "gap": 12
-               },
-               "children": [
-                {
-                 "id": "6mCDb",
-                 "type": "frame",
-                 "class": "inline-flex items-center justify-center gap-2",
-                 "style": {
-                  "height": 44,
-                  "padding": "0 22px",
-                  "borderRadius": "var(--r-full)",
-                  "fontFamily": "var(--font-sans)",
-                  "fontSize": 15,
-                  "fontWeight": 500,
-                  "flexShrink": 0,
-                  "background": "var(--bg-muted)",
-                  "color": "var(--fg)"
-                 },
-                 "children": [
-                  {
-                   "id": "CHNdC",
-                   "type": "text",
-                   "text": "Non lo so",
-                   "name": "Non lo so"
-                  }
-                 ],
-                 "name": "Frame"
-                },
-                {
-                 "id": "Df2g9",
-                 "type": "frame",
-                 "style": {
-                  "flex": 1
-                 },
-                 "name": "Frame"
-                },
-                {
-                 "id": "wPe8H",
-                 "type": "frame",
-                 "class": "inline-flex items-center justify-center gap-2",
-                 "style": {
-                  "height": 44,
-                  "padding": "0 22px",
-                  "borderRadius": "var(--r-full)",
-                  "fontFamily": "var(--font-sans)",
-                  "fontSize": 15,
-                  "fontWeight": 500,
-                  "flexShrink": 0,
-                  "background": "var(--primary)",
-                  "color": "var(--primary-fg)",
-                  "opacity": 0.45
-                 },
-                 "children": [
-                  {
-                   "id": "eAgwn",
-                   "type": "text",
-                   "text": "Conferma",
-                   "name": "Conferma"
-                  },
-                  {
-                   "id": "qfiR6",
-                   "type": "text",
-                   "text": "↵",
-                   "style": {
-                    "fontSize": 12,
-                    "lineHeight": "18px",
-                    "padding": "0 6px",
-                    "borderRadius": 4,
-                    "background": "#ffffff29",
-                    "color": "inherit"
-                   },
-                   "name": "↵"
-                  }
-                 ],
-                 "name": "Frame"
-                }
-               ],
-               "name": "Frame"
-              }
-             ],
-             "name": "Frame"
-            }
-           ],
-           "class": "hidden flex-col group-data-[state=step6]/path:flex"
+           "name": "Prova a ricordare →"
           }
-         ],
-         "class": "group/result",
-         "state": "none"
+         ]
         }
-       ],
-       "class": "group/path",
-       "state": "step0"
+       ]
       },
       {
        "id": "26Xsm",
@@ -10282,32 +7888,21 @@
          "type": "frame",
          "name": "Progresso",
          "style": {
-          "height": 4,
+          "height": 6,
           "background": "var(--bg-active)",
           "borderRadius": 8
          },
-         "children": [
-          {
-           "id": "rKvqZ",
-           "type": "frame",
-           "style": {
-            "height": 4,
-            "width": "10%",
-            "background": "var(--tag-brown-fg)"
-           },
-           "name": "Frame"
-          }
-         ]
+         "children": []
         },
         {
          "id": "bJXcC",
          "type": "text",
-         "text": "Storia",
+         "text": "Storia · Domanda 1 di 2",
          "style": {
           "fontWeight": 600,
           "fontSize": 13
          },
-         "name": "Storia"
+         "name": "Storia · Domanda 1 di 2"
         }
        ]
       },
@@ -10343,33 +7938,6 @@
         "width": 1
        },
        "children": []
-      },
-      {
-       "id": "KruSG",
-       "type": "text",
-       "name": "Riscontro precedente",
-       "style": {
-        "width": "min(864px, 100%)",
-        "alignSelf": "center",
-        "background": "var(--success-subtle)",
-        "fontSize": 24,
-        "lineHeight": 1.55,
-        "borderRadius": 12,
-        "padding": "14px 20px",
-        "color": "var(--fg-body)",
-        "marginBottom": 22
-       },
-       "spans": [
-        {
-         "text": "Esatto. ",
-         "style": {
-          "fontWeight": 700
-         }
-        },
-        {
-         "text": "Con i partiti socialisti gli operai si organizzano anche sul piano politico."
-        }
-       ]
       },
       {
        "id": "apiD6",
@@ -10727,17 +8295,17 @@
          "type": "frame",
          "name": "Progresso",
          "style": {
-          "height": 4,
+          "height": 6,
           "background": "var(--bg-active)",
           "borderRadius": 8
          },
          "children": [
           {
-           "id": "x7G2Z",
+           "id": "ws001",
            "type": "frame",
            "style": {
-            "height": 4,
-            "width": "10%",
+            "height": 6,
+            "width": "50%",
             "background": "var(--tag-brown-fg)"
            },
            "name": "Frame"
@@ -10747,12 +8315,12 @@
         {
          "id": "XqB9d",
          "type": "text",
-         "text": "Storia",
+         "text": "Storia · Domanda 1 di 2",
          "style": {
           "fontWeight": 600,
           "fontSize": 13
          },
-         "name": "Storia"
+         "name": "Storia · Domanda 1 di 2"
         }
        ]
       },
@@ -10788,33 +8356,6 @@
         "width": 1
        },
        "children": []
-      },
-      {
-       "id": "au32k",
-       "type": "text",
-       "name": "Riscontro precedente",
-       "style": {
-        "width": "min(864px, 100%)",
-        "alignSelf": "center",
-        "background": "var(--success-subtle)",
-        "fontSize": 24,
-        "lineHeight": 1.55,
-        "borderRadius": 12,
-        "padding": "14px 20px",
-        "color": "var(--fg-body)",
-        "marginBottom": 22
-       },
-       "spans": [
-        {
-         "text": "Esatto. ",
-         "style": {
-          "fontWeight": 700
-         }
-        },
-        {
-         "text": "Con i partiti socialisti gli operai si organizzano anche sul piano politico."
-        }
-       ]
       },
       {
        "id": "6jenF",
@@ -11149,34 +8690,33 @@
    },
    "children": [
     {
-     "id": "uPdBJ",
+     "id": "ws012",
      "type": "frame",
+     "name": "Sessione",
      "style": {
       "display": "flex",
       "alignItems": "center",
-      "gap": 24,
       "height": 72,
-      "padding": "0 32px",
+      "gap": 24,
+      "paddingInline": "clamp(16px,4vw,32px)",
       "justifyContent": "space-between"
      },
      "children": [
       {
-       "id": "qYjai",
+       "id": "ws013",
        "type": "frame",
-       "class": "inline-flex items-center justify-center gap-2",
+       "name": "Pausa",
        "style": {
-        "height": 32,
-        "padding": "0 10px",
-        "borderRadius": "var(--r-sm)",
-        "fontFamily": "var(--font-sans)",
+        "display": "flex",
+        "alignItems": "center",
+        "gap": 8,
         "fontSize": 15,
-        "fontWeight": 500,
-        "flexShrink": 0,
-        "color": "var(--fg-muted)"
+        "color": "var(--fg-muted)",
+        "width": 76
        },
        "children": [
         {
-         "id": "FZ2zA",
+         "id": "ws014",
          "type": "icon",
          "icon": "x",
          "style": {
@@ -11187,164 +8727,69 @@
          "name": "x"
         },
         {
-         "id": "3Th4x",
+         "id": "ws015",
          "type": "text",
          "text": "Pausa",
          "name": "Pausa"
         }
-       ],
-       "name": "Frame"
+       ]
       },
       {
-       "id": "bw5SY",
+       "id": "ws016",
        "type": "frame",
+       "name": "Storia",
        "style": {
         "display": "flex",
-        "alignItems": "flex-start",
-        "gap": 6,
+        "flexDirection": "column",
+        "gap": 8,
         "flex": 1,
         "maxWidth": 864
        },
        "children": [
         {
-         "id": "SXPaY",
+         "id": "ws017",
          "type": "frame",
+         "name": "Progresso",
          "style": {
-          "display": "flex",
-          "flexDirection": "column",
-          "gap": 8,
-          "flex": 35
+          "height": 6,
+          "background": "var(--bg-active)",
+          "borderRadius": 8
          },
          "children": [
           {
-           "id": "GDqFZ",
+           "id": "ws020",
            "type": "frame",
            "style": {
-            "height": 4,
-            "borderRadius": "var(--r-full)",
-            "background": "var(--bg-active)",
-            "overflow": "hidden"
+            "height": 6,
+            "width": "50%",
+            "background": "var(--tag-brown-fg)"
            },
-           "children": [
-            {
-             "id": "jdRQU",
-             "type": "frame",
-             "style": {
-              "width": "100%",
-              "height": "100%",
-              "background": "var(--tag-blue-fg)"
-             },
-             "name": "Frame"
-            }
-           ],
-           "name": "Frame"
-          },
-          {
-           "id": "9N3db",
-           "type": "frame",
-           "style": {
-            "display": "flex",
-            "alignItems": "center",
-            "gap": 6
-           },
-           "children": [
-            {
-             "id": "bqYU7",
-             "type": "text",
-             "text": "Matematica",
-             "style": {
-              "fontFamily": "var(--font-sans)",
-              "fontSize": 13,
-              "lineHeight": "18px",
-              "fontWeight": 600,
-              "letterSpacing": "normal",
-              "color": "var(--fg)"
-             },
-             "name": "Matematica"
-            }
-           ],
            "name": "Frame"
           }
-         ],
-         "name": "Frame"
+         ]
         },
         {
-         "id": "dGST7",
-         "type": "frame",
+         "id": "ws018",
+         "type": "text",
+         "text": "Storia · Domanda 2 di 2",
          "style": {
-          "display": "flex",
-          "flexDirection": "column",
-          "gap": 8,
-          "flex": 25
+          "fontWeight": 600,
+          "fontSize": 13
          },
-         "children": [
-          {
-           "id": "QvWPj",
-           "type": "frame",
-           "style": {
-            "height": 4,
-            "borderRadius": "var(--r-full)",
-            "background": "var(--bg-active)",
-            "overflow": "hidden"
-           },
-           "children": [
-            {
-             "id": "CCCXU",
-             "type": "frame",
-             "style": {
-              "width": "45%",
-              "height": "100%",
-              "background": "var(--tag-brown-fg)"
-             },
-             "name": "Frame"
-            }
-           ],
-           "name": "Frame"
-          },
-          {
-           "id": "MKrgs",
-           "type": "frame",
-           "style": {
-            "display": "flex",
-            "alignItems": "center",
-            "gap": 6
-           },
-           "children": [
-            {
-             "id": "vPcLE",
-             "type": "text",
-             "text": "Storia",
-             "style": {
-              "fontFamily": "var(--font-sans)",
-              "fontSize": 13,
-              "lineHeight": "18px",
-              "fontWeight": 600,
-              "letterSpacing": "normal",
-              "color": "var(--fg)"
-             },
-             "name": "Storia"
-            }
-           ],
-           "name": "Frame"
-          }
-         ],
-         "name": "Frame"
+         "name": "Storia · Domanda 2 di 2"
         }
-       ],
-       "name": "Frame"
+       ]
       },
       {
-       "id": "QKYue",
+       "id": "ws019",
        "type": "frame",
+       "name": "Spazio",
        "style": {
-        "width": 76,
-        "height": 32,
-        "flexShrink": 0
+        "width": "clamp(0px,30vw - 130px,76px)"
        },
-       "name": "Frame"
+       "children": []
       }
-     ],
-     "name": "Frame"
+     ]
     },
     {
      "id": "6AkMB",
@@ -11663,34 +9108,33 @@
    },
    "children": [
     {
-     "id": "xLWVH",
+     "id": "ws021",
      "type": "frame",
+     "name": "Sessione",
      "style": {
       "display": "flex",
       "alignItems": "center",
-      "gap": 24,
       "height": 72,
-      "padding": "0 32px",
+      "gap": 24,
+      "paddingInline": "clamp(16px,4vw,32px)",
       "justifyContent": "space-between"
      },
      "children": [
       {
-       "id": "yA8fA",
+       "id": "ws022",
        "type": "frame",
-       "class": "inline-flex items-center justify-center gap-2",
+       "name": "Pausa",
        "style": {
-        "height": 32,
-        "padding": "0 10px",
-        "borderRadius": "var(--r-sm)",
-        "fontFamily": "var(--font-sans)",
+        "display": "flex",
+        "alignItems": "center",
+        "gap": 8,
         "fontSize": 15,
-        "fontWeight": 500,
-        "flexShrink": 0,
-        "color": "var(--fg-muted)"
+        "color": "var(--fg-muted)",
+        "width": 76
        },
        "children": [
         {
-         "id": "L9f3Y",
+         "id": "ws023",
          "type": "icon",
          "icon": "x",
          "style": {
@@ -11701,164 +9145,58 @@
          "name": "x"
         },
         {
-         "id": "DUHxz",
+         "id": "ws024",
          "type": "text",
          "text": "Pausa",
          "name": "Pausa"
         }
-       ],
-       "name": "Frame"
+       ]
       },
       {
-       "id": "KiXUv",
+       "id": "ws025",
        "type": "frame",
+       "name": "Storia",
        "style": {
         "display": "flex",
-        "alignItems": "flex-start",
-        "gap": 6,
+        "flexDirection": "column",
+        "gap": 8,
         "flex": 1,
         "maxWidth": 864
        },
        "children": [
         {
-         "id": "zVnwy",
+         "id": "ws026",
          "type": "frame",
+         "name": "Progresso",
          "style": {
-          "display": "flex",
-          "flexDirection": "column",
-          "gap": 8,
-          "flex": 35
+          "height": 6,
+          "background": "var(--bg-active)",
+          "borderRadius": 8
          },
-         "children": [
-          {
-           "id": "QUZKK",
-           "type": "frame",
-           "style": {
-            "height": 4,
-            "borderRadius": "var(--r-full)",
-            "background": "var(--bg-active)",
-            "overflow": "hidden"
-           },
-           "children": [
-            {
-             "id": "h3Rp2",
-             "type": "frame",
-             "style": {
-              "width": "40%",
-              "height": "100%",
-              "background": "var(--tag-blue-fg)"
-             },
-             "name": "Frame"
-            }
-           ],
-           "name": "Frame"
-          },
-          {
-           "id": "vk7kk",
-           "type": "frame",
-           "style": {
-            "display": "flex",
-            "alignItems": "center",
-            "gap": 6
-           },
-           "children": [
-            {
-             "id": "cmjcJ",
-             "type": "text",
-             "text": "Matematica",
-             "style": {
-              "fontFamily": "var(--font-sans)",
-              "fontSize": 13,
-              "lineHeight": "18px",
-              "fontWeight": 600,
-              "letterSpacing": "normal",
-              "color": "var(--fg)"
-             },
-             "name": "Matematica"
-            }
-           ],
-           "name": "Frame"
-          }
-         ],
-         "name": "Frame"
+         "children": []
         },
         {
-         "id": "sRskH",
-         "type": "frame",
+         "id": "ws027",
+         "type": "text",
+         "text": "Matematica · In breve",
          "style": {
-          "display": "flex",
-          "flexDirection": "column",
-          "gap": 8,
-          "flex": 25
+          "fontWeight": 600,
+          "fontSize": 13
          },
-         "children": [
-          {
-           "id": "Bp4v6",
-           "type": "frame",
-           "style": {
-            "height": 4,
-            "borderRadius": "var(--r-full)",
-            "background": "var(--bg-active)",
-            "overflow": "hidden"
-           },
-           "children": [
-            {
-             "id": "3xQD2",
-             "type": "frame",
-             "style": {
-              "width": "0%",
-              "height": "100%",
-              "background": "var(--tag-brown-fg)"
-             },
-             "name": "Frame"
-            }
-           ],
-           "name": "Frame"
-          },
-          {
-           "id": "vvmBk",
-           "type": "frame",
-           "style": {
-            "display": "flex",
-            "alignItems": "center",
-            "gap": 6
-           },
-           "children": [
-            {
-             "id": "DQiZd",
-             "type": "text",
-             "text": "Storia",
-             "style": {
-              "fontFamily": "var(--font-sans)",
-              "fontSize": 13,
-              "lineHeight": "18px",
-              "fontWeight": 600,
-              "letterSpacing": "normal",
-              "color": "var(--fg-muted)"
-             },
-             "name": "Storia"
-            }
-           ],
-           "name": "Frame"
-          }
-         ],
-         "name": "Frame"
+         "name": "Matematica · In breve"
         }
-       ],
-       "name": "Frame"
+       ]
       },
       {
-       "id": "UNpe8",
+       "id": "ws028",
        "type": "frame",
+       "name": "Spazio",
        "style": {
-        "width": 76,
-        "height": 32,
-        "flexShrink": 0
+        "width": "clamp(0px,30vw - 130px,76px)"
        },
-       "name": "Frame"
+       "children": []
       }
-     ],
-     "name": "Frame"
+     ]
     },
     {
      "id": "nNyvz",
@@ -12157,7 +9495,7 @@
    },
    "children": [
     {
-     "id": "wwnvG",
+     "id": "ws030",
      "type": "frame",
      "name": "Sessione",
      "style": {
@@ -12170,7 +9508,7 @@
      },
      "children": [
       {
-       "id": "azzja",
+       "id": "ws031",
        "type": "frame",
        "name": "Pausa",
        "style": {
@@ -12183,7 +9521,7 @@
        },
        "children": [
         {
-         "id": "bEX9a",
+         "id": "ws032",
          "type": "icon",
          "icon": "x",
          "style": {
@@ -12194,7 +9532,7 @@
          "name": "x"
         },
         {
-         "id": "BWGeM",
+         "id": "ws033",
          "type": "text",
          "text": "Pausa",
          "name": "Pausa"
@@ -12202,9 +9540,9 @@
        ]
       },
       {
-       "id": "vpv7v",
+       "id": "ws034",
        "type": "frame",
-       "name": "Matematica",
+       "name": "Storia",
        "style": {
         "display": "flex",
         "flexDirection": "column",
@@ -12214,41 +9552,30 @@
        },
        "children": [
         {
-         "id": "bJWuh",
+         "id": "ws035",
          "type": "frame",
          "name": "Progresso",
          "style": {
-          "height": 4,
+          "height": 6,
           "background": "var(--bg-active)",
           "borderRadius": 8
          },
-         "children": [
-          {
-           "id": "amHt9",
-           "type": "frame",
-           "style": {
-            "height": 4,
-            "width": "50%",
-            "background": "var(--tag-blue-fg)"
-           },
-           "name": "Frame"
-          }
-         ]
+         "children": []
         },
         {
-         "id": "SvB2i",
+         "id": "ws036",
          "type": "text",
-         "text": "Matematica",
+         "text": "Matematica · Domanda 1 di 2",
          "style": {
           "fontWeight": 600,
           "fontSize": 13
          },
-         "name": "Storia"
+         "name": "Matematica · Domanda 1 di 2"
         }
        ]
       },
       {
-       "id": "cXkBr",
+       "id": "ws037",
        "type": "frame",
        "name": "Spazio",
        "style": {
@@ -12855,34 +10182,33 @@
    },
    "children": [
     {
-     "id": "sG77X",
+     "id": "ws039",
      "type": "frame",
+     "name": "Sessione",
      "style": {
       "display": "flex",
       "alignItems": "center",
-      "gap": 24,
       "height": 72,
-      "padding": "0 32px",
+      "gap": 24,
+      "paddingInline": "clamp(16px,4vw,32px)",
       "justifyContent": "space-between"
      },
      "children": [
       {
-       "id": "bC4GD",
+       "id": "ws040",
        "type": "frame",
-       "class": "inline-flex items-center justify-center gap-2",
+       "name": "Pausa",
        "style": {
-        "height": 32,
-        "padding": "0 10px",
-        "borderRadius": "var(--r-sm)",
-        "fontFamily": "var(--font-sans)",
+        "display": "flex",
+        "alignItems": "center",
+        "gap": 8,
         "fontSize": 15,
-        "fontWeight": 500,
-        "flexShrink": 0,
-        "color": "var(--fg-muted)"
+        "color": "var(--fg-muted)",
+        "width": 76
        },
        "children": [
         {
-         "id": "M6u73",
+         "id": "ws041",
          "type": "icon",
          "icon": "x",
          "style": {
@@ -12893,164 +10219,69 @@
          "name": "x"
         },
         {
-         "id": "uXLAf",
+         "id": "ws042",
          "type": "text",
          "text": "Pausa",
          "name": "Pausa"
         }
-       ],
-       "name": "Frame"
+       ]
       },
       {
-       "id": "B5Uz4",
+       "id": "ws043",
        "type": "frame",
+       "name": "Storia",
        "style": {
         "display": "flex",
-        "alignItems": "flex-start",
-        "gap": 6,
+        "flexDirection": "column",
+        "gap": 8,
         "flex": 1,
         "maxWidth": 864
        },
        "children": [
         {
-         "id": "RcR7H",
+         "id": "ws044",
          "type": "frame",
+         "name": "Progresso",
          "style": {
-          "display": "flex",
-          "flexDirection": "column",
-          "gap": 8,
-          "flex": 35
+          "height": 6,
+          "background": "var(--bg-active)",
+          "borderRadius": 8
          },
          "children": [
           {
-           "id": "euZHw",
+           "id": "ws047",
            "type": "frame",
            "style": {
-            "height": 4,
-            "borderRadius": "var(--r-full)",
-            "background": "var(--bg-active)",
-            "overflow": "hidden"
+            "height": 6,
+            "width": "50%",
+            "background": "var(--tag-blue-fg)"
            },
-           "children": [
-            {
-             "id": "KNvvw",
-             "type": "frame",
-             "style": {
-              "width": "40%",
-              "height": "100%",
-              "background": "var(--tag-blue-fg)"
-             },
-             "name": "Frame"
-            }
-           ],
-           "name": "Frame"
-          },
-          {
-           "id": "ggTvp",
-           "type": "frame",
-           "style": {
-            "display": "flex",
-            "alignItems": "center",
-            "gap": 6
-           },
-           "children": [
-            {
-             "id": "gDL9e",
-             "type": "text",
-             "text": "Matematica",
-             "style": {
-              "fontFamily": "var(--font-sans)",
-              "fontSize": 13,
-              "lineHeight": "18px",
-              "fontWeight": 600,
-              "letterSpacing": "normal",
-              "color": "var(--fg)"
-             },
-             "name": "Matematica"
-            }
-           ],
            "name": "Frame"
           }
-         ],
-         "name": "Frame"
+         ]
         },
         {
-         "id": "PhM47",
-         "type": "frame",
+         "id": "ws045",
+         "type": "text",
+         "text": "Matematica · Domanda 2 di 2",
          "style": {
-          "display": "flex",
-          "flexDirection": "column",
-          "gap": 8,
-          "flex": 25
+          "fontWeight": 600,
+          "fontSize": 13
          },
-         "children": [
-          {
-           "id": "2pFxL",
-           "type": "frame",
-           "style": {
-            "height": 4,
-            "borderRadius": "var(--r-full)",
-            "background": "var(--bg-active)",
-            "overflow": "hidden"
-           },
-           "children": [
-            {
-             "id": "c6nEa",
-             "type": "frame",
-             "style": {
-              "width": "0%",
-              "height": "100%",
-              "background": "var(--tag-brown-fg)"
-             },
-             "name": "Frame"
-            }
-           ],
-           "name": "Frame"
-          },
-          {
-           "id": "nfddb",
-           "type": "frame",
-           "style": {
-            "display": "flex",
-            "alignItems": "center",
-            "gap": 6
-           },
-           "children": [
-            {
-             "id": "jHkZf",
-             "type": "text",
-             "text": "Storia",
-             "style": {
-              "fontFamily": "var(--font-sans)",
-              "fontSize": 13,
-              "lineHeight": "18px",
-              "fontWeight": 600,
-              "letterSpacing": "normal",
-              "color": "var(--fg-muted)"
-             },
-             "name": "Storia"
-            }
-           ],
-           "name": "Frame"
-          }
-         ],
-         "name": "Frame"
+         "name": "Matematica · Domanda 2 di 2"
         }
-       ],
-       "name": "Frame"
+       ]
       },
       {
-       "id": "LbWnP",
+       "id": "ws046",
        "type": "frame",
+       "name": "Spazio",
        "style": {
-        "width": 76,
-        "height": 32,
-        "flexShrink": 0
+        "width": "clamp(0px,30vw - 130px,76px)"
        },
-       "name": "Frame"
+       "children": []
       }
-     ],
-     "name": "Frame"
+     ]
     },
     {
      "id": "BKTEQ",
@@ -13787,34 +11018,33 @@
    },
    "children": [
     {
-     "id": "g6Sn6",
+     "id": "ws048",
      "type": "frame",
+     "name": "Sessione",
      "style": {
       "display": "flex",
       "alignItems": "center",
-      "gap": 24,
       "height": 72,
-      "padding": "0 32px",
+      "gap": 24,
+      "paddingInline": "clamp(16px,4vw,32px)",
       "justifyContent": "space-between"
      },
      "children": [
       {
-       "id": "zAvkL",
+       "id": "ws049",
        "type": "frame",
-       "class": "inline-flex items-center justify-center gap-2",
+       "name": "Pausa",
        "style": {
-        "height": 32,
-        "padding": "0 10px",
-        "borderRadius": "var(--r-sm)",
-        "fontFamily": "var(--font-sans)",
+        "display": "flex",
+        "alignItems": "center",
+        "gap": 8,
         "fontSize": 15,
-        "fontWeight": 500,
-        "flexShrink": 0,
-        "color": "var(--fg-muted)"
+        "color": "var(--fg-muted)",
+        "width": 76
        },
        "children": [
         {
-         "id": "3waKD",
+         "id": "ws050",
          "type": "icon",
          "icon": "x",
          "style": {
@@ -13825,164 +11055,69 @@
          "name": "x"
         },
         {
-         "id": "TjUrd",
+         "id": "ws051",
          "type": "text",
          "text": "Pausa",
          "name": "Pausa"
         }
-       ],
-       "name": "Frame"
+       ]
       },
       {
-       "id": "jx7i6",
+       "id": "ws052",
        "type": "frame",
+       "name": "Storia",
        "style": {
         "display": "flex",
-        "alignItems": "flex-start",
-        "gap": 6,
+        "flexDirection": "column",
+        "gap": 8,
         "flex": 1,
         "maxWidth": 864
        },
        "children": [
         {
-         "id": "4qaqY",
+         "id": "ws053",
          "type": "frame",
+         "name": "Progresso",
          "style": {
-          "display": "flex",
-          "flexDirection": "column",
-          "gap": 8,
-          "flex": 35
+          "height": 6,
+          "background": "var(--bg-active)",
+          "borderRadius": 8
          },
          "children": [
           {
-           "id": "2XFnt",
+           "id": "ws056",
            "type": "frame",
            "style": {
-            "height": 4,
-            "borderRadius": "var(--r-full)",
-            "background": "var(--bg-active)",
-            "overflow": "hidden"
+            "height": 6,
+            "width": "100%",
+            "background": "var(--tag-blue-fg)"
            },
-           "children": [
-            {
-             "id": "ZCXP9",
-             "type": "frame",
-             "style": {
-              "width": "40%",
-              "height": "100%",
-              "background": "var(--tag-blue-fg)"
-             },
-             "name": "Frame"
-            }
-           ],
-           "name": "Frame"
-          },
-          {
-           "id": "6qwLF",
-           "type": "frame",
-           "style": {
-            "display": "flex",
-            "alignItems": "center",
-            "gap": 6
-           },
-           "children": [
-            {
-             "id": "qeiwr",
-             "type": "text",
-             "text": "Matematica",
-             "style": {
-              "fontFamily": "var(--font-sans)",
-              "fontSize": 13,
-              "lineHeight": "18px",
-              "fontWeight": 600,
-              "letterSpacing": "normal",
-              "color": "var(--fg)"
-             },
-             "name": "Matematica"
-            }
-           ],
            "name": "Frame"
           }
-         ],
-         "name": "Frame"
+         ]
         },
         {
-         "id": "Hrab9",
-         "type": "frame",
+         "id": "ws054",
+         "type": "text",
+         "text": "Matematica · Domanda 2 di 2",
          "style": {
-          "display": "flex",
-          "flexDirection": "column",
-          "gap": 8,
-          "flex": 25
+          "fontWeight": 600,
+          "fontSize": 13
          },
-         "children": [
-          {
-           "id": "wkmLs",
-           "type": "frame",
-           "style": {
-            "height": 4,
-            "borderRadius": "var(--r-full)",
-            "background": "var(--bg-active)",
-            "overflow": "hidden"
-           },
-           "children": [
-            {
-             "id": "2JFzH",
-             "type": "frame",
-             "style": {
-              "width": "0%",
-              "height": "100%",
-              "background": "var(--tag-brown-fg)"
-             },
-             "name": "Frame"
-            }
-           ],
-           "name": "Frame"
-          },
-          {
-           "id": "JUTFr",
-           "type": "frame",
-           "style": {
-            "display": "flex",
-            "alignItems": "center",
-            "gap": 6
-           },
-           "children": [
-            {
-             "id": "aVfnA",
-             "type": "text",
-             "text": "Storia",
-             "style": {
-              "fontFamily": "var(--font-sans)",
-              "fontSize": 13,
-              "lineHeight": "18px",
-              "fontWeight": 600,
-              "letterSpacing": "normal",
-              "color": "var(--fg-muted)"
-             },
-             "name": "Storia"
-            }
-           ],
-           "name": "Frame"
-          }
-         ],
-         "name": "Frame"
+         "name": "Matematica · Domanda 2 di 2"
         }
-       ],
-       "name": "Frame"
+       ]
       },
       {
-       "id": "P5zBC",
+       "id": "ws055",
        "type": "frame",
+       "name": "Spazio",
        "style": {
-        "width": 76,
-        "height": 32,
-        "flexShrink": 0
+        "width": "clamp(0px,30vw - 130px,76px)"
        },
-       "name": "Frame"
+       "children": []
       }
-     ],
-     "name": "Frame"
+     ]
     },
     {
      "id": "nAEyC",
@@ -14864,7 +11999,7 @@
                 {
                  "id": "PGU6j",
                  "type": "text",
-                 "text": "Appreso",
+                 "text": "Studiato",
                  "style": {
                   "fontFamily": "var(--font-sans)",
                   "fontSize": 16,
@@ -14874,7 +12009,7 @@
                   "color": "var(--fg-muted)",
                   "flex": 1
                  },
-                 "name": "Appreso"
+                 "name": "Studiato"
                 },
                 {
                  "id": "dgejb",
@@ -18389,6 +15524,1438 @@
      ]
     }
    ],
+   "theme": "dark"
+  },
+  {
+   "id": "ws078",
+   "type": "frame",
+   "name": "Sessione · Completa la risposta",
+   "style": {
+    "width": 2540,
+    "minHeight": 1300,
+    "background": "var(--bg-subtle)",
+    "fontFamily": "var(--font-sans)",
+    "color": "var(--fg)",
+    "height": 1300,
+    "overflow": "clip",
+    "display": "flex",
+    "flexDirection": "column"
+   },
+   "children": [
+    {
+     "id": "ws079",
+     "type": "frame",
+     "name": "Sessione",
+     "style": {
+      "display": "flex",
+      "alignItems": "center",
+      "height": 72,
+      "gap": 24,
+      "paddingInline": "clamp(16px,4vw,32px)",
+      "justifyContent": "space-between"
+     },
+     "children": [
+      {
+       "id": "ws080",
+       "type": "frame",
+       "name": "Pausa",
+       "style": {
+        "display": "flex",
+        "alignItems": "center",
+        "gap": 8,
+        "fontSize": 15,
+        "color": "var(--fg-muted)",
+        "width": 76
+       },
+       "children": [
+        {
+         "id": "ws081",
+         "type": "icon",
+         "icon": "x",
+         "style": {
+          "width": 16,
+          "height": 16,
+          "flexShrink": 0
+         },
+         "name": "x"
+        },
+        {
+         "id": "ws082",
+         "type": "text",
+         "text": "Pausa",
+         "name": "Pausa"
+        }
+       ]
+      },
+      {
+       "id": "ws083",
+       "type": "frame",
+       "name": "Storia",
+       "style": {
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": 8,
+        "flex": 1,
+        "maxWidth": 864
+       },
+       "children": [
+        {
+         "id": "ws084",
+         "type": "frame",
+         "name": "Progresso",
+         "style": {
+          "height": 6,
+          "background": "var(--bg-active)",
+          "borderRadius": 8
+         },
+         "children": [
+          {
+           "id": "ws098",
+           "type": "frame",
+           "style": {
+            "height": 6,
+            "width": "100%",
+            "background": "var(--tag-brown-fg)"
+           },
+           "name": "Frame"
+          }
+         ]
+        },
+        {
+         "id": "ws085",
+         "type": "text",
+         "text": "Storia · Domanda 1 di 1",
+         "style": {
+          "fontWeight": 600,
+          "fontSize": 13
+         },
+         "name": "Storia · Domanda 1 di 1"
+        }
+       ]
+      },
+      {
+       "id": "ws086",
+       "type": "frame",
+       "name": "Spazio",
+       "style": {
+        "width": "clamp(0px,30vw - 130px,76px)"
+       },
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "ws087",
+     "type": "frame",
+     "name": "Lezione",
+     "style": {
+      "display": "flex",
+      "justifyContent": "flex-start",
+      "padding": "32px clamp(16px,4vw,32px)",
+      "flexDirection": "column",
+      "flex": 1,
+      "alignItems": "center"
+     },
+     "children": [
+      {
+       "id": "ws088",
+       "type": "frame",
+       "name": "Spazio superiore",
+       "style": {
+        "flexGrow": 2,
+        "width": 1
+       },
+       "children": []
+      },
+      {
+       "id": "ws089",
+       "type": "frame",
+       "name": "Percorso",
+       "style": {
+        "width": "100%",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": 22,
+        "maxWidth": 864
+       },
+       "children": [
+        {
+         "type": "text",
+         "style": {
+          "fontSize": 15,
+          "fontWeight": 600,
+          "letterSpacing": "0.04em",
+          "color": "var(--fg-muted)"
+         },
+         "id": "ws057",
+         "name": "La società borghese e il movimento operaio",
+         "text": "La società borghese e il movimento operaio"
+        },
+        {
+         "type": "text",
+         "style": {
+          "fontSize": 24,
+          "lineHeight": 1.62,
+          "color": "var(--fg-body)"
+         },
+         "id": "ws058",
+         "name": "Perché nacque il movimento operaio? Indica qua",
+         "text": "Perché nacque il movimento operaio? Indica quali condizioni spinsero gli operai a unirsi, come si organizzarono e quale azione potevano intraprendere se la trattativa falliva."
+        },
+        {
+         "type": "text",
+         "style": {
+          "fontSize": 19,
+          "color": "var(--fg-body)",
+          "lineHeight": 1.55
+         },
+         "id": "ws059",
+         "name": "Hai spiegato il motivo e indicato l’organizzaz",
+         "text": "Hai spiegato il motivo e indicato l’organizzazione."
+        },
+        {
+         "id": "ws062",
+         "name": "Tu",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "flexDirection": "column",
+          "gap": 16,
+          "padding": 22,
+          "borderRadius": 16,
+          "background": "var(--bg-muted)"
+         },
+         "children": [
+          {
+           "type": "text",
+           "style": {
+            "fontSize": 15,
+            "fontWeight": 600,
+            "letterSpacing": "0.04em",
+            "color": "var(--fg-muted)"
+           },
+           "id": "ws060",
+           "name": "TU",
+           "text": "TU"
+          },
+          {
+           "type": "text",
+           "style": {
+            "fontSize": 19,
+            "color": "var(--fg-body)",
+            "lineHeight": 1.55
+           },
+           "id": "ws061",
+           "name": "I salari erano bassi, così formarono sindacati",
+           "text": "I salari erano bassi, così formarono sindacati."
+          }
+         ]
+        },
+        {
+         "id": "ws073",
+         "name": "Completa la risposta",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "flexDirection": "column",
+          "gap": 16,
+          "padding": 22,
+          "borderRadius": 16,
+          "background": "var(--bg-muted)"
+         },
+         "children": [
+          {
+           "type": "text",
+           "style": {
+            "fontSize": 15,
+            "fontWeight": 600,
+            "letterSpacing": "0.04em",
+            "color": "var(--fg-muted)"
+           },
+           "id": "ws063",
+           "name": "COMPLETA LA RISPOSTA",
+           "text": "COMPLETA LA RISPOSTA"
+          },
+          {
+           "type": "text",
+           "style": {
+            "fontSize": 24,
+            "lineHeight": 1.62,
+            "color": "var(--fg-body)"
+           },
+           "id": "ws064",
+           "name": "Se la trattativa falliva, che cosa potevano fa",
+           "text": "Se la trattativa falliva, che cosa potevano fare insieme gli operai?"
+          },
+          {
+           "id": "ws065",
+           "type": "text",
+           "text": "Smettere tutti di lavorare.",
+           "style": {
+            "minHeight": 52,
+            "padding": "14px 16px",
+            "borderRadius": "var(--r-md)",
+            "fontFamily": "var(--font-sans)",
+            "fontSize": 18,
+            "lineHeight": "24px",
+            "color": "var(--fg)",
+            "background": "var(--bg)",
+            "boxShadow": "inset 0 0 0 1.5px var(--accent), 0 0 0 3px var(--focus)"
+           },
+           "name": "Smettere tutti di lavorare."
+          },
+          {
+           "id": "ws071",
+           "name": "Verifica",
+           "type": "frame",
+           "style": {
+            "display": "flex",
+            "gap": 14,
+            "alignItems": "center"
+           },
+           "children": [
+            {
+             "id": "ws066",
+             "type": "frame",
+             "class": "inline-flex items-center justify-center gap-2",
+             "style": {
+              "height": 44,
+              "padding": "0 22px",
+              "borderRadius": "var(--r-full)",
+              "fontFamily": "var(--font-sans)",
+              "fontSize": 15,
+              "fontWeight": 500,
+              "flexShrink": 0,
+              "background": "var(--primary)",
+              "color": "var(--primary-fg)"
+             },
+             "children": [
+              {
+               "id": "ws067",
+               "type": "text",
+               "text": "Verifica aggiunta",
+               "name": "Verifica aggiunta"
+              }
+             ],
+             "name": "Verifica aggiunta"
+            },
+            {
+             "id": "ws069",
+             "type": "frame",
+             "class": "inline-flex items-center justify-center gap-2",
+             "style": {
+              "height": 44,
+              "padding": "0 22px",
+              "borderRadius": "var(--r-full)",
+              "fontFamily": "var(--font-sans)",
+              "fontSize": 15,
+              "fontWeight": 500,
+              "flexShrink": 0,
+              "background": "var(--bg-muted)",
+              "color": "var(--fg)"
+             },
+             "children": [
+              {
+               "id": "ws070",
+               "type": "text",
+               "text": "Non lo so",
+               "name": "Non lo so"
+              }
+             ],
+             "name": "Non lo so"
+            }
+           ]
+          },
+          {
+           "type": "text",
+           "style": {
+            "fontSize": 19,
+            "color": "var(--fg-body)",
+            "lineHeight": 1.55
+           },
+           "id": "ws072",
+           "name": "È un esercizio guidato. La prima valutazione r",
+           "text": "È un esercizio guidato. La prima valutazione resta invariata."
+          }
+         ]
+        },
+        {
+         "id": "ws077",
+         "name": "Azioni",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "gap": 14,
+          "alignItems": "center"
+         },
+         "children": [
+          {
+           "id": "ws074",
+           "type": "frame",
+           "class": "inline-flex items-center justify-center gap-2",
+           "style": {
+            "height": 44,
+            "padding": "0 22px",
+            "borderRadius": "var(--r-full)",
+            "fontFamily": "var(--font-sans)",
+            "fontSize": 15,
+            "fontWeight": 500,
+            "flexShrink": 0,
+            "background": "var(--primary)",
+            "color": "var(--primary-fg)"
+           },
+           "children": [
+            {
+             "id": "ws075",
+             "type": "text",
+             "text": "Continua",
+             "name": "Continua"
+            }
+           ],
+           "name": "Continua"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ws097",
+       "type": "frame",
+       "name": "Spazio inferiore",
+       "style": {
+        "flexGrow": 3,
+        "width": 1
+       },
+       "children": []
+      }
+     ]
+    }
+   ],
+   "x": 25920,
+   "y": 8800,
+   "theme": "dark"
+  },
+  {
+   "id": "ws110",
+   "type": "frame",
+   "name": "Sessione · Pausa tra due gruppi",
+   "style": {
+    "width": 2540,
+    "minHeight": 1300,
+    "background": "var(--bg-subtle)",
+    "fontFamily": "var(--font-sans)",
+    "color": "var(--fg)",
+    "height": 1300,
+    "overflow": "clip",
+    "display": "flex",
+    "flexDirection": "column"
+   },
+   "children": [
+    {
+     "id": "ws111",
+     "type": "frame",
+     "name": "Sessione",
+     "style": {
+      "display": "flex",
+      "alignItems": "center",
+      "height": 72,
+      "gap": 24,
+      "paddingInline": "clamp(16px,4vw,32px)",
+      "justifyContent": "space-between"
+     },
+     "children": [
+      {
+       "id": "ws112",
+       "type": "frame",
+       "name": "Pausa",
+       "style": {
+        "display": "flex",
+        "alignItems": "center",
+        "gap": 8,
+        "fontSize": 15,
+        "color": "var(--fg-muted)",
+        "width": 76
+       },
+       "children": [
+        {
+         "id": "ws113",
+         "type": "icon",
+         "icon": "x",
+         "style": {
+          "width": 16,
+          "height": 16,
+          "flexShrink": 0
+         },
+         "name": "x"
+        },
+        {
+         "id": "ws114",
+         "type": "text",
+         "text": "Pausa",
+         "name": "Pausa"
+        }
+       ]
+      },
+      {
+       "id": "ws115",
+       "type": "frame",
+       "name": "Storia",
+       "style": {
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": 8,
+        "flex": 1,
+        "maxWidth": 864
+       },
+       "children": [
+        {
+         "id": "ws116",
+         "type": "frame",
+         "name": "Progresso",
+         "style": {
+          "height": 6,
+          "background": "var(--bg-active)",
+          "borderRadius": 8
+         },
+         "children": [
+          {
+           "id": "ws130",
+           "type": "frame",
+           "style": {
+            "height": 6,
+            "width": "100%",
+            "background": "var(--tag-brown-fg)"
+           },
+           "name": "Frame"
+          }
+         ]
+        },
+        {
+         "id": "ws117",
+         "type": "text",
+         "text": "Storia · Completato",
+         "style": {
+          "fontWeight": 600,
+          "fontSize": 13
+         },
+         "name": "Storia · Completato"
+        }
+       ]
+      },
+      {
+       "id": "ws118",
+       "type": "frame",
+       "name": "Spazio",
+       "style": {
+        "width": "clamp(0px,30vw - 130px,76px)"
+       },
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "ws119",
+     "type": "frame",
+     "name": "Lezione",
+     "style": {
+      "display": "flex",
+      "justifyContent": "flex-start",
+      "padding": "32px clamp(16px,4vw,32px)",
+      "flexDirection": "column",
+      "flex": 1,
+      "alignItems": "center"
+     },
+     "children": [
+      {
+       "id": "ws120",
+       "type": "frame",
+       "name": "Spazio superiore",
+       "style": {
+        "flexGrow": 2,
+        "width": 1
+       },
+       "children": []
+      },
+      {
+       "id": "ws121",
+       "type": "frame",
+       "name": "Percorso",
+       "style": {
+        "width": "100%",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": 22,
+        "maxWidth": 864
+       },
+       "children": [
+        {
+         "type": "text",
+         "style": {
+          "fontSize": 15,
+          "fontWeight": 600,
+          "letterSpacing": "0.04em",
+          "color": "var(--fg-muted)"
+         },
+         "id": "ws099",
+         "name": "Storia",
+         "text": "Storia"
+        },
+        {
+         "id": "ws100",
+         "type": "text",
+         "text": "Puoi fermarti qui",
+         "style": {
+          "fontFamily": "var(--font-sans)",
+          "fontSize": 40,
+          "lineHeight": 1.25,
+          "fontWeight": 600,
+          "letterSpacing": "normal",
+          "color": "var(--fg)",
+          "textWrap": "balance"
+         },
+         "name": "Puoi fermarti qui"
+        },
+        {
+         "id": "ws103",
+         "name": "Riepilogo",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "flexDirection": "column",
+          "gap": 16,
+          "padding": 22,
+          "borderRadius": 16,
+          "background": "var(--bg-muted)"
+         },
+         "children": [
+          {
+           "type": "text",
+           "style": {
+            "fontSize": 19,
+            "color": "var(--fg-body)",
+            "lineHeight": 1.55
+           },
+           "id": "ws101",
+           "name": "✓   Da solo · Proletariato",
+           "text": "✓   Da solo · Proletariato"
+          },
+          {
+           "type": "text",
+           "style": {
+            "fontSize": 19,
+            "color": "var(--fg-body)",
+            "lineHeight": 1.55
+           },
+           "id": "ws102",
+           "name": "↻   Con aiuto · Quali valori caratterizzavano ",
+           "text": "↻   Con aiuto · Quali valori caratterizzavano la borghesia?"
+          }
+         ]
+        },
+        {
+         "id": "ws109",
+         "name": "Azioni",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "gap": 14,
+          "alignItems": "center"
+         },
+         "children": [
+          {
+           "id": "ws104",
+           "type": "frame",
+           "class": "inline-flex items-center justify-center gap-2",
+           "style": {
+            "height": 44,
+            "padding": "0 22px",
+            "borderRadius": "var(--r-full)",
+            "fontFamily": "var(--font-sans)",
+            "fontSize": 15,
+            "fontWeight": 500,
+            "flexShrink": 0,
+            "background": "var(--primary)",
+            "color": "var(--primary-fg)"
+           },
+           "children": [
+            {
+             "id": "ws105",
+             "type": "text",
+             "text": "Continua →",
+             "name": "Continua →"
+            }
+           ],
+           "name": "Continua →"
+          },
+          {
+           "id": "ws107",
+           "type": "frame",
+           "class": "inline-flex items-center justify-center gap-2",
+           "style": {
+            "height": 44,
+            "padding": "0 22px",
+            "borderRadius": "var(--r-full)",
+            "fontFamily": "var(--font-sans)",
+            "fontSize": 15,
+            "fontWeight": 500,
+            "flexShrink": 0,
+            "background": "var(--bg-muted)",
+            "color": "var(--fg)"
+           },
+           "children": [
+            {
+             "id": "ws108",
+             "type": "text",
+             "text": "Finisci qui",
+             "name": "Finisci qui"
+            }
+           ],
+           "name": "Finisci qui"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ws129",
+       "type": "frame",
+       "name": "Spazio inferiore",
+       "style": {
+        "flexGrow": 3,
+        "width": 1
+       },
+       "children": []
+      }
+     ]
+    }
+   ],
+   "x": 28800,
+   "y": 8800,
+   "theme": "dark"
+  },
+  {
+   "id": "ws145",
+   "type": "frame",
+   "name": "Sessione · Prima il prodotto",
+   "style": {
+    "width": 2540,
+    "minHeight": 1300,
+    "background": "var(--bg-subtle)",
+    "fontFamily": "var(--font-sans)",
+    "color": "var(--fg)",
+    "height": 1300,
+    "overflow": "clip",
+    "display": "flex",
+    "flexDirection": "column"
+   },
+   "children": [
+    {
+     "id": "ws146",
+     "type": "frame",
+     "name": "Sessione",
+     "style": {
+      "display": "flex",
+      "alignItems": "center",
+      "height": 72,
+      "gap": 24,
+      "paddingInline": "clamp(16px,4vw,32px)",
+      "justifyContent": "space-between"
+     },
+     "children": [
+      {
+       "id": "ws147",
+       "type": "frame",
+       "name": "Pausa",
+       "style": {
+        "display": "flex",
+        "alignItems": "center",
+        "gap": 8,
+        "fontSize": 15,
+        "color": "var(--fg-muted)",
+        "width": 76
+       },
+       "children": [
+        {
+         "id": "ws148",
+         "type": "icon",
+         "icon": "x",
+         "style": {
+          "width": 16,
+          "height": 16,
+          "flexShrink": 0
+         },
+         "name": "x"
+        },
+        {
+         "id": "ws149",
+         "type": "text",
+         "text": "Pausa",
+         "name": "Pausa"
+        }
+       ]
+      },
+      {
+       "id": "ws150",
+       "type": "frame",
+       "name": "Storia",
+       "style": {
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": 8,
+        "flex": 1,
+        "maxWidth": 864
+       },
+       "children": [
+        {
+         "id": "ws151",
+         "type": "frame",
+         "name": "Progresso",
+         "style": {
+          "height": 6,
+          "background": "var(--bg-active)",
+          "borderRadius": 8
+         },
+         "children": []
+        },
+        {
+         "id": "ws152",
+         "type": "text",
+         "text": "Matematica · In breve",
+         "style": {
+          "fontWeight": 600,
+          "fontSize": 13
+         },
+         "name": "Matematica · In breve"
+        }
+       ]
+      },
+      {
+       "id": "ws153",
+       "type": "frame",
+       "name": "Spazio",
+       "style": {
+        "width": "clamp(0px,30vw - 130px,76px)"
+       },
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "ws154",
+     "type": "frame",
+     "name": "Lezione",
+     "style": {
+      "display": "flex",
+      "justifyContent": "flex-start",
+      "padding": "32px clamp(16px,4vw,32px)",
+      "flexDirection": "column",
+      "flex": 1,
+      "alignItems": "center"
+     },
+     "children": [
+      {
+       "id": "ws155",
+       "type": "frame",
+       "name": "Spazio superiore",
+       "style": {
+        "flexGrow": 2,
+        "width": 1
+       },
+       "children": []
+      },
+      {
+       "id": "ws156",
+       "type": "frame",
+       "name": "Percorso",
+       "style": {
+        "width": "100%",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": 22,
+        "maxWidth": 864
+       },
+       "children": [
+        {
+         "type": "text",
+         "style": {
+          "fontSize": 15,
+          "fontWeight": 600,
+          "letterSpacing": "0.04em",
+          "color": "var(--fg-muted)"
+         },
+         "id": "ws131",
+         "name": "ESEMPIO GUIDATO · PRIMA IL PRODOTTO",
+         "text": "ESEMPIO GUIDATO · PRIMA IL PRODOTTO"
+        },
+        {
+         "type": "text",
+         "style": {
+          "fontSize": 24,
+          "lineHeight": 1.62,
+          "color": "var(--fg-body)"
+         },
+         "id": "ws132",
+         "name": "In 4 + 3 × 5 esegui prima la moltiplicazione. ",
+         "text": "In 4 + 3 × 5 esegui prima la moltiplicazione. Sostituisci 3 × 5 con 15. Rimane 4 + 15 = 19."
+        },
+        {
+         "id": "ws133",
+         "type": "text",
+         "text": "5 + 2 × 6",
+         "style": {
+          "fontFamily": "var(--font-sans)",
+          "fontSize": 40,
+          "lineHeight": 1.25,
+          "fontWeight": 600,
+          "letterSpacing": "normal",
+          "color": "var(--fg)",
+          "textWrap": "balance"
+         },
+         "name": "5 + 2 × 6"
+        },
+        {
+         "type": "text",
+         "style": {
+          "fontSize": 24,
+          "lineHeight": 1.62,
+          "color": "var(--fg-body)"
+         },
+         "id": "ws134",
+         "name": "Quanto fa 5 + 12?",
+         "text": "Quanto fa 5 + 12?"
+        },
+        {
+         "id": "ws135",
+         "type": "text",
+         "text": "42",
+         "style": {
+          "minHeight": 52,
+          "padding": "14px 16px",
+          "borderRadius": "var(--r-md)",
+          "fontFamily": "var(--font-sans)",
+          "fontSize": 18,
+          "lineHeight": "24px",
+          "color": "var(--fg)",
+          "background": "var(--bg)",
+          "boxShadow": "inset 0 0 0 1.5px var(--accent), 0 0 0 3px var(--focus)"
+         },
+         "name": "42"
+        },
+        {
+         "type": "text",
+         "style": {
+          "fontSize": 19,
+          "color": "var(--fg-body)",
+          "lineHeight": 1.55
+         },
+         "id": "ws136",
+         "name": "42 è il risultato di (5 + 2) × 6. Le parentesi",
+         "text": "42 è il risultato di (5 + 2) × 6. Le parentesi farebbero eseguire prima la somma. Qui il prodotto è già 12. Aggiungi solo 5."
+        },
+        {
+         "id": "ws144",
+         "name": "Azioni",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "gap": 14,
+          "alignItems": "center"
+         },
+         "children": [
+          {
+           "id": "ws137",
+           "type": "frame",
+           "class": "inline-flex items-center justify-center gap-2",
+           "style": {
+            "height": 44,
+            "padding": "0 22px",
+            "borderRadius": "var(--r-full)",
+            "fontFamily": "var(--font-sans)",
+            "fontSize": 15,
+            "fontWeight": 500,
+            "flexShrink": 0,
+            "background": "var(--bg-muted)",
+            "color": "var(--fg)"
+           },
+           "children": [
+            {
+             "id": "ws138",
+             "type": "text",
+             "text": "Controlla",
+             "name": "Controlla"
+            }
+           ],
+           "name": "Controlla"
+          },
+          {
+           "id": "ws139",
+           "type": "frame",
+           "class": "inline-flex items-center justify-center gap-2",
+           "style": {
+            "height": 44,
+            "padding": "0 22px",
+            "borderRadius": "var(--r-full)",
+            "fontFamily": "var(--font-sans)",
+            "fontSize": 15,
+            "fontWeight": 500,
+            "flexShrink": 0,
+            "background": "var(--bg-muted)",
+            "color": "var(--fg)"
+           },
+           "children": [
+            {
+             "id": "ws140",
+             "type": "text",
+             "text": "Mostra i passaggi",
+             "name": "Mostra i passaggi"
+            }
+           ],
+           "name": "Mostra i passaggi"
+          },
+          {
+           "id": "ws141",
+           "type": "frame",
+           "class": "inline-flex items-center justify-center gap-2",
+           "style": {
+            "height": 44,
+            "padding": "0 22px",
+            "borderRadius": "var(--r-full)",
+            "fontFamily": "var(--font-sans)",
+            "fontSize": 15,
+            "fontWeight": 500,
+            "flexShrink": 0,
+            "background": "var(--primary)",
+            "color": "var(--primary-fg)"
+           },
+           "children": [
+            {
+             "id": "ws142",
+             "type": "text",
+             "text": "Prova senza aiuti",
+             "name": "Prova senza aiuti"
+            }
+           ],
+           "name": "Prova senza aiuti"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ws164",
+       "type": "frame",
+       "name": "Spazio inferiore",
+       "style": {
+        "flexGrow": 3,
+        "width": 1
+       },
+       "children": []
+      }
+     ]
+    }
+   ],
+   "x": 31680,
+   "y": 8800,
+   "theme": "dark"
+  },
+  {
+   "id": "ws186",
+   "type": "frame",
+   "name": "Sessione · Selezionare le colonne",
+   "style": {
+    "width": 2540,
+    "minHeight": 1300,
+    "background": "var(--bg-subtle)",
+    "fontFamily": "var(--font-sans)",
+    "color": "var(--fg)",
+    "height": 1300,
+    "overflow": "clip",
+    "display": "flex",
+    "flexDirection": "column"
+   },
+   "children": [
+    {
+     "id": "ws187",
+     "type": "frame",
+     "name": "Sessione",
+     "style": {
+      "display": "flex",
+      "alignItems": "center",
+      "height": 72,
+      "gap": 24,
+      "paddingInline": "clamp(16px,4vw,32px)",
+      "justifyContent": "space-between"
+     },
+     "children": [
+      {
+       "id": "ws188",
+       "type": "frame",
+       "name": "Pausa",
+       "style": {
+        "display": "flex",
+        "alignItems": "center",
+        "gap": 8,
+        "fontSize": 15,
+        "color": "var(--fg-muted)",
+        "width": 76
+       },
+       "children": [
+        {
+         "id": "ws189",
+         "type": "icon",
+         "icon": "x",
+         "style": {
+          "width": 16,
+          "height": 16,
+          "flexShrink": 0
+         },
+         "name": "x"
+        },
+        {
+         "id": "ws190",
+         "type": "text",
+         "text": "Pausa",
+         "name": "Pausa"
+        }
+       ]
+      },
+      {
+       "id": "ws191",
+       "type": "frame",
+       "name": "Storia",
+       "style": {
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": 8,
+        "flex": 1,
+        "maxWidth": 864
+       },
+       "children": [
+        {
+         "id": "ws192",
+         "type": "frame",
+         "name": "Progresso",
+         "style": {
+          "height": 6,
+          "background": "var(--bg-active)",
+          "borderRadius": 8
+         },
+         "children": []
+        },
+        {
+         "id": "ws193",
+         "type": "text",
+         "text": "Informatica · In breve",
+         "style": {
+          "fontWeight": 600,
+          "fontSize": 13
+         },
+         "name": "Informatica · In breve"
+        }
+       ]
+      },
+      {
+       "id": "ws194",
+       "type": "frame",
+       "name": "Spazio",
+       "style": {
+        "width": "clamp(0px,30vw - 130px,76px)"
+       },
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "ws195",
+     "type": "frame",
+     "name": "Lezione",
+     "style": {
+      "display": "flex",
+      "justifyContent": "flex-start",
+      "padding": "32px clamp(16px,4vw,32px)",
+      "flexDirection": "column",
+      "flex": 1,
+      "alignItems": "center"
+     },
+     "children": [
+      {
+       "id": "ws196",
+       "type": "frame",
+       "name": "Spazio superiore",
+       "style": {
+        "flexGrow": 2,
+        "width": 1
+       },
+       "children": []
+      },
+      {
+       "id": "ws197",
+       "type": "frame",
+       "name": "Percorso",
+       "style": {
+        "width": "100%",
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": 22,
+        "maxWidth": 864
+       },
+       "children": [
+        {
+         "type": "text",
+         "style": {
+          "fontSize": 15,
+          "fontWeight": 600,
+          "letterSpacing": "0.04em",
+          "color": "var(--fg-muted)"
+         },
+         "id": "ws166",
+         "name": "ESEMPIO GUIDATO · SELECT",
+         "text": "ESEMPIO GUIDATO · SELECT"
+        },
+        {
+         "id": "ws167",
+         "type": "text",
+         "text": "Mostra solo il titolo e l’anno di ogni film, in quest’ordine.",
+         "style": {
+          "fontFamily": "var(--font-sans)",
+          "fontSize": 40,
+          "lineHeight": 1.25,
+          "fontWeight": 600,
+          "letterSpacing": "normal",
+          "color": "var(--fg)",
+          "textWrap": "balance"
+         },
+         "name": "Mostra solo il titolo e l’anno di ogni film, i"
+        },
+        {
+         "type": "text",
+         "style": {
+          "fontSize": 24,
+          "lineHeight": 1.62,
+          "color": "var(--fg-body)"
+         },
+         "id": "ws168",
+         "name": "Dopo SELECT scegli le colonne, separate da vir",
+         "text": "Dopo SELECT scegli le colonne, separate da virgole. Dopo FROM indica la tabella. Esegui la query con * per vedere tutte le colonne, poi sostituisci l’asterisco."
+        },
+        {
+         "id": "ws172",
+         "name": "Film",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "flexDirection": "column",
+          "gap": 16,
+          "padding": 22,
+          "borderRadius": 16,
+          "background": "var(--bg-muted)"
+         },
+         "children": [
+          {
+           "type": "text",
+           "style": {
+            "fontSize": 15,
+            "fontWeight": 600,
+            "letterSpacing": "0.04em",
+            "color": "var(--fg-muted)"
+           },
+           "id": "ws169",
+           "name": "Film     ·     titolo     /     anno     /    ",
+           "text": "Film     ·     titolo     /     anno     /     durata"
+          },
+          {
+           "type": "text",
+           "style": {
+            "fontSize": 19,
+            "color": "var(--fg-body)",
+            "lineHeight": 1.55
+           },
+           "id": "ws170",
+           "name": "Ladri di biciclette      1948      89",
+           "text": "Ladri di biciclette      1948      89"
+          },
+          {
+           "type": "text",
+           "style": {
+            "fontSize": 19,
+            "color": "var(--fg-body)",
+            "lineHeight": 1.55
+           },
+           "id": "ws171",
+           "name": "La dolce vita                1960      174",
+           "text": "La dolce vita                1960      174"
+          }
+         ]
+        },
+        {
+         "id": "ws173",
+         "type": "text",
+         "text": "SELECT * FROM Film;",
+         "style": {
+          "minHeight": 52,
+          "padding": "14px 16px",
+          "borderRadius": "var(--r-md)",
+          "fontFamily": "var(--font-sans)",
+          "fontSize": 18,
+          "lineHeight": "24px",
+          "color": "var(--fg)",
+          "background": "var(--bg)",
+          "boxShadow": "inset 0 0 0 1.5px var(--accent), 0 0 0 3px var(--focus)"
+         },
+         "name": "SELECT * FROM Film;"
+        },
+        {
+         "id": "ws176",
+         "name": "Editor",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "gap": 14,
+          "alignItems": "center"
+         },
+         "children": [
+          {
+           "id": "ws174",
+           "type": "frame",
+           "class": "inline-flex items-center justify-center gap-2",
+           "style": {
+            "height": 44,
+            "padding": "0 22px",
+            "borderRadius": "var(--r-full)",
+            "fontFamily": "var(--font-sans)",
+            "fontSize": 15,
+            "fontWeight": 500,
+            "flexShrink": 0,
+            "background": "var(--bg-muted)",
+            "color": "var(--fg)"
+           },
+           "children": [
+            {
+             "id": "ws175",
+             "type": "text",
+             "text": "Esegui",
+             "name": "Esegui"
+            }
+           ],
+           "name": "Esegui"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "style": {
+          "fontSize": 19,
+          "color": "var(--fg-body)",
+          "lineHeight": 1.55
+         },
+         "id": "ws177",
+         "name": "Il risultato giusto ha 2 colonne, il tuo ne ha",
+         "text": "Il risultato giusto ha 2 colonne, il tuo ne ha 3."
+        },
+        {
+         "id": "ws185",
+         "name": "Azioni",
+         "type": "frame",
+         "style": {
+          "display": "flex",
+          "gap": 14,
+          "alignItems": "center"
+         },
+         "children": [
+          {
+           "id": "ws178",
+           "type": "frame",
+           "class": "inline-flex items-center justify-center gap-2",
+           "style": {
+            "height": 44,
+            "padding": "0 22px",
+            "borderRadius": "var(--r-full)",
+            "fontFamily": "var(--font-sans)",
+            "fontSize": 15,
+            "fontWeight": 500,
+            "flexShrink": 0,
+            "background": "var(--bg-muted)",
+            "color": "var(--fg)"
+           },
+           "children": [
+            {
+             "id": "ws179",
+             "type": "text",
+             "text": "Controlla",
+             "name": "Controlla"
+            }
+           ],
+           "name": "Controlla"
+          },
+          {
+           "id": "ws180",
+           "type": "frame",
+           "class": "inline-flex items-center justify-center gap-2",
+           "style": {
+            "height": 44,
+            "padding": "0 22px",
+            "borderRadius": "var(--r-full)",
+            "fontFamily": "var(--font-sans)",
+            "fontSize": 15,
+            "fontWeight": 500,
+            "flexShrink": 0,
+            "background": "var(--bg-muted)",
+            "color": "var(--fg)"
+           },
+           "children": [
+            {
+             "id": "ws181",
+             "type": "text",
+             "text": "Mostra la soluzione",
+             "name": "Mostra la soluzione"
+            }
+           ],
+           "name": "Mostra la soluzione"
+          },
+          {
+           "id": "ws182",
+           "type": "frame",
+           "class": "inline-flex items-center justify-center gap-2",
+           "style": {
+            "height": 44,
+            "padding": "0 22px",
+            "borderRadius": "var(--r-full)",
+            "fontFamily": "var(--font-sans)",
+            "fontSize": 15,
+            "fontWeight": 500,
+            "flexShrink": 0,
+            "background": "var(--primary)",
+            "color": "var(--primary-fg)"
+           },
+           "children": [
+            {
+             "id": "ws183",
+             "type": "text",
+             "text": "Prova senza aiuti",
+             "name": "Prova senza aiuti"
+            }
+           ],
+           "name": "Prova senza aiuti"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ws205",
+       "type": "frame",
+       "name": "Spazio inferiore",
+       "style": {
+        "flexGrow": 3,
+        "width": 1
+       },
+       "children": []
+      }
+     ]
+    }
+   ],
+   "x": 34560,
+   "y": 8800,
    "theme": "dark"
   }
  ]

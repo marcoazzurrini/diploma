@@ -56,7 +56,14 @@ export const GradedBy = Schema.Literals(["code", "model", "self"]);
 export type GradedBy = typeof GradedBy.Type;
 
 /** The verdict on one answer, with the reason when a model gave one. */
+export const Criterion = Schema.Struct({
+  id: Schema.String,
+  status: Schema.Literals(["present", "missing", "contradicted", "unclear"]),
+});
+
 export const Judgement = Schema.Struct({
+  criteria: Schema.optionalKey(Schema.Array(Criterion)),
+  followUp: Schema.optionalKey(Schema.String),
   correct: Schema.Boolean,
   grader: GradedBy,
   /** A misconception this wrong answer points to. It is only a suspicion until a follow-up question confirms it. */

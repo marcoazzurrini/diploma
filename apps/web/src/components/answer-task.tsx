@@ -1,5 +1,6 @@
+import { gapPrompt } from "@diploma/courses";
 import { isRight } from "@diploma/flows";
-import type { FlowOutput } from "@diploma/flows";
+import type { FlowOutput, SessionProgress, Verdict } from "@diploma/flows";
 import {
   formOf,
   formulaTex,
@@ -11,7 +12,7 @@ import { AnswerField, Button, Callout, Kbd, Text } from "@diploma/ui";
 import { color, font, radius } from "@diploma/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { Schema } from "effect";
-import { Check, Search, Sparkles, X } from "lucide-react";
+import { Check, CircleDashed, Search, Sparkles, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
@@ -23,6 +24,7 @@ import { CodeField } from "./code-field.tsx";
 import { DiagramField, drawingReady } from "./diagram-field.tsx";
 import { ErDiagram, layOut } from "./er-diagram.tsx";
 import { FormulaField, formulaReads } from "./formula-field.tsx";
+import { Repair } from "./repair.tsx";
 import { Speech } from "./speech.tsx";
 import { study } from "./study.stylex.ts";
 
@@ -47,7 +49,7 @@ const styles = stylex.create({
     paddingInline: 16,
   },
   boxExpected: { backgroundColor: color.successSubtle },
-  boxGiven: { backgroundColor: color.dangerSubtle },
+  boxGiven: { backgroundColor: color.bgMuted },
   boxLabel: {
     color: color.fgMuted,
     fontSize: 12,
@@ -95,6 +97,7 @@ const styles = stylex.create({
   markDone: { backgroundColor: color.bgMuted, color: color.fgMuted },
   markRight: { backgroundColor: color.successSubtle, color: color.success },
   markWait: { backgroundColor: color.bgMuted, color: color.fgMuted },
+  markPartial: { backgroundColor: color.tagOrangeBg, color: color.tagOrangeFg },
   markWrong: { backgroundColor: color.dangerSubtle, color: color.danger },
   note: {
     alignItems: "center",
@@ -112,7 +115,12 @@ const styles = stylex.create({
     gap: 2,
     minWidth: 0,
   },
-  stepHead: { alignItems: "center", display: "flex", gap: 14 },
+  stepHead: {
+    alignItems: "center",
+    display: "flex",
+    gap: 14,
+    flexWrap: "wrap",
+  },
   stepLabel: {
     color: color.fgMuted,
     fontSize: 13,
@@ -239,16 +247,87 @@ const VerdictMark = ({ right }: MarkProps) => (
   </span>
 );
 
+const correctLabel = (slot: Slot) =>
+  slot.question.long
+    ? "Hai collegato i punti essenziali"
+    : slot.question.expected;
+
+const repairPrompt = (slot: Slot): string | undefined => {
+  const grade = slot.judgement;
+
+  if (
+    !slot.question.long ||
+    grade?.criteria?.some((point) => point.status === "present") !== true ||
+    grade.criteria.some((point) => point.status === "contradicted")
+  ) {
+    return undefined;
+  }
+
+  const gap = grade.criteria.find((point) => point.status === "missing");
+
+  return gap ? (gapPrompt(gap.id) ?? grade.followUp) : undefined;
+};
+
 interface SlotVerdictProps {
   readonly slot: Slot;
+  readonly attemptId?: string | undefined;
   /** Shows the question as a title. A card shows its question above the verdict instead. */
   readonly showPrompt: boolean;
   readonly onContest: () => void;
 }
 
+const Correction = ({
+  slot,
+  attemptId,
+  followUp,
+}: {
+  readonly slot: Slot;
+  readonly attemptId: string | undefined;
+  readonly followUp: string | undefined;
+}) => (
+  <div
+    {...stylex.props(
+      styles.boxes,
+      slot.question.long && styles.boxesWide,
+      isWide(slot.question) && styles.boxesWide
+    )}
+  >
+    {slot.answer.trim() === "" ? null : (
+      <div
+        {...stylex.props(styles.box, followUp === undefined && styles.boxGiven)}
+      >
+        <span {...stylex.props(styles.boxLabel)}>Tu</span>
+        <div {...stylex.props(styles.boxValue)}>
+          <Shown question={slot.question} text={slot.answer} />
+        </div>
+      </div>
+    )}
+    {slot.question.long && followUp !== undefined && attemptId !== undefined ? (
+      <Repair
+        prompt={followUp}
+        answer={slot.answer}
+        question={slot.question}
+        id={attemptId}
+      />
+    ) : (
+      <div {...stylex.props(styles.box, styles.boxExpected)}>
+        <span {...stylex.props(styles.boxLabel)}>Atteso</span>
+        <div {...stylex.props(styles.boxValue)}>
+          <Expected question={slot.question} />
+        </div>
+      </div>
+    )}
+  </div>
+);
+
 /** The verdict on one answer: right or wrong, what was expected, and who judged. */
-const SlotVerdict = ({ onContest, showPrompt, slot }: SlotVerdictProps) => {
-  const [repair, setRepair] = useState("");
+const SlotVerdict = ({
+  onContest,
+  showPrompt,
+  slot,
+  attemptId,
+}: SlotVerdictProps) => {
+  const followUp = repairPrompt(slot);
   const right = isRight(slot);
   const note = graderNote(slot);
   const answerAsTitle = right && !showPrompt;
@@ -256,71 +335,37 @@ const SlotVerdict = ({ onContest, showPrompt, slot }: SlotVerdictProps) => {
   return (
     <div {...stylex.props(styles.step)}>
       <div {...stylex.props(styles.stepHead)}>
-        <VerdictMark right={right} />
+        {followUp !== undefined && !right ? (
+          <span {...stylex.props(styles.mark, styles.markPartial)}>
+            <CircleDashed aria-label="Da completare" size={16} />
+          </span>
+        ) : (
+          <VerdictMark right={right} />
+        )}
         <span
           {...stylex.props(
             answerAsTitle ? styles.verdictText : styles.stepTitle
           )}
         >
           {answerAsTitle
-            ? slot.question.expected
+            ? correctLabel(slot)
             : showPrompt && slot.question.prompt}
         </span>
         <Button onClick={onContest} variant="ghost">
           {slot.overruled ? "Annulla" : "Non sono d’accordo"}
         </Button>
       </div>
+      {right && slot.question.long && slot.answer.trim() !== "" && (
+        <div {...stylex.props(styles.box, styles.boxGiven)}>
+          <span {...stylex.props(styles.boxLabel)}>Tu</span>
+          <Shown question={slot.question} text={slot.answer} />
+        </div>
+      )}
       {slot.judgement?.reason !== undefined && (
         <Text variant="lesson">{slot.judgement.reason}</Text>
       )}
-      {right ? null : (
-        <div
-          {...stylex.props(
-            styles.boxes,
-            isWide(slot.question) && styles.boxesWide
-          )}
-        >
-          {slot.answer.trim() === "" ? null : (
-            <div {...stylex.props(styles.box, styles.boxGiven)}>
-              <span {...stylex.props(styles.boxLabel)}>Tu</span>
-              <div {...stylex.props(styles.boxValue)}>
-                <Shown question={slot.question} text={slot.answer} />
-              </div>
-            </div>
-          )}
-          <div {...stylex.props(styles.box, styles.boxExpected)}>
-            {slot.question.long &&
-            slot.judgement?.reason?.includes("?") === true ? (
-              <>
-                <label>
-                  Prova a completare la risposta
-                  <textarea
-                    rows={3}
-                    value={repair}
-                    onChange={(event) => {
-                      setRepair(event.target.value);
-                    }}
-                  />
-                </label>
-                <Speech text={slot.judgement.reason} write={setRepair} />
-                <details>
-                  <summary>
-                    Confronta con la risposta · la prima valutazione resta
-                    invariata
-                  </summary>
-                  <Expected question={slot.question} />
-                </details>
-              </>
-            ) : (
-              <>
-                <span {...stylex.props(styles.boxLabel)}>Atteso</span>
-                <div {...stylex.props(styles.boxValue)}>
-                  <Expected question={slot.question} />
-                </div>
-              </>
-            )}
-          </div>
-        </div>
+      {!right && (
+        <Correction slot={slot} attemptId={attemptId} followUp={followUp} />
       )}
       {note === undefined ? null : (
         <span {...stylex.props(styles.note)}>
@@ -417,7 +462,9 @@ const useEnter = (active: boolean, handler: () => void) => {
     const onKey = (event: KeyboardEvent) => {
       const typing =
         event.target instanceof HTMLElement &&
-        event.target.matches("input, textarea");
+        event.target.matches(
+          "input, textarea, button, summary, [contenteditable=true]"
+        );
 
       if (active && event.key === "Enter" && !typing) {
         event.preventDefault();
@@ -545,12 +592,11 @@ export const AnswerFields = ({
     return questions.map(() => "");
   });
 
-  const [at, setAt] = useState(() =>
-    Math.max(
-      0,
-      answers.findIndex((value) => !value.trim())
-    )
-  );
+  const [at, setAt] = useState(() => {
+    const index = answers.findIndex((value) => !value.trim());
+
+    return index === -1 ? Math.max(0, answers.length - 1) : index;
+  });
 
   const change = (index: number, next: string) => {
     const updated = answers.map((entry, slot) =>
@@ -713,7 +759,7 @@ const VerdictSpeech = ({ slot }: { readonly slot: Slot }) =>
   !(
     slot.question.long &&
     !isRight(slot) &&
-    slot.judgement?.reason?.includes("?") === true
+    slot.judgement?.followUp !== undefined
   ) && (
     <Speech
       text={
@@ -724,6 +770,8 @@ const VerdictSpeech = ({ slot }: { readonly slot: Slot }) =>
   );
 
 export interface AnswerTaskProps {
+  readonly attempt?: SessionProgress["attempt"];
+  readonly saveVerdict?: (verdict: Verdict) => void;
   readonly topic: string;
   readonly questions: readonly Question[];
   /**
@@ -744,11 +792,69 @@ export interface AnswerTaskProps {
   readonly onFinished: (output: FlowOutput) => void;
 }
 
+const useTaskFlow = ({
+  questions,
+  attempt,
+  saveVerdict,
+  onFinished,
+  onJudging,
+}: {
+  readonly questions: readonly Question[];
+  readonly attempt: AnswerTaskProps["attempt"];
+  readonly saveVerdict: AnswerTaskProps["saveVerdict"];
+  readonly onFinished: AnswerTaskProps["onFinished"];
+  readonly onJudging: AnswerTaskProps["onJudging"];
+}) => {
+  const { dispatch, snapshot } = useAnswerFlow(questions, attempt?.verdict);
+  const output = snapshot?.status === "done" ? snapshot.output : undefined;
+  const stage = snapshot?.value;
+
+  const postponed = output?._tag === "Postponed";
+
+  useEffect(() => {
+    if (output?._tag === "Graded") {
+      localStorage.removeItem(draftKey(questions));
+
+      onFinished(output);
+    }
+  }, [output, onFinished, questions]);
+
+  const skip = useCallback(() => {
+    if (output !== undefined) {
+      onFinished(output);
+    }
+  }, [output, onFinished]);
+
+  useEnter(postponed, skip);
+
+  useEnter(stage === "verdict", () => {
+    dispatch({ type: "CONTINUE" });
+  });
+
+  const judging = stage === "verdict";
+  const verdict = judging ? snapshot?.context : undefined;
+  useEffect(() => {
+    if (verdict && verdict !== attempt?.verdict) {
+      saveVerdict?.(verdict);
+    }
+  }, [verdict, saveVerdict, attempt]);
+
+  useEffect(() => {
+    if (judging) {
+      onJudging?.();
+    }
+  }, [judging, onJudging]);
+
+  return { dispatch, snapshot, output, stage, skip, postponed };
+};
+
 /**
  * One task from answer to verdict, drawn from the state of its answer flow.
  * The flow decides who grades; this component only shows where it stands.
  */
 export const AnswerTask = ({
+  attempt,
+  saveVerdict,
   topic,
   afterVerdict,
   asking,
@@ -759,39 +865,13 @@ export const AnswerTask = ({
   questions,
   stepPrompts,
 }: AnswerTaskProps) => {
-  const { dispatch, snapshot } = useAnswerFlow(questions);
-  const output = snapshot?.status === "done" ? snapshot.output : undefined;
-  const stage = snapshot?.value;
-
-  const postponed = output?._tag === "Postponed";
-
-  useEffect(() => {
-    if (output?._tag === "Graded") {
-      localStorage.removeItem(draftKey(questions));
-      onFinished(output);
-    }
-  }, [output, onFinished, questions]);
-
-  const skip = useCallback(() => {
-    if (output !== undefined) {
-      localStorage.removeItem(draftKey(questions));
-      onFinished(output);
-    }
-  }, [output, onFinished, questions]);
-
-  useEnter(postponed, skip);
-
-  useEnter(stage === "verdict", () => {
-    dispatch({ type: "CONTINUE" });
+  const { dispatch, snapshot, output, stage, skip, postponed } = useTaskFlow({
+    questions,
+    attempt,
+    saveVerdict,
+    onFinished,
+    onJudging,
   });
-
-  const judging = stage === "verdict";
-
-  useEffect(() => {
-    if (judging) {
-      onJudging?.();
-    }
-  }, [judging, onJudging]);
 
   if (postponed) {
     return (
@@ -886,6 +966,7 @@ export const AnswerTask = ({
           {index === 0 ? null : <div {...stylex.props(styles.divider)} />}
           {stepPrompts && <VerdictSpeech slot={slot} />}
           <SlotVerdict
+            attemptId={attempt?.id}
             onContest={() => {
               dispatch({ index, type: "CONTEST" });
             }}

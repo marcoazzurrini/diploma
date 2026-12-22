@@ -13,14 +13,23 @@ import type {
   Problem,
   Topic,
 } from "@diploma/course-format";
+import { sectionsFor, challengeFor } from "@diploma/courses";
 import {
   currentActivity,
   finishActivity,
   insertFirst,
   isRight,
   startSession,
+  startRounds,
+  roundSize,
+  stepRound,
 } from "@diploma/flows";
-import type { Activity, FlowOutput, SessionProgress } from "@diploma/flows";
+import type {
+  Activity,
+  FlowOutput,
+  SessionProgress,
+  Verdict,
+} from "@diploma/flows";
 import { Button, Callout, IconTile, Text } from "@diploma/ui";
 import { color } from "@diploma/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
@@ -29,7 +38,12 @@ import { Schema } from "effect";
 import { Search as SearchIcon } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { ownerKey } from "../app/account.ts";
+import {
+  needsReview,
+  checkpoint,
+  previousAnswer,
+  resultFor,
+} from "../app/attempt.ts";
 import { curriculum } from "../app/courses.ts";
 import { formatLevel, formatMinutes } from "../app/format.ts";
 import { readLearner, recordMany, useLearner } from "../app/learner.ts";
@@ -49,16 +63,17 @@ import {
 } from "../app/session-events.ts";
 import { AnswerTask } from "../components/answer-task.tsx";
 import { Blocks } from "../components/blocks.tsx";
+import { Challenge } from "../components/challenge.tsx";
 import { CourseIcon } from "../components/course-icon.tsx";
 import type { GuideResult } from "../components/guided.tsx";
 import { Feedback, Guided } from "../components/guided.tsx";
 import { LevelScale } from "../components/level-scale.tsx";
+import { ProductExample, SelectExample } from "../components/practice.tsx";
+import { clearRepair, repaired } from "../components/repair.tsx";
+import { RoundEnd, ShortReading } from "../components/round.tsx";
 import { SessionChrome } from "../components/session-chrome.tsx";
 import { SetupTables, setupOf } from "../components/setup-tables.tsx";
 import { study } from "../components/study.stylex.ts";
-import { VoiceStudy } from "../components/voice-study.tsx";
-import { hintKey } from "../voice/lesson.ts";
-import type { VoicePlan } from "../voice/teaching.ts";
 
 type Ready = Extract<Learner, { status: "ready" }>;
 
@@ -135,6 +150,8 @@ const partsOf = (activity: Activity): Parts | undefined => {
 };
 
 interface TaskProps extends Parts {
+  readonly attempt: SessionProgress["attempt"];
+  readonly saveVerdict: (verdict: Verdict) => void;
   readonly activity: Activity;
   readonly learner: Ready;
   /** Records what the task produced and moves the session on. */
@@ -145,7 +162,14 @@ interface TaskProps extends Parts {
 }
 
 /** A knowledge item: one question, one field. */
-const CardTask = ({ activity, onDone, topic }: TaskProps) => {
+const CardTask = ({
+  learner,
+  activity,
+  onDone,
+  topic,
+  attempt,
+  saveVerdict,
+}: TaskProps) => {
   const item =
     activity._tag === "Card" && topic.kind === "knowledge"
       ? topic.items.find((entry) => entry.id === activity.itemId)
@@ -158,17 +182,6 @@ const CardTask = ({ activity, onDone, topic }: TaskProps) => {
 
   const finish = useCallback(
     (output: FlowOutput) => {
-      if (activity._tag === "Card" && activity.courseId === "storia") {
-        const key = ownerKey(hintKey(activity.itemId));
-
-        if (localStorage.getItem(key) === "1") {
-          localStorage.removeItem(key);
-          onDone([]);
-
-          return;
-        }
-      }
-
       onDone(
         output._tag === "Graded" && activity._tag === "Card"
           ? eventsOf(activity, undefined, output, Date.now())
@@ -182,9 +195,17 @@ const CardTask = ({ activity, onDone, topic }: TaskProps) => {
     return null;
   }
 
+  const previous = previousAnswer(learner.events, item.id, attempt?.id);
+
+  const section = sectionsFor(topic.id)?.find((entry) =>
+    entry.cards.some((suffix) => item.id === `${topic.id}.${suffix}`)
+  );
+
   return (
     <div data-task={item.id} {...stylex.props(study.column)}>
       <AnswerTask
+        attempt={attempt}
+        saveVerdict={saveVerdict}
         topic={topic.title}
         asking={
           <Text as="h1" variant="h2" style={study.title}>
@@ -192,10 +213,27 @@ const CardTask = ({ activity, onDone, topic }: TaskProps) => {
           </Text>
         }
         judgedHead={<Text variant="lesson">{item.prompt}</Text>}
+        afterVerdict={(wrong) =>
+          wrong === 0 &&
+          previous === false &&
+          attempt?.verdict.slots[0]?.overruled === false
+            ? "Questa volta hai recuperato il punto che mancava."
+            : ""
+        }
         onFinished={finish}
         questions={questions}
         stepPrompts={false}
       />
+      {section && attempt && !attempt.verdict.slots.every(isRight) && (
+        <details>
+          <summary>
+            {previous === false
+              ? "Rivedi l’esempio per questo passaggio"
+              : "Rileggi la spiegazione"}
+          </summary>
+          <Text variant="lesson">{section.text}</Text>
+        </details>
+      )}
     </div>
   );
 };
@@ -210,6 +248,8 @@ const headline = (wrong: number): string => {
 
 /** Only table exercises need a separate reference column. */
 const ProblemTask = ({
+  attempt,
+  saveVerdict,
   activity,
   course,
   learner,
@@ -295,6 +335,8 @@ const ProblemTask = ({
           )}
         >
           <AnswerTask
+            attempt={attempt}
+            saveVerdict={saveVerdict}
             topic={topic.title}
             asking={null}
             headline={headline}
@@ -311,33 +353,75 @@ const ProblemTask = ({
   );
 };
 
-const ReadingTask = ({ activity, onDone, topic }: TaskProps) => (
-  <Guided
-    topic={topic}
-    finish={(result) => {
-      onDone(
-        [
-          {
-            _tag: "LessonRead",
-            at: Date.now(),
-            courseId: activity.courseId,
-            topicId: topic.id,
-          },
-        ],
-        result
-      );
-    }}
-  />
-);
+const ReadingTask = ({ activity, onDone, topic }: TaskProps) => {
+  const sections = sectionsFor(topic.id);
+  const index = activity._tag === "Reading" ? activity.section : undefined;
+  const part = index === undefined ? undefined : sections?.[index];
 
-const ExampleTask = ({ topic, onDone }: TaskProps) => (
-  <Guided
-    topic={topic}
-    finish={(result) => {
-      onDone([], result);
-    }}
-  />
-);
+  if (part && sections) {
+    return (
+      <ShortReading
+        section={part}
+        finish={() => {
+          onDone(
+            index === sections.length - 1
+              ? [
+                  {
+                    _tag: "LessonRead",
+                    courseId: activity.courseId,
+                    topicId: topic.id,
+                    at: Date.now(),
+                  },
+                ]
+              : []
+          );
+        }}
+      />
+    );
+  }
+
+  return (
+    <Guided
+      topic={topic}
+      finish={(result) => {
+        onDone(
+          [
+            {
+              _tag: "LessonRead",
+              at: Date.now(),
+              courseId: activity.courseId,
+              topicId: topic.id,
+            },
+          ],
+          result
+        );
+      }}
+    />
+  );
+};
+
+const ExampleTask = ({ topic, onDone }: TaskProps) => {
+  const finish = () => {
+    onDone([]);
+  };
+
+  if (topic.id === "mat.n.ordine-prodotto") {
+    return <ProductExample finish={finish} />;
+  }
+
+  if (topic.id === "inf.sel.select") {
+    return <SelectExample finish={finish} />;
+  }
+
+  return (
+    <Guided
+      topic={topic}
+      finish={(result) => {
+        onDone([], result);
+      }}
+    />
+  );
+};
 
 /** The follow-up question of a misconception. A wrong answer confirms it. */
 const DiagnosticTask = ({ activity, onDone, topic }: TaskProps) => {
@@ -419,15 +503,12 @@ interface Summary {
   readonly minutes: number;
   readonly answers: number;
   readonly learned: readonly string[];
+  readonly challenge: string | undefined;
   readonly toReview: readonly string[];
 }
 
 /** What happened in each subject since the session began, read from the log. */
-const summarize = (
-  learner: Ready,
-  progress: SessionProgress,
-  spent: ReadonlyMap<string, number>
-) => {
+const summarize = (learner: Ready, progress: SessionProgress) => {
   const during = learner.events.filter(
     (event) => event.at >= progress.startedAt
   );
@@ -466,24 +547,40 @@ const summarize = (
     });
 
     const failed = new Set(
-      answers.flatMap((event) => {
-        if (event._tag === "ItemAnswered") {
-          return event.correct ? [] : [event.topicId];
-        }
-
-        return event._tag === "ProblemAnswered" &&
-          event.steps.some((step) => !step.correct)
-          ? [event.topicId]
-          : [];
-      })
+      answers.flatMap((event) =>
+        needsReview(event, during) && "topicId" in event ? [event.topicId] : []
+      )
     );
+
+    const covered = course.topics.filter(
+      (topic) =>
+        challengeFor(topic.id) !== undefined &&
+        answers.some(
+          (answer) => "topicId" in answer && answer.topicId === topic.id
+        ) &&
+        (topic.kind === "skill" ||
+          learner.state.knowledge.get(topic.id)?.studiedAt !== undefined)
+    );
+
+    const challenge = (
+      covered.find((topic) => failed.has(topic.id)) ?? covered.at(-1)
+    )?.id;
+
+    let minutes = 0;
+
+    for (const event of during) {
+      if (event._tag === "StudyTimeLogged" && event.courseId === course.id) {
+        minutes += event.minutes;
+      }
+    }
 
     return [
       {
         answers: answers.length,
         course,
         learned: learned.map((topic) => topic.title),
-        minutes: (spent.get(course.id) ?? 0) / 60_000,
+        minutes,
+        challenge,
         toReview: course.topics
           .filter((topic) => failed.has(topic.id))
           .map((topic) => topic.title),
@@ -495,7 +592,6 @@ const summarize = (
 interface EndProps {
   readonly learner: Ready;
   readonly progress: SessionProgress;
-  readonly spent: ReadonlyMap<string, number>;
   readonly onHome: () => void;
   /** Starts another session. Absent when there is nothing left to study now. */
   readonly onMore: (() => void) | undefined;
@@ -504,8 +600,8 @@ interface EndProps {
 }
 
 /** The end of a session: what was done and what was postponed, with no remark on pace. */
-const End = ({ empty, learner, onHome, onMore, progress, spent }: EndProps) => {
-  const summaries = summarize(learner, progress, spent);
+const End = ({ empty, learner, onHome, onMore, progress }: EndProps) => {
+  const summaries = summarize(learner, progress);
 
   /** Misconceptions a follow-up question confirmed during this session. */
   const confirmed = [...learner.state.misconceptions.values()].flatMap(
@@ -566,7 +662,7 @@ const End = ({ empty, learner, onHome, onMore, progress, spent }: EndProps) => {
               </div>
               {summary.learned.length === 0 ? null : (
                 <div {...stylex.props(styles.endRow)}>
-                  <span {...stylex.props(styles.endRowLabel)}>Appreso</span>
+                  <span {...stylex.props(styles.endRowLabel)}>Studiato</span>
                   <span {...stylex.props(styles.endRowValue)}>
                     {summary.learned.join(", ")}
                   </span>
@@ -584,6 +680,12 @@ const End = ({ empty, learner, onHome, onMore, progress, spent }: EndProps) => {
           </div>
         ))}
       </div>
+      {summaries.map(
+        (summary) =>
+          summary.challenge !== undefined && (
+            <Challenge key={summary.challenge} topicId={summary.challenge} />
+          )
+      )}
       {confirmed.map((text) => (
         <Callout
           icon={<SearchIcon aria-hidden size={18} />}
@@ -626,12 +728,11 @@ interface RunningProps {
 }
 
 interface Running {
+  readonly summary?: SessionProgress["round"];
   readonly progress: SessionProgress;
   readonly activity: Activity | undefined;
   /** Counts finished activities, so two tasks in a row never share a key. */
   readonly turn: number;
-  /** Milliseconds studied so far, by course. */
-  readonly spent: ReadonlyMap<string, number>;
   /** Another session would have something to offer. */
   readonly more: boolean;
 }
@@ -670,11 +771,11 @@ const begin = ({
   const saved = readOpenSession();
 
   const begun =
-    restore(
-      learner,
-      saved?.courseId === courseId ? saved : undefined,
-      startedAt
-    ) ?? startSession(curriculum, plan, minutes, startedAt);
+    restore(learner, saved?.courseId === courseId ? saved : undefined) ??
+    startRounds(
+      startSession(curriculum, plan, minutes, startedAt),
+      sectionsFor
+    );
 
   const first = currentActivity(curriculum, learner.state, begun);
 
@@ -682,7 +783,6 @@ const begin = ({
     activity: first.activity,
     more: offersMore(learner, learner.state, courseId, startedAt),
     progress: first.progress,
-    spent: new Map(),
     turn: 0,
   };
 };
@@ -714,7 +814,7 @@ const RunningSession = (props: RunningProps) => {
     };
   }, []);
   const [running, setRunning] = useState<Running>(() => begin(props));
-  const { activity, more, progress, spent, turn } = running;
+  const { activity, more, progress, turn } = running;
 
   useEffect(() => {
     if (activity) {
@@ -730,31 +830,47 @@ const RunningSession = (props: RunningProps) => {
     }
   }, [activity, progress, courseId, props.minutes, learner]);
 
+  const lastVerdict = useRef(progress.attempt);
+
+  const saveVerdict = useCallback(
+    (verdict: Verdict) => {
+      if (!activity || lastVerdict.current?.verdict === verdict) {
+        return;
+      }
+
+      const saved = checkpoint(
+        activity,
+        lastVerdict.current,
+        verdict,
+        Date.now()
+      );
+
+      if (!saved) {
+        return;
+      }
+
+      lastVerdict.current = saved.attempt;
+      recordMany(saved.events);
+      setRunning((current) => ({
+        ...current,
+        progress: { ...current.progress, attempt: saved.attempt },
+      }));
+    },
+    [activity]
+  );
+
   const [result, setResult] = useState<GuideResult>();
   const notice = result && <Feedback result={result} final />;
 
   const done = useCallback(
-    (
-      events: readonly LearnerEvent[],
-      feedback?: GuideResult,
-      voice?: VoicePlan
-    ) => {
+    (events: readonly LearnerEvent[], feedback?: GuideResult) => {
       setResult(feedback);
       const now = Date.now();
 
       const elapsed = Math.max(
         0,
-        Math.min((voice ? now : hidden.current || now) - since.current, DAY_MS)
+        Math.min((hidden.current || now) - since.current, DAY_MS)
       );
-
-      const nextSpent = new Map(spent);
-
-      if (activity !== undefined) {
-        nextSpent.set(
-          activity.courseId,
-          (spent.get(activity.courseId) ?? 0) + elapsed
-        );
-      }
 
       since.current = now;
 
@@ -762,10 +878,22 @@ const RunningSession = (props: RunningProps) => {
         hidden.current = now;
       }
 
+      const attempt = lastVerdict.current;
+      lastVerdict.current = undefined;
+
+      const remaining = attempt
+        ? events.filter(
+            (e) =>
+              e._tag !== "ItemAnswered" &&
+              e._tag !== "ProblemAnswered" &&
+              e._tag !== "VerdictOverruled"
+          )
+        : events;
+
       recordMany(
         activity && elapsed > 0
           ? [
-              ...events,
+              ...remaining,
               {
                 _tag: "StudyTimeLogged",
                 at: now,
@@ -773,7 +901,7 @@ const RunningSession = (props: RunningProps) => {
                 minutes: elapsed / 60_000,
               },
             ]
-          : events
+          : remaining
       );
 
       const latest = readLearner();
@@ -792,47 +920,29 @@ const RunningSession = (props: RunningProps) => {
         }
       }
 
-      let next = currentActivity(
-        curriculum,
-        state,
-        voice?.arrange(finished) ?? finished
+      const next = currentActivity(curriculum, state, finished);
+
+      const round = stepRound(
+        progress,
+        next,
+        activity
+          ? resultFor(activity, attempt, !!attempt && repaired(attempt.id))
+          : undefined
       );
 
-      // Stay hands-free across the short guided blocks. Never switch subject
-      // or loop directly into a review that the learner just skipped.
-      if (voice && activity && !next.activity) {
-        const plan = buildSession(
-          { curriculum, scheduler: learner.scheduler, state },
-          { courseId: activity.courseId, guided: true, minutes: 15, now }
-        );
-
-        const following = currentActivity(
-          curriculum,
-          state,
-          voice.arrange(startSession(curriculum, plan, 15, now), true)
-        );
-
-        if (
-          following.activity &&
-          !(
-            activity._tag === "Card" &&
-            following.activity._tag === "Card" &&
-            following.activity.itemId === activity.itemId
-          )
-        ) {
-          next = following;
-        }
+      if (attempt) {
+        clearRepair(attempt.id);
       }
 
       setRunning({
+        summary: round.summary,
         activity: next.activity,
         more: offersMore(learner, state, courseId, now),
-        progress: next.progress,
-        spent: nextSpent,
+        progress: round.progress,
         turn: turn + 1,
       });
     },
-    [activity, courseId, learner, progress, spent, turn]
+    [activity, courseId, learner, progress, turn]
   );
 
   const exit = () => {
@@ -863,46 +973,71 @@ const RunningSession = (props: RunningProps) => {
               : undefined
           }
           progress={progress}
-          spent={spent}
         />
       </SessionChrome>
     );
   }
 
   const TaskView = tasks[activity._tag];
+  const count = roundSize(progress);
+  const completed = progress.round?.length ?? 0;
+  const reading = activity._tag === "Reading" || activity._tag === "Example";
 
-  const content = (
-    <TaskView
-      activity={activity}
-      course={parts.course}
-      key={turn}
-      learner={learner}
-      onDone={done}
-      topic={parts.topic}
-    />
-  );
+  const label = reading
+    ? "In breve"
+    : `Domanda ${Math.min(completed + 1, count)} di ${count}`;
+
+  if (running.summary) {
+    return (
+      <SessionChrome
+        blocks={[]}
+        onExit={exit}
+        bar={{
+          label: `${parts.course.title} · Completato`,
+          share: 1,
+          color: parts.course.color,
+        }}
+      >
+        <RoundEnd
+          course={parts.course}
+          lines={running.summary}
+          next={() => {
+            since.current = Date.now();
+            setRunning({ ...running, summary: undefined });
+          }}
+          leave={exit}
+        />
+      </SessionChrome>
+    );
+  }
+
+  const caption = activity._tag === "Diagnostic" ? "Verifica" : label;
 
   return (
     <SessionChrome
-      blocks={progress.blocks}
+      blocks={[]}
+      bar={{
+        label: `${parts.course.title} · ${caption}`,
+        color: parts.course.color,
+        share: Math.min(
+          1,
+          (completed + (progress.attempt ? 1 : 0)) / Math.max(1, count)
+        ),
+      }}
       onExit={exit}
       exitLabel="Pausa"
       notice={notice}
     >
-      {activity.courseId === "storia" &&
-      (activity._tag === "Reading" || activity._tag === "Card") ? (
-        <VoiceStudy
-          title={parts.topic.title}
-          activity={activity}
-          finish={(events, plan) => {
-            done(events, undefined, plan);
-          }}
-        >
-          {content}
-        </VoiceStudy>
-      ) : (
-        content
-      )}
+      <TaskView
+        attempt={progress.attempt}
+        saveVerdict={saveVerdict}
+        activity={activity}
+        course={parts.course}
+        key={turn}
+        learner={learner}
+        onDone={done}
+        topic={parts.topic}
+      />
     </SessionChrome>
   );
 };

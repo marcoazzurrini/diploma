@@ -24,7 +24,7 @@ const Slot = Schema.Struct({
 
 type Slot = typeof Slot.Type;
 
-const Context = Schema.Struct({
+export const Verdict = Schema.Struct({
   /** The learner reported the question itself as wrong. */
   reported: Schema.Boolean,
   slots: Schema.Array(Slot),
@@ -40,6 +40,8 @@ export const FlowOutput = Schema.Union([
 ]);
 
 export type FlowOutput = typeof FlowOutput.Type;
+
+export type Verdict = typeof Verdict.Type;
 
 /** Whether an answer finally counts as right, after any override. */
 export const isRight = (slot: Slot): boolean =>
@@ -137,8 +139,9 @@ const unjudgedTarget = (slots: readonly Slot[]) =>
 export const answerFlow = setupEffect({
   actors: { askModel, runCode },
   schemas: {
-    context: Context,
+    context: Verdict,
     events: {
+      RESTORE: Verdict,
       CONFIRM: Schema.Struct({ answers: Schema.Array(Schema.String) }),
       CONTEST: Schema.Struct({ index: Schema.Number }),
       CONTINUE: Schema.Struct({}),
@@ -162,6 +165,10 @@ export const answerFlow = setupEffect({
   states: {
     answering: {
       on: {
+        RESTORE: ({ event }) => ({
+          context: { slots: event.slots, reported: event.reported },
+          target: "verdict",
+        }),
         CONFIRM: ({ context, event }) => {
           const slots = context.slots.map((slot, index): Slot => {
             const answer = event.answers[index] ?? "";

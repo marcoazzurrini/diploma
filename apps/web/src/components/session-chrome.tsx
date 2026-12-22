@@ -44,11 +44,19 @@ const styles = stylex.create({
     paddingInline: "clamp(1rem, 4vw, 2rem)",
   },
   fill: (share: number) => ({ width: `${share * 100}%` }),
-  fillBase: { height: "100%" },
+  fillBase: {
+    borderRadius: radius.full,
+    height: 6,
+    "@media (prefers-reduced-motion: no-preference)": {
+      transitionProperty: "width",
+      transitionDuration: "240ms",
+      transitionTimingFunction: "ease-out",
+    },
+  },
   label: {
     alignItems: "center",
     display: "flex",
-    fontSize: 13,
+    fontSize: 15,
     gap: 6,
     lineHeight: "18px",
   },
@@ -65,8 +73,8 @@ const styles = stylex.create({
   track: {
     backgroundColor: color.bgActive,
     borderRadius: radius.full,
-    height: 4,
-    overflow: "hidden",
+    height: 6,
+    overflow: "clip",
   },
 });
 

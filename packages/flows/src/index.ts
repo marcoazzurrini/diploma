@@ -1,5 +1,6 @@
 export {
   answerFlow,
+  Verdict,
   FlowOutput,
   isRight,
   MODEL_TIMEOUT_MS,
@@ -7,6 +8,10 @@ export {
 
 export {
   currentActivity,
+  RoundResult,
+  roundSize,
+  startRounds,
+  stepRound,
   extendSession,
   finishActivity,
   insertFirst,
